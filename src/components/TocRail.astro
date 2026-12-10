@@ -1,0 +1,69 @@
+---
+import BackLink from "@/components/BackLink.astro";
+
+export interface TocRailItem {
+  id: string;
+  label: string;
+  number?: string | number;
+  depth?: 2 | 3;
+  kind?: "item" | "part" | "sub";
+  isFirst?: boolean;
+}
+
+interface Props {
+  title: string;
+  ariaLabel: string;
+  items: readonly TocRailItem[];
+  backHref: string;
+  backLabel: string;
+  listLang?: string;
+  ordered?: boolean;
+  mobileInline?: boolean;
+}
+
+const { title, ariaLabel, items, backHref, backLabel, listLang, ordered = false, mobileInline = false } = Astro.props;
+
+const ListTag = ordered ? "ol" : "ul";
+const hideOnMobile = !mobileInline || items.length === 0;
+---
+
+<nav
+  class:list={["toc-rail", hideOnMobile && "toc-rail-desktop-only"]}
+  aria-label={ariaLabel}
+  data-toc-rail
+>
+  <div class="toc-rail-sticky">
+    {
+      items.length > 0 && (
+        <>
+          <p class="toc-rail-heading">{title}</p>
+          <ListTag class="toc-rail-list" lang={listLang} data-toc-list>
+            {items.map((item) => (
+              <li class={item.depth === 3 ? "toc-depth-3" : undefined}>
+                <a
+                  href={`#${item.id}`}
+                  class:list={[
+                    item.number !== undefined && "has-num",
+                    item.kind === "part" && "is-pt",
+                    item.isFirst && "is-first",
+                    item.kind === "sub" && "is-sub",
+                  ]}
+                >
+                  {item.kind === "part" || item.number === undefined ? (
+                    item.label
+                  ) : (
+                    <>
+                      <span class="toc-rail-num">{item.number}</span>
+                      <span>{item.label}</span>
+                    </>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ListTag>
+        </>
+      )
+    }
+    <BackLink href={backHref} label={backLabel} placement="rail" />
+  </div>
+</nav>

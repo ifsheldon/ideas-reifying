@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import concreteGirl from "@/assets/concrete-girl.png";
+import LangSwitchLink from "@/components/LangSwitchLink.astro";
 import ThemeToggleButton from "@/components/ThemeToggleButton.astro";
 import { FEATURED_SERIES } from "@/data/series";
 import { type Locale, seriesUrl, UI_COPY, writingUrl } from "@/i18n/ui";
@@ -16,7 +17,6 @@ interface Props {
 
 const { locale, surfaceKind, isInitialCanopy, canopyLangSwitchHref } = Astro.props;
 const t = UI_COPY[locale];
-const otherLocale: Locale = locale === "zh" ? "en" : "zh";
 const isZh = locale === "zh";
 
 const sculptureAlt = isZh
@@ -24,7 +24,7 @@ const sculptureAlt = isZh
   : "A quiet sculpture emerging from cast concrete, symbolizing ideas taking form";
 
 const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
-  writing: { zh: "浏览文章", en: "Explore blogs" },
+  writing: { zh: "浏览文章", en: "Read blogs" },
   essay: { zh: "回到当前文章", en: "Return to blog" },
   series: { zh: "回到当前专栏", en: "Return to column" },
   about: { zh: "回到关于页", en: "Return to about" },
@@ -76,9 +76,7 @@ const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
           <span>{FEATURED_SERIES.title[locale]}</span>
         </a>
 
-        <a class="cover-link" href={canopyLangSwitchHref} data-lang-switch={otherLocale}>
-          <span>{t.switchToOtherLang}</span>
-        </a>
+        <LangSwitchLink locale={locale} href={canopyLangSwitchHref} className="cover-link" wrapSpan />
 
         <div class="cover-icons">
           <a

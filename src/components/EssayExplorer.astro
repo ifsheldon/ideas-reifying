@@ -1,4 +1,6 @@
 ---
+import EssayMeta from "@/components/EssayMeta.astro";
+import TagList from "@/components/TagList.astro";
 import { type EssayEntry, sortByCurated } from "@/data/posts";
 import { TAGS, TOPIC_GROUPS, type TopicGroupId } from "@/data/tags";
 import { type Locale, postUrl, UI_COPY } from "@/i18n/ui";
@@ -26,7 +28,7 @@ const availableTags = Object.values(TAGS)
   .filter((tag) => tag.count > 0);
 ---
 
-<section class="explorer-stage" aria-label={t.explorerKicker}>
+<section class="explorer-stage left-rail-stage" aria-label={t.explorerKicker}>
   <aside class="explorer-aside" aria-label={locale === "zh" ? "筛选与排序" : "Filter and sort"}>
     <div class="explorer-panel">
       <div class="explorer-sort-block">
@@ -125,7 +127,6 @@ const availableTags = Object.values(TAGS)
           const href = postUrl(locale, essay.slug);
           const isEnglishOnly = !essay.locales.includes(locale);
           const displayLocale: Locale = isEnglishOnly ? essay.locales[0] : locale;
-          const formattedDate = essay.pubDate.replace(/-/g, ".");
 
           return (
             <li
@@ -137,11 +138,7 @@ const availableTags = Object.values(TAGS)
               data-pinned={essay.pinned ? "1" : "0"}
             >
               <article class="essay-row">
-                <div class="essay-meta">
-                  <time class="tabular" datetime={essay.pubDate}>{formattedDate}</time>
-                  {essay.pinned && <span class="meta-marker">· {t.pinnedLabel}</span>}
-                  {isEnglishOnly && <span class="meta-marker meta-marker-accent">· {t.englishOnlyLabel}</span>}
-                </div>
+                <EssayMeta locale={locale} pubDate={essay.pubDate} showEnglishOnly={isEnglishOnly} />
 
                 <a class="essay-title-link" href={href}>
                   <h3 class="essay-title">{essay.title[displayLocale]}</h3>
@@ -149,21 +146,7 @@ const availableTags = Object.values(TAGS)
 
                 <p class="essay-desc">{essay.description[displayLocale]}</p>
 
-                <div class="tag-row">
-                  {
-                    essay.tags.map((tagId) => (
-                      <button
-                        type="button"
-                        class="tag-chip"
-                        data-tag-chip={tagId}
-                        data-tag-label={TAGS[tagId].label[locale]}
-                        aria-pressed="false"
-                      >
-                        #{TAGS[tagId].label[locale]}
-                      </button>
-                    ))
-                  }
-                </div>
+                <TagList tags={essay.tags} locale={locale} mode="filter" />
               </article>
             </li>
           );

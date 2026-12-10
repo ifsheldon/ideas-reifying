@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  placement?: "header" | "rail" | "mobile-header";
+}
+
+const { href, label, placement = "header" } = Astro.props;
+---
+
+<a
+  class:list={[
+    "back-link",
+    placement === "rail" && "back-link-rail",
+    placement === "mobile-header" && "back-link-mobile",
+  ]}
+  href={href}
+>
+  <span aria-hidden="true">←</span>
+  <span>{label}</span>
+</a>

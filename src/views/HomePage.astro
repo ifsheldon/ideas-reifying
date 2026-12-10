@@ -29,7 +29,7 @@ const essays = await getAllEssays();
   isRootEntry={isZh}
   langSwitchHref={writingUrl(otherLocale)}
 >
-  <section class="shell workspace-body" aria-label={t.explorerKicker}>
+  <section class="shell page-shell" aria-label={t.explorerKicker}>
     <FeaturedSeriesCard locale={locale} />
     <EssayExplorer locale={locale} essays={essays} />
   </section>

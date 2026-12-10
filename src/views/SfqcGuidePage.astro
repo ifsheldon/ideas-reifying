@@ -2,6 +2,8 @@
 import "katex/dist/katex.min.css";
 import "@/styles/sfqc-prose.css";
 import "@/styles/sfqc-figures.css";
+import BackLink from "@/components/BackLink.astro";
+import TocRail from "@/components/TocRail.astro";
 import { FEATURED_SERIES } from "@/data/series";
 import { type Locale, seriesUrl, sfqcQecUrl, UI_COPY } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -44,8 +46,7 @@ const topLinks: [string, string][] = (
 >
   <article class="sfqc-guide" data-sfqc-lang={locale}>
     <header class="shell sfqc-header">
-      <a class="article-back" href={seriesUrl(locale)}>← {FEATURED_SERIES.title[locale]}</a>
-      <p class="eyebrow">{FEATURED_SERIES.firstPartMeta[locale]}</p>
+      <BackLink href={seriesUrl(locale)} label={FEATURED_SERIES.title[locale]} placement="mobile-header" />
       <h1 class="sfqc-title"><Fragment set:html={g.h1} /></h1>
       <p class="sfqc-lead"><Fragment set:html={g.lead} /></p>
       <figure class="sfqc-hero-mtn"><Fragment set:html={g.heroFigure} /></figure>
@@ -58,35 +59,21 @@ const topLinks: [string, string][] = (
     </nav>
 
     <div class="shell">
-      <div class="sfqc-workspace">
-        <nav class="sfqc-side-toc" aria-label={t.contents}>
-          <p class="sfqc-toc-heading">{t.contents}</p>
-          <ol>
-            {
-              g.toc.map((it, idx) => (
-                <li>
-                  <a
-                    href={`#${it.id}`}
-                    class:list={[
-                      it.kind === "pt" && "is-pt",
-                      idx === 0 && "is-first",
-                      it.kind === "sub" && "is-sub",
-                    ]}
-                  >
-                    {it.kind === "pt" ? (
-                      it.label
-                    ) : (
-                      <>
-                        <span class="sfqc-toc-num">{it.n ?? ""}</span>
-                        <span>{it.label}</span>
-                      </>
-                    )}
-                  </a>
-                </li>
-              ))
-            }
-          </ol>
-        </nav>
+      <div class="sfqc-workspace left-rail-stage">
+        <TocRail
+          title={t.contents}
+          ariaLabel={t.contents}
+          ordered
+          items={g.toc.map((it, idx) => ({
+            id: it.id,
+            label: it.label,
+            number: it.kind === "pt" ? undefined : (it.n ?? ""),
+            kind: it.kind === "pt" ? "part" : it.kind === "sub" ? "sub" : "item",
+            isFirst: idx === 0,
+          }))}
+          backHref={seriesUrl(locale)}
+          backLabel={FEATURED_SERIES.title[locale]}
+        />
 
         <div class="doc">
           <Fragment set:html={g.body} />

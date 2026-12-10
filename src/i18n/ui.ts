@@ -30,17 +30,18 @@ export function postUrl(locale: Locale, slug: string): string {
   return locale === "zh" ? `/blog/${slug}/` : `/en/blog/${slug}/`;
 }
 
+export function formatDotDate(isoDate: string): string {
+  return isoDate.replace(/-/g, ".");
+}
+
 export interface UiStrings {
   siteTitle: string;
   tagline: string;
-  eyebrow: string;
-  heroTitle: string;
   heroLead: string;
   navWriting: string;
   navSeries: string;
   navAbout: string;
   seriesKicker: string;
-  seriesCta: string;
   explorerKicker: string;
   sortLabel: string;
   topicLabel: string;
@@ -53,9 +54,9 @@ export interface UiStrings {
   clearFilter: string;
   activeTagPrefix: string;
   emptyState: string;
-  pinnedLabel: string;
   englishOnlyLabel: string;
   onlyEnglishNotice: string;
+  updatedPrefix: string;
   backToIndex: string;
   tocTitle: string;
   switchLangTitle: string;
@@ -69,14 +70,11 @@ export const UI_COPY: Record<Locale, UiStrings> = {
   zh: {
     siteTitle: "Ideas Reifying",
     tagline: "站在科技与人文的十字路口",
-    eyebrow: "IDEAS REIFYING · 思考、构造与实验",
-    heroTitle: "让抽象的想法慢慢凝结、成型为现实。",
     heroLead: "关注人机交互、Rust 系统与科学计算、AI 原生系统以及量子纠错。这里既有普通随笔，也有可交互的实验与长卷。",
     navWriting: "文章",
     navSeries: "专栏",
     navAbout: "关于",
     seriesKicker: "主题专栏",
-    seriesCta: "进入专栏预览",
     explorerKicker: "全部文章与随笔",
     sortLabel: "排序",
     topicLabel: "主题",
@@ -89,9 +87,9 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     clearFilter: "清除筛选",
     activeTagPrefix: "已选标签：",
     emptyState: "该条件下暂无文章。",
-    pinnedLabel: "置顶",
     englishOnlyLabel: "仅英文",
     onlyEnglishNotice: "本文仅提供英文原文",
+    updatedPrefix: "更新于",
     backToIndex: "返回全部文章",
     tocTitle: "目录",
     switchLangTitle: "切换至英文",
@@ -103,15 +101,12 @@ export const UI_COPY: Record<Locale, UiStrings> = {
   en: {
     siteTitle: "Ideas Reifying",
     tagline: "Where abstract ideas take tangible form",
-    eyebrow: "IDEAS REIFYING · ESSAYS, SYSTEMS & EXPERIMENTS",
-    heroTitle: "Where abstract ideas take tangible, runnable form.",
     heroLead:
       "Writing on human-computer interaction, Rust & scientific computing, AI-native systems, and quantum error correction. Built for essays, interactive figures, and standalone monographs.",
     navWriting: "Blogs",
     navSeries: "Series",
     navAbout: "About",
     seriesKicker: "Featured Column",
-    seriesCta: "Preview Column",
     explorerKicker: "Blogs",
     sortLabel: "Sort",
     topicLabel: "Topics",
@@ -124,9 +119,9 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     clearFilter: "Clear filter",
     activeTagPrefix: "Tags:",
     emptyState: "No blogs match the current filter.",
-    pinnedLabel: "Pinned",
     englishOnlyLabel: "EN Only",
     onlyEnglishNotice: "This essay is currently English-only.",
+    updatedPrefix: "Updated",
     backToIndex: "Back to all blogs",
     tocTitle: "Contents",
     switchLangTitle: "Switch to Chinese",

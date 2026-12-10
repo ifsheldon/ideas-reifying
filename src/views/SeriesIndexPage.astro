@@ -1,5 +1,6 @@
 ---
 import "@/styles/sfqc-prose.css";
+import PageHeader from "@/components/PageHeader.astro";
 import { FEATURED_SERIES } from "@/data/series";
 import { type Locale, seriesUrl, sfqcQecUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -17,7 +18,7 @@ const qecHref = sfqcQecUrl(locale);
 
 <BaseLayout
   title={`${FEATURED_SERIES.title[locale]} | ${t.siteTitle}`}
-  description={FEATURED_SERIES.subtitle[locale]}
+  description={FEATURED_SERIES.intro[locale][2]}
   locale={locale}
   canonicalBase="https://south-face-of-qc.reify.ing"
   canonicalPath={locale === "zh" ? "/" : "/en/"}
@@ -28,18 +29,19 @@ const qecHref = sfqcQecUrl(locale);
   isSubdomainRootEntry={isZh}
   langSwitchHref={seriesUrl(otherLocale)}
 >
-  <section class="shell article-shell">
-    <div class="sfqc-index-head">
-      <a class="article-back" href={writingUrl(locale)}>← {t.backToIndex}</a>
-      <p class="eyebrow">{t.seriesKicker}</p>
-      <h1 class="sfqc-index-title">{FEATURED_SERIES.title[locale]}</h1>
-      <p class="sfqc-index-lead">{FEATURED_SERIES.subtitle[locale]}</p>
-    </div>
+  <section class="shell page-shell">
+    <PageHeader
+      backHref={writingUrl(locale)}
+      backLabel={t.backToIndex}
+      eyebrow={t.seriesKicker}
+      title={FEATURED_SERIES.title[locale]}
+      lead={FEATURED_SERIES.intro[locale]}
+      divider
+    />
 
     <ul class="sfqc-part-list">
       <li class="sfqc-part-item">
         <a class="sfqc-part-link" href={qecHref}>
-          <div class="sfqc-part-meta">{FEATURED_SERIES.firstPartMeta[locale]}</div>
           <h2 class="sfqc-part-title">{FEATURED_SERIES.firstPartTitle[locale]}</h2>
           <p class="sfqc-part-summary">{FEATURED_SERIES.firstPartSummary[locale]}</p>
         </a>

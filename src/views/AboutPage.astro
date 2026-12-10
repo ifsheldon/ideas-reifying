@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import wechatQr from "@/assets/about/wechat-qr-pay.jpg";
+import PageHeader from "@/components/PageHeader.astro";
 import { aboutUrl, type Locale, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
@@ -25,12 +26,15 @@ const isZh = locale === "zh";
   surfaceKind="about"
   langSwitchHref={aboutUrl(otherLocale)}
 >
-  <article class="shell about-shell">
+  <article class="shell page-shell">
+    <PageHeader
+      backHref={writingUrl(locale)}
+      backLabel={t.backToIndex}
+      title={t.aboutHeading}
+      lead={t.aboutLead}
+    />
+
     <div class="about-prose">
-      <a class="article-back" href={writingUrl(locale)}>← {t.backToIndex}</a>
-      <p class="eyebrow">ABOUT</p>
-      <h1>{t.aboutHeading}</h1>
-      <p class="about-lead">{t.aboutLead}</p>
 
       <h2>{isZh ? "版权协议" : "License"}</h2>
       <p>
@@ -46,23 +50,31 @@ const isZh = locale === "zh";
       <h2>{isZh ? "致谢与技术底座" : "Acknowledgements"}</h2>
       <ul>
         <li>
-          <a href="https://astro.build/">Astro</a> & <a href="https://bun.sh/">Bun</a>：{
+          <a href="https://gemini.google.com/">Google Gemini</a> &{" "}
+          <a href="https://claude.ai/">Claude</a>{isZh ? "：" : ": "}{
+            isZh
+              ? "感谢在写作、翻译和代码编写上的贡献。"
+              : "For their contributions to writing, translation, and coding."
+          }
+        </li>
+        <li>
+          <a href="https://astro.build/">Astro</a> & <a href="https://bun.sh/">Bun</a>{isZh ? "：" : ": "}{
             isZh ? "静态站点构建与内容集合底座。" : "Static site architecture and runtime."
           }
         </li>
         <li>
           <a href="https://www.coloros.com/index/newsDetail?id=72">OPlusSans</a> &{" "}
-          <a href="https://fonts.google.com/specimen/Crimson+Pro">Crimson Pro</a>：{
+          <a href="https://fonts.google.com/specimen/Crimson+Pro">Crimson Pro</a>{isZh ? "：" : ": "}{
             isZh ? "正文与封面衬线字体。" : "Primary sans and display serif typefaces."
           }
         </li>
         <li>
-          <a href="https://katex.org/">KaTeX</a>：{
+          <a href="https://katex.org/">KaTeX</a>{isZh ? "：" : ": "}{
             isZh ? "构建期零客户端 JS 数学公式渲染。" : "Build-time math typesetting."
           }
         </li>
         <li>
-          <a href="https://vercel.com/">Vercel</a>：{
+          <a href="https://vercel.com/">Vercel</a>{isZh ? "：" : ": "}{
             isZh ? "静态托管、多域名路由与基础访问统计。" : "Static edge hosting and analytics."
           }
         </li>

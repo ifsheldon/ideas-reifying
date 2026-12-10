@@ -1,0 +1,23 @@
+---
+import { type Locale, UI_COPY } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  href: string;
+  className?: string;
+  wrapSpan?: boolean;
+}
+
+const { locale, href, className, wrapSpan = false } = Astro.props;
+const t = UI_COPY[locale];
+const targetLocale: Locale = locale === "zh" ? "en" : "zh";
+---
+
+<a
+  class={className}
+  href={href}
+  data-lang-switch={targetLocale}
+  title={t.switchLangTitle}
+>
+  {wrapSpan ? <span>{t.switchToOtherLang}</span> : t.switchToOtherLang}
+</a>

@@ -123,7 +123,8 @@ export function initSfqcGuide(): void {
   };
 
   // ---------- 1. Left-margin scroll-spy TOC + narrow top section highlight ----------
-  const sideNav = root.querySelector<HTMLElement>("nav.sfqc-side-toc");
+  const sideNav = root.querySelector<HTMLElement>("[data-toc-rail]");
+  const sideList = sideNav?.querySelector<HTMLElement>("[data-toc-list]") ?? null;
   const topNav = root.querySelector<HTMLElement>("nav.sfqc-top-toc");
   const sideLinks = sideNav ? Array.from(sideNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
   const topLinks = topNav ? Array.from(topNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
@@ -158,13 +159,13 @@ export function initSfqcGuide(): void {
       else a.removeAttribute("aria-current");
     }
 
-    if (sideNav?.offsetParent && nextIdx >= 0) {
+    if (sideNav?.offsetParent && sideList && sideList.scrollHeight > sideList.clientHeight && nextIdx >= 0) {
       const activeLink = sideLinks[nextIdx];
       if (
-        activeLink.offsetTop < sideNav.scrollTop + 40 ||
-        activeLink.offsetTop + activeLink.offsetHeight > sideNav.scrollTop + sideNav.clientHeight - 80
+        activeLink.offsetTop < sideList.scrollTop + 40 ||
+        activeLink.offsetTop + activeLink.offsetHeight > sideList.scrollTop + sideList.clientHeight - 80
       ) {
-        sideNav.scrollTop = activeLink.offsetTop - sideNav.clientHeight / 2;
+        sideList.scrollTop = activeLink.offsetTop - sideList.clientHeight / 2;
       }
     }
   };

@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import "@/styles/article.css";
 import "@/styles/explorer.css";
 import "@/styles/transitions.css";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -106,40 +107,14 @@ const canopyLangSwitchHref =
       } catch (_err) {}
     </script>
     {
-      isRootEntry && (
-        <script is:inline>
+      (isRootEntry || isSubdomainRootEntry) && (
+        <script is:inline define:vars={{ isRootEntry, isSubdomainRootEntry }}>
           try {
-            var ua = navigator.userAgent || "";
-            var isBot = /bot|crawl|spider|slurp|bingpreview|lighthouse|headless/i.test(ua);
-            if (!isBot) {
-              var pref = localStorage.getItem("reifying_lang");
-              var shouldGoEn = false;
-              if (pref === "en") {
-                shouldGoEn = true;
-              } else if (pref !== "zh") {
-                var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
-                var primary = String(langs[0] || "en").toLowerCase();
-                if (!primary.startsWith("zh")) {
-                  shouldGoEn = true;
-                }
-              }
-              if (shouldGoEn) {
-                window.location.replace("/en/" + window.location.search + window.location.hash);
-              }
-            }
-          } catch (_err) {}
-        </script>
-      )
-    }
-
-    {
-      isSubdomainRootEntry && (
-        <script is:inline>
-          try {
-            if (
+            var isSubdomainMatch =
+              isSubdomainRootEntry &&
               window.location.hostname === "south-face-of-qc.reify.ing" &&
-              (window.location.pathname === "/" || window.location.pathname === "/index.html")
-            ) {
+              (window.location.pathname === "/" || window.location.pathname === "/index.html");
+            if (isRootEntry || isSubdomainMatch) {
               var ua = navigator.userAgent || "";
               var isBot = /bot|crawl|spider|slurp|bingpreview|lighthouse|headless/i.test(ua);
               if (!isBot) {
@@ -148,7 +123,10 @@ const canopyLangSwitchHref =
                 if (pref === "en") {
                   shouldGoEn = true;
                 } else if (pref !== "zh") {
-                  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+                  var langs =
+                    navigator.languages && navigator.languages.length
+                      ? navigator.languages
+                      : [navigator.language || "en"];
                   var primary = String(langs[0] || "en").toLowerCase();
                   if (!primary.startsWith("zh")) {
                     shouldGoEn = true;

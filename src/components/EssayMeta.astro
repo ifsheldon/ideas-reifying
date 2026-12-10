@@ -1,0 +1,28 @@
+---
+import { formatDotDate, type Locale, UI_COPY } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  pubDate: string;
+  updatedDate?: string;
+  showUpdated?: boolean;
+  showEnglishOnly?: boolean;
+  className?: string;
+}
+
+const { locale, pubDate, updatedDate, showUpdated = false, showEnglishOnly = false, className } = Astro.props;
+const t = UI_COPY[locale];
+---
+
+<div class:list={["essay-meta", className]}>
+  <time class="tabular" datetime={pubDate}>{formatDotDate(pubDate)}</time>
+  {
+    showUpdated && updatedDate && (
+      <span>
+        · {t.updatedPrefix}{" "}
+        <time class="tabular" datetime={updatedDate}>{formatDotDate(updatedDate)}</time>
+      </span>
+    )
+  }
+  {showEnglishOnly && <span class="meta-marker meta-marker-accent">· {t.englishOnlyLabel}</span>}
+</div>

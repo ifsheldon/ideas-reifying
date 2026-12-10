@@ -8,9 +8,10 @@ export function initArticleToc(): void {
   activeCleanup?.();
   activeCleanup = null;
 
-  const aside = document.querySelector<HTMLElement>(".toc-aside");
-  const links = aside ? Array.from(aside.querySelectorAll<HTMLAnchorElement>('.toc-list a[href^="#"]')) : [];
-  if (!aside || links.length === 0) return;
+  const aside = document.querySelector<HTMLElement>(".article-body > [data-toc-rail]");
+  const list = aside?.querySelector<HTMLElement>("[data-toc-list]") ?? null;
+  const links = list ? Array.from(list.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
+  if (!aside || !list || links.length === 0) return;
 
   const ctl = new AbortController();
   const headings = links.map((a) => {
@@ -53,13 +54,13 @@ export function initArticleToc(): void {
       else a.removeAttribute("aria-current");
     });
 
-    if (aside.offsetParent && aside.scrollHeight > aside.clientHeight && nextIdx >= 0) {
+    if (aside.offsetParent && list.scrollHeight > list.clientHeight && nextIdx >= 0) {
       const activeLink = links[nextIdx];
       if (
-        activeLink.offsetTop < aside.scrollTop + 40 ||
-        activeLink.offsetTop + activeLink.offsetHeight > aside.scrollTop + aside.clientHeight - 80
+        activeLink.offsetTop < list.scrollTop + 40 ||
+        activeLink.offsetTop + activeLink.offsetHeight > list.scrollTop + list.clientHeight - 80
       ) {
-        aside.scrollTop = activeLink.offsetTop - aside.clientHeight / 2;
+        list.scrollTop = activeLink.offsetTop - list.clientHeight / 2;
       }
     }
   };

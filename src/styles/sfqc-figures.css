@@ -47,7 +47,6 @@
   font-size: 0.9rem;
   line-height: 1.6;
   margin-top: 14px;
-  max-width: 80ch;
 }
 
 .sfqc-guide .ctl {
@@ -585,7 +584,7 @@
 /* ---------- State Tables ---------- */
 .sfqc-guide .stt {
   font-variant-numeric: tabular-nums;
-  max-width: 560px;
+  max-width: 680px;
 }
 
 .sfqc-guide .stt td,
@@ -613,7 +612,7 @@
   display: grid;
   gap: 6px;
   margin: 6px 0 4px;
-  max-width: 560px;
+  max-width: 680px;
 }
 
 .sfqc-guide .ovr {

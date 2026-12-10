@@ -1,9 +1,12 @@
 ---
 import "katex/dist/katex.min.css";
 import { render } from "astro:content";
+import BackLink from "@/components/BackLink.astro";
+import EssayMeta from "@/components/EssayMeta.astro";
+import TagList from "@/components/TagList.astro";
+import TocRail from "@/components/TocRail.astro";
 import type { EssayEntry } from "@/data/posts";
-import { TAGS } from "@/data/tags";
-import { homeUrl, type Locale, postUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { type Locale, postUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 interface Props {
@@ -43,55 +46,34 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   langSwitchHref={langSwitchHref}
   ogImage={essay.cover?.src}
 >
-  <article class="shell article-shell">
+  <article class="shell page-shell">
     <header class="article-header">
-      <a class="article-back" href={writingUrl(locale)}>← {t.backToIndex}</a>
-
-      <div class="essay-meta">
-        <time class="tabular" datetime={essay.pubDate}>{essay.pubDate.replace(/-/g, ".")}</time>
-        {
-          essay.updatedDate && (
-            <span>
-              · {locale === "zh" ? "更新于" : "Updated"}{" "}
-              <time class="tabular" datetime={essay.updatedDate}>{essay.updatedDate.replace(/-/g, ".")}</time>
-            </span>
-          )
-        }
-        {essay.pinned && <span class="meta-marker">· {t.pinnedLabel}</span>}
-        {isEnglishOnly && <span class="meta-marker meta-marker-accent">· {t.englishOnlyLabel}</span>}
-      </div>
-
+      <BackLink href={writingUrl(locale)} label={t.backToIndex} placement="mobile-header" />
       <h1 class="article-title" lang={isFallbackContent ? contentLocale : undefined}>{essay.title[contentLocale]}</h1>
       <p class="article-tldr" lang={isFallbackContent ? contentLocale : undefined}>{essay.description[contentLocale]}</p>
 
-      <div class="tag-row">
-        {
-          essay.tags.map((tagId) => (
-            <a class="tag-chip" href={`${homeUrl(locale)}?tags=${tagId}#writing`}>
-              #{TAGS[tagId].label[locale]}
-            </a>
-          ))
-        }
-      </div>
+      <TagList tags={essay.tags} locale={locale} mode="link" />
+
+      <EssayMeta
+        locale={locale}
+        pubDate={essay.pubDate}
+        updatedDate={essay.updatedDate}
+        showUpdated
+        showEnglishOnly={isEnglishOnly}
+        className="article-dates"
+      />
     </header>
 
-    <div class="article-body">
-      {
-        tocHeadings.length > 0 && (
-          <aside class="toc-aside" aria-label={t.tocTitle}>
-            <div class="toc-sticky">
-              <p class="toc-title">{t.tocTitle}</p>
-              <ul class="toc-list" lang={isFallbackContent ? contentLocale : undefined}>
-                {tocHeadings.map((h) => (
-                  <li class={h.depth === 3 ? "toc-depth-3" : undefined}>
-                    <a href={`#${h.slug}`}>{h.text}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        )
-      }
+    <div class="article-body left-rail-stage">
+      <TocRail
+        title={t.tocTitle}
+        ariaLabel={tocHeadings.length > 0 ? t.tocTitle : locale === "zh" ? "文章导航" : "Article navigation"}
+        items={tocHeadings.map((h) => ({ id: h.slug, label: h.text, depth: h.depth as 2 | 3 }))}
+        backHref={writingUrl(locale)}
+        backLabel={t.backToIndex}
+        listLang={isFallbackContent ? contentLocale : undefined}
+        mobileInline
+      />
 
       <div class="prose" lang={isFallbackContent ? contentLocale : undefined}>
         <Content />

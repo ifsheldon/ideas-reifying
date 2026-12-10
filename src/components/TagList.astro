@@ -1,0 +1,36 @@
+---
+import { TAGS, type TagId } from "@/data/tags";
+import { homeUrl, type Locale } from "@/i18n/ui";
+
+interface Props {
+  tags: readonly TagId[];
+  locale: Locale;
+  mode: "filter" | "link";
+  className?: string;
+}
+
+const { tags, locale, mode, className } = Astro.props;
+---
+
+<div class:list={["tag-row", className]}>
+  {
+    tags.map((tagId) => {
+      const label = TAGS[tagId].label[locale];
+      return mode === "filter" ? (
+        <button
+          type="button"
+          class="tag-chip"
+          data-tag-chip={tagId}
+          data-tag-label={label}
+          aria-pressed="false"
+        >
+          #{label}
+        </button>
+      ) : (
+        <a class="tag-chip" href={`${homeUrl(locale)}?tags=${tagId}#writing`}>
+          #{label}
+        </a>
+      );
+    })
+  }
+</div>
