@@ -1,0 +1,170 @@
+---
+
+title: "AI Product Development: in the Sea of Uncertainty, We Swim, Boat and Bridge"
+description: "In AI product development, uncertainty is the new sea. To ship a product, we swim, boat and make bridges."
+lang: en
+pubDate: "2024-07-12"
+updatedDate: "2024-08-11"
+order: 7
+tags: ["ai", "product-dev"]
+cover: "./images/baymax_surfing.png"
+---
+
+import ProductPathDiagram from "@/components/diagrams/ProductPathDiagram.astro";
+
+As an AI engineer who used to do AI research, people ask me all the time: "Can AI do this for me?"
+My usual answer is, "I think so, though we have to try it first."
+Most people find that answer unsatisfying.
+Some frown and walk away, while others press on: "Do you actually think it will work?"
+To that I say, "I know the approach, but we need to test it; no guarantees."
+A persistent few push even further: "Then why has someone else already pulled it off?"
+At that point I can only sigh and say, "Give me twenty people and six months, and I can pull it off too." That usually wraps up the conversation on a polite enough note.
+
+Joking aside, the idea behind those answers is something I have been mulling over for the past six months: **uncertainty**.
+
+In AI engineering and AI product development, uncertainty is baked in from the start, and there is no way to strip it out completely.
+That statement is technically true, yet completely unhelpful.
+Insiders just nod and say, "Yeah, of course."
+Outsiders shrug and ask, "Okay, so what?"
+
+Today a metaphor finally clicked for me, one that is easy to grasp and remarkably accurate:
+
+> Building AI technology and products is like sailing across a sea or raising a bridge over it, whereas building traditional software is like paving a road on land.
+> The difference comes down to uncertainty, and uncertainty is that sea.
+> Many people still look at AI-native products through an old lens.
+> They admire the bridge, which is the AI product itself, notice how sleek the engineering looks, enjoy the view along the crossing, which is the product experience, and look toward the far shore, which represents user needs.
+> On the surface that analysis seems complete: a bridge is just a road over water, and both the view and the destination matter.
+> Yet something essential is left out: the sea underneath.
+> How warm is the water, and is the surface calm or violent?
+> That sea is the inherent uncertainty of AI.
+
+If you were thinking of feeding this essay to an AI summarizer, save yourself the trouble: the paragraph above already captures the whole thesis.
+If the metaphor catches your interest, the rest of the post unpacks it along four angles:
+
+- What uncertainty actually refers to here.
+- What AI uncertainty implies for product development.
+- What generative AI implies for content creators.
+- What AI uncertainty implies for organizations, from companies to society at large.
+
+> Funny enough, three things I ran into recently all tied back to the sea:
+>
+> - First, I watched the movie *Young Woman and the Sea*.
+> In the film, swimming the English Channel requires taking a roundabout route and working with the ocean currents instead of fighting them head-on.
+> Building AI products feels much the same, as I will explain below.
+>
+> - Second, I attended an event hosted by the business publication *Undercurrents*.
+> Whoever named it chose well.
+> They probably meant the hidden undercurrents shifting beneath commercial markets.
+> In the AI era, though, business is not the only thing with undercurrents beneath the surface; shipping a commercial product means reckoning with an undercurrent-filled sea of AI uncertainty as well.
+> Further down, I will talk about how to find solid footing inside uncertainty instead of fighting tomorrow's currents with yesterday's chart.
+>
+> - Third, the Shenzhen-Zhongshan Link opened right around then.
+> Looking at both the Shenzhen-Zhongshan Link and the Hong Kong-Zhuhai-Macau Bridge on the map reminded me how remarkable engineering can lay a steady road straight across open water.
+
+> Before insiders jump into the replies: throughout this essay, "AI" refers specifically to deep-learning models, not classical machine learning or rule-based systems.
+
+## What Uncertainty Means
+
+Before tracing where uncertainty comes from, we need to pin down what "uncertainty" means in practice.
+
+Anyone who has spent time with GPT has noticed this: different inputs obviously yield different text, yet even asking the exact same prompt twice rarely produces the exact same wording.
+The core meaning may stay roughly unchanged, while the phrasing shifts slightly from run to run.
+Anyone who works with Stable Diffusion runs into the same behavior.
+Run the same prompt twice and you will not get a pixel-identical image; a few contours might wander, or the whole composition and color palette might shift.
+Let us call this first kind of uncertainty **generative randomness**.
+
+A second kind of uncertainty is subtler: what an AI model perceives and understands does not always align with human intent.
+I call this **latent semantic misalignment**, or in plain English, simply not being on the same wavelength.
+
+Take the viral question from not long ago: "Which is bigger, 9.11 or 9.8?"
+Plenty of people tested this trivial question across frontier LLMs and found many of them getting it "wrong" by answering that 9.11 is larger than 9.8.
+Some users asked the same model twice and got the right answer once and the wrong answer the next time, which comes from generative randomness above.
+Others pressed GPT on why it gave that answer and discovered the model was treating both numbers as software version strings.
+Under Semantic Versioning, 9.11 genuinely is newer and therefore larger than 9.8.
+That was simply a misunderstanding: clarify that you want to compare plain decimals, and the model gives the right answer immediately.
+
+Computer vision offers a starker example.
+Perturbations completely invisible to the human eye can flip a classifier's prediction upside down, turning a cat into a dog.
+Autonomous-driving research has documented even more sobering cases, where printing carefully crafted patterns on a traffic cone causes a perception model to stop seeing the obstacle altogether.
+This family of phenomena falls under Adversarial Attacks.
+
+![cat_or_dog1](./images/cat_or_dog.png)
+
+> The mistake in the image above could come from an Adversarial Attack, or from the third case discussed below.
+
+One more example comes from a paper published around then, [Vision language models are blind](http://www.arxiv.org/abs/2407.06581), showing that multimodal models in the mold of GPT-4 do not always see what we assume they see; on certain visual tasks they are effectively blind, guessing from blurry priors rather than inspecting the image.
+
+Latent semantic misalignment leads to an unsettling question: if an AI model perceives and interprets the world differently from humans, on what basis can we trust its answers?
+
+> Honestly, that dilemma is not so different from asking whether two human beings ever truly understand each other.
+> From a pragmatic angle, the answer is the classic shrug: what else can you do? You make do and keep moving.
+
+The third kind of uncertainty is what costs AI researchers the most hair, and I call it **the well-digging dilemma**.
+Whereas the first two uncertainties appear during inference and deployment, after training is already done, the well-digging dilemma lives inside the training and design phase: how do you architect and train an AI model so that it reliably delivers what you need?
+
+In Andrej Karpathy's [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g&t=159s), he distilled an LLM down to a memorable line: "(LLM is) only these two files."
+
+![llm-is-two-files](./images/llm_is_two_files.png)
+
+One file defines the model architecture in roughly 500 lines of code, and the other holds the 140 GB of learned weights produced by training.
+
+Yet there has never been a reliable rulebook for designing or training those two files; progress still runs on trial and error.
+When a trained model underperforms, it might be a flawed architecture, a misconfigured training recipe, or simply too few training steps.
+Deciding when to keep pushing and when to walk away is agonizing.
+It is just like digging a well: one more meter down might strike water, or the dry dirt might mean you picked the wrong spot from the start.
+Moving to a new plot might hit an aquifer right away, yet walking away means writing off all the work you already sunk here.
+
+The breakout arrival of ChatGPT left many AI practitioners nursing quiet regrets.
+Some regretted missing the potential of the GPT paradigm early on, while others regretted giving up on that direction too soon instead of committing just a bit longer.
+That is the well-digging dilemma in miniature: stick with it and you may break through to daylight, or stick with it and sink everything into a dry hole.
+Would another route have worked better?
+There is no answer key.
+
+These three uncertainties climb a steep staircase in difficulty.
+When building on top of off-the-shelf frontier models, we mostly just manage generative randomness and reduce the odds of bad outputs.
+Latent semantic misalignment still crops up, yet as models grow sharper, prompt writing improves, and defenses against Adversarial Attacks mature, application builders can largely work around it.
+The moment you step into fine-tuning or pre-training a model yourself, however, the well-digging dilemma becomes unavoidable, though battle-tested recipes do spare you a lot of wasted detours.
+That is precisely why so many strong GPT variants popped up right after ChatGPT proved the route worked.
+
+> **Does skipping model training spare you all that pain?**
+>
+> Yes and no.
+> If existing foundation models already meet your bar, save your hairline while you can.
+>
+> Once off-the-shelf models fall short, though, you are already inside the well-digging dilemma: wait for a stronger base model, keep tuning prompts, or train your own model?
+>
+> The moment multiple options sit in front of you and none comes with a guarantee, you are digging a well.
+> As the saying goes, "Not choosing is still a choice." Good luck!
+
+## What Uncertainty Means for Product Development
+
+Returning to our metaphor, building AI technology and products is like sailing across a sea or building a bridge over it, whereas building traditional software is like paving a road on solid land.
+What separates sailing and bridge-building from road-building, and why does that difference matter in practice?
+
+<ProductPathDiagram locale="en" />
+
+Let us trace how conventional software product development works across four familiar stages:
+
+1. Requirements analysis and ideation: this stage defines who the target users are and where they want to go.
+After all, roads exist for travelers; a road nobody drives quickly turns into an overgrown trail.
+Even if the destination starts out slightly blurry, at least the direction is clear.
+2. Proof of concept or demo: this stage scouts out a trail.
+You pick a starting point, choose an initial tech stack, and carve a rough path through to the user need.
+The route may wind a bit, the implementation may feel clunky, and the user experience may still have potholes, yet it gets you all the way to the destination.
+3. Launch: this covers both pre-launch polish and the public release.
+By this point a fairly smooth road is laid down, even if it does not trace the exact scouting path from the demo, and early users can already take test drives on it.
+4. Iteration: once launched, real users drive onto the road in ways you cannot tightly script.
+In the best case they cruise straight to the destination, yet in practice many veer off course, stall halfway, or change destinations mid-trip.
+Even when the road exceeds expectations and draws heavy traffic, that simply means the product needs wider lanes.
+
+## Metadata
+
+Version: 0.0.1
+
+Date: 2024.07.12
+
+License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+### Changelog
+
+2024.07.16: Finished the "What Uncertainty Means" section
