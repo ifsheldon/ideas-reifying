@@ -1,6 +1,6 @@
 ---
-import { FEATURED_SERIES } from "@/data/series";
-import { type Locale, seriesUrl, sfqcQecUrl, UI_COPY } from "@/i18n/ui";
+import { RUSTWHY_SERIES, SFQC_FIRST_PART, SFQC_SERIES } from "@/data/series";
+import { type Locale, rustwhyUrl, sfqcQecUrl, sfqcUrl, UI_COPY } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -8,21 +8,31 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI_COPY[locale];
-const seriesHref = seriesUrl(locale);
+const sfqcHref = sfqcUrl(locale);
 const qecHref = sfqcQecUrl(locale);
+const rustwhyHref = rustwhyUrl(locale);
 ---
 
 <section class="series-feature" aria-labelledby="series-heading">
   <div class="series-meta-line">
-    <span id="series-heading">{t.seriesKicker}</span>
+    <span id="series-heading">{t.featuredColumnsKicker}</span>
   </div>
 
-  <a class="series-feature-link" href={seriesHref}>
-    <h2 class="series-feature-title">
-      {FEATURED_SERIES.title[locale]}
-    </h2>
-  </a>
-  <p class="series-feature-desc">
-    <a class="series-part-link" href={qecHref}>{FEATURED_SERIES.firstPartTitle[locale]}</a>{locale === "zh" ? "：" : ": "}{FEATURED_SERIES.firstPartSummary[locale]}
-  </p>
+  <div class="series-feature-grid">
+    <article class="series-feature-card">
+      <a class="series-feature-link" href={sfqcHref}>
+        <h2 class="series-feature-title">{SFQC_SERIES.title[locale]}</h2>
+      </a>
+      <p class="series-feature-desc">
+        <a class="series-part-link" href={qecHref}>{SFQC_FIRST_PART.title[locale]}</a>{locale === "zh" ? "：" : ": "}{SFQC_FIRST_PART.summary[locale]}
+      </p>
+    </article>
+
+    <article class="series-feature-card">
+      <a class="series-feature-link" href={rustwhyHref}>
+        <h2 class="series-feature-title">{RUSTWHY_SERIES.title[locale]}</h2>
+      </a>
+      <p class="series-feature-desc">{RUSTWHY_SERIES.cardSummary[locale]}</p>
+    </article>
+  </div>
 </section>

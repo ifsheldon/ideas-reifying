@@ -1,50 +1,55 @@
 ---
-import "@/styles/sfqc-prose.css";
 import PageHeader from "@/components/PageHeader.astro";
-import { FEATURED_SERIES } from "@/data/series";
-import { type Locale, seriesUrl, sfqcQecUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import type { SeriesMeta, SeriesPartItem } from "@/data/series";
+import { type Locale, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 interface Props {
   locale: Locale;
+  series: SeriesMeta;
+  items: readonly SeriesPartItem[];
 }
 
-const { locale } = Astro.props;
+const { locale, series, items } = Astro.props;
 const t = UI_COPY[locale];
-const otherLocale: Locale = locale === "zh" ? "en" : "zh";
 const isZh = locale === "zh";
-const qecHref = sfqcQecUrl(locale);
+const canonicalPath = isZh ? series.zhPath : series.enPath;
+const langSwitchHref = isZh ? series.enPath : series.zhPath;
 ---
 
 <BaseLayout
-  title={`${FEATURED_SERIES.title[locale]} | ${t.siteTitle}`}
-  description={FEATURED_SERIES.intro[locale][2]}
+  title={`${series.title[locale]} | ${t.siteTitle}`}
+  description={series.description[locale]}
   locale={locale}
-  canonicalPath={seriesUrl(locale)}
-  zhAlternatePath="/south-face-of-qc/"
-  enAlternatePath="/en/south-face-of-qc/"
-  activeNav="series"
-  surfaceKind="series"
-  autoEnRedirectPath={isZh ? "/en/south-face-of-qc/" : undefined}
-  langSwitchHref={seriesUrl(otherLocale)}
+  canonicalPath={canonicalPath}
+  zhAlternatePath={series.zhPath}
+  enAlternatePath={series.enPath}
+  activeNav={series.navKey}
+  surfaceKind={series.surfaceKind}
+  autoEnRedirectPath={isZh ? series.enPath : undefined}
+  langSwitchHref={langSwitchHref}
 >
   <section class="shell series-index-shell page-shell">
     <PageHeader
       backHref={writingUrl(locale)}
       backLabel={t.backToIndex}
       eyebrow={t.seriesKicker}
-      title={FEATURED_SERIES.title[locale]}
-      lead={FEATURED_SERIES.intro[locale]}
+      title={series.title[locale]}
+      lead={series.intro[locale]}
       divider
     />
 
-    <ul class="sfqc-part-list">
-      <li class="sfqc-part-item">
-        <a class="sfqc-part-link" href={qecHref}>
-          <h2 class="sfqc-part-title">{FEATURED_SERIES.firstPartTitle[locale]}</h2>
-          <p class="sfqc-part-summary">{FEATURED_SERIES.firstPartSummary[locale]}</p>
-        </a>
-      </li>
+    <ul class="series-part-list">
+      {
+        items.map((item) => (
+          <li class="series-part-item">
+            <a class="series-part-item-link" href={item.href}>
+              <h2 class="series-part-title">{item.title}</h2>
+              <p class="series-part-summary">{item.summary}</p>
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </section>
 </BaseLayout>

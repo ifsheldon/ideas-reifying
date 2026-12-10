@@ -3,8 +3,8 @@ import { Picture } from "astro:assets";
 import concreteGirl from "@/assets/concrete-girl.png";
 import LangSwitchLink from "@/components/LangSwitchLink.astro";
 import ThemeToggleButton from "@/components/ThemeToggleButton.astro";
-import { FEATURED_SERIES } from "@/data/series";
-import { type Locale, type SurfaceKind, seriesUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { RUSTWHY_SERIES, SFQC_SERIES } from "@/data/series";
+import { type Locale, rustwhyUrl, type SurfaceKind, sfqcUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -24,7 +24,8 @@ const sculptureAlt = isZh
 const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
   writing: { zh: "Ideas Reifying 博客", en: "Blogs - Ideas Reifying" },
   essay: { zh: "回到当前博客", en: "Return to blog" },
-  series: { zh: "回到当前专栏", en: "Return to column" },
+  sfqc: { zh: "回到当前专栏", en: "Return to column" },
+  rustwhy: { zh: "回到当前专栏", en: "Return to column" },
   about: { zh: "回到关于页", en: "Return to about" },
 };
 ---
@@ -70,8 +71,12 @@ const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
           )
         }
 
-        <a class="cover-link" href={seriesUrl(locale)} data-canopy-nav>
-          <span>{FEATURED_SERIES.title[locale]}</span>
+        <a class="cover-link" href={sfqcUrl(locale)} data-canopy-nav>
+          <span>{SFQC_SERIES.title[locale]}</span>
+        </a>
+
+        <a class="cover-link" href={rustwhyUrl(locale)} data-canopy-nav>
+          <span>{RUSTWHY_SERIES.title[locale]}</span>
         </a>
 
         <LangSwitchLink locale={locale} href={canopyLangSwitchHref} className="cover-link" wrapSpan />

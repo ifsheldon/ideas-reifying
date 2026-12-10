@@ -28,8 +28,9 @@ if ("scrollRestoration" in window.history) {
 const SURFACE_RANK: Record<SurfaceKind, number> = {
   writing: 0,
   essay: 0.5,
-  series: 1,
-  about: 2,
+  sfqc: 1,
+  rustwhy: 2,
+  about: 3,
 };
 
 const root = document.documentElement;
@@ -81,7 +82,9 @@ function getPaperDirection(currentKind: SurfaceKind, nextKind: SurfaceKind, targ
       targetPathname === "/ideas/" ||
       targetPathname === "/en/ideas/" ||
       targetPathname === "/south-face-of-qc/" ||
-      targetPathname === "/en/south-face-of-qc/";
+      targetPathname === "/en/south-face-of-qc/" ||
+      targetPathname === "/rustwhy/" ||
+      targetPathname === "/en/rustwhy/";
     return isIndexRoot ? "paper-backward" : "paper-forward";
   }
   return SURFACE_RANK[nextKind] > SURFACE_RANK[currentKind] ? "paper-forward" : "paper-backward";

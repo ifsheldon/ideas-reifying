@@ -6,28 +6,47 @@ import EssayMeta from "@/components/EssayMeta.astro";
 import TagList from "@/components/TagList.astro";
 import TocRail from "@/components/TocRail.astro";
 import type { EssayEntry } from "@/data/posts";
-import { type Locale, postUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import type { RustWhyEntry } from "@/data/rustwhy";
+import { type Locale, postUrl, rustwhyPostUrl, rustwhyUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
-interface Props {
-  locale: Locale;
-  essay: EssayEntry;
-}
+type Props =
+  | {
+      locale: Locale;
+      essay: EssayEntry;
+      rustwhyPost?: never;
+    }
+  | {
+      locale: Locale;
+      rustwhyPost: RustWhyEntry;
+      essay?: never;
+    };
 
-const { locale, essay } = Astro.props;
+const { locale, essay, rustwhyPost } = Astro.props;
 const t = UI_COPY[locale];
 const otherLocale: Locale = locale === "zh" ? "en" : "zh";
-const contentLocale: Locale = essay.locales.includes(locale) ? locale : (essay.locales[0] ?? "en");
+const item = essay ?? rustwhyPost;
+const isRustWhy = Boolean(rustwhyPost);
+const contentLocale: Locale = item.locales.includes(locale) ? locale : (item.locales[0] ?? "en");
 const isFallbackContent = contentLocale !== locale;
-const isEnglishOnly = !essay.locales.includes("zh");
-const canonicalPath = postUrl(contentLocale, essay.slug);
-const zhPath = essay.locales.includes("zh") ? postUrl("zh", essay.slug) : undefined;
-const enPath = essay.locales.includes("en") ? postUrl("en", essay.slug) : undefined;
-const langSwitchHref = postUrl(otherLocale, essay.slug);
+const isEnglishOnly = !item.locales.includes("zh");
 
-const entry = essay.entries[contentLocale];
+const routeFor = (targetLocale: Locale) =>
+  isRustWhy ? rustwhyPostUrl(targetLocale, item.slug) : postUrl(targetLocale, item.slug);
+
+const canonicalPath = routeFor(contentLocale);
+const zhPath = item.locales.includes("zh") ? routeFor("zh") : undefined;
+const enPath = item.locales.includes("en") ? routeFor("en") : undefined;
+const langSwitchHref = routeFor(otherLocale);
+const backHref = isRustWhy ? rustwhyUrl(locale) : writingUrl(locale);
+const backLabel = isRustWhy ? t.navRustWhy : t.backToIndex;
+const pageTitle = isRustWhy
+  ? `${item.title[contentLocale]} · ${t.navRustWhy} | ${t.siteTitle}`
+  : `${item.title[contentLocale]} | ${t.blogTitle}`;
+
+const entry = item.entries[contentLocale];
 if (!entry) {
-  throw new Error(`Missing blog entry for ${essay.slug} (${contentLocale})`);
+  throw new Error(`Missing entry for ${item.slug} (${contentLocale})`);
 }
 
 const { Content, headings } = await render(entry);
@@ -35,29 +54,29 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
 <BaseLayout
-  title={`${essay.title[contentLocale]} | ${t.blogTitle}`}
-  description={essay.description[contentLocale]}
+  title={pageTitle}
+  description={item.description[contentLocale]}
   locale={locale}
   canonicalPath={canonicalPath}
   zhAlternatePath={zhPath}
   enAlternatePath={enPath}
-  activeNav="writing"
-  surfaceKind="essay"
+  activeNav={isRustWhy ? "rustwhy" : "writing"}
+  surfaceKind={isRustWhy ? "rustwhy" : "essay"}
   langSwitchHref={langSwitchHref}
-  ogImage={essay.cover?.src}
+  ogImage={essay?.cover?.src}
 >
   <article class="shell page-shell">
     <header class="article-header">
-      <BackLink href={writingUrl(locale)} label={t.backToIndex} placement="mobile-header" />
-      <h1 class="article-title" lang={isFallbackContent ? contentLocale : undefined}>{essay.title[contentLocale]}</h1>
-      <p class="article-tldr" lang={isFallbackContent ? contentLocale : undefined}>{essay.description[contentLocale]}</p>
+      <BackLink href={backHref} label={backLabel} placement="mobile-header" />
+      <h1 class="article-title" lang={isFallbackContent ? contentLocale : undefined}>{item.title[contentLocale]}</h1>
+      <p class="article-tldr" lang={isFallbackContent ? contentLocale : undefined}>{item.description[contentLocale]}</p>
 
-      <TagList tags={essay.tags} locale={locale} mode="link" />
+      {essay && <TagList tags={essay.tags} locale={locale} mode="link" />}
 
       <EssayMeta
         locale={locale}
-        pubDate={essay.pubDate}
-        updatedDate={essay.updatedDate}
+        pubDate={item.pubDate}
+        updatedDate={item.updatedDate}
         showUpdated
         showEnglishOnly={isEnglishOnly}
         className="article-dates"
@@ -69,8 +88,8 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         title={t.tocTitle}
         ariaLabel={tocHeadings.length > 0 ? t.tocTitle : locale === "zh" ? "文章导航" : "Article navigation"}
         items={tocHeadings.map((h) => ({ id: h.slug, label: h.text, depth: h.depth as 2 | 3 }))}
-        backHref={writingUrl(locale)}
-        backLabel={t.backToIndex}
+        backHref={backHref}
+        backLabel={backLabel}
         listLang={isFallbackContent ? contentLocale : undefined}
         mobileInline
       />

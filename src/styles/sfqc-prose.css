@@ -79,50 +79,6 @@
 }
 
 /* ==========================================================================
-   Column Index Page Cards (/south-face-of-qc/ & /en/south-face-of-qc/)
-   ========================================================================== */
-
-.shell.series-index-shell {
-  --shell-max: calc(var(--container-max) * 1.4);
-}
-
-.sfqc-part-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.sfqc-part-item {
-  padding-block: 1.9rem;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.sfqc-part-link {
-  display: block;
-}
-
-.sfqc-part-title {
-  margin: 0 0 0.55rem;
-  font-size: 1.38rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
-  transition: color 140ms ease;
-}
-
-.sfqc-part-link:hover .sfqc-part-title {
-  color: var(--accent);
-}
-
-.sfqc-part-summary {
-  margin: 0;
-  font-size: clamp(0.96rem, calc(0.25vw + 0.74rem), 1.05rem);
-  line-height: 1.68;
-  color: var(--ink-secondary);
-}
-
-/* ==========================================================================
    Editorial Monograph Header & Mountain Figure Card
    ========================================================================== */
 

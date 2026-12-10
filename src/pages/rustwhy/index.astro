@@ -1,0 +1,16 @@
+---
+import { getAllRustWhyPosts } from "@/data/rustwhy";
+import { RUSTWHY_SERIES } from "@/data/series";
+import { rustwhyPostUrl } from "@/i18n/ui";
+import SeriesIndexPage from "@/views/SeriesIndexPage.astro";
+
+const locale = "zh";
+const posts = await getAllRustWhyPosts();
+const items = posts.map((post) => ({
+  href: rustwhyPostUrl(locale, post.slug),
+  title: post.title[locale],
+  summary: post.description[locale],
+}));
+---
+
+<SeriesIndexPage locale={locale} series={RUSTWHY_SERIES} items={items} />

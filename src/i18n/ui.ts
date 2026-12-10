@@ -1,6 +1,8 @@
 export type Locale = "zh" | "en";
 
-export type SurfaceKind = "writing" | "essay" | "series" | "about";
+export type SurfaceKind = "writing" | "essay" | "sfqc" | "rustwhy" | "about";
+
+export type NavSection = "writing" | "sfqc" | "rustwhy" | "about";
 
 export function homeUrl(locale: Locale): string {
   return locale === "zh" ? "/" : "/en/";
@@ -14,12 +16,20 @@ export function aboutUrl(locale: Locale): string {
   return locale === "zh" ? "/about/" : "/en/about/";
 }
 
-export function seriesUrl(locale: Locale): string {
+export function sfqcUrl(locale: Locale): string {
   return locale === "zh" ? "/south-face-of-qc/" : "/en/south-face-of-qc/";
 }
 
 export function sfqcQecUrl(locale: Locale): string {
   return locale === "zh" ? "/south-face-of-qc/qec/" : "/en/south-face-of-qc/qec/";
+}
+
+export function rustwhyUrl(locale: Locale): string {
+  return locale === "zh" ? "/rustwhy/" : "/en/rustwhy/";
+}
+
+export function rustwhyPostUrl(locale: Locale, slug: string): string {
+  return locale === "zh" ? `/rustwhy/${slug}/` : `/en/rustwhy/${slug}/`;
 }
 
 export function postUrl(locale: Locale, slug: string): string {
@@ -37,9 +47,11 @@ export interface UiStrings {
   tagline: string;
   heroLead: string;
   navWriting: string;
-  navSeries: string;
+  navSfqc: string;
+  navRustWhy: string;
   navAbout: string;
   seriesKicker: string;
+  featuredColumnsKicker: string;
   explorerKicker: string;
   sortLabel: string;
   topicLabel: string;
@@ -72,9 +84,11 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     tagline: "站在科技与人文的十字路口",
     heroLead: "关注人机交互、Rust 系统与科学计算、AI 原生系统以及量子纠错。这里既有普通随笔，也有可交互的实验与长卷。",
     navWriting: "博客",
-    navSeries: "量子计算的南面",
+    navSfqc: "量子计算的南面",
+    navRustWhy: "RustWhy",
     navAbout: "关于",
     seriesKicker: "主题专栏",
+    featuredColumnsKicker: "主题专栏",
     explorerKicker: "全部文章与随笔",
     sortLabel: "排序",
     topicLabel: "主题",
@@ -106,9 +120,11 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     heroLead:
       "Writing on human-computer interaction, Rust & scientific computing, AI-native systems, and quantum error correction. Built for essays, interactive figures, and standalone monographs.",
     navWriting: "Blogs",
-    navSeries: "South Face of Quantum Computing",
+    navSfqc: "South Face of Quantum Computing",
+    navRustWhy: "RustWhy",
     navAbout: "About",
     seriesKicker: "Featured Column",
+    featuredColumnsKicker: "Featured Columns",
     explorerKicker: "Blogs",
     sortLabel: "Sort",
     topicLabel: "Topics",

@@ -142,7 +142,7 @@ function syncHeadMetadata(newDoc: Document): void {
 
 export function getSurfaceKind(doc: Document = document): SurfaceKind {
   const val = doc.documentElement.dataset.surfaceKind;
-  if (val === "essay" || val === "series" || val === "about") return val;
+  if (val === "essay" || val === "sfqc" || val === "rustwhy" || val === "about") return val;
   return "writing";
 }
 

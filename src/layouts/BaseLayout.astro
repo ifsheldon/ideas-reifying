@@ -9,7 +9,7 @@ import "@/styles/transitions.css";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import UpperCanopy from "@/components/UpperCanopy.astro";
-import { homeUrl, type Locale, type SurfaceKind } from "@/i18n/ui";
+import { homeUrl, type Locale, type NavSection, type SurfaceKind } from "@/i18n/ui";
 
 interface Props {
   title: string;
@@ -18,7 +18,7 @@ interface Props {
   canonicalPath: string;
   zhAlternatePath?: string;
   enAlternatePath?: string;
-  activeNav: "writing" | "series" | "about";
+  activeNav: NavSection;
   surfaceKind?: SurfaceKind;
   defaultSpace?: "canopy" | "content";
   autoEnRedirectPath?: string;

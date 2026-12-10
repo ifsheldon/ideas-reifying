@@ -1,11 +1,11 @@
 ---
 import LangSwitchLink from "@/components/LangSwitchLink.astro";
 import ThemeToggleButton from "@/components/ThemeToggleButton.astro";
-import { aboutUrl, homeUrl, type Locale, seriesUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { aboutUrl, homeUrl, type Locale, type NavSection, rustwhyUrl, sfqcUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;
-  activeNav: "writing" | "series" | "about";
+  activeNav: NavSection;
   langSwitchHref?: string;
 }
 
@@ -29,10 +29,17 @@ const t = UI_COPY[locale];
       </a>
       <a
         class="nav-link"
-        href={seriesUrl(locale)}
-        aria-current={activeNav === "series" ? "page" : undefined}
+        href={sfqcUrl(locale)}
+        aria-current={activeNav === "sfqc" ? "page" : undefined}
       >
-        {t.navSeries}
+        {t.navSfqc}
+      </a>
+      <a
+        class="nav-link"
+        href={rustwhyUrl(locale)}
+        aria-current={activeNav === "rustwhy" ? "page" : undefined}
+      >
+        {t.navRustWhy}
       </a>
       <a
         class="nav-link"

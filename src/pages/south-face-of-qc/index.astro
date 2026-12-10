@@ -1,5 +1,16 @@
 ---
+import { SFQC_FIRST_PART, SFQC_SERIES } from "@/data/series";
+import { sfqcQecUrl } from "@/i18n/ui";
 import SeriesIndexPage from "@/views/SeriesIndexPage.astro";
+
+const locale = "zh";
+const items = [
+  {
+    href: sfqcQecUrl(locale),
+    title: SFQC_FIRST_PART.title[locale],
+    summary: SFQC_FIRST_PART.summary[locale],
+  },
+];
 ---
 
-<SeriesIndexPage locale="zh" />
+<SeriesIndexPage locale={locale} series={SFQC_SERIES} items={items} />

@@ -1,18 +1,40 @@
 import type { Locale } from "@/i18n/ui";
 
-export interface SeriesMeta {
-  id: string;
-  title: Record<Locale, string>;
-  intro: Record<Locale, readonly string[]>;
-  firstPartTitle: Record<Locale, string>;
-  firstPartSummary: Record<Locale, string>;
+export interface SeriesPartItem {
+  href: string;
+  title: string;
+  summary: string;
 }
 
-export const FEATURED_SERIES: SeriesMeta = {
+export interface SeriesMeta {
+  id: "sfqc" | "rustwhy";
+  navKey: "sfqc" | "rustwhy";
+  surfaceKind: "sfqc" | "rustwhy";
+  zhPath: string;
+  enPath: string;
+  title: Record<Locale, string>;
+  description: Record<Locale, string>;
+  cardSummary: Record<Locale, string>;
+  intro: Record<Locale, readonly string[]>;
+}
+
+export const SFQC_SERIES: SeriesMeta = {
   id: "sfqc",
+  navKey: "sfqc",
+  surfaceKind: "sfqc",
+  zhPath: "/south-face-of-qc/",
+  enPath: "/en/south-face-of-qc/",
   title: {
     zh: "量子计算的南面",
     en: "South Face of Quantum Computing",
+  },
+  description: {
+    zh: "这个系列从比特、程序和线性代数出发，先提出计算问题，再让形式体系作为答案出现，带领计算机学习者从南坡攀登量子计算。",
+    en: "An interactive guide to quantum computing for computer science learners, starting from computational questions before introducing physical formalism.",
+  },
+  cardSummary: {
+    zh: "面向具备线性代数与基础量子计算背景的读者，从零构建直到 CSS 码与量子纠错码族全景地图。",
+    en: "An interactive, circuit-first guide up to CSS codes and quantum error-correcting code families, featuring live interactive figures, margin side notes, and build-time KaTeX math.",
   },
   intro: {
     zh: [
@@ -28,12 +50,40 @@ export const FEATURED_SERIES: SeriesMeta = {
       "The south face is of course not the only way up, and it does not replace the view from the north. Once you reach the summit and look back, the steep concepts on the north face stop being obstacles and become another side of the same mountain.",
     ],
   },
-  firstPartTitle: {
+};
+
+export const SFQC_FIRST_PART: Record<"title" | "summary", Record<Locale, string>> = {
+  title: {
     zh: "量子纠错的南坡：写给计算机背景学习者的量子纠错入门",
     en: "South Face of Quantum Error Correction: An introduction to QEC for CS learners",
   },
-  firstPartSummary: {
-    zh: "面向具备线性代数与基础量子计算背景的读者，从零构建直到 CSS 码与量子纠错码族全景地图。",
-    en: "An interactive, circuit-first guide up to CSS codes and quantum error-correcting code families, featuring live interactive figures, margin side notes, and build-time KaTeX math.",
+  summary: SFQC_SERIES.cardSummary,
+};
+
+export const RUSTWHY_SERIES: SeriesMeta = {
+  id: "rustwhy",
+  navKey: "rustwhy",
+  surfaceKind: "rustwhy",
+  zhPath: "/rustwhy/",
+  enPath: "/en/rustwhy/",
+  title: {
+    zh: "RustWhy",
+    en: "RustWhy",
+  },
+  description: {
+    zh: '这里整理了一些 Rust 独特的特性，并且尝试解释为什么需要这些特性。这里不回答 "Why Rust?" 而是希望汇集一些对 Rust 的思考。',
+    en: 'This column examines distinctive features and design choices in Rust and explores why the language is shaped the way it is. Rather than answering "Why Rust?", it gathers reflections on the reasoning behind Rust itself.',
+  },
+  cardSummary: {
+    zh: '围绕关联类型、无继承、无重载与无缺省参数等设计取舍，追问 Rust 特性背后的"为什么"。',
+    en: "Exploring why Rust made key design choices around associated types, no class inheritance, no ad-hoc overloading, and no default parameters.",
+  },
+  intro: {
+    zh: [
+      '这里整理了一些 Rust 独特的特性，并且尝试解释为什么需要这些特性。这里不回答 "Why Rust?" 而是希望汇集一些对 Rust 的思考。',
+    ],
+    en: [
+      'This column examines distinctive features and design choices in Rust and explores why the language is shaped the way it is. Rather than answering "Why Rust?", it gathers reflections on the reasoning behind Rust itself.',
+    ],
   },
 };
