@@ -5,10 +5,9 @@ interface Props {
   locale: Locale;
   href: string;
   className?: string;
-  wrapSpan?: boolean;
 }
 
-const { locale, href, className, wrapSpan = false } = Astro.props;
+const { locale, href, className } = Astro.props;
 const t = UI_COPY[locale];
 const targetLocale: Locale = locale === "zh" ? "en" : "zh";
 ---
@@ -19,5 +18,5 @@ const targetLocale: Locale = locale === "zh" ? "en" : "zh";
   data-lang-switch={targetLocale}
   title={t.switchLangTitle}
 >
-  {wrapSpan ? <span>{t.switchToOtherLang}</span> : t.switchToOtherLang}
+  {t.switchToOtherLang}
 </a>

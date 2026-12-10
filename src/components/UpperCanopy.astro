@@ -79,8 +79,6 @@ const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
           <span>{RUSTWHY_SERIES.title[locale]}</span>
         </a>
 
-        <LangSwitchLink locale={locale} href={canopyLangSwitchHref} className="cover-link" wrapSpan />
-
         <div class="cover-icons">
           <a
             class="icon-btn"
@@ -94,6 +92,7 @@ const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
             </svg>
           </a>
           <ThemeToggleButton locale={locale} className="icon-btn" />
+          <LangSwitchLink locale={locale} href={canopyLangSwitchHref} className="icon-btn" />
         </div>
       </div>
     </header>
