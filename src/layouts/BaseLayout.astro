@@ -85,10 +85,63 @@ const canopyLangSwitchHref =
     <link rel="expect" href="#lower-space" blocking="render" />
     <script is:inline define:vars={{ defaultSpace }}>
       try {
-        var storedScheme = localStorage.getItem("color-scheme");
-        if (storedScheme === "light" || storedScheme === "dark") {
-          var meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) meta.setAttribute("content", storedScheme);
+        var getLocal = function (key) {
+          try {
+            return localStorage.getItem(key);
+          } catch (_e) {
+            return null;
+          }
+        };
+        var setLocal = function (key, val) {
+          try {
+            localStorage.setItem(key, val);
+          } catch (_e) {}
+        };
+        var removeLocal = function (key) {
+          try {
+            localStorage.removeItem(key);
+          } catch (_e) {}
+        };
+        var readCookie = function (name) {
+          var prefix = name + "=";
+          var parts = (document.cookie || "").split(";");
+          for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim();
+            if (part.indexOf(prefix) === 0) {
+              try {
+                return decodeURIComponent(part.slice(prefix.length));
+              } catch (_e) {
+                return part.slice(prefix.length);
+              }
+            }
+          }
+          return null;
+        };
+        var host = window.location.hostname || "";
+        var domainAttr = host === "reify.ing" || host.endsWith(".reify.ing") ? "; Domain=.reify.ing" : "";
+        var secureAttr = window.location.protocol === "https:" ? "; Secure" : "";
+        var cookieSuffix = domainAttr + "; Path=/; Max-Age=31536000; SameSite=Lax" + secureAttr;
+
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var cookieTheme = readCookie("reifying_theme");
+        var localTheme = getLocal("color-scheme");
+        if (cookieTheme === "light" || cookieTheme === "dark") {
+          if (meta) meta.setAttribute("content", cookieTheme);
+          setLocal("color-scheme", cookieTheme);
+        } else if (cookieTheme === "system") {
+          if (meta) meta.setAttribute("content", "light dark");
+          removeLocal("color-scheme");
+        } else if (localTheme === "light" || localTheme === "dark") {
+          if (meta) meta.setAttribute("content", localTheme);
+          document.cookie = "reifying_theme=" + encodeURIComponent(localTheme) + cookieSuffix;
+        }
+
+        var cookieLang = readCookie("reifying_lang");
+        var localLang = getLocal("reifying_lang");
+        if (cookieLang === "zh" || cookieLang === "en") {
+          setLocal("reifying_lang", cookieLang);
+        } else if (localLang === "zh" || localLang === "en") {
+          document.cookie = "reifying_lang=" + encodeURIComponent(localLang) + cookieSuffix;
         }
 
         var url = new URL(window.location.href);
@@ -121,7 +174,22 @@ const canopyLangSwitchHref =
               var ua = navigator.userAgent || "";
               var isBot = /bot|crawl|spider|slurp|bingpreview|lighthouse|headless/i.test(ua);
               if (!isBot) {
-                var pref = localStorage.getItem("reifying_lang");
+                var pref = null;
+                var parts = (document.cookie || "").split(";");
+                for (var i = 0; i < parts.length; i++) {
+                  var part = parts[i].trim();
+                  if (part.indexOf("reifying_lang=") === 0) {
+                    try {
+                      pref = decodeURIComponent(part.slice(14));
+                    } catch (_e) {
+                      pref = part.slice(14);
+                    }
+                    break;
+                  }
+                }
+                if (pref !== "zh" && pref !== "en") {
+                  pref = localStorage.getItem("reifying_lang");
+                }
                 var shouldGoEn = false;
                 if (pref === "en") {
                   shouldGoEn = true;
