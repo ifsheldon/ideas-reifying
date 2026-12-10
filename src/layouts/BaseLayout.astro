@@ -1,4 +1,5 @@
 ---
+import "@/styles/oppo-sans.css";
 import "@/styles/global.css";
 import "@/styles/canopy.css";
 import "@/styles/chrome.css";
@@ -65,18 +66,38 @@ const canopyLangSwitchHref =
     <meta name="color-scheme" content="light dark" />
     <link
       rel="preload"
-      href="/fonts/CrimsonPro-VariableFont_wght.ttf"
+      href="/fonts/CrimsonPro-VariableFont_wght.woff2"
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/OPlusSans3-Regular.ttf"
+      href="/fonts/oppo-sans-4/oppo-sans-4-000.woff2"
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
+    {
+      locale === "zh" && (
+        <>
+          <link
+            rel="preload"
+            href="/fonts/oppo-sans-4/oppo-sans-4-001.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+          <link
+            rel="preload"
+            href="/fonts/oppo-sans-4/oppo-sans-4-002.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+        </>
+      )
+    }
     <link rel="expect" href="#lower-space" blocking="render" />
     <script is:inline define:vars={{ defaultSpace }}>
       try {

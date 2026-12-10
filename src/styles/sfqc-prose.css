@@ -91,7 +91,7 @@
 .sfqc-title {
   margin: 0 0 0.85rem;
   font-size: clamp(1.85rem, 3.4vw, 2.45rem);
-  font-weight: 600;
+  font-weight: 580;
   line-height: 1.18;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -247,7 +247,7 @@
 
 .sfqc-hero-mtn .mtn-legend b {
   color: var(--ink-primary);
-  font-weight: 600;
+  font-weight: 580;
 }
 
 /* ==========================================================================
@@ -344,7 +344,7 @@
 
 .sfqc-guide .doc h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 600;
+  font-weight: 580;
   line-height: 1.2;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -373,7 +373,7 @@
 
 .sfqc-guide .doc h3 {
   font-size: 1.28rem;
-  font-weight: 600;
+  font-weight: 580;
   line-height: 1.28;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -409,7 +409,7 @@
 }
 
 .sfqc-guide .doc strong {
-  font-weight: 700;
+  font-weight: 580;
 }
 
 .sfqc-guide .doc code {
@@ -545,7 +545,7 @@
 }
 
 .sfqc-guide thead th {
-  font-weight: 700;
+  font-weight: 580;
   border-bottom: 2px solid var(--ink);
 }
 
@@ -557,7 +557,7 @@
 }
 
 .sfqc-guide .doc .stack tr.grp a {
-  font-weight: 700;
+  font-weight: 580;
   color: var(--ink);
   border-bottom: 0;
 }
