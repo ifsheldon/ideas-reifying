@@ -1,16 +1,6 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    {
-      "source": "/((?!\\.well-known/).*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "reify.ing"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/$1",
-      "permanent": true
-    },
     {
       "source": "/((?!\\.well-known/).*)",
       "has": [
@@ -19,7 +9,7 @@
           "value": "www.reify.ing"
         }
       ],
-      "destination": "https://ideas.reify.ing/$1",
+      "destination": "https://reify.ing/$1",
       "permanent": true
     },
     {
@@ -27,10 +17,10 @@
       "has": [
         {
           "type": "host",
-          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
         }
       ],
-      "destination": "https://ideas.reify.ing/?tags=ar#writing",
+      "destination": "https://reify.ing/ideas/",
       "permanent": true
     },
     {
@@ -38,10 +28,10 @@
       "has": [
         {
           "type": "host",
-          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
         }
       ],
-      "destination": "https://ideas.reify.ing/en/?tags=ar#writing",
+      "destination": "https://reify.ing/en/ideas/",
       "permanent": true
     },
     {
@@ -49,10 +39,406 @@
       "has": [
         {
           "type": "host",
-          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
         }
       ],
-      "destination": "https://ideas.reify.ing/en/?tags=ar#writing",
+      "destination": "https://reify.ing/en/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-qc",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-qc/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-qc",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-qc/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/metadata",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/about/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/metadata/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/metadata",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/metadata/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/human-label-next-motor",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/human-label-next-motor/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/human-label-next-motor",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/human-label-next-motor/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/rust",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/rust/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/en/rust",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/en/rust/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/ideas",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/ideas/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/ideas",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ideas/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/$1",
       "permanent": true
     },
     {
@@ -60,10 +446,10 @@
       "has": [
         {
           "type": "host",
-          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
         }
       ],
-      "destination": "https://ideas.reify.ing/$1",
+      "destination": "https://reify.ing/ideas/$1",
       "permanent": true
     },
     {
@@ -71,43 +457,10 @@
       "has": [
         {
           "type": "host",
-          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
+          "value": "south-face-of-qc.reify.ing"
         }
       ],
-      "destination": "https://ideas.reify.ing/#writing",
-      "permanent": true
-    },
-    {
-      "source": "/en",
-      "has": [
-        {
-          "type": "host",
-          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/en/#writing",
-      "permanent": true
-    },
-    {
-      "source": "/en/",
-      "has": [
-        {
-          "type": "host",
-          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/en/#writing",
-      "permanent": true
-    },
-    {
-      "source": "/((?!\\.well-known/).*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/$1",
+      "destination": "https://reify.ing/south-face-of-qc/",
       "permanent": true
     },
     {
@@ -118,7 +471,7 @@
           "value": "south-face-of-qc.reify.ing"
         }
       ],
-      "destination": "/qec/",
+      "destination": "https://reify.ing/south-face-of-qc/qec/",
       "permanent": true
     },
     {
@@ -129,95 +482,9 @@
           "value": "south-face-of-qc.reify.ing"
         }
       ],
-      "destination": "/qec/",
+      "destination": "https://reify.ing/south-face-of-qc/qec/",
       "permanent": true
     },
-    {
-      "source": "/blog/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "south-face-of-qc.reify.ing"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/blog/$1",
-      "permanent": true
-    },
-    {
-      "source": "/en/blog/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "south-face-of-qc.reify.ing"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/en/blog/$1",
-      "permanent": true
-    },
-    {
-      "source": "/about(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "south-face-of-qc.reify.ing"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/about$1",
-      "permanent": true
-    },
-    {
-      "source": "/en/about(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "south-face-of-qc.reify.ing"
-        }
-      ],
-      "destination": "https://ideas.reify.ing/en/about$1",
-      "permanent": true
-    },
-    {
-      "source": "/blog/human-label-next-motor/",
-      "destination": "/blog/human-labor-next-motor/",
-      "permanent": true
-    },
-    {
-      "source": "/en/blog/human-label-next-motor/",
-      "destination": "/en/blog/human-labor-next-motor/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/metadata/",
-      "destination": "/about/",
-      "permanent": true
-    },
-    {
-      "source": "/en/blog/metadata/",
-      "destination": "/en/about/",
-      "permanent": true
-    },
-    {
-      "source": "/rust",
-      "destination": "/?tags=rust#writing",
-      "permanent": true
-    },
-    {
-      "source": "/rust/",
-      "destination": "/?tags=rust#writing",
-      "permanent": true
-    },
-    {
-      "source": "/en/rust",
-      "destination": "/en/?tags=rust#writing",
-      "permanent": true
-    },
-    {
-      "source": "/en/rust/",
-      "destination": "/en/?tags=rust#writing",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
     {
       "source": "/en",
       "has": [
@@ -226,7 +493,8 @@
           "value": "south-face-of-qc.reify.ing"
         }
       ],
-      "destination": "/en/south-face-of-quantum-computing/"
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
     },
     {
       "source": "/en/",
@@ -236,37 +504,390 @@
           "value": "south-face-of-qc.reify.ing"
         }
       ],
-      "destination": "/en/south-face-of-quantum-computing/"
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
     },
     {
-      "source": "/en/((?!south-face-of-quantum-computing/).*)",
+      "source": "/en/south-face-of-quantum-computing",
       "has": [
         {
           "type": "host",
           "value": "south-face-of-qc.reify.ing"
         }
       ],
-      "destination": "/en/south-face-of-quantum-computing/$1"
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-qc",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-qc/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-qc",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-qc/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "south-face-of-qc.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/south-face-of-qc/$1",
+      "permanent": true
     },
     {
       "source": "/",
       "has": [
         {
           "type": "host",
-          "value": "south-face-of-qc.reify.ing"
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
         }
       ],
-      "destination": "/south-face-of-quantum-computing/"
+      "destination": "https://reify.ing/ideas/?tags=ar",
+      "permanent": true
     },
     {
-      "source": "/((?!_astro/|fonts/|_vercel/|\\.well-known/|favicon|south-face-of-quantum-computing/|en(?:/|$)).*)",
+      "source": "/en",
       "has": [
         {
           "type": "host",
-          "value": "south-face-of-qc.reify.ing"
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
         }
       ],
-      "destination": "/south-face-of-quantum-computing/$1"
+      "destination": "https://reify.ing/en/ideas/?tags=ar",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/?tags=ar",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/metadata",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/metadata/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/metadata",
+      "destination": "/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/metadata/",
+      "destination": "/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/human-label-next-motor",
+      "destination": "/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/human-label-next-motor/",
+      "destination": "/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/ideas/human-label-next-motor",
+      "destination": "/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/ideas/human-label-next-motor/",
+      "destination": "/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/human-label-next-motor",
+      "destination": "/en/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/human-label-next-motor/",
+      "destination": "/en/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ideas/human-label-next-motor",
+      "destination": "/en/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ideas/human-label-next-motor/",
+      "destination": "/en/ideas/human-labor-next-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/en/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/",
+      "destination": "/en/ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/(.+)",
+      "destination": "/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/(.+)",
+      "destination": "/en/ideas/$1",
+      "permanent": true
+    },
+    {
+      "source": "/rust",
+      "destination": "/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/rust/",
+      "destination": "/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/en/rust",
+      "destination": "/en/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/en/rust/",
+      "destination": "/en/ideas/?tags=rust",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing",
+      "destination": "/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing/",
+      "destination": "/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/south-face-of-quantum-computing/(.+)",
+      "destination": "/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing",
+      "destination": "/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing/",
+      "destination": "/en/south-face-of-qc/",
+      "permanent": true
+    },
+    {
+      "source": "/en/south-face-of-quantum-computing/(.+)",
+      "destination": "/en/south-face-of-qc/$1",
+      "permanent": true
     }
   ]
 }

@@ -86,6 +86,7 @@
 .nav-link {
   font-size: 0.9rem;
   color: var(--ink-muted);
+  white-space: nowrap;
   transition: color 140ms ease;
 }
 
@@ -127,7 +128,7 @@
   cursor: default;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 740px) {
   .header-inner {
     flex-wrap: wrap;
     padding-block: 0.75rem;

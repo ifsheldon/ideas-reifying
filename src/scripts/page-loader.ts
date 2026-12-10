@@ -4,16 +4,20 @@ import { initEssayExplorer } from "@/scripts/essay-explorer";
 import { syncLanguageHint } from "@/scripts/preferences";
 import { syncScrollProgress } from "@/scripts/scroll-progress";
 import { initSfqcGuide } from "@/scripts/sfqc/layout";
-import { setSpaceImmediate } from "@/scripts/upper-space";
-
-const SFQC_HOST = "south-face-of-qc.reify.ing";
-const MAIN_ORIGIN = "https://ideas.reify.ing";
+import { setSavedLowerUrl, setSpaceImmediate } from "@/scripts/upper-space";
 
 const htmlCache = new Map<string, string>();
-let currentPathname = window.location.pathname;
 
-export function getLoadedPathname(): string {
-  return currentPathname;
+export function normalizeDocKey(pathname: string): string {
+  if (pathname === "/") return "/ideas/";
+  if (pathname === "/en/") return "/en/ideas/";
+  return pathname;
+}
+
+let currentDocKey = normalizeDocKey(window.location.pathname);
+
+export function getLoadedDocKey(): string {
+  return currentDocKey;
 }
 
 export function isStaticAssetPath(pathname: string): boolean {
@@ -21,23 +25,25 @@ export function isStaticAssetPath(pathname: string): boolean {
 }
 
 async function fetchHtml(pathname: string): Promise<string> {
-  const cached = htmlCache.get(pathname);
+  const key = normalizeDocKey(pathname);
+  const cached = htmlCache.get(key);
   if (cached) return cached;
-  const response = await fetch(pathname, { headers: { Accept: "text/html" } });
+  const response = await fetch(key, { headers: { Accept: "text/html" } });
   if (!response.ok) {
-    throw new Error(`HTTP ${response.status} for ${pathname}`);
+    throw new Error(`HTTP ${response.status} for ${key}`);
   }
   const html = await response.text();
-  htmlCache.set(pathname, html);
+  htmlCache.set(key, html);
   return html;
 }
 
 export function prefetchUrl(url: URL): void {
   if (url.origin !== window.location.origin) return;
   if (isStaticAssetPath(url.pathname)) return;
-  if (url.pathname === window.location.pathname) return;
-  if (htmlCache.has(url.pathname)) return;
-  void fetchHtml(url.pathname).catch(() => {});
+  const key = normalizeDocKey(url.pathname);
+  if (key === getLoadedDocKey()) return;
+  if (htmlCache.has(key)) return;
+  void fetchHtml(key).catch(() => {});
 }
 
 export async function fetchDoc(pathname: string): Promise<Document> {
@@ -134,56 +140,18 @@ function syncHeadMetadata(newDoc: Document): void {
   }
 }
 
-export function normalizeSubdomainLinks(scope: ParentNode = document): void {
-  if (window.location.hostname !== SFQC_HOST) return;
-  scope.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
-    if (a.dataset.subdomainNormalized === "1" || a.hasAttribute("data-open-canopy")) return;
-    const raw = a.getAttribute("href");
-    if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return;
-    if (raw.startsWith("http://") || raw.startsWith("https://")) return;
-
-    let url: URL;
-    try {
-      url = new URL(raw, window.location.origin);
-    } catch (_err) {
-      return;
-    }
-
-    const { pathname, search, hash } = url;
-    if (pathname.startsWith("/south-face-of-quantum-computing/") || pathname === "/south-face-of-quantum-computing") {
-      const stripped = pathname.slice("/south-face-of-quantum-computing".length) || "/";
-      a.setAttribute("href", `${stripped}${search}${hash}`);
-      a.dataset.subdomainNormalized = "1";
-    } else if (
-      pathname.startsWith("/en/south-face-of-quantum-computing/") ||
-      pathname === "/en/south-face-of-quantum-computing"
-    ) {
-      const rest = pathname.slice("/en/south-face-of-quantum-computing".length) || "/";
-      a.setAttribute("href", `/en${rest}${search}${hash}`);
-      a.dataset.subdomainNormalized = "1";
-    } else if (
-      pathname === "/" ||
-      pathname === "/en/" ||
-      pathname.startsWith("/blog/") ||
-      pathname.startsWith("/en/blog/") ||
-      pathname.startsWith("/about/") ||
-      pathname.startsWith("/en/about/") ||
-      pathname.startsWith("/rust/") ||
-      pathname.startsWith("/en/rust/")
-    ) {
-      a.setAttribute("href", `${MAIN_ORIGIN}${pathname}${search}${hash}`);
-      a.dataset.subdomainNormalized = "1";
-    }
-  });
-}
-
 export function getSurfaceKind(doc: Document = document): SurfaceKind {
   const val = doc.documentElement.dataset.surfaceKind;
   if (val === "essay" || val === "series" || val === "about") return val;
   return "writing";
 }
 
-export function applySwappedDoc(newDoc: Document, nextSpace: "canopy" | "content", applyScroll?: () => void): void {
+export function applySwappedDoc(
+  newDoc: Document,
+  nextSpace: "canopy" | "content",
+  fetchedPathname: string,
+  applyScroll?: () => void,
+): void {
   const root = document.documentElement;
   syncHeadMetadata(newDoc);
 
@@ -215,8 +183,13 @@ export function applySwappedDoc(newDoc: Document, nextSpace: "canopy" | "content
     currLower.innerHTML = nextLower.innerHTML;
   }
 
-  normalizeSubdomainLinks(document);
-  currentPathname = window.location.pathname;
+  const nextDocKey = normalizeDocKey(fetchedPathname);
+  currentDocKey = nextDocKey;
+  if (nextSpace === "canopy") {
+    setSavedLowerUrl(`${nextDocKey}${window.location.search}${window.location.hash}`);
+  } else {
+    setSavedLowerUrl(`${window.location.pathname}${window.location.search}${window.location.hash}`);
+  }
   initEssayExplorer();
   applyScroll?.();
   setSpaceImmediate(nextSpace);
@@ -225,8 +198,6 @@ export function applySwappedDoc(newDoc: Document, nextSpace: "canopy" | "content
   syncLanguageHint();
   syncScrollProgress();
 }
-
-normalizeSubdomainLinks(document);
 
 const idlePrefetch = () => {
   document.querySelectorAll<HTMLAnchorElement>("#upper-canopy a[href]").forEach((link) => {

@@ -7,26 +7,33 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
 interface Props {
   locale: Locale;
+  defaultSpace?: "canopy" | "content";
 }
 
-const { locale } = Astro.props;
+const { locale, defaultSpace = "canopy" } = Astro.props;
 const t = UI_COPY[locale];
 const otherLocale: Locale = locale === "zh" ? "en" : "zh";
 const isZh = locale === "zh";
 const essays = await getAllEssays();
+const isContentSpace = defaultSpace === "content";
+const pageTitle = isContentSpace ? `${t.blogTitle} · ${t.tagline}` : `${t.siteTitle} · ${t.tagline}`;
+const canonicalPath = isContentSpace ? writingUrl(locale) : homeUrl(locale);
+const zhAlternatePath = isContentSpace ? "/ideas/" : "/";
+const enAlternatePath = isContentSpace ? "/en/ideas/" : "/en/";
+const autoEnRedirectPath = isZh ? (isContentSpace ? "/en/ideas/" : "/en/") : undefined;
 ---
 
 <BaseLayout
-  title={`${t.siteTitle} · ${t.tagline}`}
+  title={pageTitle}
   description={t.heroLead}
   locale={locale}
-  canonicalPath={homeUrl(locale)}
-  zhAlternatePath="/"
-  enAlternatePath="/en/"
+  canonicalPath={canonicalPath}
+  zhAlternatePath={zhAlternatePath}
+  enAlternatePath={enAlternatePath}
   activeNav="writing"
   surfaceKind="writing"
-  defaultSpace="canopy"
-  isRootEntry={isZh}
+  defaultSpace={defaultSpace}
+  autoEnRedirectPath={autoEnRedirectPath}
   langSwitchHref={writingUrl(otherLocale)}
 >
   <section class="shell page-shell" aria-label={t.explorerKicker}>

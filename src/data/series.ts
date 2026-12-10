@@ -2,7 +2,6 @@ import type { Locale } from "@/i18n/ui";
 
 export interface SeriesMeta {
   id: string;
-  subdomain: string;
   title: Record<Locale, string>;
   intro: Record<Locale, readonly string[]>;
   firstPartTitle: Record<Locale, string>;
@@ -11,7 +10,6 @@ export interface SeriesMeta {
 
 export const FEATURED_SERIES: SeriesMeta = {
   id: "sfqc",
-  subdomain: "south-face-of-qc.reify.ing",
   title: {
     zh: "量子计算的南面",
     en: "South Face of Quantum Computing",

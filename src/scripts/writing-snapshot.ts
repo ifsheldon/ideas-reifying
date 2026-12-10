@@ -57,7 +57,7 @@ export function captureWritingListSnapshot(): void {
       if (link) {
         try {
           const linkPath = new URL(link.href, window.location.origin).pathname;
-          anchorSlug = /^(?:\/en)?\/blog\/([^/]+)\/$/.exec(linkPath)?.[1] ?? null;
+          anchorSlug = /^(?:\/en)?\/ideas\/([^/]+)\/$/.exec(linkPath)?.[1] ?? null;
           anchorTop = rect.top;
         } catch (_err) {}
       }
@@ -86,7 +86,7 @@ export function computeRestoredWritingScrollY(targetPathname: string, snap: Writ
   }
   if (snap.anchorSlug) {
     const matchingLink = document.querySelector<HTMLAnchorElement>(
-      `.essay-item:not([hidden]) a.essay-title-link[href$="/blog/${snap.anchorSlug}/"]`,
+      `.essay-item:not([hidden]) a.essay-title-link[href$="/ideas/${snap.anchorSlug}/"]`,
     );
     const item = matchingLink?.closest<HTMLElement>(".essay-item");
     if (item) {

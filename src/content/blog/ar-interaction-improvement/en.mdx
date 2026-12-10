@@ -13,9 +13,9 @@ import PalmKeymapDiagram from "@/components/diagrams/PalmKeymapDiagram.astro";
 
 ## Previously
 
-In our previous discussion, [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/blog/avp-next-chi/), we talked about how the future of Vision Pro interaction lies in the thumb,
+In our previous discussion, [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/ideas/avp-next-chi/), we talked about how the future of Vision Pro interaction lies in the thumb,
 addressing the current issues with gesture input and control in Vision Pro and explaining Apple's related patents.
-Another piece, [_What else to play with in AR CHI? - My Patent_](/en/blog/ar-chi-patent/), introduces my patent which segments interaction zones based on distance, assigning different gestures for interacting with AR objects in each zone.
+Another piece, [_What else to play with in AR CHI? - My Patent_](/en/ideas/ar-chi-patent/), introduces my patent which segments interaction zones based on distance, assigning different gestures for interacting with AR objects in each zone.
 
 Though these two articles seem orthogonal, when cleverly combined, I believe they can create a new interaction that is more comfortable.
 
@@ -60,7 +60,7 @@ These actions can map to different meanings, such as flipping through pages on U
 
 Or, when the index finger points at a text box, snapping fingers could delete half the text 😂 or when pointing at a progress bar, sliding the thumb over the middle finger joint could adjust the progress, etc.
 
-In [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/blog/avp-next-chi/), we “implement” a nine-grid input method based on finger positioning like the following illustration.
+In [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/ideas/avp-next-chi/), we “implement” a nine-grid input method based on finger positioning like the following illustration.
 Here, we could slightly modify it, using the nine sections formed by the middle, ring, and little fingers for a nine-grid, with the thumb performing the tapping.
 
 <PalmKeymapDiagram locale="en" />
@@ -69,7 +69,7 @@ As for Swift Keyboard, we just need to track the trajectory of the index finger 
 
 ## Different Gestures by Zone and Scenario
 
-When we combine the idea of zoning by distance from [my patent](/en/blog/ar-chi-patent/), it becomes a more complete interaction scheme:
+When we combine the idea of zoning by distance from [my patent](/en/ideas/ar-chi-patent/), it becomes a more complete interaction scheme:
 
 1. When AR objects are within the comfortable zone, we use hand tracking, which is the most natural.
 2. When objects are beyond the comfort zone but still within reach (near-field), we use a virtual hand (or 3D cursor) as a proxy to interact with objects.
@@ -136,8 +136,8 @@ I believe this method could bring back the original intuition. The first time yo
 
 ## Conclusion
 
-In this blog, we slightly modified the interaction method from [Apple's patent](https://zhuanlan.zhihu.com/p/363122901?utm_id=0) and combined the interaction schemes from [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/blog/avp-next-chi/)
-and [_What else to play with in AR CHI? - My Patent_](/en/blog/ar-chi-patent/), resulting in a new scheme. This scheme not only utilizes the thumb but also maximizes the use of the index finger, matching human intuition and increasing interaction efficiency.
+In this blog, we slightly modified the interaction method from [Apple's patent](https://zhuanlan.zhihu.com/p/363122901?utm_id=0) and combined the interaction schemes from [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/ideas/avp-next-chi/)
+and [_What else to play with in AR CHI? - My Patent_](/en/ideas/ar-chi-patent/), resulting in a new scheme. This scheme not only utilizes the thumb but also maximizes the use of the index finger, matching human intuition and increasing interaction efficiency.
 The zoning by distance also reduces interaction fatigue.
 
 Building on top of this scheme, we explored new possibilities for AR interaction in the context of ambient computing, car experiences, and smart cockpits.

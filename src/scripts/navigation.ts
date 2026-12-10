@@ -4,14 +4,15 @@ import {
   applySwappedDoc,
   ensureStylesLoaded,
   fetchDoc,
-  getLoadedPathname,
+  getLoadedDocKey,
   getSurfaceKind,
   isStaticAssetPath,
+  normalizeDocKey,
 } from "@/scripts/page-loader";
 import { setStoredLanguage, toggleThemeWithFade } from "@/scripts/preferences";
 import { syncScrollProgress } from "@/scripts/scroll-progress";
 import { captureReadingSpot, restoreReadingSpot } from "@/scripts/sfqc/layout";
-import { ascendToCanopy, descendFromCanopy, getCurrentSpace } from "@/scripts/upper-space";
+import { ascendToCanopy, descendFromCanopy, getCurrentSpace, setSavedLowerUrl } from "@/scripts/upper-space";
 import { runViewTransition, type VtMode } from "@/scripts/view-transition";
 import {
   captureWritingListSnapshot,
@@ -74,7 +75,14 @@ function scrollToAnchorTarget(anchorEl: HTMLElement): void {
 
 function getPaperDirection(currentKind: SurfaceKind, nextKind: SurfaceKind, targetPathname: string): VtMode {
   if (currentKind === nextKind) {
-    return targetPathname === "/" || targetPathname === "/en/" ? "paper-backward" : "paper-forward";
+    const isIndexRoot =
+      targetPathname === "/" ||
+      targetPathname === "/en/" ||
+      targetPathname === "/ideas/" ||
+      targetPathname === "/en/ideas/" ||
+      targetPathname === "/south-face-of-qc/" ||
+      targetPathname === "/en/south-face-of-qc/";
+    return isIndexRoot ? "paper-backward" : "paper-forward";
   }
   return SURFACE_RANK[nextKind] > SURFACE_RANK[currentKind] ? "paper-forward" : "paper-backward";
 }
@@ -83,7 +91,6 @@ function isDefaultCanopyUrl(url: URL, surfaceKind: SurfaceKind): boolean {
   return (
     surfaceKind === "writing" &&
     (url.pathname === "/" || url.pathname === "/en/") &&
-    url.hash !== "#writing" &&
     !url.searchParams.has("topic") &&
     !url.searchParams.has("tag") &&
     !url.searchParams.has("tags") &&
@@ -129,12 +136,11 @@ document.addEventListener("click", (event) => {
   if (targetUrl.origin !== window.location.origin) return;
   if (isStaticAssetPath(targetUrl.pathname)) return;
 
-  // Same-page fragment anchors (e.g. TOC links and section jumps), except #writing scroll-to-top
+  // Same-page fragment anchors (e.g. TOC links and section jumps)
   if (
     targetUrl.pathname === window.location.pathname &&
     targetUrl.search === window.location.search &&
-    targetUrl.hash &&
-    targetUrl.hash !== "#writing"
+    targetUrl.hash
   ) {
     const anchorEl = findAnchorTarget(targetUrl.hash);
     if (anchorEl) {
@@ -153,21 +159,20 @@ document.addEventListener("click", (event) => {
     event.preventDefault();
     captureWritingListSnapshot();
     saveOutgoingHistoryScroll();
-    setStoredLanguage(link.dataset.langSwitch);
+    const nextLang = link.dataset.langSwitch;
+    setStoredLanguage(nextLang);
 
     const cleanUrl = new URL(targetUrl.href);
     const forceCanopy = cleanUrl.searchParams.get("space") === "canopy";
     cleanUrl.searchParams.delete("space");
     const stayInCanopy = getCurrentSpace() === "canopy" || forceCanopy;
 
-    if (
-      !stayInCanopy &&
-      getSurfaceKind(document) === "writing" &&
-      (cleanUrl.pathname === "/" || cleanUrl.pathname === "/en/") &&
-      !cleanUrl.hash
-    ) {
-      cleanUrl.hash = "#writing";
-    }
+    const nextLowerPathname = normalizeDocKey(cleanUrl.pathname);
+    const visibleUrl = stayInCanopy
+      ? nextLang === "zh"
+        ? "/"
+        : "/en/"
+      : `${nextLowerPathname}${cleanUrl.search}${cleanUrl.hash}`;
 
     const prevMax = Math.max(0, root.scrollHeight - window.innerHeight);
     const prevRatio = prevMax > 0 ? window.scrollY / prevMax : 0;
@@ -177,14 +182,14 @@ document.addEventListener("click", (event) => {
 
     void (async () => {
       try {
-        const newDoc = await fetchDoc(cleanUrl.pathname);
+        const newDoc = await fetchDoc(nextLowerPathname);
         if (seq !== navSeq) return;
         await ensureStylesLoaded(newDoc);
         if (seq !== navSeq) return;
 
         await runViewTransition("fade", () => {
-          window.history.pushState(null, "", `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
-          applySwappedDoc(newDoc, stayInCanopy ? "canopy" : "content", () => {
+          window.history.pushState(null, "", visibleUrl);
+          applySwappedDoc(newDoc, stayInCanopy ? "canopy" : "content", nextLowerPathname, () => {
             if (!stayInCanopy) {
               if (readingSpot && document.getElementById(readingSpot.id)) {
                 restoreReadingSpot(readingSpot);
@@ -192,6 +197,8 @@ document.addEventListener("click", (event) => {
                 const nextMax = Math.max(0, root.scrollHeight - window.innerHeight);
                 window.scrollTo({ top: wasAtTop ? 0 : prevRatio * nextMax, behavior: "auto" });
               }
+            } else {
+              setSavedLowerUrl(`${nextLowerPathname}${cleanUrl.search}${cleanUrl.hash}`);
             }
           });
         });
@@ -207,7 +214,9 @@ document.addEventListener("click", (event) => {
   // Case B: Navigation from Upper Canopy (glide down directly to destination page)
   if (link.hasAttribute("data-canopy-nav") || getCurrentSpace() === "canopy") {
     event.preventDefault();
-    if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) {
+    const targetDocKey = normalizeDocKey(targetUrl.pathname);
+    if (targetDocKey === getLoadedDocKey() && targetUrl.search === window.location.search) {
+      setSavedLowerUrl(`${targetDocKey}${targetUrl.search}${targetUrl.hash}`);
       descendFromCanopy(false);
       return;
     }
@@ -218,7 +227,7 @@ document.addEventListener("click", (event) => {
     const seq = ++navSeq;
     void (async () => {
       try {
-        const newDoc = await fetchDoc(targetUrl.pathname);
+        const newDoc = await fetchDoc(targetDocKey);
         if (seq !== navSeq) return;
         if (!newDoc.getElementById("lower-space")) {
           window.location.href = targetUrl.href;
@@ -234,17 +243,19 @@ document.addEventListener("click", (event) => {
             ? lastSnap
             : null;
         const destSearch = returnSnap ? returnSnap.search : targetUrl.search;
-        const destHash = targetUrl.hash || (returnSnap ? "#writing" : "");
+        const destHash = targetUrl.hash;
+        const nextUrl = `${targetDocKey}${destSearch}${destHash}`;
 
-        window.history.pushState(null, "", `${targetUrl.pathname}${destSearch}${destHash}`);
-        applySwappedDoc(newDoc, "canopy", () => {
+        window.history.pushState(null, "", nextUrl);
+        applySwappedDoc(newDoc, "canopy", targetDocKey, () => {
           restoreWritingFilterDetails(returnSnap);
           window.scrollTo({ top: 0, behavior: "auto" });
         });
+        setSavedLowerUrl(nextUrl);
         let restoredY = 0;
         if (returnSnap) {
           root.dataset.snapping = "true";
-          restoredY = computeRestoredWritingScrollY(targetUrl.pathname, returnSnap);
+          restoredY = computeRestoredWritingScrollY(targetDocKey, returnSnap);
         }
         syncScrollProgress();
         descendFromCanopy(returnSnap ? restoredY : true);
@@ -259,9 +270,9 @@ document.addEventListener("click", (event) => {
 
   // Same-URL click inside Lower Space
   if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) {
-    if (targetUrl.hash === "#writing") {
+    if (!targetUrl.hash) {
       event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
     }
     return;
   }
@@ -275,7 +286,8 @@ document.addEventListener("click", (event) => {
 
   void (async () => {
     try {
-      const newDoc = await fetchDoc(targetUrl.pathname);
+      const targetDocKey = normalizeDocKey(targetUrl.pathname);
+      const newDoc = await fetchDoc(targetDocKey);
       if (seq !== navSeq) return;
       if (!newDoc.getElementById("lower-space")) {
         window.location.href = targetUrl.href;
@@ -285,21 +297,21 @@ document.addEventListener("click", (event) => {
       if (seq !== navSeq) return;
 
       const nextKind = getSurfaceKind(newDoc);
-      const mode = getPaperDirection(currentKind, nextKind, targetUrl.pathname);
+      const mode = getPaperDirection(currentKind, nextKind, targetDocKey);
       const lastSnap = getLastWritingSnapshot();
       const returnSnap =
         currentKind !== "writing" && nextKind === "writing" && !targetUrl.search && lastSnap !== null ? lastSnap : null;
       const destSearch = returnSnap ? returnSnap.search : targetUrl.search;
 
       await runViewTransition(mode, () => {
-        window.history.pushState(null, "", `${targetUrl.pathname}${destSearch}${destHashFor(targetUrl.hash)}`);
-        applySwappedDoc(newDoc, "content", () => {
+        window.history.pushState(null, "", `${targetDocKey}${destSearch}${targetUrl.hash}`);
+        applySwappedDoc(newDoc, "content", targetDocKey, () => {
           if (returnSnap) {
             restoreWritingFilterDetails(returnSnap);
-            const restoredY = computeRestoredWritingScrollY(targetUrl.pathname, returnSnap);
+            const restoredY = computeRestoredWritingScrollY(targetDocKey, returnSnap);
             window.scrollTo({ top: restoredY, behavior: "auto" });
             window.history.replaceState({ scrollY: restoredY, space: "content" }, "", window.location.href);
-          } else if (targetUrl.hash && targetUrl.hash !== "#writing") {
+          } else if (targetUrl.hash) {
             const anchor = findAnchorTarget(targetUrl.hash);
             if (anchor) anchor.scrollIntoView({ behavior: "auto", block: "start" });
             else window.scrollTo({ top: 0, behavior: "auto" });
@@ -324,13 +336,10 @@ document.addEventListener("click", (event) => {
   })();
 });
 
-function destHashFor(hash: string): string {
-  return hash;
-}
-
 // History back/forward sync
 window.addEventListener("popstate", (event: PopStateEvent) => {
   const dest = new URL(window.location.href);
+  const destDocKey = normalizeDocKey(dest.pathname);
   const stateObj =
     typeof event.state === "object" && event.state !== null
       ? (event.state as { scrollY?: unknown; space?: unknown })
@@ -338,11 +347,12 @@ window.addEventListener("popstate", (event: PopStateEvent) => {
   const savedHistoryScroll = typeof stateObj?.scrollY === "number" ? Math.max(0, stateObj.scrollY) : null;
   const savedSpace = stateObj?.space === "canopy" || stateObj?.space === "content" ? stateObj.space : null;
 
-  if (dest.pathname === getLoadedPathname()) {
+  if (destDocKey === getLoadedDocKey()) {
     const wantCanopy = savedSpace ? savedSpace === "canopy" : isDefaultCanopyUrl(dest, getSurfaceKind(document));
     if (wantCanopy && getCurrentSpace() !== "canopy") {
       ascendToCanopy();
     } else if (!wantCanopy && getCurrentSpace() === "canopy") {
+      setSavedLowerUrl(`${destDocKey}${dest.search}${dest.hash}`);
       descendFromCanopy(savedHistoryScroll ?? false);
     }
     if (document.querySelector("[data-essay-list]")) {
@@ -350,7 +360,7 @@ window.addEventListener("popstate", (event: PopStateEvent) => {
       if (listEl) delete listEl.dataset.initialized;
       initEssayExplorer();
     }
-    if (dest.hash && dest.hash !== "#writing") {
+    if (dest.hash) {
       const anchorEl = findAnchorTarget(dest.hash);
       if (anchorEl) scrollToAnchorTarget(anchorEl);
     } else if (savedHistoryScroll !== null && !wantCanopy) {
@@ -368,7 +378,7 @@ window.addEventListener("popstate", (event: PopStateEvent) => {
 
   void (async () => {
     try {
-      const newDoc = await fetchDoc(dest.pathname);
+      const newDoc = await fetchDoc(destDocKey);
       if (seq !== navSeq) return;
       await ensureStylesLoaded(newDoc);
       if (seq !== navSeq) return;
@@ -376,10 +386,10 @@ window.addEventListener("popstate", (event: PopStateEvent) => {
       const nextKind = getSurfaceKind(newDoc);
       const wantCanopy = savedSpace ? savedSpace === "canopy" : isDefaultCanopyUrl(dest, nextKind);
       const langChanged = (newDoc.documentElement.lang || "en") !== prevLang;
-      const mode: VtMode = langChanged ? "fade" : getPaperDirection(currentKind, nextKind, dest.pathname);
+      const mode: VtMode = langChanged ? "fade" : getPaperDirection(currentKind, nextKind, destDocKey);
 
       await runViewTransition(mode, () => {
-        applySwappedDoc(newDoc, wantCanopy ? "canopy" : "content", () => {
+        applySwappedDoc(newDoc, wantCanopy ? "canopy" : "content", destDocKey, () => {
           if (!wantCanopy) {
             const lastSnap = getLastWritingSnapshot();
             if (nextKind === "writing") {
@@ -389,9 +399,11 @@ window.addEventListener("popstate", (event: PopStateEvent) => {
             if (savedHistoryScroll !== null) {
               restoredY = savedHistoryScroll;
             } else if (nextKind === "writing" && lastSnap) {
-              restoredY = computeRestoredWritingScrollY(dest.pathname, lastSnap);
+              restoredY = computeRestoredWritingScrollY(destDocKey, lastSnap);
             }
             window.scrollTo({ top: restoredY, behavior: "auto" });
+          } else {
+            setSavedLowerUrl(`${destDocKey}${dest.search}${dest.hash}`);
           }
         });
       });

@@ -153,15 +153,6 @@ html[data-pulling="true"] .lower-space,
   }
 }
 
-.space-anchor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-
 .cover-sculpture {
   height: 100dvh;
   overflow: hidden;

@@ -21,9 +21,7 @@ interface Props {
   activeNav: "writing" | "series" | "about";
   surfaceKind?: SurfaceKind;
   defaultSpace?: "canopy" | "content";
-  isRootEntry?: boolean;
-  isSubdomainRootEntry?: boolean;
-  canonicalBase?: string;
+  autoEnRedirectPath?: string;
   langSwitchHref?: string;
   ogImage?: string;
 }
@@ -38,16 +36,13 @@ const {
   activeNav,
   surfaceKind = "writing",
   defaultSpace = "content",
-  isRootEntry = false,
-  isSubdomainRootEntry = false,
-  canonicalBase,
+  autoEnRedirectPath,
   langSwitchHref,
   ogImage,
 } = Astro.props;
 
-const siteBase = Astro.site?.toString().replace(/\/$/, "") ?? "https://ideas.reify.ing";
-const effectiveBase = (canonicalBase ?? siteBase).replace(/\/$/, "");
-const canonicalUrl = `${effectiveBase}${canonicalPath}`;
+const siteBase = Astro.site?.toString().replace(/\/$/, "") ?? "https://reify.ing";
+const canonicalUrl = `${siteBase}${canonicalPath}`;
 const resolvedOgImage = ogImage ? (ogImage.startsWith("http") ? ogImage : `${siteBase}${ogImage}`) : undefined;
 const otherLocale: Locale = locale === "zh" ? "en" : "zh";
 const canopyLangSwitchHref =
@@ -150,8 +145,11 @@ const canopyLangSwitchHref =
           space = "canopy";
           url.searchParams.delete("space");
           window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } else if (url.hash === "#writing" && (url.pathname === "/" || url.pathname === "/en/")) {
+          space = "content";
+          var ideasPath = url.pathname === "/en/" ? "/en/ideas/" : "/ideas/";
+          window.history.replaceState(null, "", ideasPath + url.search);
         } else if (
-          url.hash === "#writing" ||
           url.searchParams.has("topic") ||
           url.searchParams.has("tag") ||
           url.searchParams.has("tags") ||
@@ -163,49 +161,43 @@ const canopyLangSwitchHref =
       } catch (_err) {}
     </script>
     {
-      (isRootEntry || isSubdomainRootEntry) && (
-        <script is:inline define:vars={{ isRootEntry, isSubdomainRootEntry }}>
+      autoEnRedirectPath && (
+        <script is:inline define:vars={{ autoEnRedirectPath }}>
           try {
-            var isSubdomainMatch =
-              isSubdomainRootEntry &&
-              window.location.hostname === "south-face-of-qc.reify.ing" &&
-              (window.location.pathname === "/" || window.location.pathname === "/index.html");
-            if (isRootEntry || isSubdomainMatch) {
-              var ua = navigator.userAgent || "";
-              var isBot = /bot|crawl|spider|slurp|bingpreview|lighthouse|headless/i.test(ua);
-              if (!isBot) {
-                var pref = null;
-                var parts = (document.cookie || "").split(";");
-                for (var i = 0; i < parts.length; i++) {
-                  var part = parts[i].trim();
-                  if (part.indexOf("reifying_lang=") === 0) {
-                    try {
-                      pref = decodeURIComponent(part.slice(14));
-                    } catch (_e) {
-                      pref = part.slice(14);
-                    }
-                    break;
+            var ua = navigator.userAgent || "";
+            var isBot = /bot|crawl|spider|slurp|bingpreview|lighthouse|headless/i.test(ua);
+            if (!isBot) {
+              var pref = null;
+              var parts = (document.cookie || "").split(";");
+              for (var i = 0; i < parts.length; i++) {
+                var part = parts[i].trim();
+                if (part.indexOf("reifying_lang=") === 0) {
+                  try {
+                    pref = decodeURIComponent(part.slice(14));
+                  } catch (_e) {
+                    pref = part.slice(14);
                   }
+                  break;
                 }
-                if (pref !== "zh" && pref !== "en") {
-                  pref = localStorage.getItem("reifying_lang");
-                }
-                var shouldGoEn = false;
-                if (pref === "en") {
+              }
+              if (pref !== "zh" && pref !== "en") {
+                pref = localStorage.getItem("reifying_lang");
+              }
+              var shouldGoEn = false;
+              if (pref === "en") {
+                shouldGoEn = true;
+              } else if (pref !== "zh") {
+                var langs =
+                  navigator.languages && navigator.languages.length
+                    ? navigator.languages
+                    : [navigator.language || "en"];
+                var primary = String(langs[0] || "en").toLowerCase();
+                if (!primary.startsWith("zh")) {
                   shouldGoEn = true;
-                } else if (pref !== "zh") {
-                  var langs =
-                    navigator.languages && navigator.languages.length
-                      ? navigator.languages
-                      : [navigator.language || "en"];
-                  var primary = String(langs[0] || "en").toLowerCase();
-                  if (!primary.startsWith("zh")) {
-                    shouldGoEn = true;
-                  }
                 }
-                if (shouldGoEn) {
-                  window.location.replace("/en/" + window.location.search + window.location.hash);
-                }
+              }
+              if (shouldGoEn) {
+                window.location.replace(autoEnRedirectPath + window.location.search + window.location.hash);
               }
             }
           } catch (_err) {}
@@ -216,10 +208,10 @@ const canopyLangSwitchHref =
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {zhAlternatePath && <link rel="alternate" hreflang="zh-CN" href={`${effectiveBase}${zhAlternatePath}`} />}
-    {enAlternatePath && <link rel="alternate" hreflang="en" href={`${effectiveBase}${enAlternatePath}`} />}
+    {zhAlternatePath && <link rel="alternate" hreflang="zh-CN" href={`${siteBase}${zhAlternatePath}`} />}
+    {enAlternatePath && <link rel="alternate" hreflang="en" href={`${siteBase}${enAlternatePath}`} />}
     {(zhAlternatePath || enAlternatePath) && (
-      <link rel="alternate" hreflang="x-default" href={`${effectiveBase}${enAlternatePath ?? zhAlternatePath}`} />
+      <link rel="alternate" hreflang="x-default" href={`${siteBase}${enAlternatePath ?? zhAlternatePath}`} />
     )}
 
     <meta property="og:title" content={title} />
@@ -255,7 +247,6 @@ const canopyLangSwitchHref =
     </div>
 
     <div id="lower-space" class="lower-space">
-      {surfaceKind === "writing" && <div id="writing" class="space-anchor" aria-hidden="true" />}
       <SiteHeader
         locale={locale}
         activeNav={activeNav}

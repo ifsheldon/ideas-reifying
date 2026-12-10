@@ -1,6 +1,6 @@
 ---
 import { TAGS, type TagId } from "@/data/tags";
-import { homeUrl, type Locale } from "@/i18n/ui";
+import { type Locale, writingUrl } from "@/i18n/ui";
 
 interface Props {
   tags: readonly TagId[];
@@ -27,7 +27,7 @@ const { tags, locale, mode, className } = Astro.props;
           #{label}
         </button>
       ) : (
-        <a class="tag-chip" href={`${homeUrl(locale)}?tags=${tagId}#writing`}>
+        <a class="tag-chip" href={`${writingUrl(locale)}?tags=${tagId}`}>
           #{label}
         </a>
       );

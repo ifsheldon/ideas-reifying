@@ -7,7 +7,7 @@ export function homeUrl(locale: Locale): string {
 }
 
 export function writingUrl(locale: Locale): string {
-  return locale === "zh" ? "/#writing" : "/en/#writing";
+  return locale === "zh" ? "/ideas/" : "/en/ideas/";
 }
 
 export function aboutUrl(locale: Locale): string {
@@ -15,15 +15,15 @@ export function aboutUrl(locale: Locale): string {
 }
 
 export function seriesUrl(locale: Locale): string {
-  return locale === "zh" ? "/south-face-of-quantum-computing/" : "/en/south-face-of-quantum-computing/";
+  return locale === "zh" ? "/south-face-of-qc/" : "/en/south-face-of-qc/";
 }
 
 export function sfqcQecUrl(locale: Locale): string {
-  return locale === "zh" ? "/south-face-of-quantum-computing/qec/" : "/en/south-face-of-quantum-computing/qec/";
+  return locale === "zh" ? "/south-face-of-qc/qec/" : "/en/south-face-of-qc/qec/";
 }
 
 export function postUrl(locale: Locale, slug: string): string {
-  return locale === "zh" ? `/blog/${slug}/` : `/en/blog/${slug}/`;
+  return locale === "zh" ? `/ideas/${slug}/` : `/en/ideas/${slug}/`;
 }
 
 export function formatDotDate(isoDate: string): string {
@@ -32,6 +32,8 @@ export function formatDotDate(isoDate: string): string {
 
 export interface UiStrings {
   siteTitle: string;
+  blogTitle: string;
+  canopyBlogsLabel: string;
   tagline: string;
   heroLead: string;
   navWriting: string;
@@ -64,11 +66,13 @@ export interface UiStrings {
 
 export const UI_COPY: Record<Locale, UiStrings> = {
   zh: {
-    siteTitle: "Ideas Reifying",
+    siteTitle: "Reifying",
+    blogTitle: "Ideas Reifying",
+    canopyBlogsLabel: "Ideas Reifying 博客",
     tagline: "站在科技与人文的十字路口",
     heroLead: "关注人机交互、Rust 系统与科学计算、AI 原生系统以及量子纠错。这里既有普通随笔，也有可交互的实验与长卷。",
-    navWriting: "文章",
-    navSeries: "专栏",
+    navWriting: "博客",
+    navSeries: "量子计算的南面",
     navAbout: "关于",
     seriesKicker: "主题专栏",
     explorerKicker: "全部文章与随笔",
@@ -86,21 +90,23 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     englishOnlyLabel: "仅英文",
     onlyEnglishNotice: "本文仅提供英文原文",
     updatedPrefix: "更新于",
-    backToIndex: "返回全部文章",
+    backToIndex: "返回全部博客",
     tocTitle: "目录",
     switchLangTitle: "切换至英文",
     switchToOtherLang: "English",
-    aboutHeading: "关于 Ideas Reifying",
+    aboutHeading: "关于 Reifying",
     aboutLead: "站在科技与人文的十字路口，记录想法如何从混沌中破壳成型。",
     footerCopyright: "内容遵循 CC BY-SA 4.0 协议",
   },
   en: {
-    siteTitle: "Ideas Reifying",
+    siteTitle: "Reifying",
+    blogTitle: "Ideas Reifying",
+    canopyBlogsLabel: "Blogs - Ideas Reifying",
     tagline: "Where abstract ideas take tangible form",
     heroLead:
       "Writing on human-computer interaction, Rust & scientific computing, AI-native systems, and quantum error correction. Built for essays, interactive figures, and standalone monographs.",
     navWriting: "Blogs",
-    navSeries: "Series",
+    navSeries: "South Face of Quantum Computing",
     navAbout: "About",
     seriesKicker: "Featured Column",
     explorerKicker: "Blogs",
@@ -122,7 +128,7 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     tocTitle: "Contents",
     switchLangTitle: "Switch to Chinese",
     switchToOtherLang: "中文",
-    aboutHeading: "About Ideas Reifying",
+    aboutHeading: "About Reifying",
     aboutLead: "At the intersection of technology and the humanities, watching raw ideas solidify into artifacts.",
     footerCopyright: "Licensed under CC BY-SA 4.0",
   },

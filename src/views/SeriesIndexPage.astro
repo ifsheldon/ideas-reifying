@@ -20,13 +20,12 @@ const qecHref = sfqcQecUrl(locale);
   title={`${FEATURED_SERIES.title[locale]} | ${t.siteTitle}`}
   description={FEATURED_SERIES.intro[locale][2]}
   locale={locale}
-  canonicalBase="https://south-face-of-qc.reify.ing"
-  canonicalPath={locale === "zh" ? "/" : "/en/"}
-  zhAlternatePath="/"
-  enAlternatePath="/en/"
+  canonicalPath={seriesUrl(locale)}
+  zhAlternatePath="/south-face-of-qc/"
+  enAlternatePath="/en/south-face-of-qc/"
   activeNav="series"
   surfaceKind="series"
-  isSubdomainRootEntry={isZh}
+  autoEnRedirectPath={isZh ? "/en/south-face-of-qc/" : undefined}
   langSwitchHref={seriesUrl(otherLocale)}
 >
   <section class="shell page-shell">

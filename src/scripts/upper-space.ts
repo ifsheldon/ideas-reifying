@@ -7,6 +7,7 @@ let controlApi: {
   setSpaceImmediate: (space: "canopy" | "content") => void;
   descendFromCanopy: (resetOrTargetScroll?: boolean | number) => void;
   ascendToCanopy: () => void;
+  setSavedLowerUrl: (url: string) => void;
 } = {
   getCurrentSpace: () => (root.dataset.space === "canopy" ? "canopy" : "content"),
   setSpaceImmediate: (space) => {
@@ -18,6 +19,7 @@ let controlApi: {
   ascendToCanopy: () => {
     root.dataset.space = "canopy";
   },
+  setSavedLowerUrl: () => {},
 };
 
 export function getCurrentSpace(): "canopy" | "content" {
@@ -34,6 +36,10 @@ export function descendFromCanopy(resetOrTargetScroll: boolean | number = false)
 
 export function ascendToCanopy(): void {
   controlApi.ascendToCanopy();
+}
+
+export function setSavedLowerUrl(url: string): void {
+  controlApi.setSavedLowerUrl(url);
 }
 
 if (canopyEl && lowerEl) {
@@ -65,6 +71,20 @@ if (canopyEl && lowerEl) {
   let snapTimer: number | undefined;
   let pendingTargetSpace: "canopy" | "content" | null = null;
 
+  function defaultLowerUrlForRoot(): string {
+    const base = root.lang.startsWith("zh") ? "/ideas/" : "/en/ideas/";
+    return `${base}${window.location.search}`;
+  }
+
+  function canopyUrlForRoot(): string {
+    return root.lang.startsWith("zh") ? "/" : "/en/";
+  }
+
+  let savedLowerUrl =
+    getSpace() === "content" && window.location.pathname !== "/" && window.location.pathname !== "/en/"
+      ? `${window.location.pathname}${window.location.search}${window.location.hash}`
+      : defaultLowerUrlForRoot();
+
   let touchStartY = 0;
   let touchMode: "pull" | "push" | null = null;
 
@@ -84,13 +104,35 @@ if (canopyEl && lowerEl) {
     lower.removeAttribute("aria-hidden");
   }
 
-  function syncHomeHash(space: "canopy" | "content") {
-    if (root.dataset.surfaceKind !== "writing") return;
-    const url = new URL(window.location.href);
-    const nextHash = space === "content" ? "#writing" : "";
-    if (url.hash !== nextHash) {
-      url.hash = nextHash;
-      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  function syncSpaceUrl(targetSpace: "canopy" | "content", currentSpace: "canopy" | "content", isRebound: boolean) {
+    if (isRebound) return;
+    if (targetSpace === "canopy") {
+      if (currentSpace === "content") {
+        savedLowerUrl =
+          window.location.pathname === "/" || window.location.pathname === "/en/"
+            ? defaultLowerUrlForRoot()
+            : `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      }
+      const canopyUrl = canopyUrlForRoot();
+      if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== canopyUrl) {
+        window.history.replaceState(window.history.state, "", canopyUrl);
+      }
+      if (root.dataset.surfaceKind === "writing" && document.title.startsWith("Ideas Reifying · ")) {
+        document.title = document.title.replace(/^Ideas Reifying · /, "Reifying · ");
+      }
+    } else {
+      const dest =
+        !savedLowerUrl || savedLowerUrl === "/" || savedLowerUrl === "/en/" ? defaultLowerUrlForRoot() : savedLowerUrl;
+      if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== dest) {
+        window.history.replaceState(window.history.state, "", dest);
+      }
+      if (
+        root.dataset.surfaceKind === "writing" &&
+        document.title.startsWith("Reifying · ") &&
+        (dest.startsWith("/ideas/") || dest.startsWith("/en/ideas/"))
+      ) {
+        document.title = document.title.replace(/^Reifying · /, "Ideas Reifying · ");
+      }
     }
   }
 
@@ -167,7 +209,7 @@ if (canopyEl && lowerEl) {
     }
 
     syncInert(targetSpace);
-    syncHomeHash(targetSpace);
+    syncSpaceUrl(targetSpace, currentSpace, isRebound);
 
     // Step A: pin exact pixel start frame without CSS transitions
     canopy.classList.remove("is-snapping", "is-rebounding");
@@ -434,6 +476,9 @@ if (canopyEl && lowerEl) {
     },
     ascendToCanopy: () => {
       animateSheets("canopy", false);
+    },
+    setSavedLowerUrl: (url) => {
+      savedLowerUrl = url;
     },
   };
 

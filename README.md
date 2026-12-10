@@ -1,6 +1,6 @@
-# Ideas Reifying
+# Reifying
 
-Personal bilingual blog and research notebook built with [Astro](https://astro.build/) and [Bun](https://bun.sh/), hosted on [Vercel](https://vercel.com/).
+Personal bilingual site, research notebook, and blog (`Ideas Reifying`) built with [Astro](https://astro.build/) and [Bun](https://bun.sh/), hosted on [Vercel](https://vercel.com/).
 
 ## Development
 
@@ -16,11 +16,11 @@ bun run build
 
 ## Domains
 
-- Main site: `ideas.reify.ing`
-- Matrix well-known endpoints and apex redirect: `reify.ing` and `www.reify.ing`
-- South Face of Quantum Computing series: `south-face-of-qc.reify.ing`
-- AR/MR/XR topic aliases (`ar`, `mr`, `xr`, `augmented-reality`, `mixed-reality`, `extended-reality` under `.reify.ing`): redirect root requests to `https://ideas.reify.ing/?tags=ar#writing` (and `/en/?tags=ar#writing`)
-- Blog list aliases (`blogs.reify.ing`, `thoughts.reify.ing`): redirect root requests to `https://ideas.reify.ing/#writing` (and `/en/#writing`)
+- Primary site: `reify.ing` (`/ideas/` for blogs, `/south-face-of-qc/` for South Face of Quantum Computing, `/about/` for about)
+- Apex alias: `www.reify.ing` redirects (`308`) to `https://reify.ing/`
+- Blog aliases (`ideas.reify.ing`, `blogs.reify.ing`, `thoughts.reify.ing`): redirect (`308`) to `https://reify.ing/ideas/` (preserving essay and column subpaths)
+- South Face of Quantum Computing alias: `south-face-of-qc.reify.ing` redirects (`308`) to `https://reify.ing/south-face-of-qc/`
+- AR/MR/XR topic aliases (`ar`, `mr`, `xr`, `augmented-reality`, `mixed-reality`, `extended-reality` under `.reify.ing`): redirect root requests (`308`) to `https://reify.ing/ideas/?tags=ar` (and `/en/ideas/?tags=ar`)
 
 ## License
 

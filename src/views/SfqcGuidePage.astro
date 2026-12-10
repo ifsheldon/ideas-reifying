@@ -36,10 +36,9 @@ const topLinks: [string, string][] = (
   title={`${g.title} | ${siteText.siteTitle}`}
   description={g.description}
   locale={locale}
-  canonicalBase="https://south-face-of-qc.reify.ing"
-  canonicalPath={locale === "zh" ? "/qec/" : "/en/qec/"}
-  zhAlternatePath="/qec/"
-  enAlternatePath="/en/qec/"
+  canonicalPath={sfqcQecUrl(locale)}
+  zhAlternatePath="/south-face-of-qc/qec/"
+  enAlternatePath="/en/south-face-of-qc/qec/"
   activeNav="series"
   surfaceKind="series"
   langSwitchHref={sfqcQecUrl(otherLocale)}

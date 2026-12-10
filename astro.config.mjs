@@ -6,7 +6,7 @@ import remarkMath from "remark-math";
 import { rehypeProseEnhancements } from "./src/lib/markdown/rehype-prose-enhancements";
 
 export default defineConfig({
-  site: "https://ideas.reify.ing",
+  site: "https://reify.ing",
   trailingSlash: "always",
   integrations: [mdx()],
   markdown: {

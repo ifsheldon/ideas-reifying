@@ -22,8 +22,8 @@ const sculptureAlt = isZh
   : "A quiet sculpture emerging from cast concrete, symbolizing ideas taking form";
 
 const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
-  writing: { zh: "浏览文章", en: "Read blogs" },
-  essay: { zh: "回到当前文章", en: "Return to blog" },
+  writing: { zh: "Ideas Reifying 博客", en: "Blogs - Ideas Reifying" },
+  essay: { zh: "回到当前博客", en: "Return to blog" },
   series: { zh: "回到当前专栏", en: "Return to column" },
   about: { zh: "回到关于页", en: "Return to about" },
 };
@@ -65,7 +65,7 @@ const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
         {
           surfaceKind !== "writing" && (
             <a class="cover-link" href={writingUrl(locale)} data-canopy-nav>
-              <span>{isZh ? "全部文章" : "All blogs"}</span>
+              <span>{t.canopyBlogsLabel}</span>
             </a>
           )
         }
