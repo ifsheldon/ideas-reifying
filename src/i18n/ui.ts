@@ -50,7 +50,6 @@ export interface UiStrings {
   navSfqc: string;
   navRustWhy: string;
   navAbout: string;
-  seriesKicker: string;
   featuredColumnsKicker: string;
   explorerKicker: string;
   sortLabel: string;
@@ -87,7 +86,6 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     navSfqc: "量子计算的南面",
     navRustWhy: "RustWhy",
     navAbout: "关于",
-    seriesKicker: "主题专栏",
     featuredColumnsKicker: "主题专栏",
     explorerKicker: "全部文章与随笔",
     sortLabel: "排序",
@@ -123,7 +121,6 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     navSfqc: "South Face of Quantum Computing",
     navRustWhy: "RustWhy",
     navAbout: "About",
-    seriesKicker: "Featured Column",
     featuredColumnsKicker: "Featured Columns",
     explorerKicker: "Blogs",
     sortLabel: "Sort",
