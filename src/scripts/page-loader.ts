@@ -137,6 +137,7 @@ function syncHeadMetadata(newDoc: Document): void {
 export function normalizeSubdomainLinks(scope: ParentNode = document): void {
   if (window.location.hostname !== SFQC_HOST) return;
   scope.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
+    if (a.dataset.subdomainNormalized === "1" || a.hasAttribute("data-open-canopy")) return;
     const raw = a.getAttribute("href");
     if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return;
     if (raw.startsWith("http://") || raw.startsWith("https://")) return;
@@ -152,12 +153,14 @@ export function normalizeSubdomainLinks(scope: ParentNode = document): void {
     if (pathname.startsWith("/south-face-of-quantum-computing/") || pathname === "/south-face-of-quantum-computing") {
       const stripped = pathname.slice("/south-face-of-quantum-computing".length) || "/";
       a.setAttribute("href", `${stripped}${search}${hash}`);
+      a.dataset.subdomainNormalized = "1";
     } else if (
       pathname.startsWith("/en/south-face-of-quantum-computing/") ||
       pathname === "/en/south-face-of-quantum-computing"
     ) {
       const rest = pathname.slice("/en/south-face-of-quantum-computing".length) || "/";
       a.setAttribute("href", `/en${rest}${search}${hash}`);
+      a.dataset.subdomainNormalized = "1";
     } else if (
       pathname === "/" ||
       pathname === "/en/" ||
@@ -169,6 +172,7 @@ export function normalizeSubdomainLinks(scope: ParentNode = document): void {
       pathname.startsWith("/en/rust/")
     ) {
       a.setAttribute("href", `${MAIN_ORIGIN}${pathname}${search}${hash}`);
+      a.dataset.subdomainNormalized = "1";
     }
   });
 }

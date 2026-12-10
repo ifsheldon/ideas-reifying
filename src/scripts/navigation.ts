@@ -79,6 +79,18 @@ function getPaperDirection(currentKind: SurfaceKind, nextKind: SurfaceKind, targ
   return SURFACE_RANK[nextKind] > SURFACE_RANK[currentKind] ? "paper-forward" : "paper-backward";
 }
 
+function isDefaultCanopyUrl(url: URL, surfaceKind: SurfaceKind): boolean {
+  return (
+    surfaceKind === "writing" &&
+    (url.pathname === "/" || url.pathname === "/en/") &&
+    url.hash !== "#writing" &&
+    !url.searchParams.has("topic") &&
+    !url.searchParams.has("tag") &&
+    !url.searchParams.has("tags") &&
+    !url.searchParams.has("sort")
+  );
+}
+
 // Delegated click handler for theme toggle, language switch, canopy links, and lower-space pages
 document.addEventListener("click", (event) => {
   if (event.defaultPrevented) return;
@@ -148,7 +160,12 @@ document.addEventListener("click", (event) => {
     cleanUrl.searchParams.delete("space");
     const stayInCanopy = getCurrentSpace() === "canopy" || forceCanopy;
 
-    if (!stayInCanopy && (cleanUrl.pathname === "/" || cleanUrl.pathname === "/en/") && !cleanUrl.hash) {
+    if (
+      !stayInCanopy &&
+      getSurfaceKind(document) === "writing" &&
+      (cleanUrl.pathname === "/" || cleanUrl.pathname === "/en/") &&
+      !cleanUrl.hash
+    ) {
       cleanUrl.hash = "#writing";
     }
 
@@ -314,21 +331,15 @@ function destHashFor(hash: string): string {
 // History back/forward sync
 window.addEventListener("popstate", (event: PopStateEvent) => {
   const dest = new URL(window.location.href);
-  const wantCanopy =
-    (dest.pathname === "/" || dest.pathname === "/en/") &&
-    dest.hash !== "#writing" &&
-    !dest.searchParams.has("topic") &&
-    !dest.searchParams.has("tag") &&
-    !dest.searchParams.has("tags") &&
-    !dest.searchParams.has("sort");
-
   const stateObj =
     typeof event.state === "object" && event.state !== null
       ? (event.state as { scrollY?: unknown; space?: unknown })
       : null;
   const savedHistoryScroll = typeof stateObj?.scrollY === "number" ? Math.max(0, stateObj.scrollY) : null;
+  const savedSpace = stateObj?.space === "canopy" || stateObj?.space === "content" ? stateObj.space : null;
 
   if (dest.pathname === getLoadedPathname()) {
+    const wantCanopy = savedSpace ? savedSpace === "canopy" : isDefaultCanopyUrl(dest, getSurfaceKind(document));
     if (wantCanopy && getCurrentSpace() !== "canopy") {
       ascendToCanopy();
     } else if (!wantCanopy && getCurrentSpace() === "canopy") {
@@ -363,6 +374,7 @@ window.addEventListener("popstate", (event: PopStateEvent) => {
       if (seq !== navSeq) return;
 
       const nextKind = getSurfaceKind(newDoc);
+      const wantCanopy = savedSpace ? savedSpace === "canopy" : isDefaultCanopyUrl(dest, nextKind);
       const langChanged = (newDoc.documentElement.lang || "en") !== prevLang;
       const mode: VtMode = langChanged ? "fade" : getPaperDirection(currentKind, nextKind, dest.pathname);
 
