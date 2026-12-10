@@ -8,6 +8,7 @@ updatedDate: "2025-05-02"
 order: 10
 tags: ["rust", "ai"]
 cover: "./images/rusty_web.png"
+showCover: true
 ---
 
 最近我心里在盘算一个比较大的项目，感觉真得找个 AI Agent 来搭把手了。虽然我自己就是做 AI 的工程师，但还真没把现有的工具逼到过极限。要在那个大项目里放心用 AI，我得先摸清楚它会在哪些地方闷头翻车却完全不自知，到时候好替它兜底。所以我决定先拿个小项目试水。

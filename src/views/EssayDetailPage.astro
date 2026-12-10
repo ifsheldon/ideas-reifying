@@ -1,5 +1,6 @@
 ---
 import "katex/dist/katex.min.css";
+import { Picture } from "astro:assets";
 import { render } from "astro:content";
 import BackLink from "@/components/BackLink.astro";
 import EssayMeta from "@/components/EssayMeta.astro";
@@ -81,6 +82,24 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         showEnglishOnly={isEnglishOnly}
         className="article-dates"
       />
+
+      {
+        essay?.showCover && essay.cover && (
+          <figure class="article-hero">
+            <Picture
+              class="article-hero-img"
+              src={essay.cover}
+              formats={["avif", "webp"]}
+              widths={[760, 1140, 1536]}
+              sizes="(max-width: 640px) calc(100vw - 1.75rem), (max-width: 1080px) calc(100vw - 2.75rem), 1020px"
+              alt={item.title[contentLocale]}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
+        )
+      }
     </header>
 
     <div class="article-body left-rail-stage">

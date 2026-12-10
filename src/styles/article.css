@@ -29,6 +29,25 @@
   margin-bottom: 0;
 }
 
+.article-header:has(.article-hero) {
+  padding-bottom: 2.15rem;
+}
+
+.article-hero {
+  margin: 1.55rem 0 0;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.article-hero picture,
+.article-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .article-body {
   position: relative;
   margin-top: 2.25rem;

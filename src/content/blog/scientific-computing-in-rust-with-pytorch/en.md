@@ -8,6 +8,7 @@ updatedDate: "2025-08-14"
 order: 10
 tags: ["rust", "scientific-computing"]
 cover: "./images/rusty-torch.png"
+showCover: true
 ---
 
 There's a joke that says, if you want a good recommendation on the Internet, instead of asking "what's good for X", just say "nothing is good for X. Prove me wrong". Following that joke, I'd say "no Rust crates are really suitable and capable for scientific computing" :) And as a Rust fan, I really wish someone could prove me wrong.

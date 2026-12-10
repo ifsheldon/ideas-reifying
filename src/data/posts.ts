@@ -13,6 +13,7 @@ export interface EssayEntry {
   tags: readonly TagId[];
   topicGroups: readonly Exclude<TopicGroupId, "all">[];
   cover?: ImageMetadata;
+  showCover?: boolean;
   title: Record<Locale, string>;
   description: Record<Locale, string>;
   entries: Partial<Record<Locale, CollectionEntry<"blog">>>;
@@ -59,6 +60,7 @@ export async function getAllEssays(): Promise<EssayEntry[]> {
       tags: primary.data.tags,
       topicGroups: getGroupsForTags(primary.data.tags),
       cover: primary.data.cover ?? enEntry.data.cover,
+      showCover: Boolean(primary.data.showCover || enEntry.data.showCover),
       title: {
         zh: zhEntry.data.title,
         en: enEntry.data.title,

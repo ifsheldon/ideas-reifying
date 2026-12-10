@@ -8,6 +8,7 @@ updatedDate: "2025-05-02"
 order: 10
 tags: ["rust", "ai"]
 cover: "./images/rusty_web.png"
+showCover: true
 ---
 
 Recently, I have a larger project in mind and I think I really need an AI agent to help me. Despite I'm an engineer working on AI, I've never pushed it to its limit.

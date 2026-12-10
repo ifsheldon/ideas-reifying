@@ -23,6 +23,7 @@ const blog = defineCollection({
       pinned: z.boolean().optional(),
       tags: z.array(z.enum(TAG_IDS)).min(1),
       cover: image().optional(),
+      showCover: z.boolean().optional(),
     }),
 });
 
