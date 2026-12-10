@@ -1,25 +1,25 @@
 # Ideas Reifying
 
-This is the source code of the blogsite [ideas reifying](https://ideas.reify.ing).
+Personal bilingual blog and research notebook built with [Astro](https://astro.build/) and [Bun](https://bun.sh/), hosted on [Vercel](https://vercel.com/).
 
-## Local development
+## Development
 
-Use Zola 0.23.6 or newer; this site is tested with 0.23.6.
-From the repository root, initialize the theme submodule and build the site:
-
-```sh
-git submodule update --init --recursive
-zola build
-```
-
-To preview the site locally with automatic rebuilding:
+Install dependencies with Bun and run the local dev server or production build checks:
 
 ```sh
-zola serve
+bun install
+bun run dev
+bun run check
+bun run lint
+bun run build
 ```
 
-The theme uses Tera 2 components; see the [theme documentation](themes/float/README.en.md#template-customization) when changing template overrides.
+## Domains
+
+- Main site: `ideas.reify.ing`
+- Matrix well-known endpoints and apex redirect: `reify.ing` and `www.reify.ing`
+- South Face of Quantum Computing series: `south-face-of-qc.reify.ing`
 
 ## License
 
-Unless explicitly specified, the license of the blog content is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Unless explicitly specified otherwise, the written articles and essays are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

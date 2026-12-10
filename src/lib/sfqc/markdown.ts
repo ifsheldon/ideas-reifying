@@ -9,7 +9,7 @@ import { unified } from "unified";
 import type { MathStore } from "./math";
 
 /** Replace TeX maths with placeholders using pandoc's rules for $. */
-export function extractMath(md: string, store: MathStore): string {
+function extractMath(md: string, store: MathStore): string {
   let out = "";
   let i = 0;
   while (i < md.length) {

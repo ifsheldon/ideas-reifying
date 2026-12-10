@@ -1,10 +1,6 @@
 export type Locale = "zh" | "en";
 
-export const DEFAULT_LOCALE: Locale = "zh";
-
-export function isLocale(value: string | undefined): value is Locale {
-  return value === "zh" || value === "en";
-}
+export type SurfaceKind = "writing" | "essay" | "series" | "about";
 
 export function homeUrl(locale: Locale): string {
   return locale === "zh" ? "/" : "/en/";

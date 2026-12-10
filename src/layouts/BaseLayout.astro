@@ -6,8 +6,8 @@ import "@/styles/explorer.css";
 import "@/styles/transitions.css";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
-import UpperCanopy, { type SurfaceKind } from "@/components/UpperCanopy.astro";
-import { homeUrl, type Locale } from "@/i18n/ui";
+import UpperCanopy from "@/components/UpperCanopy.astro";
+import { homeUrl, type Locale, type SurfaceKind } from "@/i18n/ui";
 
 interface Props {
   title: string;
@@ -158,13 +158,19 @@ const canopyLangSwitchHref =
     <meta property="og:type" content="website" />
     {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
 
-    <!-- Vercel Web Analytics & Speed Insights -->
-    <script is:inline>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
-    <script defer src="/_vercel/speed-insights/script.js"></script>
+    {
+      import.meta.env.PROD && (
+        <>
+          <!-- Vercel Web Analytics & Speed Insights -->
+          <script is:inline>
+            window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+            window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+          </script>
+          <script defer src="/_vercel/insights/script.js"></script>
+          <script defer src="/_vercel/speed-insights/script.js"></script>
+        </>
+      )
+    }
   </head>
   <body>
     <UpperCanopy

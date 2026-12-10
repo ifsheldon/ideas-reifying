@@ -450,10 +450,6 @@
   stroke-width: 2.6;
 }
 
-.sfqc-guide .lat .ck.hov {
-  stroke-width: 3.4;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sfqc-guide .lat .ck.new {
     animation: none;
@@ -807,10 +803,6 @@
 
 .sfqc-guide .mat.og th.axl .katex {
   font-size: 1.08em;
-}
-
-.sfqc-guide .hmat {
-  margin: 10px auto 16px;
 }
 
 .sfqc-guide .cssg {

@@ -14,7 +14,7 @@ export interface MathItem {
 }
 
 export const OPEN = "";
-export const CLOSE = "";
+const CLOSE = "";
 export const PH_RE = /(\d+)/g;
 
 export class MathStore {
@@ -26,7 +26,7 @@ export class MathStore {
 }
 
 const rendered = new Map<string, string>();
-export function renderTex(tex: string, display: boolean): string {
+function renderTex(tex: string, display: boolean): string {
   const key = (display ? "D" : "I") + tex;
   let h = rendered.get(key);
   if (h === undefined) {
@@ -52,10 +52,10 @@ export interface Break {
   /** sizes of the groups of .katex-base chunks kept on one line; null keeps KaTeX's own break points */
   g: number[] | null;
 }
-export const BREAKS_FILE = path.join(CONTENT, "breaks.json");
+const BREAKS_FILE = path.join(CONTENT, "breaks.json");
 let breaks: Record<string, Break> | null = null;
 const missing = new Set<string>();
-export function breakOf(tex: string): Break | undefined {
+function breakOf(tex: string): Break | undefined {
   if (!breaks) breaks = fs.existsSync(BREAKS_FILE) ? JSON.parse(fs.readFileSync(BREAKS_FILE, "utf8")) : {};
   const b = breaks?.[tex];
   if (!b) missing.add(tex);
@@ -65,7 +65,7 @@ export const unmeasured = () => [...missing];
 
 const TAG = /<(\/?)([a-zA-Z][\w:-]*)\b[^>]*?(\/?)>/g;
 /** Wrap runs of .katex-base chunks in <span class="knb"> so the browser cannot break inside a run. */
-export function regroup(h: string, groups: number[] | null, first = false, last = false): string {
+function regroup(h: string, groups: number[] | null, first = false, last = false): string {
   const openEnd = h.indexOf(">", h.indexOf('<span class="katex-html"')) + 1;
   let depth = 0;
   let kidStart = -1;
@@ -101,7 +101,7 @@ export function regroup(h: string, groups: number[] | null, first = false, last 
 }
 
 /** The final HTML of formula i, with its break groups. */
-export function renderItem(it: MathItem): string {
+function renderItem(it: MathItem): string {
   const h = renderTex(it.tex, it.display);
   if (it.display) return h;
   const b = breakOf(it.tex);

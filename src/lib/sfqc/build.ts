@@ -44,7 +44,7 @@ function subn(s: string, re: RegExp, by: string | ((...a: string[]) => string)):
   return [out, n];
 }
 
-export function buildGuide(lang: Lang): Guide {
+function buildGuide(lang: Lang): Guide {
   const ZH = lang === "zh";
   const t = T[lang];
   const M = new MathStore();

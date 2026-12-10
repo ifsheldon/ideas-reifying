@@ -4,9 +4,7 @@ import concreteGirl from "@/assets/concrete-girl.png";
 import LangSwitchLink from "@/components/LangSwitchLink.astro";
 import ThemeToggleButton from "@/components/ThemeToggleButton.astro";
 import { FEATURED_SERIES } from "@/data/series";
-import { type Locale, seriesUrl, UI_COPY, writingUrl } from "@/i18n/ui";
-
-export type SurfaceKind = "writing" | "essay" | "series" | "about";
+import { type Locale, type SurfaceKind, seriesUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;

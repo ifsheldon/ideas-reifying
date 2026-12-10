@@ -74,19 +74,6 @@ export async function getAllEssays(): Promise<EssayEntry[]> {
   return sortByCurated(essays);
 }
 
-export async function getEssayBySlug(slug: string): Promise<EssayEntry | undefined> {
-  const all = await getAllEssays();
-  return all.find((entry) => entry.slug === slug);
-}
-
-export function sortByLatest(list: readonly EssayEntry[]): EssayEntry[] {
-  return [...list].sort((a, b) => {
-    const dateDiff = b.pubDate.localeCompare(a.pubDate);
-    if (dateDiff !== 0) return dateDiff;
-    return b.order - a.order;
-  });
-}
-
 export function sortByCurated(list: readonly EssayEntry[]): EssayEntry[] {
   return [...list].sort((a, b) => {
     const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));

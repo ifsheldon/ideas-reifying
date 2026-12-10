@@ -1,8 +1,7 @@
 // Words of the page chrome (contents lists, colophon, pointers) in each language.
 export type Lang = "en" | "zh";
-export const LANGS: Lang[] = ["en", "zh"];
 
-export const PART_IDS = ["part-1", "part-2", "part-3", "part-4"] as const;
+const PART_IDS = ["part-1", "part-2", "part-3", "part-4"] as const;
 export type PartId = (typeof PART_IDS)[number];
 
 export interface UiText {

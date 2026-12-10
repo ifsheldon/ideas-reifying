@@ -546,13 +546,6 @@
   font-size: 1.52em;
 }
 
-.sfqc-guide .eq .eqn {
-  display: block;
-  font: 0.92rem / 1.5 var(--sans);
-  color: var(--mute);
-  margin-top: 0.25rem;
-}
-
 @media (max-width: 420px) {
   .sfqc-guide .eq .katex {
     font-size: 1em;
