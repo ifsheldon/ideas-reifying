@@ -26,4 +26,24 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+const rustwhy = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/rustwhy",
+    generateId: ({ entry }) => entry,
+  }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      lang: z.enum(["zh", "en"]),
+      pubDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      updatedDate: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .optional(),
+      order: z.number().int(),
+    }),
+});
+
+export const collections = { blog, rustwhy };
