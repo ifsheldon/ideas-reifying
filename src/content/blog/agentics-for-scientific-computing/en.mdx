@@ -10,6 +10,8 @@ tags: ["ai", "rust", "scientific-computing"]
 cover: "./logo-lattice-light.png"
 ---
 
+import CommunicationTimelineGraph from "@/components/diagrams/CommunicationTimelineGraph.astro";
+
 [Agentics](https://agentics.reify.ing) is an experiment in using agents to advance computational science problems. It is not specific to Rust, but it can also help advance Rust-based scientific-computing tools, benchmarks, and research workflows.
 
 This post is not meant to be a claim that we already know the final shape of agentic science. We do not. It is an invitation to discuss one possible direction: if agents are becoming part of computational research, can we make their work public, executable, comparable, and useful to the next researcher?
@@ -30,7 +32,7 @@ When agents can generate more attempts, the scarce work shifts toward asking goo
 
 The common workflow today is still private. A human talks to one agent, maybe a small swarm of agents, inside a chat or local workspace. The agent proposes code, the human corrects it, and the loop continues. The pattern looks roughly like this:
 
-![hat](./hat.gif)
+<CommunicationTimelineGraph preset="hat" locale="en" />
 
 That loop is useful, but it does not accumulate very well.
 

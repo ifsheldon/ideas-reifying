@@ -25,6 +25,10 @@
   --dg-zone-bottom: #e2dcf4;
   --dg-arrow: #222220;
   --dg-muted: #6c6860;
+  --dg-tl-link: #0f766e;
+  --dg-tl-discovery: #d97706;
+  --dg-tl-glow-amber: rgba(245, 158, 11, 0.085);
+  --dg-tl-glow-teal: rgba(15, 118, 110, 0.075);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -51,6 +55,10 @@
     --dg-zone-bottom: #211c32;
     --dg-arrow: #dcd9d0;
     --dg-muted: #9e9a90;
+    --dg-tl-link: #2dd4bf;
+    --dg-tl-discovery: #f59e0b;
+    --dg-tl-glow-amber: rgba(245, 158, 11, 0.1);
+    --dg-tl-glow-teal: rgba(45, 212, 191, 0.09);
   }
 }
 
@@ -78,6 +86,10 @@
     --dg-zone-bottom: light-dark(#e2dcf4, #211c32);
     --dg-arrow: light-dark(#222220, #dcd9d0);
     --dg-muted: light-dark(#6c6860, #9e9a90);
+    --dg-tl-link: light-dark(#0f766e, #2dd4bf);
+    --dg-tl-discovery: light-dark(#d97706, #f59e0b);
+    --dg-tl-glow-amber: light-dark(rgba(245, 158, 11, 0.085), rgba(245, 158, 11, 0.1));
+    --dg-tl-glow-teal: light-dark(rgba(15, 118, 110, 0.075), rgba(45, 212, 191, 0.09));
   }
 }
 
@@ -541,4 +553,77 @@
 
 .dg-algo .katex {
   font-size: 1.06em;
+}
+
+/* ---------- Animated Communication Timeline Graph (Agentics port) ---------- */
+
+.dg-tl-figure {
+  background:
+    radial-gradient(circle at 80% 22%, var(--dg-tl-glow-amber), transparent 32%),
+    radial-gradient(circle at 18% 84%, var(--dg-tl-glow-teal), transparent 36%), var(--bg-elevated);
+}
+
+.dg-tl-host {
+  display: block;
+}
+
+.dg-tl-svg {
+  max-width: 720px;
+  overflow: visible;
+}
+
+.dg-tl-grid {
+  stroke: var(--hairline-strong);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.dg-tl-link {
+  fill: none;
+  stroke: var(--dg-tl-link);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dg-tl-link--draw {
+  stroke-width: 7;
+}
+
+.dg-tl-link--fade {
+  stroke-width: 5;
+}
+
+.dg-tl-svg .dg-tl-row-label {
+  fill: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.dg-tl-svg .dg-tl-row-detail {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.dg-tl-svg .dg-tl-time-label {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.dg-tl-node-muted {
+  fill: var(--dg-muted);
+  opacity: 0.5;
+}
+
+.dg-tl-halo-active,
+.dg-tl-node-active {
+  fill: var(--ink-primary);
+}
+
+.dg-tl-halo-discovery,
+.dg-tl-node-discovery {
+  fill: var(--dg-tl-discovery);
 }

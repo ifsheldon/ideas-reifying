@@ -1,0 +1,178 @@
+---
+import type { Locale } from "@/i18n/ui";
+import {
+  type CommunicationGraph,
+  type CommunicationPresetName,
+  type CommunicationRowLabel,
+  defaultTimelineLayout,
+  deriveCommunicationTimeline,
+  deriveCommunicationTimelineFrameState,
+  resolveCommunicationPreset,
+  type TimelineLayout,
+  validateCommunicationGraph,
+} from "@/lib/diagrams/communication-graph";
+
+interface Props {
+  preset?: CommunicationPresetName;
+  graph?: CommunicationGraph;
+  locale?: Locale;
+  rowLabels?: CommunicationRowLabel[];
+  layout?: TimelineLayout;
+  showTimeLabels?: boolean;
+  play?: boolean;
+  title?: string;
+  ariaLabel?: string;
+}
+
+const {
+  preset = "hat",
+  graph: customGraph,
+  locale = "en",
+  rowLabels: customRowLabels,
+  layout: customLayout,
+  showTimeLabels = true,
+  play = true,
+  title: customTitle,
+  ariaLabel: customAriaLabel,
+} = Astro.props;
+
+let resolvedGraph: CommunicationGraph;
+let resolvedRowLabels: CommunicationRowLabel[];
+let resolvedTitle: string;
+let hasNamedLabels: boolean;
+
+if (customGraph) {
+  const validation = validateCommunicationGraph(customGraph);
+  if (!validation.success) {
+    throw new Error(`Invalid CommunicationGraph: ${validation.errors.join("; ")}`);
+  }
+  resolvedGraph = validation.data;
+  hasNamedLabels = Boolean(customRowLabels && customRowLabels.length > 0);
+  resolvedRowLabels =
+    customRowLabels ?? Array.from({ length: resolvedGraph.agentCount }, (_, index) => ({ label: String(index) }));
+  resolvedTitle = customTitle ?? (locale === "zh" ? "通信时间线图" : "Communication timeline graph");
+} else {
+  const resolvedPreset = resolveCommunicationPreset(preset, locale);
+  resolvedGraph = resolvedPreset.graph;
+  resolvedRowLabels = customRowLabels ?? resolvedPreset.rowLabels;
+  resolvedTitle = customTitle ?? resolvedPreset.title;
+  hasNamedLabels = preset !== "default" || Boolean(customRowLabels && customRowLabels.length > 0);
+}
+
+const mergedLayout: Required<TimelineLayout> = {
+  ...defaultTimelineLayout(resolvedGraph, hasNamedLabels),
+  ...customLayout,
+};
+
+const model = deriveCommunicationTimeline(resolvedGraph, mergedLayout);
+const peakFrame = deriveCommunicationTimelineFrameState(model, model.fadeOutAt);
+const resolvedAriaLabel = customAriaLabel ?? resolvedTitle;
+const rowLabelX = mergedLayout.left - 34;
+const xStart = model.xs[0];
+const xEnd = model.xs[model.xs.length - 1] ?? xStart;
+const yStart = model.ys[0];
+const yEnd = model.ys[model.ys.length - 1] ?? yStart;
+---
+
+<figure class="prose-diagram dg-tl-figure">
+  <agentics-timeline
+    class="dg-tl-host"
+    data-graph={JSON.stringify(resolvedGraph)}
+    data-layout={JSON.stringify(mergedLayout)}
+    data-play={play ? "true" : "false"}
+  >
+    <svg
+      class="dg-tl-svg"
+      viewBox={`0 0 ${model.width} ${model.height}`}
+      role="img"
+      aria-label={resolvedAriaLabel}
+    >
+      <title>{resolvedTitle}</title>
+
+      <g aria-hidden="true">
+        {model.ys.map((y) => <line class="dg-tl-grid" x1={xStart} y1={y} x2={xEnd} y2={y} />)}
+        {model.xs.map((x) => <line class="dg-tl-grid" x1={x} y1={yStart} x2={x} y2={yEnd} />)}
+      </g>
+
+      <g aria-hidden="true">
+        {
+          peakFrame.links.map((linkState, index) => {
+            const { link, opacity, pathProgress } = linkState;
+            const toX = link.from.x + (link.to.x - link.from.x) * pathProgress;
+            const toY = link.from.y + (link.to.y - link.from.y) * pathProgress;
+            const renderedOpacity = link.kind === "draw" && pathProgress <= 0.001 ? 0 : opacity;
+            return (
+              <line
+                class={`dg-tl-link ${link.kind === "draw" ? "dg-tl-link--draw" : "dg-tl-link--fade"}`}
+                data-tl-link={index}
+                x1={link.from.x}
+                y1={link.from.y}
+                x2={toX.toFixed(2)}
+                y2={toY.toFixed(2)}
+                opacity={renderedOpacity.toFixed(4)}
+              />
+            );
+          })
+        }
+      </g>
+
+      <g>
+        {
+          resolvedRowLabels.map((row, index) => {
+            const y = model.ys[index];
+            if (y === undefined) return null;
+            return (
+              <text class="dg-tl-row-label" x={rowLabelX} y={y} text-anchor="end" dominant-baseline="central">
+                {row.label}
+                {row.detail && <tspan class="dg-tl-row-detail"> {row.detail}</tspan>}
+              </text>
+            );
+          })
+        }
+        {
+          showTimeLabels &&
+            model.xs.map((x, index) => (
+              <text class="dg-tl-time-label" x={x} y={model.timeLabelY} text-anchor="middle" dominant-baseline="central">
+                t{index + 1}
+              </text>
+            ))
+        }
+      </g>
+
+      <g aria-hidden="true">
+        {
+          peakFrame.nodes.map((nodeState, index) => {
+            const { node, haloOpacity, nodeOpacity } = nodeState;
+            const isAnimated = node.activeAt !== undefined || node.discoveryAt !== undefined;
+            const isDiscovery = node.discoveryAt !== undefined;
+            return (
+              <g>
+                <circle class="dg-tl-node-muted" cx={node.x} cy={node.y} r="8" />
+                {isAnimated && (
+                  <>
+                    <circle
+                      class={isDiscovery ? "dg-tl-halo-discovery" : "dg-tl-halo-active"}
+                      data-tl-halo={index}
+                      cx={node.x}
+                      cy={node.y}
+                      r={isDiscovery ? "34" : "22"}
+                      opacity={haloOpacity.toFixed(4)}
+                    />
+                    <circle
+                      class={isDiscovery ? "dg-tl-node-discovery" : "dg-tl-node-active"}
+                      data-tl-core={index}
+                      cx={node.x}
+                      cy={node.y}
+                      r="12"
+                      opacity={nodeOpacity.toFixed(4)}
+                    />
+                  </>
+                )}
+              </g>
+            );
+          })
+        }
+      </g>
+    </svg>
+  </agentics-timeline>
+</figure>

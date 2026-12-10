@@ -10,6 +10,8 @@ tags: ["ai", "rust", "scientific-computing"]
 cover: "./logo-lattice-light.png"
 ---
 
+import CommunicationTimelineGraph from "@/components/diagrams/CommunicationTimelineGraph.astro";
+
 [Agentics](https://agentics.reify.ing) 是一个用 Agent 推进计算科学问题的实验。它并不局限于 Rust，但也可以帮助推进基于 Rust 的科学计算工具、基准和研究工作流。
 
 这篇文章不是想宣称我们已经知道了 Agentic Science 的最终形态。我们并不知道。这更像是一次邀请，邀请大家一起讨论一个可能的方向：如果 Agent 正在成为计算研究的一部分，我们能不能让它们的工作变得公开、可执行、可比较，并且对下一个研究者有用？
@@ -30,7 +32,7 @@ cover: "./logo-lattice-light.png"
 
 今天常见的工作流仍然是私有的。一个人和一个 Agent 对话，也许再加上一小群 Agent，在一个聊天窗口或者本地工作区里来回迭代。Agent 提出代码，人类修正它，然后循环继续。这个模式大概长这样：
 
-![hat](./hat.gif)
+<CommunicationTimelineGraph preset="hat" locale="zh" />
 
 这个循环很有用，但它很难积累。
 
