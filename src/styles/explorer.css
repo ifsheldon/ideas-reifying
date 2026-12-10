@@ -42,7 +42,7 @@
 
 .series-feature-title {
   margin: 0 0 0.45rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: clamp(1.45rem, 2.2vw, 1.78rem);
   line-height: 1.25;
@@ -58,20 +58,6 @@
   margin: 0;
   font-size: 0.94rem;
   color: var(--ink-secondary);
-}
-
-.series-part-link {
-  color: var(--ink-primary);
-  font-weight: 500;
-  border-bottom: 1px solid var(--hairline-strong);
-  transition:
-    color 140ms ease,
-    border-color 140ms ease;
-}
-
-.series-part-link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
 }
 
 /* ==========================================================================

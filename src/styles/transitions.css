@@ -3,24 +3,14 @@
    ========================================================================== */
 
 .home-serif-title,
-.brand,
-html[lang="en"] .series-feature-title,
-.page-header-title {
+.brand {
   font-size-adjust: 0.4;
 }
 
 @supports (font-size-adjust: from-font) {
   .home-serif-title,
-  .brand,
-  html[lang="en"] .series-feature-title,
-  .page-header-title {
+  .brand {
     font-size-adjust: from-font;
-  }
-}
-
-@supports not (font-size-adjust: 0.4) {
-  html[lang="zh"] .page-header-title {
-    font-size: clamp(1.7rem, 2.8vw, 2.15rem);
   }
 }
 

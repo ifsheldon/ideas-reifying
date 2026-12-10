@@ -33,8 +33,8 @@ export const SFQC_SERIES: SeriesMeta = {
     en: "An interactive guide to quantum computing for computer science learners, starting from computational questions before introducing physical formalism.",
   },
   cardSummary: {
-    zh: "面向具备线性代数与基础量子计算背景的读者，从零构建直到 CSS 码与量子纠错码族全景地图。",
-    en: "An interactive, circuit-first guide up to CSS codes and quantum error-correcting code families, featuring live interactive figures, margin side notes, and build-time KaTeX math.",
+    zh: "从比特、程序和线性代数出发，先提出计算上的问题，再让形式体系作为答案出现，为计算机背景的学习者换一条南坡的路走近量子计算。",
+    en: "Starting from bits, programs, and linear algebra, posing computational questions first and letting the physical formalism arrive as their answer: a gentler route up quantum computing for CS learners.",
   },
   intro: {
     zh: [
@@ -57,7 +57,10 @@ export const SFQC_FIRST_PART: Record<"title" | "summary", Record<Locale, string>
     zh: "量子纠错的南坡：写给计算机背景学习者的量子纠错入门",
     en: "South Face of Quantum Error Correction: An introduction to QEC for CS learners",
   },
-  summary: SFQC_SERIES.cardSummary,
+  summary: {
+    zh: "面向具备线性代数与基础量子计算背景的读者，从零构建直到 CSS 码与量子纠错码族全景地图。",
+    en: "An interactive, circuit-first guide up to CSS codes and quantum error-correcting code families, featuring live interactive figures, margin side notes, and build-time KaTeX math.",
+  },
 };
 
 export const RUSTWHY_SERIES: SeriesMeta = {
