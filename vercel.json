@@ -200,6 +200,50 @@
       "permanent": true
     },
     {
+      "source": "/rustwhy",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/rustwhy/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/rustwhy",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/en/rustwhy/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ideas|blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/$1",
+      "permanent": true
+    },
+    {
       "source": "/blog/metadata",
       "has": [
         {
@@ -637,6 +681,292 @@
         }
       ],
       "destination": "https://reify.ing/south-face-of-qc/$1",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/face.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/preface.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/print.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/engineering_features/opening.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/opening.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/why_not_global_variable.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/engineering_features/why_associated_type",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-associated-type/",
+      "permanent": true
+    },
+    {
+      "source": "/engineering_features/why_associated_type.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-associated-type/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/why_not_inheritance",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-not-inheritance/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/why_not_inheritance.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-not-inheritance/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/why_not_overloading",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-not-overloading/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/why_not_overloading.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-not-overloading/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/why_not_parameter_defaults",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-not-parameter-defaults/",
+      "permanent": true
+    },
+    {
+      "source": "/design_choices/why_not_parameter_defaults.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/why-not-parameter-defaults/",
+      "permanent": true
+    },
+    {
+      "source": "/rustwhy",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/rustwhy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/en/rustwhy",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/en/rustwhy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/",
+      "permanent": true
+    },
+    {
+      "source": "/en/rustwhy/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/$1",
+      "permanent": true
+    },
+    {
+      "source": "/rustwhy/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/$1",
+      "permanent": true
+    },
+    {
+      "source": "/en/(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/en/rustwhy/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rustwhy.reify.ing"
+        }
+      ],
+      "destination": "https://reify.ing/rustwhy/$1",
       "permanent": true
     },
     {
