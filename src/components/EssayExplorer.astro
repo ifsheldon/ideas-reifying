@@ -1,0 +1,176 @@
+---
+import { type EssayEntry, sortByCurated } from "@/data/posts";
+import { TAGS, TOPIC_GROUPS, type TopicGroupId } from "@/data/tags";
+import { type Locale, postUrl, UI_COPY } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  essays: readonly EssayEntry[];
+}
+
+const { locale, essays } = Astro.props;
+const t = UI_COPY[locale];
+const orderedEssays = sortByCurated(essays);
+
+function countForTopic(topicId: TopicGroupId): number {
+  if (topicId === "all") return orderedEssays.length;
+  return orderedEssays.filter((item) => item.topicGroups.includes(topicId)).length;
+}
+
+const availableTags = Object.values(TAGS)
+  .map((tag) => ({
+    id: tag.id,
+    label: tag.label[locale],
+    count: orderedEssays.filter((item) => item.tags.includes(tag.id)).length,
+  }))
+  .filter((tag) => tag.count > 0);
+---
+
+<section class="explorer-stage" aria-label={t.explorerKicker}>
+  <aside class="explorer-aside" aria-label={locale === "zh" ? "筛选与排序" : "Filter and sort"}>
+    <div class="explorer-panel">
+      <div class="explorer-sort-block">
+        <span class="explorer-kicker">{t.sortLabel}</span>
+        <div class="sort-inline" role="group" aria-label={locale === "zh" ? "排序方式" : "Sort order"}>
+          <button type="button" class="sort-btn" data-sort-mode="curated" aria-pressed="true">
+            {t.sortCurated}
+          </button>
+          <button type="button" class="sort-btn" data-sort-mode="latest" aria-pressed="false">
+            {t.sortLatest}
+          </button>
+        </div>
+      </div>
+
+      <div class="explorer-topic-block">
+        <span class="explorer-kicker">{t.topicLabel}</span>
+        <div class="filter-tabs" role="group" aria-label={locale === "zh" ? "按主题筛选" : "Filter by topic"}>
+          {
+            TOPIC_GROUPS.map((group) => (
+              <button
+                type="button"
+                class="filter-tab"
+                data-topic-filter={group.id}
+                aria-pressed={group.id === "all" ? "true" : "false"}
+              >
+                <span>{group.label[locale]}</span>
+                <span class="tab-count tabular">{countForTopic(group.id)}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <details class="advanced-filter" data-advanced-filter>
+        <summary class="advanced-filter-summary">
+          <span>{t.advancedFilter}</span>
+          <span class="adv-count-badge tabular" data-selected-count hidden>0</span>
+        </summary>
+
+        <div class="advanced-filter-body">
+          <div
+            class="adv-tag-grid"
+            role="group"
+            aria-label={locale === "zh" ? "按标签多选筛选" : "Multi-select tags"}
+          >
+            {
+              availableTags.map((tag) => (
+                <button
+                  type="button"
+                  class="adv-tag-chip"
+                  data-adv-tag={tag.id}
+                  data-tag-label={tag.label}
+                  aria-pressed="false"
+                >
+                  <span>#{tag.label}</span>
+                  <span class="tab-count tabular">{tag.count}</span>
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="advanced-filter-actions">
+            <div class="match-toggle" role="group" aria-label={t.matchModeLabel}>
+              <span class="match-label">{t.matchModeLabel}:</span>
+              <button type="button" class="match-btn" data-tag-match="any" aria-pressed="true">
+                {t.matchAny}
+              </button>
+              <button type="button" class="match-btn" data-tag-match="all" aria-pressed="false">
+                {t.matchAll}
+              </button>
+            </div>
+
+            <button type="button" class="clear-filter-btn" data-clear-tag data-adv-clear hidden>
+              {t.clearFilter}
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <div class="active-tag-bar" data-active-tag-bar hidden>
+        <span class="active-tag-summary">
+          {t.activeTagPrefix}
+          <strong class="mono" data-active-tag-name></strong>
+        </span>
+        <button type="button" class="clear-filter-btn" data-clear-tag>
+          {t.clearFilter}
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="explorer-main">
+    <ul class="essay-list" data-essay-list>
+      {
+        orderedEssays.map((essay) => {
+          const href = postUrl(locale, essay.slug);
+          const isEnglishOnly = !essay.locales.includes(locale);
+          const displayLocale: Locale = isEnglishOnly ? essay.locales[0] : locale;
+          const formattedDate = essay.pubDate.replace(/-/g, ".");
+
+          return (
+            <li
+              class="essay-item"
+              data-topics={essay.topicGroups.join(",")}
+              data-tags={essay.tags.join(",")}
+              data-pubdate={essay.pubDate}
+              data-order={String(essay.order)}
+              data-pinned={essay.pinned ? "1" : "0"}
+            >
+              <article class="essay-row">
+                <div class="essay-meta">
+                  <time class="tabular" datetime={essay.pubDate}>{formattedDate}</time>
+                  {essay.pinned && <span class="meta-marker">· {t.pinnedLabel}</span>}
+                  {isEnglishOnly && <span class="meta-marker meta-marker-accent">· {t.englishOnlyLabel}</span>}
+                </div>
+
+                <a class="essay-title-link" href={href}>
+                  <h3 class="essay-title">{essay.title[displayLocale]}</h3>
+                </a>
+
+                <p class="essay-desc">{essay.description[displayLocale]}</p>
+
+                <div class="tag-row">
+                  {
+                    essay.tags.map((tagId) => (
+                      <button
+                        type="button"
+                        class="tag-chip"
+                        data-tag-chip={tagId}
+                        data-tag-label={TAGS[tagId].label[locale]}
+                        aria-pressed="false"
+                      >
+                        #{TAGS[tagId].label[locale]}
+                      </button>
+                    ))
+                  }
+                </div>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="empty-state" data-empty-state hidden>{t.emptyState}</p>
+  </div>
+</section>

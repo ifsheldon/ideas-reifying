@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Typography Metric Stability & View Transitions (Fade + Paper Sliding)
+   ========================================================================== */
+
+.home-serif-title,
+.brand,
+html[lang="en"] .series-feature-title,
+.about-prose h1 {
+  font-size-adjust: 0.4;
+}
+
+@supports (font-size-adjust: from-font) {
+  .home-serif-title,
+  .brand,
+  html[lang="en"] .series-feature-title,
+  .about-prose h1 {
+    font-size-adjust: from-font;
+  }
+}
+
+@supports not (font-size-adjust: 0.4) {
+  html[lang="zh"] .about-prose h1 {
+    font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@keyframes vt-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-paper-in-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vt-paper-out-to-left {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0);
+  }
+}
+
+@keyframes vt-paper-in-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vt-paper-out-to-right {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+}
+
+html[data-vt="fade"]::view-transition-old(root),
+html[data-vt="fade"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+html[data-vt="fade"]::view-transition-old(root) {
+  animation: vt-hold 200ms linear both;
+}
+
+html[data-vt="fade"]::view-transition-new(root) {
+  animation: vt-fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+html[data-vt],
+html[data-vt] *,
+html[data-vt] *::before,
+html[data-vt] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: suppresses element transitions during active View Transition */
+  transition: none !important;
+}
+
+html[data-vt="paper-forward"] .site-header,
+html[data-vt="paper-backward"] .site-header {
+  view-transition-name: site-header;
+}
+
+html[data-vt="paper-forward"] .page-sheet,
+html[data-vt="paper-backward"] .page-sheet {
+  view-transition-name: page-sheet;
+}
+
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(page-sheet),
+::view-transition-new(page-sheet) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(site-header) {
+  animation: vt-hold 260ms linear both;
+}
+
+::view-transition-new(site-header) {
+  animation: vt-fade-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-vt="paper-forward"]::view-transition-old(page-sheet) {
+  animation: vt-paper-out-to-left 240ms cubic-bezier(0.32, 0, 0.67, 0) both;
+}
+
+html[data-vt="paper-forward"]::view-transition-new(page-sheet) {
+  animation: vt-paper-in-from-right 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-vt="paper-backward"]::view-transition-old(page-sheet) {
+  animation: vt-paper-out-to-right 240ms cubic-bezier(0.32, 0, 0.67, 0) both;
+}
+
+html[data-vt="paper-backward"]::view-transition-new(page-sheet) {
+  animation: vt-paper-in-from-left 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: honors prefers-reduced-motion across pseudo-elements */
+    animation: none !important;
+  }
+}

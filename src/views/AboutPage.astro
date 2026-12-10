@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import wechatQr from "@/assets/about/wechat-qr-pay.jpg";
+import { aboutUrl, type Locale, UI_COPY, writingUrl } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+const otherLocale: Locale = locale === "zh" ? "en" : "zh";
+const isZh = locale === "zh";
+---
+
+<BaseLayout
+  title={`${t.aboutHeading} | ${t.siteTitle}`}
+  description={t.aboutLead}
+  locale={locale}
+  canonicalPath={aboutUrl(locale)}
+  zhAlternatePath="/about/"
+  enAlternatePath="/en/about/"
+  activeNav="about"
+  surfaceKind="about"
+  langSwitchHref={aboutUrl(otherLocale)}
+>
+  <article class="shell about-shell">
+    <div class="about-prose">
+      <a class="article-back" href={writingUrl(locale)}>← {t.backToIndex}</a>
+      <p class="eyebrow">ABOUT</p>
+      <h1>{t.aboutHeading}</h1>
+      <p class="about-lead">{t.aboutLead}</p>
+
+      <h2>{isZh ? "版权协议" : "License"}</h2>
+      <p>
+        {
+          isZh
+            ? "除非另有说明，本站所有文章内容均采用 "
+            : "Unless explicitly specified, all written content on this blog is licensed under "
+        }
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        {isZh ? " 协议发布，转载或商业引用前请先了解协议条款。" : "."}
+      </p>
+
+      <h2>{isZh ? "致谢与技术底座" : "Acknowledgements"}</h2>
+      <ul>
+        <li>
+          <a href="https://astro.build/">Astro</a> & <a href="https://bun.sh/">Bun</a>：{
+            isZh ? "静态站点构建与内容集合底座。" : "Static site architecture and runtime."
+          }
+        </li>
+        <li>
+          <a href="https://www.coloros.com/index/newsDetail?id=72">OPlusSans</a> &{" "}
+          <a href="https://fonts.google.com/specimen/Crimson+Pro">Crimson Pro</a>：{
+            isZh ? "正文与封面衬线字体。" : "Primary sans and display serif typefaces."
+          }
+        </li>
+        <li>
+          <a href="https://katex.org/">KaTeX</a>：{
+            isZh ? "构建期零客户端 JS 数学公式渲染。" : "Build-time math typesetting."
+          }
+        </li>
+        <li>
+          <a href="https://vercel.com/">Vercel</a>：{
+            isZh ? "静态托管、多域名路由与基础访问统计。" : "Static edge hosting and analytics."
+          }
+        </li>
+      </ul>
+
+      <h2>{isZh ? "联系我" : "Contact"}</h2>
+      <p>
+        {isZh ? "欢迎随时来信交流：" : "Feel free to say hi: "}
+        <a href="mailto:hi@reify.ing">hi at reify.ing</a>
+      </p>
+
+      <h2>{isZh ? "给我买杯奶茶？" : "Buy me a coffee"}</h2>
+      <p>{isZh ? "哎呀，来了就不要带东西了。" : "Cheers ☕️"}</p>
+
+      <div class="support-grid">
+        <div class="support-item">
+          <p class="support-label">{isZh ? "微信" : "WeChat Pay"}</p>
+          <Image
+            src={wechatQr}
+            widths={[220, 440]}
+            sizes="190px"
+            alt={isZh ? "微信赞赏二维码" : "WeChat Pay QR code"}
+            class="support-img"
+          />
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

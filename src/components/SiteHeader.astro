@@ -1,0 +1,66 @@
+---
+import ThemeToggleButton from "@/components/ThemeToggleButton.astro";
+import { aboutUrl, homeUrl, type Locale, seriesUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  activeNav: "writing" | "series" | "about";
+  langSwitchHref?: string;
+}
+
+const { locale, activeNav, langSwitchHref } = Astro.props;
+const t = UI_COPY[locale];
+const targetLocale: Locale = locale === "zh" ? "en" : "zh";
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={homeUrl(locale)} data-open-canopy>
+      <span>{t.siteTitle}</span>
+    </a>
+
+    <nav class="header-nav" aria-label={locale === "zh" ? "主导航" : "Primary"}>
+      <a
+        class="nav-link"
+        href={writingUrl(locale)}
+        aria-current={activeNav === "writing" ? "page" : undefined}
+      >
+        {t.navWriting}
+      </a>
+      <a
+        class="nav-link"
+        href={seriesUrl(locale)}
+        aria-current={activeNav === "series" ? "page" : undefined}
+      >
+        {t.navSeries}
+      </a>
+      <a
+        class="nav-link"
+        href={aboutUrl(locale)}
+        aria-current={activeNav === "about" ? "page" : undefined}
+      >
+        {t.navAbout}
+      </a>
+    </nav>
+
+    <div class="header-controls">
+      {
+        langSwitchHref ? (
+          <a
+            href={langSwitchHref}
+            data-lang-switch={targetLocale}
+            title={t.switchLangTitle}
+          >
+            {t.switchToOtherLang}
+          </a>
+        ) : (
+          <span class="is-muted" title={t.onlyEnglishNotice}>
+            {t.englishOnlyLabel}
+          </span>
+        )
+      }
+
+      <ThemeToggleButton locale={locale} />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,98 @@
+---
+import "katex/dist/katex.min.css";
+import "@/styles/sfqc-prose.css";
+import "@/styles/sfqc-figures.css";
+import { FEATURED_SERIES } from "@/data/series";
+import { type Locale, seriesUrl, sfqcQecUrl, UI_COPY } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getSfqcGuide } from "@/lib/sfqc/build";
+import { type PartId, T } from "@/lib/sfqc/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const siteText = UI_COPY[locale];
+const otherLocale: Locale = locale === "zh" ? "en" : "zh";
+const g = getSfqcGuide(locale);
+const t = T[locale];
+
+const topLinks: [string, string][] = (
+  ["intro", "start", "part-1", "part-2", "part-3", "part-4", "glossary", "references"] as const
+).map((id) => {
+  if (id === "intro") return [id, t.intro];
+  if (id === "start") return [id, t.start];
+  if (id === "glossary") return [id, t.glossary];
+  if (id === "references") return [id, t.references];
+  const num = id.slice(5);
+  return [id, `${num} ${t.parts[id as PartId]}`];
+});
+---
+
+<BaseLayout
+  title={`${g.title} | ${siteText.siteTitle}`}
+  description={g.description}
+  locale={locale}
+  canonicalBase="https://south-face-of-qc.reify.ing"
+  canonicalPath={locale === "zh" ? "/qec/" : "/en/qec/"}
+  zhAlternatePath="/qec/"
+  enAlternatePath="/en/qec/"
+  activeNav="series"
+  surfaceKind="series"
+  langSwitchHref={sfqcQecUrl(otherLocale)}
+>
+  <article class="sfqc-guide" data-sfqc-lang={locale}>
+    <header class="shell sfqc-header">
+      <a class="article-back" href={seriesUrl(locale)}>← {FEATURED_SERIES.title[locale]}</a>
+      <p class="eyebrow">{FEATURED_SERIES.firstPartMeta[locale]}</p>
+      <h1 class="sfqc-title"><Fragment set:html={g.h1} /></h1>
+      <p class="sfqc-lead"><Fragment set:html={g.lead} /></p>
+      <figure class="sfqc-hero-mtn"><Fragment set:html={g.heroFigure} /></figure>
+    </header>
+
+    <nav class="sfqc-top-toc" aria-label={t.sections}>
+      <div class="shell sfqc-top-toc-inner">
+        {topLinks.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </div>
+    </nav>
+
+    <div class="shell">
+      <div class="sfqc-workspace">
+        <nav class="sfqc-side-toc" aria-label={t.contents}>
+          <p class="sfqc-toc-heading">{t.contents}</p>
+          <ol>
+            {
+              g.toc.map((it, idx) => (
+                <li>
+                  <a
+                    href={`#${it.id}`}
+                    class:list={[
+                      it.kind === "pt" && "is-pt",
+                      idx === 0 && "is-first",
+                      it.kind === "sub" && "is-sub",
+                    ]}
+                  >
+                    {it.kind === "pt" ? (
+                      it.label
+                    ) : (
+                      <>
+                        <span class="sfqc-toc-num">{it.n ?? ""}</span>
+                        <span>{it.label}</span>
+                      </>
+                    )}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <div class="doc">
+          <Fragment set:html={g.body} />
+          <p class="sfqc-colophon">{t.foot}</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

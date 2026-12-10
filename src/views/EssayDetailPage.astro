@@ -1,0 +1,101 @@
+---
+import "katex/dist/katex.min.css";
+import { render } from "astro:content";
+import type { EssayEntry } from "@/data/posts";
+import { TAGS } from "@/data/tags";
+import { homeUrl, type Locale, postUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  locale: Locale;
+  essay: EssayEntry;
+}
+
+const { locale, essay } = Astro.props;
+const t = UI_COPY[locale];
+const otherLocale: Locale = locale === "zh" ? "en" : "zh";
+const contentLocale: Locale = essay.locales.includes(locale) ? locale : (essay.locales[0] ?? "en");
+const isFallbackContent = contentLocale !== locale;
+const isEnglishOnly = !essay.locales.includes("zh");
+const canonicalPath = postUrl(contentLocale, essay.slug);
+const zhPath = essay.locales.includes("zh") ? postUrl("zh", essay.slug) : undefined;
+const enPath = essay.locales.includes("en") ? postUrl("en", essay.slug) : undefined;
+const langSwitchHref = postUrl(otherLocale, essay.slug);
+
+const entry = essay.entries[contentLocale];
+if (!entry) {
+  throw new Error(`Missing blog entry for ${essay.slug} (${contentLocale})`);
+}
+
+const { Content, headings } = await render(entry);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<BaseLayout
+  title={`${essay.title[contentLocale]} | ${t.siteTitle}`}
+  description={essay.description[contentLocale]}
+  locale={locale}
+  canonicalPath={canonicalPath}
+  zhAlternatePath={zhPath}
+  enAlternatePath={enPath}
+  activeNav="writing"
+  surfaceKind="essay"
+  langSwitchHref={langSwitchHref}
+  ogImage={essay.cover?.src}
+>
+  <article class="shell article-shell">
+    <header class="article-header">
+      <a class="article-back" href={writingUrl(locale)}>← {t.backToIndex}</a>
+
+      <div class="essay-meta">
+        <time class="tabular" datetime={essay.pubDate}>{essay.pubDate.replace(/-/g, ".")}</time>
+        {
+          essay.updatedDate && (
+            <span>
+              · {locale === "zh" ? "更新于" : "Updated"}{" "}
+              <time class="tabular" datetime={essay.updatedDate}>{essay.updatedDate.replace(/-/g, ".")}</time>
+            </span>
+          )
+        }
+        {essay.pinned && <span class="meta-marker">· {t.pinnedLabel}</span>}
+        {isEnglishOnly && <span class="meta-marker meta-marker-accent">· {t.englishOnlyLabel}</span>}
+      </div>
+
+      <h1 class="article-title" lang={isFallbackContent ? contentLocale : undefined}>{essay.title[contentLocale]}</h1>
+      <p class="article-tldr" lang={isFallbackContent ? contentLocale : undefined}>{essay.description[contentLocale]}</p>
+
+      <div class="tag-row">
+        {
+          essay.tags.map((tagId) => (
+            <a class="tag-chip" href={`${homeUrl(locale)}?tags=${tagId}#writing`}>
+              #{TAGS[tagId].label[locale]}
+            </a>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="article-body">
+      {
+        tocHeadings.length > 0 && (
+          <aside class="toc-aside" aria-label={t.tocTitle}>
+            <div class="toc-sticky">
+              <p class="toc-title">{t.tocTitle}</p>
+              <ul class="toc-list" lang={isFallbackContent ? contentLocale : undefined}>
+                {tocHeadings.map((h) => (
+                  <li class={h.depth === 3 ? "toc-depth-3" : undefined}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        )
+      }
+
+      <div class="prose" lang={isFallbackContent ? contentLocale : undefined}>
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

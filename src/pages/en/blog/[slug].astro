@@ -1,0 +1,22 @@
+---
+import { type EssayEntry, getAllEssays } from "@/data/posts";
+import EssayDetailPage from "@/views/EssayDetailPage.astro";
+
+export async function getStaticPaths() {
+  const essays = await getAllEssays();
+  return essays
+    .filter((essay) => essay.locales.includes("en"))
+    .map((essay) => ({
+      params: { slug: essay.slug },
+      props: { essay },
+    }));
+}
+
+interface Props {
+  essay: EssayEntry;
+}
+
+const { essay } = Astro.props;
+---
+
+<EssayDetailPage locale="en" essay={essay} />

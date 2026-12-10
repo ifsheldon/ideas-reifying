@@ -1,0 +1,16 @@
+---
+import { type Locale, UI_COPY } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>{t.footerCopyright}</span>
+  </div>
+</footer>

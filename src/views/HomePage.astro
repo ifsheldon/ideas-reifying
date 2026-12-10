@@ -1,0 +1,36 @@
+---
+import EssayExplorer from "@/components/EssayExplorer.astro";
+import FeaturedSeriesCard from "@/components/FeaturedSeriesCard.astro";
+import { getAllEssays } from "@/data/posts";
+import { homeUrl, type Locale, UI_COPY, writingUrl } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+const otherLocale: Locale = locale === "zh" ? "en" : "zh";
+const isZh = locale === "zh";
+const essays = await getAllEssays();
+---
+
+<BaseLayout
+  title={`${t.siteTitle} · ${t.tagline}`}
+  description={t.heroLead}
+  locale={locale}
+  canonicalPath={homeUrl(locale)}
+  zhAlternatePath="/"
+  enAlternatePath="/en/"
+  activeNav="writing"
+  surfaceKind="writing"
+  defaultSpace="canopy"
+  isRootEntry={isZh}
+  langSwitchHref={writingUrl(otherLocale)}
+>
+  <section class="shell workspace-body" aria-label={t.explorerKicker}>
+    <FeaturedSeriesCard locale={locale} />
+    <EssayExplorer locale={locale} essays={essays} />
+  </section>
+</BaseLayout>
