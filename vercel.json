@@ -23,6 +23,94 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/?tags=ar#writing",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/en/?tags=ar#writing",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/en/?tags=ar#writing",
+      "permanent": true
+    },
+    {
+      "source": "/((?!\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:ar|mr|xr|augmented-reality|mixed-reality|extended-reality)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/$1",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/#writing",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/en/#writing",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/en/#writing",
+      "permanent": true
+    },
+    {
+      "source": "/((?!\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:blogs|thoughts)\\.reify\\.ing$"
+        }
+      ],
+      "destination": "https://ideas.reify.ing/$1",
+      "permanent": true
+    },
+    {
       "source": "/zh",
       "has": [
         {
@@ -109,13 +197,23 @@
       "permanent": true
     },
     {
+      "source": "/rust",
+      "destination": "/?tags=rust#writing",
+      "permanent": true
+    },
+    {
       "source": "/rust/",
-      "destination": "/?tags=rust",
+      "destination": "/?tags=rust#writing",
+      "permanent": true
+    },
+    {
+      "source": "/en/rust",
+      "destination": "/en/?tags=rust#writing",
       "permanent": true
     },
     {
       "source": "/en/rust/",
-      "destination": "/en/?tags=rust",
+      "destination": "/en/?tags=rust#writing",
       "permanent": true
     }
   ],

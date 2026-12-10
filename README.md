@@ -19,6 +19,8 @@ bun run build
 - Main site: `ideas.reify.ing`
 - Matrix well-known endpoints and apex redirect: `reify.ing` and `www.reify.ing`
 - South Face of Quantum Computing series: `south-face-of-qc.reify.ing`
+- AR/MR/XR topic aliases (`ar`, `mr`, `xr`, `augmented-reality`, `mixed-reality`, `extended-reality` under `.reify.ing`): redirect root requests to `https://ideas.reify.ing/?tags=ar#writing` (and `/en/?tags=ar#writing`)
+- Blog list aliases (`blogs.reify.ing`, `thoughts.reify.ing`): redirect root requests to `https://ideas.reify.ing/#writing` (and `/en/#writing`)
 
 ## License
 
