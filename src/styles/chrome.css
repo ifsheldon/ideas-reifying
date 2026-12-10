@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Theme Toggle Icons, Sticky Navigation Header, About View & Site Footer
+   ========================================================================== */
+
+/* Color-scheme two-state icon visibility without JS lag */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: color 140ms ease;
+}
+
+.theme-toggle-btn:hover,
+.theme-toggle-btn[data-theme-active="true"] {
+  color: var(--ink-primary);
+}
+
+.theme-icon-light {
+  display: block;
+}
+
+.theme-icon-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark {
+    display: block;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark {
+  display: block;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-light {
+  display: block;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-dark {
+  display: none;
+}
+
+/* Sticky Navigation Header (Borderless Top Seam) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-top: 0;
+  border-bottom: 1px solid var(--hairline);
+  background-color: var(--bg-canvas);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.75rem;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  transition: color 140ms ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.header-controls a,
+.header-controls button {
+  transition: color 140ms ease;
+}
+
+.header-controls a:hover,
+.header-controls button:hover {
+  color: var(--ink-primary);
+}
+
+.header-controls [data-lang-hint="available"] {
+  color: var(--accent);
+}
+
+.is-muted {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.75rem;
+    gap: 0.5rem 1rem;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+/* About Prose & Support Grid */
+.about-prose h2 {
+  margin: 2.25rem 0 0.65rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+.about-prose > p,
+.about-prose > ul li {
+  color: var(--ink-secondary);
+  font-size: clamp(0.96rem, calc(0.25vw + 0.74rem), 1.05rem);
+}
+
+.about-prose ul {
+  padding-left: 1.2rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.about-prose a:not(.back-link) {
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--hairline-strong);
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.about-prose a:not(.back-link):hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.support-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+
+.support-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.support-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.support-img {
+  width: min(195px, 60vw);
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+}
+
+/* Site Footer */
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  padding-block: 1.75rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}

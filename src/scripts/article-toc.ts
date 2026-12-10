@@ -1,19 +1,35 @@
-let activeCleanup: (() => void) | null = null;
+export interface TocScrollSpyOptions {
+  signal?: AbortSignal;
+  enableBottomSnap?: boolean;
+  onActiveIdChange?: (activeId: string) => void;
+}
+
+export interface TocScrollSpyHandle {
+  update: () => void;
+  cleanup: () => void;
+}
 
 /**
- * Synchronizes the left-margin article table of contents (`aria-current="location"`)
- * with scroll position using the same viewport threshold and visual indicator as the QEC monograph.
+ * Binds scroll-spy highlighting (`aria-current="location"`) and auto-centering
+ * onto any `.toc-rail` element with `[data-toc-list]` anchors.
  */
-export function initArticleToc(): void {
-  activeCleanup?.();
-  activeCleanup = null;
-
-  const aside = document.querySelector<HTMLElement>(".article-body > [data-toc-rail]");
-  const list = aside?.querySelector<HTMLElement>("[data-toc-list]") ?? null;
+export function bindTocScrollSpy(rail: HTMLElement | null, options: TocScrollSpyOptions = {}): TocScrollSpyHandle {
+  const list = rail?.querySelector<HTMLElement>("[data-toc-list]") ?? null;
   const links = list ? Array.from(list.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
-  if (!aside || !list || links.length === 0) return;
+  if (!rail || !list || links.length === 0) {
+    return { update: () => {}, cleanup: () => {} };
+  }
 
   const ctl = new AbortController();
+  const externalSignal = options.signal;
+  const abortHandler = () => ctl.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      return { update: () => {}, cleanup: () => {} };
+    }
+    externalSignal.addEventListener("abort", abortHandler, { once: true });
+  }
+
   const headings = links.map((a) => {
     const raw = a.getAttribute("href")?.slice(1) ?? "";
     try {
@@ -24,7 +40,7 @@ export function initArticleToc(): void {
   });
 
   let currentIdx = -1;
-  const updateToc = () => {
+  const update = () => {
     const threshold = window.innerHeight * 0.32;
     let nextIdx = -1;
     headings.forEach((el, i) => {
@@ -33,7 +49,7 @@ export function initArticleToc(): void {
       }
     });
 
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) {
+    if (options.enableBottomSnap && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) {
       for (let i = headings.length - 1; i >= Math.max(0, nextIdx); i -= 1) {
         const el = headings[i];
         if (el && el.getBoundingClientRect().top < window.innerHeight * 0.8) {
@@ -46,7 +62,7 @@ export function initArticleToc(): void {
     if (nextIdx === -1 && headings.length > 0) {
       nextIdx = 0;
     }
-    if (nextIdx === currentIdx) return;
+    if (nextIdx === currentIdx && nextIdx !== -1) return;
     currentIdx = nextIdx;
 
     links.forEach((a, i) => {
@@ -54,7 +70,10 @@ export function initArticleToc(): void {
       else a.removeAttribute("aria-current");
     });
 
-    if (aside.offsetParent && list.scrollHeight > list.clientHeight && nextIdx >= 0) {
+    const activeId = nextIdx >= 0 ? (links[nextIdx].getAttribute("href")?.slice(1) ?? "") : "";
+    options.onActiveIdChange?.(activeId);
+
+    if (rail.offsetParent && list.scrollHeight > list.clientHeight && nextIdx >= 0) {
       const activeLink = links[nextIdx];
       if (
         activeLink.offsetTop < list.scrollTop + 40 ||
@@ -66,23 +85,40 @@ export function initArticleToc(): void {
   };
 
   let tocRaf = 0;
-  const scheduleToc = () => {
+  const schedule = () => {
     if (tocRaf) return;
     tocRaf = window.requestAnimationFrame(() => {
       tocRaf = 0;
-      if (!ctl.signal.aborted) updateToc();
+      if (!ctl.signal.aborted) update();
     });
   };
 
-  window.addEventListener("scroll", scheduleToc, { passive: true, signal: ctl.signal });
-  window.addEventListener("resize", updateToc, { signal: ctl.signal });
-  updateToc();
+  window.addEventListener("scroll", schedule, { passive: true, signal: ctl.signal });
+  window.addEventListener("resize", update, { signal: ctl.signal });
+  update();
 
-  activeCleanup = () => {
-    ctl.abort();
-    if (tocRaf) {
-      window.cancelAnimationFrame(tocRaf);
-      tocRaf = 0;
-    }
+  return {
+    update,
+    cleanup: () => {
+      ctl.abort();
+      if (externalSignal) {
+        externalSignal.removeEventListener("abort", abortHandler);
+      }
+      if (tocRaf) {
+        window.cancelAnimationFrame(tocRaf);
+        tocRaf = 0;
+      }
+    },
   };
+}
+
+let activeCleanup: (() => void) | null = null;
+
+/** Synchronizes the left-margin article table of contents with scroll position. */
+export function initArticleToc(): void {
+  activeCleanup?.();
+  activeCleanup = null;
+
+  const aside = document.querySelector<HTMLElement>(".article-body > [data-toc-rail]");
+  activeCleanup = bindTocScrollSpy(aside, { enableBottomSnap: true }).cleanup;
 }

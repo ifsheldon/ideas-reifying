@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/sfqc/i18n";
+import { bindTocScrollSpy } from "@/scripts/article-toc";
 import { syncScrollProgress } from "@/scripts/scroll-progress";
 import { mountSfqcFigures } from "@/scripts/sfqc/figures";
 import { createSfqcHelpers, type Env } from "@/scripts/sfqc/helpers";
@@ -124,64 +125,19 @@ export function initSfqcGuide(): void {
 
   // ---------- 1. Left-margin scroll-spy TOC + narrow top section highlight ----------
   const sideNav = root.querySelector<HTMLElement>("[data-toc-rail]");
-  const sideList = sideNav?.querySelector<HTMLElement>("[data-toc-list]") ?? null;
   const topNav = root.querySelector<HTMLElement>("nav.sfqc-top-toc");
-  const sideLinks = sideNav ? Array.from(sideNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
   const topLinks = topNav ? Array.from(topNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
-  const headings = sideLinks.map((a) => {
-    const href = a.getAttribute("href");
-    return href ? document.getElementById(href.slice(1)) : null;
-  });
-
-  let currentIdx = -1;
-  const updateToc = () => {
-    const threshold = window.innerHeight * 0.32;
-    let nextIdx = -1;
-    headings.forEach((el, i) => {
-      if (el && el.getBoundingClientRect().top < threshold) nextIdx = i;
-    });
-    if (nextIdx === -1 && headings.length > 0) {
-      nextIdx = 0;
-    }
-    if (nextIdx === currentIdx && nextIdx !== -1) return;
-    currentIdx = nextIdx;
-
-    sideLinks.forEach((a, i) => {
-      if (i === nextIdx) a.setAttribute("aria-current", "location");
-      else a.removeAttribute("aria-current");
-    });
-
-    const activeId = nextIdx >= 0 ? (sideLinks[nextIdx].getAttribute("href")?.slice(1) ?? "") : "";
-    const topTarget = activeId ? topSectionIdFor(activeId) : "";
-    for (const a of topLinks) {
-      const id = a.getAttribute("href")?.slice(1) ?? "";
-      if (id && id === topTarget) a.setAttribute("aria-current", "location");
-      else a.removeAttribute("aria-current");
-    }
-
-    if (sideNav?.offsetParent && sideList && sideList.scrollHeight > sideList.clientHeight && nextIdx >= 0) {
-      const activeLink = sideLinks[nextIdx];
-      if (
-        activeLink.offsetTop < sideList.scrollTop + 40 ||
-        activeLink.offsetTop + activeLink.offsetHeight > sideList.scrollTop + sideList.clientHeight - 80
-      ) {
-        sideList.scrollTop = activeLink.offsetTop - sideList.clientHeight / 2;
+  const tocSpy = bindTocScrollSpy(sideNav, {
+    signal: ctl.signal,
+    onActiveIdChange: (activeId) => {
+      const topTarget = activeId ? topSectionIdFor(activeId) : "";
+      for (const a of topLinks) {
+        const id = a.getAttribute("href")?.slice(1) ?? "";
+        if (id && id === topTarget) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
       }
-    }
-  };
-
-  let tocRaf = 0;
-  const scheduleToc = () => {
-    if (tocRaf) return;
-    tocRaf = window.requestAnimationFrame(() => {
-      tocRaf = 0;
-      if (!ctl.signal.aborted) updateToc();
-    });
-    env.rafs.push(tocRaf);
-  };
-  window.addEventListener("scroll", scheduleToc, { passive: true, signal: ctl.signal });
-  window.addEventListener("resize", updateToc, { signal: ctl.signal });
-  updateToc();
+    },
+  });
 
   // ---------- 2. Right-margin side notes (>= 1400px) ----------
   const notes = Array.from(doc.querySelectorAll<HTMLElement>(":scope > aside.note"));
@@ -234,7 +190,7 @@ export function initSfqcGuide(): void {
     const helpers = createSfqcHelpers(lang, doc, mod.default, env);
     mountSfqcFigures(helpers);
     placeNotes();
-    updateToc();
+    tocSpy.update();
     syncScrollProgress();
   });
 }
