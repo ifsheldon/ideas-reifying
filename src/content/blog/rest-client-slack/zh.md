@@ -6,7 +6,7 @@ lang: zh
 pubDate: "2025-02-19"
 order: 9
 tags: ["rust", "web"]
-cover: "./slack.png"
+cover: "./images/slack.png"
 ---
 
 我一直在维护 [async-openai-wasm](https://crates.io/crates/async-openai-wasm) 这个 crate。过去它只能用来访问 OpenAI 官方的服务，请求和响应的结构体都把类型写得很死，用起来多少有点僵硬。如果想对接那些号称“兼容 OpenAI API”的第三方大模型服务，就得给它留出一点灵活度。

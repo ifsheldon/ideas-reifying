@@ -7,7 +7,7 @@ pubDate: "2024-11-04"
 updatedDate: "2024-11-06"
 order: 9
 tags: ["rust"]
-cover: "./declarative.png"
+cover: "./images/declarative.png"
 ---
 
 As a LLM engineer and a sloppy frontend newbie, I don't really know much about CSS, but I do need to crawl some web pages and turn them into a knowledgebase for my LLM agents. So, I thought, I'm going to do this in my favorite language, Rust :)

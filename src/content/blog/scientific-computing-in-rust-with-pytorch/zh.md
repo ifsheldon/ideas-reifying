@@ -7,7 +7,7 @@ pubDate: "2025-08-07"
 updatedDate: "2025-08-14"
 order: 10
 tags: ["rust", "scientific-computing"]
-cover: "./rusty-torch.png"
+cover: "./images/rusty-torch.png"
 ---
 
 网上有个段子：如果你想在网上求推荐好用的工具，别问“做 X 用什么好”，直接发帖说“做 X 根本就没有好用的工具，不服来辩”。照着这个套路，我大概会说：“Rust 生态里压根就没有真正趁手、能打的科学计算库” :) 作为一个铁杆 Rust 爱好者，我是真盼着有人能来打我的脸。

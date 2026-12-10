@@ -6,7 +6,7 @@ lang: en
 pubDate: "2025-02-19"
 order: 9
 tags: ["rust", "web"]
-cover: "./slack.png"
+cover: "./images/slack.png"
 ---
 
 I am maintaining the [async-openai-wasm](https://crates.io/crates/async-openai-wasm) crate, which _was_ a client to access OpenAI services only. It was a bit rigid because request and response types are hardened in types,

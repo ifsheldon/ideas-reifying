@@ -7,7 +7,7 @@ pubDate: "2024-07-12"
 updatedDate: "2024-08-11"
 order: 7
 tags: ["ai", "product-dev"]
-cover: "./baymax_surfing.png"
+cover: "./images/baymax_surfing.png"
 ---
 
 ## Metadata

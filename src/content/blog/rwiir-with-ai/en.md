@@ -7,7 +7,7 @@ pubDate: "2025-04-30"
 updatedDate: "2025-05-02"
 order: 10
 tags: ["rust", "ai"]
-cover: "./rusty_web.png"
+cover: "./images/rusty_web.png"
 ---
 
 Recently, I have a larger project in mind and I think I really need an AI agent to help me. Despite I'm an engineer working on AI, I've never pushed it to its limit.

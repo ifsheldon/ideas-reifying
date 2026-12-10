@@ -7,7 +7,7 @@ pubDate: "2024-02-09"
 updatedDate: "2024-03-19"
 order: 1
 tags: ["hci", "apple", "vision-pro", "ar"]
-cover: "./nice.png"
+cover: "./images/nice.png"
 ---
 
 import PalmKeymapDiagram from "@/components/diagrams/PalmKeymapDiagram.astro";
@@ -39,20 +39,20 @@ HoloLens 1 的基本人机交互很简单：光标是一直处于 AR 视野的�
 
 在 2015 年，这样的设计情有可原。毕竟，眼球追踪还需要一个大盒子，塞不进头显。而当时，手势识别的准确率也是聊胜于无。这种交互体验，大部分人用了半个小时，就要骂骂咧咧了。
 
-![HoloLens 1光标](./hololens1_cursor.png)
+![HoloLens 1光标](./images/hololens1_cursor.png)
 
 > 截图出处：https://youtu.be/4DbppcFIDMw?si=k5MzlMTN7aMRkJTT&t=320
 
 HoloLens 2 大改了人机交互，定位光标的方法变成了眼球追踪、虚拟光线或者手部追踪三选一。受限于当时的硬件，眼球追踪在 HoloLens
 2上也是聊胜于无。根据虚拟物体远近的不同，你可以直接用手，或者虚拟光线和虚拟物体交互。在触手可及的地方，你可以用手点击、拖拽物体；在更远的地方，你可以把自己想象成蜘蛛侠，手掌根部会发出一道光线。光线会击中物体，这个时候，你可以做出双指点击或者轻捏的手势，隔空取物就完成了。
 
-![hololens2_ray](./hololens2_ray.gif)
+![hololens2_ray](./images/hololens2_ray.gif)
 
 > 图片来源：https://learn.microsoft.com/en-us/dynamics365/mixed-reality/guides/authoring-gestures-hl2
 
 伸手交互非常自然，几乎没有学习成本，但是虚拟光线的体验就非常骨感了。简单来说，你可以想象一下，你用双手的食指和拇指各捏着一根长竹竿，想要操控两三米之外的触控屏。
 
-![hololens2_hand](./hololens2_hand.png)
+![hololens2_hand](./images/hololens2_hand.png)
 
 > 截图出处：https://youtu.be/t0q8vWLjkyo?si=hbxSfwJuMbnjo1mI
 
@@ -72,7 +72,7 @@ UI）然后做出相应的手势。
 这就是我说的，Vision Pro 的交互做得还不够好，至少不是颠覆思维的好，不是从按键转向触摸屏的好。100%
 精准的眼球追踪甚至注视预测也不能解决盲操的问题；完美的手部追踪也解决不了输入不方便的问题。
 
-![hololens2_keyboard](./hololens2_keyboard.png)
+![hololens2_keyboard](./images/hololens2_keyboard.png)
 
 > 上图是 HoloLens 2 的键盘。Vision Pro 的键盘几乎一样，只是 UI 精致了不少，手部追踪准确了很多。
 >
@@ -93,7 +93,7 @@ Trackpad 就不能高效输入、高效工作了吗？
 
 所以，拇指在 AR/MR/XR 时代可以做什么呢？
 
-![apple-patent2](./apple-patent2.jpg)
+![apple-patent2](./images/apple-patent2.jpg)
 
 > 图来源：苹果专利图
 
@@ -111,7 +111,7 @@ Trackpad 就不能高效输入、高效工作了吗？
 目前在 Vision Pro 上，你可以移动注视点从而移动光标，但是，假如说我们可以通过移动拇指来操纵光标呢？拇指向上光标就向上，拇指向下滑光标就向下滑。如果有朋友熟悉
 Swift 输入法，那么已经可以猜到下一步是什么了。
 
-![swift](./swift.png)
+![swift](./images/swift.png)
 
 > 图来源：[Swift 官网](https://www.microsoft.com/en-us/swiftkey)
 
@@ -126,7 +126,7 @@ UI，人类可以非常快速地学习到这种映射，而且不需要注视。
 在苹果的这项专利里，配图已经展示了拇指点按不同手指的时候可以对应不同的操作或者控制不同的 UI，所以不是苹果不知道，而是苹果没有在
 Vision Pro 上实现、展示出来。
 
-![apple-patent1](./apple-patent1.jpg)
+![apple-patent1](./images/apple-patent1.jpg)
 
 > 图来源：苹果专利图
 

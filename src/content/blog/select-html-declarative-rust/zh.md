@@ -7,7 +7,7 @@ pubDate: "2024-11-04"
 updatedDate: "2024-11-06"
 order: 9
 tags: ["rust"]
-cover: "./declarative.png"
+cover: "./images/declarative.png"
 ---
 
 作为LLM 工程师和前端新手，我不是很懂 CSS，但我有时候确实要爬一些网页，解析、转换变成我的智能体的知识库。所以，我就想用，能不能用 Rust 来搞定这个？毕竟 Rust 是我最喜欢的语言。
