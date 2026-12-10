@@ -79,8 +79,12 @@
 }
 
 /* ==========================================================================
-   Column Index Page Cards (/south-face-of-quantum-computing/ & /en/south-face-of-quantum-computing/)
+   Column Index Page Cards (/south-face-of-qc/ & /en/south-face-of-qc/)
    ========================================================================== */
+
+.shell.series-index-shell {
+  --shell-max: calc(var(--container-max) * 1.4);
+}
 
 .sfqc-part-list {
   list-style: none;
