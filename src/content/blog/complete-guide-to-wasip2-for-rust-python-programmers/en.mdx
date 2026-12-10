@@ -10,6 +10,8 @@ tags: ["rust", "wasm", "wasi"]
 cover: "./bottled_rust.png"
 ---
 
+import WasiP2Diagram from "@/components/diagrams/WasiP2Diagram.astro";
+
 Since long time ago, programmers have dreamed of a universal runtime that unifies all the languages and platforms. Any programs targeting this runtime can be run on any platform without any modification. One (virtual) machine to run them all.
 For me, the first "universal runtime" that comes to mind is Java Virtual Machine (JVM). If you come from different backgrounds, you might think of .NET Runtime, Beam VM, or even Javascript runtimes. Yes, they are successful and widely used, but they are still not that universal.
 For example, JVM is primarily designed for Java, so a garbage collector is built in, but not all languages need it. My favorite Rust does not need it either, while my another favorite, Python, does garbage collection a bit differently from Java.
@@ -76,7 +78,7 @@ For brevity, in the following sections, I will just call:
 
 A visualized analogy is Lego blocks. Below we have three blocks (i.e., components) and each block has a different shape. Consider that the shape of a block/component is defined by its WASIp2 interface specs. The core logic of a component is still inside a module, though.
 
-![component_lego](./component_lego.png)
+<WasiP2Diagram name="component_lego" locale="en" />
 
 > Component A has an export that is compatible with Component B's import. Component C requires an import satisified by Component B's export.
 >
@@ -129,7 +131,7 @@ Since this is just a tutorial, not a book, we won't dig into [the WIT specificat
 For the purpose of demonstration, I will write programs in Python and Rust. These two are my favorite, so please bear with me. As WASM is "universal", you can try to compile code in your favorite languages into components.
 This [section](https://component-model.bytecodealliance.org/language-support.html) of WACMDoc shows more examples in more languages.
 
-### Adder Components {#rust-adder-component}
+### Adder Components \{#rust-adder-component\}
 
 When I previously said "the simplest example", it's partially correct and partially wrong. There is a simpler WIT file than `interfaced-adder.wit`. The name, of course, is `adder.wit`:
 
@@ -217,7 +219,7 @@ With dozens of lines in total, you can then simply run `cargo build --target was
 >
 > `guest_adder_rs.wasm` itself includes all necessary descriptions of its import and export interfaces.
 
-#### Adder in Python {#python-adder-component}
+#### Adder in Python \{#python-adder-component\}
 
 Python doesn't have native support for WASIp2, so we need to install `componentize-py`:
 
@@ -277,7 +279,7 @@ There are two ways to read the following content:
 
 📌: TODO and welcome contributions
 
-#### Rust Host {#rust-host}
+#### Rust Host \{#rust-host\}
 
 The implementation of a host is a bit complicated, so let's take a look at the full code in Rust and then break it down.
 
@@ -410,7 +412,7 @@ That's it! The magic lies in `wasmtime::component::bindgen` macro, which generat
 
 Note that `bindgen` can generate asynchronous bindings as well, which is useful when a component internally performs IOs like networking. Please refer to the async examples in [wasi_mindmap](https://github.com/ifsheldon/wasi_mindmap).
 
-#### Python Host {#python-host}
+#### Python Host \{#python-host\}
 
 Hosting a component in Python is not well-supported yet, so we can run a small subset of components that don't use any [WASIp2 Resources](https://component-model.bytecodealliance.org/design/wit.html#resources). This for now also means we cannot run any components compiled from Python programs.
 
@@ -499,7 +501,7 @@ The explanation is simple, but why does `componentize-py` unconditionally import
 
 We need to zoom more into the compiled component.
 
-![component_zoomed_in](./component_zoomed_in.png)
+<WasiP2Diagram name="component_zoomed_in" locale="en" />
 
 In the case of `guest_adder_py.wasm`, as we don't need 3rd party libraries, the only logical parts in the module inside the component are Python's std libs and our add logic.
 Because of the needs from Python's std libs (e.g., handling crashes, reading env vars to modify the behavior of std libs), the compiled Python component imports most of the `wasi:cli` world.
@@ -518,7 +520,7 @@ Therefore, the compiled component may be bloated by std libs:
 A leaner language like Rust is no exception. For those who are interested, you can take a look at [this issue](https://github.com/rust-lang/rust/issues/133235) in Rust repository, filed by me :)
 A brief summary of the issue is that when a simple functionality from Rust std is used, say the `format!` macro, the Rust compiler will include the whole `wasi:cli` world that includes some interfaces that are useless in this case, like `wasi:cli/env` for accessing environment variables.
 
-#### Command Component from Rust and Compositions {#command-component}
+#### Command Component from Rust and Compositions \{#command-component\}
 
 We have tried running a component on a Rust and a Python host, but can we run a component on a WASM host? Yes and No.
 
@@ -588,7 +590,7 @@ Therefore, you cannot run this command component with `wasmtime` in command line
 
 What we can do is **composition**. We compose the `interfaced-adder` component with the `host-command-component` to form a new component, which imports only the `wasi:cli/command` interfaces and exports only the `wasi:cli/run` interface.
 
-![command_component](./command-component.png)
+<WasiP2Diagram name="command_component" locale="en" />
 
 > The "shapes" of individual components and the composed component.
 >
@@ -717,12 +719,7 @@ Along my way stumbling through the WASIp2 tutorials, documentations and examples
 As WASIp2 technologies are rather young, if you find WASIp2 is interesting, please consider contributing code and/or documentation to the related WASIp2 projects, like [wasmtime](https://github.com/bytecodealliance/wasmtime)
 and [WebAssembly Component Model Documentation](https://github.com/bytecodealliance/component-docs).
 
-Finally, my code is also open sourced:
-
-- [wasi_mindmap](https://github.com/ifsheldon/wasi_mindmap): A collection of examples and tutorials about WASIp2.
-- [ideas reifying](https://github.com/ifsheldon/ideas_reifying): The source of this blog site.
-
-Contributions to my repos are also welcome!
+Finally, my code is also open sourced. You can find a collection of examples and tutorials about WASIp in [wasi_mindmap](https://github.com/ifsheldon/wasi_mindmap). Contributions to my repo are also welcome!
 
 ## Personal Notes and Beyond WASIp2
 
@@ -736,7 +733,7 @@ Besides LLMs which may or may not end humanity, I also see some interesting expl
 - [k23](https://github.com/JonasKruckenberg/k23): This is a OS kernel reimagined with WebAssembly. It leverages the built-in sandboxing of WebAssembly to provide a secure environment for running untrusted code. With WASIp2, programs (including the kernel) can be written in any languages with max
   interoperability and flexibility.
 
-## Appendix: More Examples {#appendix}
+## Appendix: More Examples \{#appendix\}
 
 Here we have a more complex example - KV store.
 

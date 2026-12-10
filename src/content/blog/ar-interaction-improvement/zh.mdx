@@ -9,6 +9,8 @@ tags: ["hci", "apple", "vision-pro", "ar"]
 cover: "./coordinates_with_hand.png"
 ---
 
+import PalmKeymapDiagram from "@/components/diagrams/PalmKeymapDiagram.astro";
+
 ## 前情提要
 
 在[《Vision Pro 交互的下一站》](/blog/avp-next-chi/)里我们说 Vision Pro 交互的下一站在拇指，讨论了目前 Vision Pro 在使用手势输入、控制方面的问题，也解释了苹果的相关专利；
@@ -53,7 +55,7 @@ cover: "./coordinates_with_hand.png"
 
 在[《Vision Pro 交互的下一站》](/blog/avp-next-chi/)里我们用下图“实现”了按手指的九宫格输入法，在这里，我们也可以稍作修改，把中指、无名指和小指的一共九块指节作为九宫格，拇指可以点按。
 
-![palms](./palms.png)
+<PalmKeymapDiagram locale="zh" />
 
 而 Swift 输入法就更加简单了，我们只要追踪食指的轨迹就可以了。
 

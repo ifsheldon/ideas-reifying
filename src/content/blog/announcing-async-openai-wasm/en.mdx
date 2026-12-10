@@ -10,6 +10,8 @@ tags: ["rust", "wasm", "openai"]
 cover: "./crab_and_robot_hand.png"
 ---
 
+import AsyncOpenAiDiagram from "@/components/diagrams/AsyncOpenAiDiagram.astro";
+
 Today, I'm excited to announce the release of [`async-openai-wasm`](https://github.com/ifsheldon/async-openai-wasm) 🎉
 
 `async-openai-wasm` is a fork of [`async-openai`](https://github.com/64bit/async-openai/) and now has stable support for WebAssembly. With it, you can interact with OpenAI's APIs and use it in your WebAssembly projects.
@@ -86,7 +88,7 @@ where
 
 OpenAI uses [Server-Sent Events (SSE)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#event_stream_format) to stream responses. The streamed payloads conceptually flows like below:
 
-![event_flow](./event_flow.png)
+<AsyncOpenAiDiagram name="event_flow" locale="en" />
 
 OpenAI first sends an `OPEN` event to indicate the start of the stream, then sends a series of `MESSAGE` events, each of which contains a JSON string representing a response. Finally, it sends a `MESSAGE` event with a string `"[DONE]"` to indicate the end of the stream.
 
@@ -108,7 +110,7 @@ The contract is that the stream continues with `Some(O)` (where `O` is deseriali
 The overall logic is simple, but the implementation is a bit involved. In the original implementation, `tokio` is used to spawn a task that listens to the SSE stream and sends responses to a channel. The channel receiver `rx` is then converted to a `Stream` that can be consumed by the caller.
 Conceptually, there are two concurrent "threads" like below:
 
-![async_openai_stream_implementation](./asyn_openai_stream_implementation.png)
+<AsyncOpenAiDiagram name="stream_implementation" locale="en" />
 
 Since in essence, the function is just a transformation from `EventSource` to `Stream`, we can make a custom struct that implements `Stream`, which polls the `EventSource` and yields responses.
 

@@ -9,6 +9,8 @@ tags: ["hci", "apple", "vision-pro", "ar"]
 cover: "./coordinates_with_hand.png"
 ---
 
+import PalmKeymapDiagram from "@/components/diagrams/PalmKeymapDiagram.astro";
+
 ## Previously
 
 In our previous discussion, [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/blog/avp-next-chi/), we talked about how the future of Vision Pro interaction lies in the thumb,
@@ -61,7 +63,7 @@ Or, when the index finger points at a text box, snapping fingers could delete ha
 In [_Next Frontier for Computer Human Interaction on Vision Pro_](/en/blog/avp-next-chi/), we “implement” a nine-grid input method based on finger positioning like the following illustration.
 Here, we could slightly modify it, using the nine sections formed by the middle, ring, and little fingers for a nine-grid, with the thumb performing the tapping.
 
-![palms](./palms.png)
+<PalmKeymapDiagram locale="en" />
 
 As for Swift Keyboard, we just need to track the trajectory of the index finger instead of the thumb.
 

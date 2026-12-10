@@ -1,0 +1,85 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const alt =
+  locale === "zh"
+    ? "确定性产品开发直达已知目标与 AI 产品在山地、森林和仙人掌间探索未知路径的对比示意图"
+    : "Deterministic product path vs exploratory winding path navigating obstacles toward a target outcome";
+---
+
+<figure class="prose-diagram" data-diagram-id="conventional_product_dev">
+  <svg viewBox="0 0 600 460" style="max-width: 540px" role="img" aria-label={alt}>
+    <defs>
+      <marker id="dg-prod-dark" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="var(--ink-primary)" />
+      </marker>
+      <marker id="dg-prod-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="var(--dg-green-solid)" />
+      </marker>
+    </defs>
+
+    {/* Filled flat-vector mountain range with snow caps */}
+    <path
+      d="M 96 190 L 138 122 L 168 158 L 200 108 L 246 190 Z"
+      fill="var(--dg-blue)"
+      stroke="var(--dg-blue-stroke)"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+    />
+    <polygon points="138,122 125,143 136,139 144,145 151,137" fill="var(--bg-canvas)" />
+    <polygon points="200,108 184,134 195,129 204,136 215,132" fill="var(--bg-canvas)" />
+
+    {/* Filled flat-vector pine trees */}
+    {[
+      { x: 424, y: 204, s: 1 },
+      { x: 460, y: 196, s: 1.16 },
+      { x: 494, y: 212, s: 0.9 },
+    ].map((t) => (
+      <g transform={`translate(${t.x}, ${t.y}) scale(${t.s})`}>
+        <rect x="-3" y="4" width="6" height="16" rx="1.5" fill="var(--dg-green-stroke)" />
+        <polygon points="0,-24 -20,6 20,6" fill="var(--dg-green)" stroke="var(--dg-green-stroke)" stroke-width="1.8" stroke-linejoin="round" />
+        <polygon points="0,-40 -15,-12 15,-12" fill="var(--dg-green)" stroke="var(--dg-green-stroke)" stroke-width="1.8" stroke-linejoin="round" />
+      </g>
+    ))}
+
+    {/* Filled saguaro cactus silhouette */}
+    <g transform="translate(268, 304)">
+      <path
+        d="M -4 28 V -22 A 4 4 0 0 1 4 -22 V -6 H 13 Q 16 -6 16 -10 V -18 A 3.5 3.5 0 0 1 23 -18 V -8 Q 23 1 13 1 H 4 V 28 Z M -4 0 H -13 Q -16 0 -16 -4 V -12 A 3.5 3.5 0 0 0 -23 -12 V -2 Q -23 7 -13 7 H -4 Z"
+        fill="var(--dg-green)"
+        stroke="var(--dg-green-stroke)"
+        stroke-width="1.7"
+        stroke-linejoin="round"
+      />
+    </g>
+
+    {/* Deterministic direct path (dark left arc) */}
+    <path
+      d="M 294 396 C 210 318, 126 226, 104 106"
+      fill="none"
+      stroke="var(--ink-primary)"
+      stroke-width="3"
+      marker-end="url(#dg-prod-dark)"
+    />
+
+    {/* Exploratory winding path around obstacles (green curve) */}
+    <path
+      d="M 326 400 C 406 382, 412 316, 368 272 C 324 228, 336 164, 378 134 C 416 106, 396 64, 326 68 C 254 72, 200 66, 134 72"
+      fill="none"
+      stroke="var(--dg-green-solid)"
+      stroke-width="3"
+      marker-end="url(#dg-prod-green)"
+    />
+
+    {/* Solid blue start node */}
+    <circle cx="310" cy="408" r="14" fill="var(--dg-blue-stroke)" stroke="var(--bg-elevated)" stroke-width="3" />
+
+    {/* Solid coral target node */}
+    <circle cx="96" cy="74" r="24" fill="var(--dg-coral-solid)" stroke="var(--dg-coral-stroke)" stroke-width="2" />
+  </svg>
+</figure>

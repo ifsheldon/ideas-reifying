@@ -10,6 +10,8 @@ tags: ["hci", "ar", "patent"]
 cover: "./ar_zones1.png"
 ---
 
+import ArProjectionDiagram from "@/components/diagrams/ArProjectionDiagram.astro";
+
 ## Previously on Reify.ing
 
 In [a previous blog post](/en/blog/avp-next-chi/), I discussed the similarities in human-computer interaction between Vision Pro and the HoloLens series, and pointed out the lingering issues as well as the direction Apple is taking to address them.
@@ -32,7 +34,7 @@ So here, I have basically translated the content of my patent disclosure and add
 > describing what your patent is (principle, features, advantages, etc.).
 > First, let the patent agent understand your patent, and then they will help you translate it into the format of a patent application.
 
-### Starting Point and Purpose {#purpose}
+### Starting Point and Purpose \{#purpose\}
 
 The starting point for this idea is very simple: when using HoloLens 1 and HoloLens 2, I often had to stretch out my arm, whether to drag objects or click on UI. This kind of interaction is fine once or twice, but with daily use, it can be super tiring. So, is there a way to make
 interaction more comfortable and allow users to use it for longer?
@@ -117,7 +119,7 @@ We thought that the direct consequence of upper arm movement is the movement of 
 we can consider the user's interaction to be comfortable.
 Of course, this metric is a relative value; another quantitative metric in absolute value is the coordinates of the elbow. As long as these coordinates do not deviate from the user's comfort zone, we can consider the user's interaction to be comfortable.
 
-## Pseudocode {#pseudocode}
+## Pseudocode \{#pseudocode\}
 
 > The pseudocode is basically consistent with the description above, but some parts are complementary and can be cross-referenced.
 
@@ -166,7 +168,7 @@ Steps 5 and 6 can be combined into one step in actual implementation to further 
 *1: The range here can be a 3D range or a 2D range on the projection surface. The projection surface can be a plane, a curved surface like a circular arc, etc. Without any other objects blocking, the sufficient and necessary condition for the virtual ray to intersect with the object is that the
 perpendicular foot of the virtual ray falls within the projection of the object on the vertical plane of the virtual ray. (Note: That is, there is a plane S, the virtual ray intersects S perpendicularly at point A, and the object's projection on S is P, A must be within P)
 
-![mapping](./mapping.png)
+<ArProjectionDiagram locale="en" />
 
 As shown in the example, the projection surface is a plane. The nearby range of an object can be defined in 3D space, such as by adding a bounding box around the object, and the inside of the bounding box is the nearby range of the object. Then, detecting whether the virtual ray is within the nearby
 range of the object can be done by checking for intersection with the bounding box.

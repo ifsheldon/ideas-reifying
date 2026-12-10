@@ -10,6 +10,8 @@ tags: ["ai"]
 cover: "./particles_agi.png"
 ---
 
+import ModelSwarmsAlgorithm from "@/components/diagrams/ModelSwarmsAlgorithm.astro";
+
 Imagine you are developing an AI SaaS product for law firms, say a law agent, which helps search and analyse documents from clients. Because these documents are super sensitive and valuable, the clients are no way willing to send any of the contents to some remote servers.
 On-premises deployment is a _must_. Clients also want to be able to finetune the AI law model to tailor it exactly as they need.
 As a AI developer, you really need to improve your model over time to lead the game in a scalable way, presumably in a flywheel in which the more users, the faster the model can iterate.
@@ -86,7 +88,7 @@ When I finished reading the paper, my feeling was although the abstract practica
 
 Below are what I consider as key points that worth more highlights (in the following paragraphs in **_bold italics_**).
 
-![pseudo-algorithm](./pseudo-algorithm.png)
+<ModelSwarmsAlgorithm locale="en" />
 
 Upon reading it, with a basic understanding, two questions came to my mind:
 

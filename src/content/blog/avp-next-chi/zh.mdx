@@ -10,6 +10,8 @@ tags: ["hci", "apple", "vision-pro", "ar"]
 cover: "./nice.png"
 ---
 
+import PalmKeymapDiagram from "@/components/diagrams/PalmKeymapDiagram.astro";
+
 **“Apple Vision Pro 交互的下一站在哪里？”**
 
 很多人应该或多或少想过这同一个问题，我思考这个问题的起因是，前两天我在看 Apple Vision Pro 的第一批上手视频，里面说到两个痛点：
@@ -119,7 +121,7 @@ Swift 输入法，或者我们还有更好玩儿的玩法？
 我们有十根手指，其中两根是拇指；而中文拼音键盘有一种叫九宫格。现在看看你的双手（假设你的双手的姿势还保持着），拇指可以按到另外四根手指，那么我们是不是可以做一种二乘四宫格拼音输入法呢？双手拇指点按另外的手指的时候就是在输入对应的拼音组合。对应上
 UI，人类可以非常快速地学习到这种映射，而且不需要注视。
 
-![palms](./palms.png)
+<PalmKeymapDiagram locale="zh" />
 
 在苹果的这项专利里，配图已经展示了拇指点按不同手指的时候可以对应不同的操作或者控制不同的 UI，所以不是苹果不知道，而是苹果没有在
 Vision Pro 上实现、展示出来。

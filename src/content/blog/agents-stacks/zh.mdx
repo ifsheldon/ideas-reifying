@@ -10,6 +10,8 @@ tags: ["ai", "llm", "random-thoughts"]
 cover: "./stack.png"
 ---
 
+import AgentStacksDiagram from "@/components/diagrams/AgentStacksDiagram.astro";
+
 这篇畅想源自和两个朋友的讨论。一个朋友在为 Agent 开发软件基础框架，让 Agent 能够跟各种应用交互，也能够嵌入到各种应用里面；而另一个朋友在思考何为 Agent。
 
 ## Agent 软件基础框架
@@ -28,7 +30,7 @@ cover: "./stack.png"
 
 这是以比较封闭，或者说全权掌控的视角来看框架和生态的问题，但是没准有更加开放（而且省钱）的解法呢？
 
-![agent_tech_stack](./agent_tech_stack.png)
+<AgentStacksDiagram name="agent_tech_stack" locale="zh" />
 
 我觉得 WASM 和 WASI 是一个思路。准确来说，应该所 [WASI 0.2](https://bytecodealliance.org/articles/WASI-0.2) 是关键。
 
@@ -52,7 +54,7 @@ cover: "./stack.png"
 
 ## Agent 的能力框架
 
-![agent_capability_stack](./agent_capability_stack.png)
+<AgentStacksDiagram name="agent_capability_stack" locale="zh" />
 
 现在 Agent 被很多人说的神乎其神，似乎能够解决很多问题，甚至 AGI，但是我觉得 Agent 只是三个大组件的组合：
 

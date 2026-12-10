@@ -10,6 +10,8 @@ tags: ["rust", "web", "openai"]
 cover: "./robot_with_gems.png"
 ---
 
+import MiddlewareOnionDiagram from "@/components/diagrams/MiddlewareOnionDiagram.astro";
+
 I was playing around with [LobeChat](https://github.com/lobehub/lobe-chat) and want to write a GPT plugin, tired of Python after a long day of work.
 And I recently came across this nice [introduction to Pavex](https://youtu.be/cMea6IMRk2s?si=LOfrinOI7OTXHYjA), which not only details the web backend framework itself but also some thoughts on Rust web development.
 The thoughts makes quite a lot of sense to me, but I haven't tried to develop a web backend in Rust yet. It was like "yea......makes sense" but not like "I've been there!".
@@ -541,7 +543,7 @@ async fn main() {
 
 The order of the layers **matters**. The layer that is applied last is the first to intercept the request and the last to intercept the response, so we have an onion-like structure. Here is the visualization of the layers (including `with_state`) and handlers.
 
-![middleware_onion](./middleware_onion.png)
+<MiddlewareOnionDiagram locale="en" />
 
 > For further details, see [the middleware documentation](https://docs.rs/axum/latest/axum/middleware/index.html) of `axum`.
 

@@ -1,0 +1,958 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+export type OsDiagramName =
+  | "os_roles"
+  | "rabbit_os_roles"
+  | "llm_voice_system_in_ai_os"
+  | "gpt_components"
+  | "llm_pipeline"
+  | "training_forward_pass"
+  | "training_backward_pass"
+  | "minigpt4"
+  | "gradient_api"
+  | "gist_token_training"
+  | "llm_human_bridge";
+
+interface Props {
+  name: OsDiagramName;
+  locale: Locale;
+}
+
+const { name, locale } = Astro.props;
+const zh = locale === "zh";
+const mid = (suffix: string) => `dg-${name}-${suffix}`;
+
+const ALTS: Record<OsDiagramName, Record<Locale, string>> = {
+  os_roles: {
+    zh: "传统操作系统、终端用户与开发者/应用之间的三角关系图",
+    en: "Triangular relationship among OS, end users, and developers/apps",
+  },
+  rabbit_os_roles: {
+    zh: "Rabbit OS 模式中终端用户与应用的直接联系被 OS 拦截的关系图",
+    en: "Rabbit OS relationship diagram where the OS mediates between end users and apps",
+  },
+  llm_voice_system_in_ai_os: {
+    zh: "在 AI OS 视角下 ASR、LLM 与 TTS 作为上下游组件串联的极简框图",
+    en: "Minimal ASR -> LLM -> TTS diagram framed from an AI OS component perspective",
+  },
+  gpt_components: {
+    zh: "分词器虚线框与 GPT 实线框边界对比的多模态组件结构图",
+    en: "Boundary comparison between Tokenizers and GPT modules across text, audio, and image",
+  },
+  llm_pipeline: {
+    zh: "上游组件、GPT 骨干网络与下游组件分组管线图",
+    en: "Pipeline grouping upstream learnable/embedding components, GPT backbone, and downstream decoders",
+  },
+  training_forward_pass: {
+    zh: "包含上下游可学习组件与残差损失连接的训练前向传播示意图",
+    en: "Forward pass from data through upstream learnable components, GPT backbone, downstream components, to loss",
+  },
+  training_backward_pass: {
+    zh: "第一阶段下游微调与第二阶段梯度穿过 AI OS 核心传回上游组件的反向传播图",
+    en: "Two-stage backward pass showing gradients stopping at downstream components or flowing back through the GPT kernel",
+  },
+  minigpt4: {
+    zh: "MiniGPT-4 仅训练图像块嵌入器对齐文本与骨干网络的示意图",
+    en: "MiniGPT-4 architecture training only the image patch embedder against a frozen GPT backbone",
+  },
+  gradient_api: {
+    zh: "GPT 骨干网络作为 AI OS 核心向两端提供梯度传递接口的示意图",
+    en: "GPT Backbone (AI OS kernel) exposing gradient pass-through as an interface across upstream and downstream modules",
+  },
+  gist_token_training: {
+    zh: "Gist Token 训练时提示词梯度被阻断而浓缩词元更新的通路图",
+    en: "Gist token training flow freezing prompt latent vectors while passing gradients back into gist vectors",
+  },
+  llm_human_bridge: {
+    zh: "分词器与解码器桥接人类逻辑思想层与 LLM 潜空间思维层的结构图",
+    en: "Layered bridge separating human logic/thought space and LLM latent logic space across tokenizers and decoders",
+  },
+};
+---
+
+<figure class="prose-diagram" data-diagram-id={name}>
+  {
+    name === "os_roles" && (
+      <svg viewBox="0 0 380 284" style="max-width: 360px" role="img" aria-label={ALTS[name][locale]}>
+        <line x1="190" y1="54" x2="88" y2="222" stroke="var(--dg-arrow)" stroke-width="1.6" />
+        <line x1="190" y1="54" x2="292" y2="222" stroke="var(--dg-arrow)" stroke-width="1.6" />
+        <line x1="88" y1="222" x2="292" y2="222" stroke="var(--dg-arrow)" stroke-width="1.6" />
+
+        <circle cx="190" cy="54" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="190" y="59" text-anchor="middle" font-size="14.5">OS</text>
+
+        <circle cx="88" cy="222" r="40" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="88" y={zh ? 227 : 218} text-anchor="middle" font-size="13.5">
+          {zh ? (
+            "终端用户"
+          ) : (
+            <>
+              End
+              <tspan x="88" dy="17">User</tspan>
+            </>
+          )}
+        </text>
+
+        <circle cx="292" cy="222" r="40" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="292" y={zh ? 218 : 227} text-anchor="middle" font-size="13.5">
+          {zh ? (
+            <>
+              开发者/
+              <tspan x="292" dy="18">应用</tspan>
+            </>
+          ) : (
+            "Dev/App"
+          )}
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    name === "rabbit_os_roles" && (
+      <svg viewBox="0 0 380 284" style="max-width: 360px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+        <line x1="190" y1="54" x2="88" y2="222" stroke="var(--dg-arrow)" stroke-width="1.6" />
+        <line x1="212" y1="90" x2="270" y2="185" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <circle cx="190" cy="54" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="190" y="59" text-anchor="middle" font-size="14.5">OS</text>
+
+        <circle cx="88" cy="222" r="40" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="88" y={zh ? 227 : 218} text-anchor="middle" font-size="13.5">
+          {zh ? (
+            "终端用户"
+          ) : (
+            <>
+              End
+              <tspan x="88" dy="17">User</tspan>
+            </>
+          )}
+        </text>
+
+        <circle cx="292" cy="222" r="40" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="292" y="227" text-anchor="middle" font-size="14">{zh ? "应用" : "App"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "llm_voice_system_in_ai_os" && (
+      <svg viewBox="0 0 560 100" style="max-width: 520px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+        <rect x="20" y="18" width="114" height="64" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="77" y="55" text-anchor="middle" font-size="15">ASR</text>
+
+        <line x1="134" y1="50" x2="219" y2="50" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="223" y="18" width="114" height="64" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="280" y="55" text-anchor="middle" font-size="15">LLM</text>
+
+        <line x1="337" y1="50" x2="422" y2="50" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="426" y="18" width="114" height="64" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="483" y="55" text-anchor="middle" font-size="15">TTS</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "gpt_components" && (
+      <svg viewBox="0 0 1050 390" style="max-width: 960px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Container Titles & Overlapping Boundary Boxes */}
+        <text x="178" y="24" text-anchor="middle" font-size="16" font-weight="500">{zh ? "分词器" : "Tokenizers"}</text>
+        <rect x="84" y="34" width="192" height="338" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="1.4" stroke-dasharray="3 3" />
+
+        <text x="524" y="24" text-anchor="middle" font-size="16" font-weight="600">GPT</text>
+        <rect x="176" y="34" width="696" height="338" fill="none" stroke="var(--dg-blue-stroke)" stroke-width="1.4" />
+
+        {/* Left Input Circles */}
+        {[
+          { cy: 96, lbl: zh ? "文本" : "Text" },
+          { cy: 174, lbl: zh ? "图像" : "Image" },
+          { cy: 252, lbl: zh ? "音频" : "Audio" },
+        ].map((inp) => (
+          <g>
+            <circle cx="38" cy={inp.cy} r="24" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+            <text x="38" y={inp.cy + 5} text-anchor="middle" font-size="12.5">{inp.lbl}</text>
+          </g>
+        ))}
+
+        {/* Text -> Tokenizer -> Embedder */}
+        <line x1="62" y1="96" x2="106" y2="96" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="110" y="68" width="84" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="152" y="100" text-anchor="middle" font-size="12">{zh ? "文本分词器" : "Tokenizer"}</text>
+        <line x1="194" y1="96" x2="290" y2="96" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="294" y="68" width="96" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="342" y={zh ? 100 : 93} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "文本词元嵌入器"
+          ) : (
+            <>
+              Word
+              <tspan x="342" dy="15">Embedder</tspan>
+            </>
+          )}
+        </text>
+
+        {/* Image -> Image Encoder */}
+        <line x1="62" y1="174" x2="290" y2="174" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="294" y="146" width="96" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="342" y="178" text-anchor="middle" font-size="11.5">{zh ? "图像块嵌入器" : "Image Encoder"}</text>
+
+        {/* Audio -> Audio Encoder */}
+        <line x1="62" y1="252" x2="290" y2="252" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="294" y="224" width="96" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="342" y="256" text-anchor="middle" font-size="11.5">{zh ? "音频块嵌入器" : "Audio Encoder"}</text>
+
+        {/* Optional Dashed Image Tokenizer branch */}
+        <path d="M 142 174 V 326 H 194" fill="none" stroke="var(--dg-arrow)" stroke-width="1.3" stroke-dasharray="3 3" marker-end={`url(#${mid("arr")})`} />
+        <rect x="198" y="298" width="70" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" stroke-dasharray="3 3" />
+        <text x="233" y={zh ? 330 : 322} text-anchor="middle" font-size="11">
+          {zh ? (
+            "图像分词器"
+          ) : (
+            <>
+              Image
+              <tspan x="233" dy="14">Tokenizer</tspan>
+            </>
+          )}
+        </text>
+        <line x1="268" y1="326" x2="294" y2="326" stroke="var(--dg-arrow)" stroke-width="1.3" stroke-dasharray="3 3" marker-end={`url(#${mid("arr")})`} />
+        <rect x="298" y="298" width="92" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" stroke-dasharray="3 3" />
+        <text x="344" y={zh ? 330 : 316} text-anchor="middle" font-size="11">
+          {zh ? (
+            "图像词元嵌入器"
+          ) : (
+            <>
+              Image
+              <tspan x="344" dy="14">Token</tspan>
+              <tspan x="344" dy="14">Embedder</tspan>
+            </>
+          )}
+        </text>
+        <path d="M 390 326 H 416 V 174" fill="none" stroke="var(--dg-arrow)" stroke-width="1.3" stroke-dasharray="3 3" />
+
+        {/* Merge to GPT Backbone */}
+        <path d="M 390 96 H 408 Q 416 96 416 104 V 166 Q 416 174 424 174 H 519" fill="none" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <path d="M 390 252 H 408 Q 416 252 416 244 V 182 Q 416 174 424 174" fill="none" stroke="var(--dg-arrow)" stroke-width="1.4" />
+        <line x1="390" y1="174" x2="416" y2="174" stroke="var(--dg-arrow)" stroke-width="1.4" />
+        <rect x={zh ? 448 : 446} y="165" width={zh ? 48 : 52} height="18" rx="3" fill="var(--bg-elevated)" />
+        <text x="472" y="174" text-anchor="middle" dominant-baseline="central" font-size="11" class="dg-sub">{zh ? "嵌入向量" : "Latents"}</text>
+
+        <rect x="523" y="144" width="96" height="60" rx="5" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="571" y="179" text-anchor="middle" font-size="12" class="dg-core-text">{zh ? "GPT 骨干网络" : "GPT Backbone"}</text>
+
+        {/* GPT Backbone -> Decoders */}
+        <line x1="619" y1="174" x2="730" y2="174" stroke="var(--dg-arrow)" stroke-width="1.4" />
+        <rect x="644" y={zh ? 158 : 165} width="60" height={zh ? 30 : 18} rx="3" fill="var(--bg-elevated)" />
+        <text x="674" y={zh ? 170 : 174} text-anchor="middle" dominant-baseline={zh ? undefined : "central"} font-size="10.5" class="dg-sub">
+          {zh ? (
+            <>
+              嵌入向量/
+              <tspan x="674" dy="13">隐向量</tspan>
+            </>
+          ) : (
+            "Latents"
+          )}
+        </text>
+
+        <path d="M 722 174 Q 730 174 730 166 V 104 Q 730 96 738 96 H 766" fill="none" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <line x1="730" y1="174" x2="766" y2="174" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <path d="M 722 174 Q 730 174 730 182 V 244 Q 730 252 738 252 H 766" fill="none" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+
+        {/* Right Decoders + Outputs */}
+        <rect x="770" y="68" width="84" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="812" y="100" text-anchor="middle" font-size="11.5">{zh ? "词元分类器" : "Text Decoder"}</text>
+        <line x1="854" y1="96" x2="886" y2="96" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="890" y="68" width="76" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="928" y="100" text-anchor="middle" font-size="11.5">{zh ? "文本分词器" : "Tokenizer"}</text>
+        <line x1="966" y1="96" x2="984" y2="96" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <circle cx="1012" cy="96" r="24" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="1012" y={zh ? 101 : 92} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "文本"
+          ) : (
+            <>
+              Text
+              <tspan x="1012" dy="13">Output</tspan>
+            </>
+          )}
+        </text>
+
+        <rect x="770" y="146" width="84" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="812" y="178" text-anchor="middle" font-size="11.5">{zh ? "图像解码器" : "Image Decoder"}</text>
+        <line x1="854" y1="174" x2="984" y2="174" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <circle cx="1012" cy="174" r="24" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="1012" y={zh ? 179 : 170} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "图像"
+          ) : (
+            <>
+              Image
+              <tspan x="1012" dy="13">Output</tspan>
+            </>
+          )}
+        </text>
+
+        <rect x="770" y="224" width="84" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="812" y="256" text-anchor="middle" font-size="11.5">{zh ? "音频解码器" : "Audio Decoder"}</text>
+        <line x1="854" y1="252" x2="984" y2="252" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <circle cx="1012" cy="252" r="24" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="1012" y={zh ? 257 : 248} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "音频"
+          ) : (
+            <>
+              Audio
+              <tspan x="1012" dy="13">Output</tspan>
+            </>
+          )}
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    name === "llm_pipeline" && (
+      <svg viewBox="0 0 1040 356" style="max-width: 960px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        <text x="194" y="24" text-anchor="middle" font-size="16" font-weight="500">{zh ? "上游组件" : "Upstream Components"}</text>
+        <rect x="16" y="34" width="356" height="304" rx="4" fill="none" stroke="var(--dg-blue-stroke)" stroke-width="1.5" />
+
+        <text x="838" y="24" text-anchor="middle" font-size="16" font-weight="500">{zh ? "下游组件" : "Downstream Components"}</text>
+        <rect x="652" y="34" width="372" height="304" rx="4" fill="none" stroke="var(--dg-blue-stroke)" stroke-width="1.5" />
+
+        {/* Upstream modules */}
+        <rect x="34" y="96" width="90" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="79" y={zh ? 130 : 122} text-anchor="middle" font-size="12">
+          {zh ? (
+            "文本分词器"
+          ) : (
+            <>
+              Text
+              <tspan x="79" dy="15">Tokenizer</tspan>
+            </>
+          )}
+        </text>
+        <line x1="124" y1="125" x2="218" y2="125" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="222" y="96" width="98" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="271" y={zh ? 130 : 122} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "文本词元嵌入器"
+          ) : (
+            <>
+              Token
+              <tspan x="271" dy="15">Embedder</tspan>
+            </>
+          )}
+        </text>
+
+        <rect x="222" y="172" width="98" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="271" y={zh ? 206 : 198} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "图像块嵌入器"
+          ) : (
+            <>
+              Image Patch
+              <tspan x="271" dy="15">Embedding</tspan>
+            </>
+          )}
+        </text>
+
+        <rect x="222" y="248" width="98" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="271" y={zh ? 282 : 274} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "音频块嵌入器"
+          ) : (
+            <>
+              Audio Segment
+              <tspan x="271" dy="15">Embedder</tspan>
+            </>
+          )}
+        </text>
+
+        {/* Merge -> GPT */}
+        <path d="M 320 125 H 344 Q 354 125 354 135 V 191 Q 354 201 364 201 H 472" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <path d="M 320 277 H 344 Q 354 277 354 267 V 211 Q 354 201 364 201" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" />
+        <line x1="320" y1="201" x2="354" y2="201" stroke="var(--dg-arrow)" stroke-width="1.5" />
+        <rect x={zh ? 401 : 385} y="192" width={zh ? 42 : 74} height="18" rx="3" fill="var(--bg-elevated)" />
+        <text x="422" y="201" text-anchor="middle" dominant-baseline="central" font-size="11" class="dg-sub">{zh ? "隐向量" : "Latent Vectors"}</text>
+
+        <rect x="476" y="172" width="92" height="58" rx="5" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="522" y="206" text-anchor="middle" font-size="12" class="dg-core-text">{zh ? "GPT 骨干网络" : "GPT Backbone"}</text>
+
+        {/* Split -> Downstream */}
+        <line x1="568" y1="201" x2="684" y2="201" stroke="var(--dg-arrow)" stroke-width="1.5" />
+        <rect x={zh ? 589 : 573} y="192" width={zh ? 42 : 74} height="18" rx="3" fill="var(--bg-elevated)" />
+        <text x="610" y="201" text-anchor="middle" dominant-baseline="central" font-size="11" class="dg-sub">{zh ? "隐向量" : "Latent Vectors"}</text>
+
+        <path d="M 674 201 Q 684 201 684 191 V 135 Q 684 125 694 125 H 720" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <line x1="684" y1="201" x2="720" y2="201" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <path d="M 674 201 Q 684 201 684 211 V 267 Q 684 277 694 277 H 720" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="724" y="96" width="92" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="770" y={zh ? 130 : 122} text-anchor="middle" font-size="12">
+          {zh ? (
+            "词元分类器"
+          ) : (
+            <>
+              Token
+              <tspan x="770" dy="15">Classifier</tspan>
+            </>
+          )}
+        </text>
+        <line x1="816" y1="125" x2="904" y2="125" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="908" y="96" width="92" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="954" y="130" text-anchor="middle" font-size="12">{zh ? "文本分词器" : "Tokenizer"}</text>
+
+        <rect x="724" y="172" width="92" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="770" y="206" text-anchor="middle" font-size="12">{zh ? "图像解码器" : "Image Decoder"}</text>
+
+        <rect x="724" y="248" width="92" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="770" y="282" text-anchor="middle" font-size="12">{zh ? "音频解码器" : "Audio Decoder"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "training_forward_pass" && (
+      <svg viewBox="0 0 920 192" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Top Data -> Loss skip connection */}
+        <path d="M 60 80 V 30 Q 60 22 68 22 H 750 Q 758 22 758 30 V 76" fill="none" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <circle cx="60" cy="118" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="60" y="123" text-anchor="middle" font-size="14">{zh ? "数据" : "Data"}</text>
+
+        <line x1="98" y1="118" x2="146" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="150" y="80" width="118" height="76" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        {zh ? (
+          <text x="209" y="123" text-anchor="middle" font-size="13.5">
+            上游<tspan style="fill: var(--dg-coral-stroke)">学习</tspan>组件
+          </text>
+        ) : (
+          <text x="209" y="103" text-anchor="middle" font-size="13">
+            Upstream
+            <tspan x="209" dy="18" style="fill: var(--dg-coral-stroke)">Learnable</tspan>
+            <tspan x="209" dy="18">Component</tspan>
+          </text>
+        )}
+
+        <line x1="268" y1="118" x2="362" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+        <rect x="288" y="106" width="54" height="22" rx="3" fill="var(--bg-elevated)" />
+        <text x="315" y="122" text-anchor="middle" font-size="12.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        <rect x="366" y="80" width="108" height="76" rx="6" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="420" y="123" text-anchor="middle" font-size="13" class="dg-core-text">{zh ? "GPT 骨干网络" : "GPT Backbone"}</text>
+
+        <line x1="474" y1="118" x2="564" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+        <rect x="492" y="106" width="54" height="22" rx="3" fill="var(--bg-elevated)" />
+        <text x="519" y="122" text-anchor="middle" font-size="12.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        <rect x="568" y="80" width="118" height="76" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        {zh ? (
+          <text x="627" y="123" text-anchor="middle" font-size="13.5">
+            下游<tspan style="fill: var(--dg-coral-stroke)">学习</tspan>组件
+          </text>
+        ) : (
+          <text x="627" y="103" text-anchor="middle" font-size="13">
+            Downstream
+            <tspan x="627" dy="18" style="fill: var(--dg-coral-stroke)">Learnable</tspan>
+            <tspan x="627" dy="18">Component</tspan>
+          </text>
+        )}
+
+        <line x1="686" y1="118" x2="722" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="726" y="80" width="68" height="76" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="760" y={zh ? 123 : 113} text-anchor="middle" font-size="13">
+          {zh ? (
+            "损失函数"
+          ) : (
+            <>
+              Loss
+              <tspan x="760" dy="18">Function</tspan>
+            </>
+          )}
+        </text>
+
+        <line x1="794" y1="118" x2="824" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <circle cx="866" cy="118" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="866" y="123" text-anchor="middle" font-size="14">{zh ? "损失值" : "Loss"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "training_backward_pass" && (
+      <svg viewBox="0 0 1036 356" style="max-width: 960px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+          <marker id={mid("grad")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10.5" markerHeight="10.5" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 0.8 1.1 L 9.2 5 L 0.8 8.9 Z" fill="var(--dg-arrow)" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {[0, 1].map((row) => {
+          const yOff = row * 176;
+          return (
+            <g>
+              {/* Dashed skip wire */}
+              <path
+                d={`M 52 ${yOff + 61} V ${yOff + 24} Q 52 ${yOff + 16} 60 ${yOff + 16} H 798 Q 806 ${yOff + 16} 806 ${yOff + 24} V ${yOff + 56}`}
+                fill="none"
+                stroke="var(--dg-arrow)"
+                stroke-width="1.5"
+                stroke-dasharray="4 3"
+                marker-end={`url(#${mid("arr")})`}
+              />
+
+              <circle cx="52" cy={yOff + 96} r="35" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+              <text x="52" y={yOff + 101} text-anchor="middle" font-size="13.5">{zh ? "数据" : "Data"}</text>
+
+              <line x1="87" y1={yOff + 96} x2="142" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
+
+              {/* Upstream block (highlighted coral in row 1) */}
+              <rect
+                x="146"
+                y={yOff + 60}
+                width="110"
+                height="72"
+                rx="6"
+                fill={row === 1 ? "var(--dg-coral-solid)" : "var(--dg-node)"}
+                stroke="var(--dg-node-stroke)"
+                stroke-width="1.5"
+              />
+              {zh ? (
+                <text x="201" y={yOff + 101} text-anchor="middle" font-size="13" class={row === 1 ? "dg-core-text" : undefined}>上游学习组件</text>
+              ) : (
+                <text x="201" y={yOff + 81} text-anchor="middle" font-size="12" class={row === 1 ? "dg-core-text" : undefined}>
+                  Upstream
+                  <tspan x="201" dy="16">Learnable</tspan>
+                  <tspan x="201" dy="16">Component</tspan>
+                </text>
+              )}
+
+              {/* Gap 1 (256..354, 98px, center 305) */}
+              {row === 0 ? (
+                <>
+                  <line x1="256" y1={yOff + 96} x2="350" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
+                  <rect x={zh ? 286 : 278} y={yOff + 85} width={zh ? 38 : 54} height="22" rx="3" fill="var(--bg-elevated)" />
+                  <text x="305" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+                </>
+              ) : (
+                <>
+                  <line x1="354" y1={yOff + 96} x2="260" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+                  <line x1="260" y1={yOff + 96} x2="350" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("arr")})`} />
+                  <rect x={zh ? 286 : 277} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+                  <text x="305" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+                </>
+              )}
+
+              {/* GPT Backbone (AI OS Kernel) */}
+              <rect x="354" y={yOff + 60} width="112" height="72" rx="6" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+              <text x="410" y={yOff + 90} text-anchor="middle" font-size="12" class="dg-core-text">
+                {zh ? (
+                  <>
+                    GPT 骨干网络
+                    <tspan x="410" dy="17">(AI OS 核心)</tspan>
+                  </>
+                ) : (
+                  <>
+                    GPT Backbone
+                    <tspan x="410" dy="17">(AI OS kernel)</tspan>
+                  </>
+                )}
+              </text>
+
+              {/* Gap 2 (466..564, 98px, center 515) */}
+              {row === 0 ? (
+                <>
+                  <line x1="466" y1={yOff + 96} x2="560" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
+                  <rect x={zh ? 496 : 488} y={yOff + 85} width={zh ? 38 : 54} height="22" rx="3" fill="var(--bg-elevated)" />
+                  <text x="515" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+                </>
+              ) : (
+                <>
+                  <line x1="564" y1={yOff + 96} x2="470" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+                  <rect x={zh ? 496 : 487} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+                  <text x="515" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+                </>
+              )}
+
+              {/* Downstream block (highlighted coral in row 0) */}
+              <rect
+                x="564"
+                y={yOff + 60}
+                width="110"
+                height="72"
+                rx="6"
+                fill={row === 0 ? "var(--dg-coral-solid)" : "var(--dg-node)"}
+                stroke="var(--dg-node-stroke)"
+                stroke-width="1.5"
+              />
+              {zh ? (
+                <text x="619" y={yOff + 101} text-anchor="middle" font-size="13" class={row === 0 ? "dg-core-text" : undefined}>下游学习组件</text>
+              ) : (
+                <text x="619" y={yOff + 81} text-anchor="middle" font-size="12" class={row === 0 ? "dg-core-text" : undefined}>
+                  Downstream
+                  <tspan x="619" dy="16">Learnable</tspan>
+                  <tspan x="619" dy="16">Component</tspan>
+                </text>
+              )}
+
+              {/* Gap 3 (674..772, 98px, center 723): Loss Function -> Downstream */}
+              <line x1="772" y1={yOff + 96} x2="678" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+              <rect x={zh ? 704 : 695} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+              <text x="723" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+
+              <rect x="772" y={yOff + 60} width="68" height="72" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+              <text x="806" y={yOff + (zh ? 101 : 91)} text-anchor="middle" font-size="12.5">
+                {zh ? (
+                  "损失函数"
+                ) : (
+                  <>
+                    Loss
+                    <tspan x="806" dy="17">Function</tspan>
+                  </>
+                )}
+              </text>
+
+              {/* Gap 4 (840..938, 98px, center 889): Loss -> Loss Function */}
+              <line x1="938" y1={yOff + 96} x2="844" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+              <rect x={zh ? 870 : 861} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+              <text x="889" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+
+              <circle cx="974" cy={yOff + 96} r="36" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+              <text x="974" y={yOff + 101} text-anchor="middle" font-size="13.5">{zh ? "损失值" : "Loss"}</text>
+            </g>
+          );
+        })}
+      </svg>
+    )
+  }
+
+  {
+    name === "minigpt4" && (
+      <svg viewBox="0 0 980 212" style="max-width: 900px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        <circle cx="54" cy="52" r="32" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="54" y="57" text-anchor="middle" font-size="13.5">{zh ? "文本" : "Text"}</text>
+        <line x1="86" y1="52" x2="144" y2="52" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="148" y="20" width="98" height="64" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="197" y="57" text-anchor="middle" font-size="12.5">{zh ? "文本分词器" : "Tokenizer"}</text>
+        <line x1="246" y1="52" x2="290" y2="52" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="294" y="20" width="106" height="64" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="347" y="57" text-anchor="middle" font-size="12.5">{zh ? "文本词元嵌入器" : "Text Embedder"}</text>
+
+        <circle cx="54" cy="158" r="32" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="54" y="163" text-anchor="middle" font-size="13.5">{zh ? "图像" : "Image"}</text>
+        <line x1="86" y1="158" x2="290" y2="158" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="294" y="126" width="106" height="64" rx="5" fill="var(--dg-coral)" stroke="var(--dg-coral-stroke)" stroke-width="1.6" />
+        <text x="347" y={zh ? 163 : 154} text-anchor="middle" font-size="12.5">
+          {zh ? (
+            "图像块嵌入器"
+          ) : (
+            <>
+              Image Patch
+              <tspan x="347" dy="16">Embedder</tspan>
+            </>
+          )}
+        </text>
+
+        <path d="M 400 52 H 434 Q 444 52 444 62 V 95 Q 444 105 454 105 H 551" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <path d="M 400 158 H 434 Q 444 158 444 148 V 115 Q 444 105 454 105" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" />
+        <rect x={zh ? 482 : 476} y="96" width={zh ? 42 : 54} height="18" rx="3" fill="var(--bg-elevated)" />
+        <text x="503" y="105" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        <rect x="555" y="75" width="98" height="60" rx="5" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="604" y="110" text-anchor="middle" font-size="12.5" class="dg-core-text">{zh ? "GPT 骨干网络" : "GPT Backbone"}</text>
+
+        <line x1="653" y1="105" x2="756" y2="105" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x={zh ? 684 : 678} y="96" width={zh ? 42 : 54} height="18" rx="3" fill="var(--bg-elevated)" />
+        <text x="705" y="105" text-anchor="middle" dominant-baseline="central" font-size="11.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        <rect x="760" y="75" width="90" height="60" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="805" y={zh ? 110 : 101} text-anchor="middle" font-size="12.5">
+          {zh ? (
+            "词元分类器"
+          ) : (
+            <>
+              Token
+              <tspan x="805" dy="16">Classifier</tspan>
+            </>
+          )}
+        </text>
+        <line x1="850" y1="105" x2="874" y2="105" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="878" y="75" width="84" height="60" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="920" y="110" text-anchor="middle" font-size="12.5">{zh ? "文本分词器" : "Tokenizer"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "gradient_api" && (
+      <svg viewBox="0 0 540 132" style="max-width: 560px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+          <marker id={mid("grad")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="11.5" markerHeight="11.5" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 0.8 1.1 L 9.2 5 L 0.8 8.9 Z" fill="var(--dg-arrow)" stroke-dasharray="none" />
+          </marker>
+        </defs>
+        <line x1="76" y1="66" x2="22" y2="66" stroke="var(--dg-arrow)" stroke-width="2.2" marker-end={`url(#${mid("grad")})`} />
+        <text x="108" y="71" text-anchor="middle" font-size="13.5" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+        <line x1="140" y1="66" x2="194" y2="66" stroke="var(--dg-arrow)" stroke-width="2.2" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="198" y="24" width="144" height="84" rx="6" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="270" y="58" text-anchor="middle" font-size="14" class="dg-core-text">
+          {zh ? (
+            <>
+              GPT 骨干网络
+              <tspan x="270" dy="20">(AI OS 核心)</tspan>
+            </>
+          ) : (
+            <>
+              GPT Backbone
+              <tspan x="270" dy="20">(AI OS kernel)</tspan>
+            </>
+          )}
+        </text>
+
+        <line x1="396" y1="66" x2="346" y2="66" stroke="var(--dg-arrow)" stroke-width="2.2" marker-end={`url(#${mid("grad")})`} />
+        <text x="432" y="71" text-anchor="middle" font-size="13.5" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+        <line x1="468" y1="66" x2="518" y2="66" stroke="var(--dg-arrow)" stroke-width="2.2" />
+      </svg>
+    )
+  }
+
+  {
+    name === "gist_token_training" && (
+      <svg viewBox="0 0 1150 184" style="max-width: 980px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+          <marker id={mid("start")} viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 9.2 1.1 L 0.8 5 L 9.2 8.9 Z" fill="var(--dg-arrow)" stroke-dasharray="none" />
+          </marker>
+          <marker id={mid("garr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-green-solid)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+          <marker id={mid("gstart")} viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 9.2 1.1 L 0.8 5 L 9.2 8.9 Z" fill="var(--dg-green-solid)" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        <circle cx="42" cy="54" r="32" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="42" y={zh ? 48 : 49} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            <>
+              被压缩
+              <tspan x="42" dy="15">提示词</tspan>
+            </>
+          ) : (
+            <>
+              Prompt to
+              <tspan x="42" dy="15">compress</tspan>
+            </>
+          )}
+        </text>
+        <line x1="74" y1="54" x2="104" y2="54" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="108" y="22" width="78" height="64" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="147" y="59" text-anchor="middle" font-size="12">{zh ? "文本分词器" : "Tokenizer"}</text>
+        <line x1="186" y1="54" x2="271" y2="54" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x={zh ? 213 : 206} y="45" width={zh ? 30 : 44} height="18" rx="3" fill="var(--bg-elevated)" />
+        <text x="228" y="54" text-anchor="middle" dominant-baseline="central" font-size="11" class="dg-sub">{zh ? "词元" : "Tokens"}</text>
+
+        <rect x="275" y="22" width="84" height="64" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="317" y={zh ? 59 : 41} text-anchor="middle" font-size="11">
+          {zh ? (
+            "隐向量查找表"
+          ) : (
+            <>
+              Latent Lookup
+              <tspan x="317" dy="14">Table/</tspan>
+              <tspan x="317" dy="14">Embedder</tspan>
+            </>
+          )}
+        </text>
+        <line x1="359" y1="54" x2="460" y2="54" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x={zh ? 390 : 384} y="45" width={zh ? 38 : 50} height="18" rx="3" fill="var(--bg-elevated)" />
+        <text x="409" y="54" text-anchor="middle" dominant-baseline="central" font-size="11" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        {/* 5-row vector stack */}
+        <rect x="464" y="18" width="128" height="146" rx="5" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <rect x="465" y="104" width="126" height="29" fill="var(--dg-green-solid)" />
+        <rect x="465" y="133" width="126" height="30" rx="3" fill="var(--dg-green-solid)" />
+        {[46, 75, 103].map((yline) => (
+          <line x1="464" y1={yline} x2="592" y2={yline} stroke="var(--dg-node-stroke)" stroke-width="1.1" />
+        ))}
+        <text x="528" y="36" text-anchor="middle" font-size="10.5">{zh ? "提示词词元隐向量" : "Prompt Latent Vector"}</text>
+        <text x="528" y="65" text-anchor="middle" font-size="10.5">{zh ? "提示词词元隐向量" : "Prompt Latent Vector"}</text>
+        <text x="528" y="93" text-anchor="middle" font-size="11">...</text>
+        <text x="528" y="122" text-anchor="middle" font-size="10.5" class="dg-core-text">{zh ? "浓缩词元隐向量" : "Gist Latent Vector"}</text>
+        <text x="528" y="152" text-anchor="middle" font-size="10.5" class="dg-core-text">{zh ? "浓缩词元隐向量" : "Gist Latent Vector"}</text>
+
+        {/* Prompt vector lines + red X */}
+        <path d="M 592 32 H 642 Q 650 32 650 40 V 88 Q 650 96 658 96 H 698" fill="none" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <path d="M 592 61 H 642 Q 650 61 650 69 V 88" fill="none" stroke="var(--dg-arrow)" stroke-width="1.4" />
+        <path d="M 592 90 H 642 Q 650 90 650 93 V 96" fill="none" stroke="var(--dg-arrow)" stroke-width="1.4" />
+        <path d="M 616 30 L 638 62 M 638 30 L 616 62" stroke="var(--dg-coral-stroke)" stroke-width="3.4" stroke-linecap="round" />
+
+        {/* Green bidirectional Gist paths */}
+        <path d="M 596 120 H 698" fill="none" stroke="var(--dg-green-solid)" stroke-width="1.5" marker-start={`url(#${mid("gstart")})`} marker-end={`url(#${mid("garr")})`} />
+        <path d="M 596 148 H 636 Q 644 148 644 140 V 128 Q 644 120 652 120" fill="none" stroke="var(--dg-green-solid)" stroke-width="1.5" marker-start={`url(#${mid("gstart")})`} />
+
+        {/* GPT Backbone -> Classifier -> Loss Function -> Loss */}
+        <rect x="702" y="80" width="84" height="58" rx="5" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="744" y="113" text-anchor="middle" font-size="11.5" class="dg-core-text">{zh ? "GPT 骨干网络" : "GPT Backbone"}</text>
+
+        <line x1="790" y1="109" x2="878" y2="109" stroke="var(--dg-arrow)" stroke-width="1.7" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+        <rect x={zh ? 815 : 808} y="99" width={zh ? 38 : 52} height="20" rx="3" fill="var(--bg-elevated)" />
+        <text x="834" y="112" text-anchor="middle" font-size="11" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        <rect x="882" y="80" width="70" height="58" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="917" y={zh ? 113 : 105} text-anchor="middle" font-size="11">
+          {zh ? (
+            "词元分类器"
+          ) : (
+            <>
+              Token
+              <tspan x="917" dy="14">Classifier</tspan>
+            </>
+          )}
+        </text>
+        <line x1="956" y1="109" x2="984" y2="109" stroke="var(--dg-arrow)" stroke-width="1.7" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="988" y="80" width="54" height="58" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.4" />
+        <text x="1015" y={zh ? 113 : 105} text-anchor="middle" font-size="11">
+          {zh ? (
+            "损失函数"
+          ) : (
+            <>
+              Loss
+              <tspan x="1015" dy="14">Function</tspan>
+            </>
+          )}
+        </text>
+        <line x1="1046" y1="109" x2="1074" y2="109" stroke="var(--dg-arrow)" stroke-width="1.7" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+
+        <circle cx="1102" cy="109" r="24" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="1102" y="113" text-anchor="middle" font-size="11">{zh ? "损失值" : "Loss"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "llm_human_bridge" && (
+      <svg viewBox="0 0 960 340" style="max-width: 920px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Top & Bottom Dashed Conceptual Planes */}
+        <rect x="16" y="14" width="928" height="156" fill="var(--dg-zone-top)" stroke="var(--dg-blue-stroke)" stroke-width="1.3" stroke-dasharray="3 3" />
+        <text x="480" y="54" text-anchor="middle" font-size="16" font-weight="500">{zh ? "人类的逻辑和思想" : "Logics and Thoughts of Human"}</text>
+
+        <rect x="16" y="170" width="928" height="156" fill="var(--dg-zone-bottom)" stroke="var(--dg-blue-stroke)" stroke-width="1.3" stroke-dasharray="3 3" />
+        <text x="480" y="302" text-anchor="middle" font-size="16" font-weight="500">{zh ? "LLM 的逻辑和思想" : "Logics and Thoughts of LLM"}</text>
+
+        {/* Flow across human/LLM seam */}
+        <circle cx="88" cy="116" r="28" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="88" y="121" text-anchor="middle" font-size="13">{zh ? "文本" : "Text"}</text>
+        <path d="M 116 116 H 134 Q 142 116 142 124 V 162 Q 142 170 150 170 H 166" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="170" y="142" width="84" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="212" y="175" text-anchor="middle" font-size="12">{zh ? "文本分词器" : "Tokenizer"}</text>
+        <line x1="254" y1="170" x2="298" y2="170" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <text x="276" y="158" text-anchor="middle" font-size="11.5" class="dg-sub">{zh ? "词元" : "Tokens"}</text>
+
+        <rect x="302" y="142" width="86" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="345" y={zh ? 175 : 167} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "词元嵌入器"
+          ) : (
+            <>
+              Token
+              <tspan x="345" dy="15">Embedder</tspan>
+            </>
+          )}
+        </text>
+
+        <path d="M 388 170 H 404 Q 412 170 412 178 V 224 Q 412 232 420 232 H 434" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="386" y="191" width="46" height="18" rx="3" fill="var(--dg-zone-bottom)" />
+        <text x="409" y="204" text-anchor="middle" font-size="11.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        <rect x="438" y="204" width="84" height="56" rx="5" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="480" y="236" text-anchor="middle" font-size="11.5" class="dg-core-text">{zh ? "GPT 骨干网络" : "GPT Backbone"}</text>
+
+        <path d="M 522 232 H 540 Q 548 232 548 224 V 178 Q 548 170 556 170 H 568" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="526" y="191" width="46" height="18" rx="3" fill="var(--dg-zone-bottom)" />
+        <text x="549" y="204" text-anchor="middle" font-size="11.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+        <rect x="572" y="142" width="86" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="615" y={zh ? 175 : 167} text-anchor="middle" font-size="11.5">
+          {zh ? (
+            "词元分类器"
+          ) : (
+            <>
+              Token
+              <tspan x="615" dy="15">Classifier</tspan>
+            </>
+          )}
+        </text>
+        <line x1="658" y1="170" x2="702" y2="170" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <text x="680" y="158" text-anchor="middle" font-size="11.5" class="dg-sub">{zh ? "词元" : "Tokens"}</text>
+
+        <rect x="706" y="142" width="84" height="56" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="748" y="175" text-anchor="middle" font-size="12">{zh ? "文本分词器" : "Tokenizer"}</text>
+
+        <path d="M 790 170 H 810 Q 818 170 818 162 V 124 Q 818 116 826 116 H 840" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <circle cx="872" cy="116" r="28" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+        <text x="872" y="121" text-anchor="middle" font-size="13">{zh ? "文本" : "Text"}</text>
+      </svg>
+    )
+  }
+</figure>

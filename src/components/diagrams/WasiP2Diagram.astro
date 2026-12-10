@@ -1,0 +1,193 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+export type WasiDiagramName = "component_lego" | "component_zoomed_in" | "command_component";
+
+interface Props {
+  name: WasiDiagramName;
+  locale: Locale;
+}
+
+const { name, locale } = Astro.props;
+const zh = locale === "zh";
+
+const ALTS: Record<WasiDiagramName, Record<Locale, string>> = {
+  component_lego: {
+    zh: "WebAssembly 组件模型像乐高积木一样通过导出凸耳与导入凹槽互相啮合，内部封装传统 Module",
+    en: "WebAssembly components interlocking like puzzle blocks with export tabs and import sockets, each wrapping a core module",
+  },
+  component_zoomed_in: {
+    zh: "Component A 内部结构放大图：外层带右侧导出接口凸耳的组件包裹虚线 Core Module 中的标准库、第三方库与业务逻辑",
+    en: "Zoomed-in anatomy of Component A with its right export tab enclosing a dashed Core Module containing Std, 3rd party libs, and user code logic",
+  },
+  command_component: {
+    zh: "guest_adder_rs.wasm、host-command-component.wasm 与 Wasmtime 自上而下通过 WIT interface 与 world 接口凸耳凹槽纵向咬合的示意图",
+    en: "Vertical command component composition diagram interlocking guest_adder_rs.wasm, host-command-component.wasm, and Wasmtime across WIT interfaces",
+  },
+};
+---
+
+<figure class="prose-diagram" data-diagram-id={name}>
+  {
+    name === "component_lego" && (
+      <svg viewBox="0 0 760 310" style="max-width: 720px" role="img" aria-label={ALTS[name][locale]}>
+        {/* Component C (green pentagon roof on top, bottom semicircular socket around x=276) */}
+        <path
+          d="M 184 56 L 276 22 L 368 56 V 118 H 302 A 26 26 0 0 0 250 118 H 184 Z"
+          fill="var(--dg-green)"
+          stroke="var(--dg-green-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="276" y="71" text-anchor="middle" font-size="14.5" font-weight="600">Component C</text>
+
+        {/* Component A (blue, bottom-left, protruding rectangular tab plugging right into B) */}
+        <path
+          d="M 32 126 H 194 V 180 H 226 V 222 H 194 V 278 H 32 Z"
+          fill="var(--dg-blue)"
+          stroke="var(--dg-blue-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="113" y="207" text-anchor="middle" font-size="14.5" font-weight="600">Component A</text>
+
+        {/* Component B (violet, bottom-right, left socket for A + top semicircular peg plugging up into C) */}
+        <path
+          d="M 200 126 H 254 A 22 22 0 1 1 298 126 H 374 V 278 H 200 V 226 H 232 V 176 H 200 Z"
+          fill="var(--dg-violet)"
+          stroke="var(--dg-violet-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="294" y="207" text-anchor="middle" font-size="14.5" font-weight="600">Component B</text>
+
+        {/* Standalone Component A showing inner dashed Module + right protruding export tab */}
+        <path
+          d="M 464 72 H 660 V 146 H 696 V 198 H 660 V 274 H 464 Z"
+          fill="var(--dg-blue)"
+          stroke="var(--dg-blue-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="562" y="102" text-anchor="middle" font-size="14.5" font-weight="600">Component A</text>
+        <rect
+          x="488"
+          y="118"
+          width="148"
+          height="132"
+          rx="8"
+          fill="var(--bg-canvas)"
+          stroke="var(--dg-blue-stroke)"
+          stroke-width="1.6"
+          stroke-dasharray="5 4"
+        />
+        <text x="562" y="188" text-anchor="middle" font-size="14" class="dg-sub">Module</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "component_zoomed_in" && (
+      <svg viewBox="0 0 510 316" style="max-width: 490px" role="img" aria-label={ALTS[name][locale]}>
+        <path
+          d="M 40 24 H 414 V 126 H 466 V 190 H 414 V 290 H 40 Z"
+          fill="var(--dg-blue)"
+          stroke="var(--dg-blue-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="227" y="54" text-anchor="middle" font-size="16" font-weight="600">Component A</text>
+
+        <rect
+          x="68"
+          y="70"
+          width="318"
+          height="196"
+          rx="10"
+          fill="var(--bg-canvas)"
+          stroke="var(--dg-blue-stroke)"
+          stroke-width="1.6"
+          stroke-dasharray="5 4"
+        />
+        <text x="227" y="98" text-anchor="middle" font-size="14" font-weight="500" class="dg-sub">Module</text>
+
+        <rect x="98" y="118" width="90" height="44" rx="6" fill="var(--bg-elevated)" stroke="var(--hairline-strong)" stroke-width="1.4" />
+        <text x="143" y="145" text-anchor="middle" font-size="13.5">{zh ? "标准库" : "Std"}</text>
+
+        <rect x="224" y="118" width="128" height="44" rx="6" fill="var(--bg-elevated)" stroke="var(--hairline-strong)" stroke-width="1.4" />
+        <text x="288" y="145" text-anchor="middle" font-size="13">{zh ? "第三方库" : "3rd party libs"}</text>
+
+        <rect x="114" y="190" width="224" height="48" rx="6" fill="var(--bg-elevated)" stroke="var(--hairline-strong)" stroke-width="1.4" />
+        <text x="226" y="219" text-anchor="middle" font-size="13.5">{zh ? "你的业务逻辑代码" : "Your code logic"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "command_component" && (
+      <svg viewBox="0 0 920 434" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        {/* 1. guest_adder_rs.wasm (top-right blue cartridge, bottom protruding tab plugging DOWN) */}
+        <path
+          d="M 416 24 H 610 V 136 H 538 V 168 H 488 V 136 H 416 Z"
+          fill="var(--dg-blue)"
+          stroke="var(--dg-blue-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="513" y="86" text-anchor="middle" font-size="13.5" font-weight="600" class="dg-mono">
+          guest_adder_rs.wasm
+        </text>
+
+        {/* 2. host-command-component.wasm (middle violet cartridge: top-right socket, bottom-left socket, bottom-right protruding tab plugging DOWN) */}
+        <path
+          d="M 216 146 H 482 V 176 H 544 V 146 H 610 V 268 H 538 V 300 H 488 V 268 H 330 V 238 H 268 V 268 H 216 Z"
+          fill="var(--dg-violet)"
+          stroke="var(--dg-violet-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="413" y="212" text-anchor="middle" font-size="13.5" font-weight="600" class="dg-mono">
+          host-command-component.wasm
+        </text>
+
+        {/* 3. Wasmtime (bottom green cartridge: top-left protruding tab plugging UP, top-right socket) */}
+        <path
+          d="M 216 278 H 274 V 246 H 324 V 278 H 482 V 308 H 544 V 278 H 610 V 406 H 216 Z"
+          fill="var(--dg-green)"
+          stroke="var(--dg-green-stroke)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <text x="413" y="348" text-anchor="middle" font-size="15" font-weight="600">Wasmtime</text>
+
+        {/* Three dashed red interface ellipses & 3-line pedagogical callouts */}
+        {/* Joint A: top-right guest_adder -> host-command */}
+        <ellipse cx="513" cy="156" rx="54" ry="30" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="2.2" stroke-dasharray="5 4" />
+        <path d="M 567 156 H 622" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="1.6" />
+        <text x="630" y="138" text-anchor="start" font-size="12" style="fill: var(--dg-coral-stroke)">
+          <tspan font-weight="600" class="dg-mono">wasi-mindmap:interfaced-adder/add</tspan>
+          <tspan x="630" dy="18">{zh ? "由 adder 导出的接口" : "interface exported by adder"}</tspan>
+          <tspan x="630" dy="16">{zh ? "为 command 组件所必需" : "required by command component"}</tspan>
+        </text>
+
+        {/* Joint B: bottom-left Wasmtime -> host-command (wasi:cli/command world) */}
+        <ellipse cx="299" cy="262" rx="54" ry="30" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="2.2" stroke-dasharray="5 4" />
+        <path d="M 245 262 H 202" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="1.6" />
+        <text x="194" y="244" text-anchor="end" font-size="12" style="fill: var(--dg-coral-stroke)">
+          <tspan font-weight="600" class="dg-mono">wasi:cli/command world</tspan>
+          <tspan x="194" dy="18">{zh ? "command 组件导入的需求" : "required by command component"}</tspan>
+          <tspan x="194" dy="16">{zh ? "由 wasmtime 运行时提供" : "provided by wasmtime"}</tspan>
+        </text>
+
+        {/* Joint C: bottom-right host-command -> Wasmtime (wasi:cli/run interface) */}
+        <ellipse cx="513" cy="288" rx="54" ry="30" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="2.2" stroke-dasharray="5 4" />
+        <path d="M 567 288 H 622" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="1.6" />
+        <text x="630" y="274" text-anchor="start" font-size="12" style="fill: var(--dg-coral-stroke)">
+          <tspan font-weight="600" class="dg-mono">wasi:cli/run interface</tspan>
+          <tspan x="630" dy="18">{zh ? "由 command 组件导出" : "exported by command component"}</tspan>
+          <tspan x="630" dy="16">{zh ? "由 wasmtime 触发运行" : "required by wasmtime"}</tspan>
+        </text>
+      </svg>
+    )
+  }
+</figure>

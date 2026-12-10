@@ -1,0 +1,33 @@
+---
+import type { Locale } from "@/i18n/ui";
+import AiNativeOsDiagram, { type OsDiagramName } from "./AiNativeOsDiagram.astro";
+import AiNativeVoiceDiagram, { type VoiceDiagramName } from "./AiNativeVoiceDiagram.astro";
+
+export type AiNativeDiagramName = VoiceDiagramName | OsDiagramName;
+
+interface Props {
+  name: AiNativeDiagramName;
+  locale: Locale;
+}
+
+const VOICE_NAMES = new Set<string>([
+  "tokenization_embedding",
+  "speech_conversation_concept",
+  "speech_conversation_impl_v1",
+  "speech_conversation_impl_final",
+  "speech_conversation_tokenizers",
+  "audio_llm_flow",
+  "multimodal_model_architecture",
+  "sora_io",
+]);
+
+const { name, locale } = Astro.props;
+---
+
+{
+  VOICE_NAMES.has(name) ? (
+    <AiNativeVoiceDiagram name={name as VoiceDiagramName} locale={locale} />
+  ) : (
+    <AiNativeOsDiagram name={name as OsDiagramName} locale={locale} />
+  )
+}

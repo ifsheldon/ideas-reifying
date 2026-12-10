@@ -10,6 +10,8 @@ tags: ["rust", "wasm", "wasi"]
 cover: "./bottled_rust.png"
 ---
 
+import WasiP2Diagram from "@/components/diagrams/WasiP2Diagram.astro";
+
 长久以来，程序员一直梦想着一个统一所有语言和平台的通用运行时。任何对这个运行时编译的程序都可以在任何平台上运行，无需任何修改。一个（虚拟）机器就能运行所有程序。说到虚拟机，我首先想到的"通用运行时"是 Java 虚拟机 (JVM)。如果你有不同技术背景，你可能会想到 .NET 运行时、Beam VM，或者甚至是 JavaScript
 运行时。它们都很成功且被广泛使用，但它们还是不够通用。 比如说，JVM 主要是为 Java 设计的，所以它内置了垃圾收集器，但并非所有语言都需要。我最爱的 Rust 就不需要垃圾收集，而我也同样喜欢 Python，但是它的垃圾回收跟 Java 有所不同。 既然浏览器无处不在，我们可以只写 JS 程序？可以，看 Electron 和 Node.js 就知道，但同时我们也知道
 JS 相比编译型语言如 C/C++/Rust 要慢一些。
@@ -76,7 +78,7 @@ OK，现在我们有了这个通用虚拟机，就完了吗？还没有。
 
 一个可视化的类比是乐高积木。下面我们有三个积木（即组件），每个积木都有不同的形状。可以认为积木/组件的形状是由其 WASIp2 接口规范定义的。不过，组件的核心逻辑仍然在模块内。
 
-![component_lego](./component_lego.png)
+<WasiP2Diagram name="component_lego" locale="zh" />
 
 > 组件 A 有一个导出，与组件 B 的导入兼容。组件 C 有个导入，需要一个由组件 B 的导出满足。
 >
@@ -125,7 +127,7 @@ world adder {
 作为例子，我会用 Python 和 Rust 写程序。这两个是我最喜欢的语言，所以让我稍微任性一下。由于 WASM 是"通用的"，你可以尝试将你喜欢的语言的代码编译成组件。
 WACMDoc 的[这一部分](https://component-model.bytecodealliance.org/language-support.html) 写了更多语言的示例。
 
-### 加法器组件 {#rust-adder-component}
+### 加法器组件 \{#rust-adder-component\}
 
 当我之前说"最简单的例子"时，对也不对。有一个比 `interfaced-adder.wit` 更简单的 WIT 文件。这个文件的名字是 `adder.wit`：
 
@@ -210,7 +212,7 @@ export!(Adder);
 >
 > `guest_adder_rs.wasm` 本身包含了所有必要的导入和导出接口描述。
 
-#### Python 中的加法器 {#python-adder-component}
+#### Python 中的加法器 \{#python-adder-component\}
 
 Python 没有对 WASIp2 的原生支持，所以我们需要安装 `componentize-py`：
 
@@ -270,7 +272,7 @@ componentize-py --wit-path adder.wit --world adder componentize guest-adder -o g
 
 📌: 还没写，欢迎贡献
 
-#### Rust 主机 {#rust-host}
+#### Rust 主机 \{#rust-host\}
 
 实现主机有点复杂，所以我们先看 Rust 完整代码，然后分解它。
 
@@ -403,7 +405,7 @@ fn main() -> Result<()> {
 
 `bindgen` 也可以生成异步绑定，这在组件内部执行 I/O（如网络）时很有用。可以参考 [wasi_mindmap](https://github.com/ifsheldon/wasi_mindmap) 中的异步示例。
 
-#### Python 主机 {#python-host}
+#### Python 主机 \{#python-host\}
 
 在 Python 中托管、运行组件目前支持不太全，所以我们只能运行不使用任何 [WASIp2 资源](https://component-model.bytecodealliance.org/design/wit.html#resources) 的（小部分）组件。目前这个限制，也意味着我们不能运行任何从 Python 程序编译的组件。
 
@@ -493,7 +495,7 @@ run_adder_rs_guest()
 
 我们要更深入地了解编译后的组件。
 
-![component_zoomed_in](./component_zoomed_in.png)
+<WasiP2Diagram name="component_zoomed_in" locale="zh" />
 
 在 `guest_adder_py.wasm` 的情况下，由于我们不需要第三方库，组件内部模块中的唯一逻辑部分是 Python 的标准库和我们的加法逻辑。
 由于 Python 标准库的需求（例如，处理崩溃，读取环境变量），编译后的 Python 组件导入了大部分 `wasi:cli` 世界。
@@ -512,7 +514,7 @@ Python 自带的标准库非常庞大，所以组件大小比 Rust 组件大得�
 像 Rust 这样更精简的语言也不例外。对于感兴趣的人，你可以看看 Rust 仓库中的[这个问题](https://github.com/rust-lang/rust/issues/133235)，是我提交的 :)
 这个问题的简要总结是，当使用 Rust 标准库中的一个简单功能时，比如 `format!` 宏，Rust 编译器会包含整个 `wasi:cli` 世界，其中包括在这种情况下无用的一些接口，如用于访问环境变量的 `wasi:cli/env`。
 
-#### 来自 Rust 的命令组件和组合 {#command-component}
+#### 来自 Rust 的命令组件和组合 \{#command-component\}
 
 我们已经尝试在 Rust 和 Python 主机上运行组件，但我们能不能再 WASM 主机上运行组件？行也不行。
 
@@ -581,7 +583,7 @@ fn main() {
 
 我们可以做的是**组合**。我们将 `interfaced-adder` 组件与 `host-command-component` 组合形成一个新组件，该组件只导入 `wasi:cli/command` 接口，只导出 `wasi:cli/run` 接口。
 
-![command_component](./command-component.png)
+<WasiP2Diagram name="command_component" locale="zh" />
 
 > 单个组件和组合组件的"形状"。
 >
@@ -709,16 +711,11 @@ fn main() -> Result<()> {
 
 由于 WASIp2 技术相对新，如果你觉得 WASIp2 有意思，可以给相关的 WASIp2 项目贡献代码和/或文档，如 [wasmtime](https://github.com/bytecodealliance/wasmtime) 和 [WebAssembly Component Model Documentation](https://github.com/bytecodealliance/component-docs)。
 
-最后，我的代码也是开源的：
-
-- [wasi_mindmap](https://github.com/ifsheldon/wasi_mindmap)：关于 WASIp2 的示例和教程集合。
-- [ideas reifying](https://github.com/ifsheldon/ideas_reifying)：这个博客网站的源码。
-
-欢迎给我的仓库写 PR！
+最后，我的代码也是开源的。你可以在 [wasi_mindmap](https://github.com/ifsheldon/wasi_mindmap) 找到关于 WASIp2 的示例和教程集合。欢迎给我的仓库写 PR！
 
 ## 个人思考、WASIp2 之外还有什么
 
-我用 WASIp2 的动机是给大型语言模型 (LLM) 和自主代理实现现代的软件互操作。LLM 和代理现在可以解决非常复杂的编码问题，并且很快它们会变得更强。但今天的软件非常分散，
+我用 WASIp2 的动机是给大语言模型 (LLM) 和智能体（Agent）实现现代的软件互操作。LLM 和智能体现在可以解决非常复杂的编码问题，并且很快它们会变得更强。但今天的软件非常分散，
 软件互操作的基础仍然是传统的 C ABI，它脆弱且危险。我想不到这些超级智能怎么能够用今天的软件互操作性解决现实世界的软件问题，因为我们人也面临同样的问题。
 
 除了可能会可能不会终结人类的 LLM 之外，我也看到了人类的一些有趣探索：
@@ -727,7 +724,7 @@ fn main() -> Result<()> {
   - 在机器人技术的用例中，使用 WASIp2，我们可以在机器人和/或其身体部件的 MCU 上运行（用不同语言编写的）组件，同时保持它们的互操作性。这可能比 [机器人操作系统 (ROS)](https://www.ros.org/) 更强大和灵活。
 - [k23](https://github.com/JonasKruckenberg/k23)：这是一个用 WebAssembly 重新构想的操作系统内核，利用 WebAssembly 的内置沙箱为运行不受信任的代码提供安全环境。使用 WASIp2，程序（包括内核）可以用任何语言编写，具有最大的互操作性和灵活性。
 
-## 附录：更多示例 {#appendix}
+## 附录：更多示例 \{#appendix\}
 
 这里我们有一个更复杂的例子 - KV 存储。
 

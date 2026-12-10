@@ -10,6 +10,8 @@ tags: ["rust", "web", "openai"]
 cover: "./robot_with_gems.png"
 ---
 
+import MiddlewareOnionDiagram from "@/components/diagrams/MiddlewareOnionDiagram.astro";
+
 我最近在玩 [LobeChat](https://github.com/lobehub/lobe-chat)，想写一个 GPT 插件。但是工作了一整天后对 Python 有些厌倦，所以不想用 Python 写。恰好最近看到了一个关于 Pavex 的很好的[介绍](https://youtu.be/cMea6IMRk2s?si=LOfrinOI7OTXHYjA)，不仅详细介绍了这个 Web 后端框架本身，还有一些关于 Rust Web 开发的思考。
 这些思考对我来说很有启发，只是我还没有尝试用 Rust 开发过 Web 后端。我听完的感觉就像是“嗯……有道理”，但并不是那种 “我懂你！”的心情。
 
@@ -538,7 +540,7 @@ async fn main() {
 
 层/中间件的顺序**很重要**。最后应用的层是第一个获取请求和最后一个得到响应的层，所以我们有一个类似洋葱的结构。这里是层（包括 `with_state`）和处理程序的示意图。
 
-![middleware_onion](./middleware_onion.png)
+<MiddlewareOnionDiagram locale="zh" />
 
 > 有关详细信息，请参阅 `axum` 的[中间件文档](https://docs.rs/axum/latest/axum/middleware/index.html)。
 

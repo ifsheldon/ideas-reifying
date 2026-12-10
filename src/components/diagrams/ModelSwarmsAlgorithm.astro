@@ -1,0 +1,116 @@
+---
+import katex from "katex";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const alt = locale === "zh" ? "Model Swarms 算法的伪代码（Algorithm 1）" : "Pseudocode for Algorithm 1: Model Swarms";
+
+const m = (tex: string) => katex.renderToString(tex, { throwOnError: false, displayMode: false });
+---
+
+<figure
+  class="prose-diagram"
+  data-diagram-id="model_swarms_algorithm"
+  role="group"
+  aria-label={alt}
+>
+  <div class="dg-algo">
+    <div class="dg-algo-head">Algorithm 1: Model Swarms</div>
+    <div class="dg-algo-body">
+      <p class="dg-algo-input">
+        <strong>Input:</strong> LLM experts <span set:html={m(String.raw`\{\mathbf{x}_i\}_{i=1}^n`)} />, utility function{" "}
+        <span set:html={m(String.raw`f : \mathbf{x} \to \mathcal{R}`)} />; Hyperparameters: swarm size{" "}
+        <span set:html={m(String.raw`N`)} />, step length <span set:html={m(String.raw`\lambda`)} />, step length schedule{" "}
+        <span set:html={m(String.raw`\phi_\lambda`)} />, inertia <span set:html={m(String.raw`\phi_v`)} />, cognitive coefficient{" "}
+        <span set:html={m(String.raw`\phi_p`)} />, social coefficient <span set:html={m(String.raw`\phi_g`)} />, repel coefficient{" "}
+        <span set:html={m(String.raw`\phi_w`)} />, patience <span set:html={m(String.raw`c`)} />, restart patience{" "}
+        <span set:html={m(String.raw`c_r`)} />, max iteration <span set:html={m(String.raw`\mathcal{K}`)} />
+      </p>
+
+      <p class="dg-algo-line dg-algo-cmt">// initialize search</p>
+      <p class="dg-algo-line">
+        pairwise interpolation to populate initial experts{" "}
+        <span set:html={m(String.raw`\{\mathbf{x}_i\}_{i=1}^N = \text{populate}(\{\mathbf{x}_i\}_{i=1}^n),\ N > n`)} />
+      </p>
+      <p class="dg-algo-line">
+        initialize global best checkpoint <span set:html={m(String.raw`\mathbf{g} \leftarrow \varnothing`)} />, global worst checkpoint{" "}
+        <span set:html={m(String.raw`\mathbf{g}_w \leftarrow \varnothing`)} />
+      </p>
+
+      <p class="dg-algo-line">
+        <strong>for</strong> <span set:html={m(String.raw`i = 1`)} /> <strong>to</strong> <span set:html={m(String.raw`N`)} />{" "}
+        <strong>do</strong>
+      </p>
+      <div class="dg-algo-loop">
+        <p class="dg-algo-line">
+          initialize personal best <span set:html={m(String.raw`\mathbf{p}_i \leftarrow \mathbf{x}_i`)} />, velocity{" "}
+          <span set:html={m(String.raw`\mathbf{v}_i \leftarrow \text{random}(\{\mathbf{x}_j\}_{j=1}^N) - \mathbf{x}_i`)} />
+        </p>
+        <p class="dg-algo-line">
+          <strong>if</strong> <span set:html={m(String.raw`f(\mathbf{x}_i) > f(\mathbf{g})`)} />,{" "}
+          <span set:html={m(String.raw`\mathbf{g} \leftarrow \mathbf{x}_i`)} />; <strong>if</strong>{" "}
+          <span set:html={m(String.raw`f(\mathbf{x}_i) < f(\mathbf{g}_w)`)} />,{" "}
+          <span set:html={m(String.raw`\mathbf{g}_w \leftarrow \mathbf{x}_i`)} />
+        </p>
+      </div>
+      <p class="dg-algo-line"><strong>end</strong></p>
+
+      <p class="dg-algo-line dg-algo-cmt">// search!</p>
+      <p class="dg-algo-line">
+        <strong>for</strong> <span set:html={m(String.raw`k = 1`)} /> <strong>to</strong> <span set:html={m(String.raw`\mathcal{K}`)} />{" "}
+        <strong>do</strong>
+      </p>
+      <div class="dg-algo-loop">
+        <p class="dg-algo-line">
+          <strong>if</strong> <span set:html={m(String.raw`\mathbf{g}`)} /> did not change in the last{" "}
+          <span set:html={m(String.raw`c`)} /> iterations <strong>then</strong> break
+        </p>
+        <p class="dg-algo-line">
+          <strong>for</strong> <span set:html={m(String.raw`i = 1`)} /> <strong>to</strong> <span set:html={m(String.raw`N`)} />{" "}
+          parallel<sup>†</sup> <strong>do</strong>
+        </p>
+        <div class="dg-algo-loop">
+          <p class="dg-algo-line">
+            randomness factors <span set:html={m(String.raw`r_v, r_p, r_g, r_w \sim \mathcal{U}(0, 1)`)} />
+          </p>
+          <p class="dg-algo-line">
+            update velocity{" "}
+            <span
+              set:html={m(
+                String.raw`\mathbf{v}_i \leftarrow \frac{1}{\mathcal{C}}\!\left[r_v \phi_v \mathbf{v}_i + r_p \phi_p(\mathbf{p}_i - \mathbf{x}_i) + r_g \phi_g(\mathbf{g} - \mathbf{x}_i) - r_w \phi_w(\mathbf{g}_w - \mathbf{x}_i)\right]`,
+              )}
+            />
+            , where normalization term{" "}
+            <span set:html={m(String.raw`\mathcal{C} = r_v \phi_v + r_p \phi_p + r_g \phi_g + r_w \phi_w`)} />
+          </p>
+          <p class="dg-algo-line">
+            update location <span set:html={m(String.raw`\mathbf{x}_i \leftarrow \mathbf{x}_i + \lambda \mathbf{v}_i`)} />
+          </p>
+          <p class="dg-algo-line">
+            <strong>if</strong> <span set:html={m(String.raw`f(\mathbf{x}_i) > f(\mathbf{g})`)} />,{" "}
+            <span set:html={m(String.raw`\mathbf{g} \leftarrow \mathbf{x}_i`)} />; <strong>if</strong>{" "}
+            <span set:html={m(String.raw`f(\mathbf{x}_i) < f(\mathbf{g}_w)`)} />,{" "}
+            <span set:html={m(String.raw`\mathbf{g}_w \leftarrow \mathbf{x}_i`)} />; <strong>if</strong>{" "}
+            <span set:html={m(String.raw`f(\mathbf{x}_i) > f(\mathbf{p}_i)`)} />,{" "}
+            <span set:html={m(String.raw`\mathbf{p}_i \leftarrow \mathbf{x}_i`)} />
+          </p>
+          <p class="dg-algo-line">
+            <strong>if</strong> <span set:html={m(String.raw`f(\mathbf{p}_i)`)} /> didn't change in{" "}
+            <span set:html={m(String.raw`c_r`)} /> iterations, <span set:html={m(String.raw`\mathbf{x}_i \leftarrow \mathbf{p}_i`)} /> and{" "}
+            <span set:html={m(String.raw`\mathbf{v}_i \leftarrow \mathbf{0}`)} />
+          </p>
+        </div>
+        <p class="dg-algo-line"><strong>end</strong></p>
+        <p class="dg-algo-line">
+          step length scheduling <span set:html={m(String.raw`\lambda \leftarrow \lambda \times \phi_\lambda`)} />
+        </p>
+      </div>
+      <p class="dg-algo-line"><strong>end</strong></p>
+      <p class="dg-algo-line"><strong>return</strong> <span set:html={m(String.raw`\mathbf{g}`)} /></p>
+    </div>
+  </div>
+</figure>

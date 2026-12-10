@@ -4,7 +4,11 @@ import { z } from "astro/zod";
 import { TAG_IDS } from "@/data/tags";
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/blog",
+    generateId: ({ entry }) => entry,
+  }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),

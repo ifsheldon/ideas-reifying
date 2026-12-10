@@ -1,0 +1,202 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+export type AgentStackDiagramName = "agent_tech_stack" | "agent_capability_stack";
+
+interface Props {
+  name: AgentStackDiagramName;
+  locale: Locale;
+}
+
+const { name, locale } = Astro.props;
+
+const ALTS: Record<AgentStackDiagramName, Record<Locale, string>> = {
+  agent_tech_stack: {
+    zh: "从 Applications、Library、WASM Module、WASM、OS 到 Hardware 的 Agent 运行时六层技术栈，包含 JS/TS、Rust、WASI 与跨层 Vendor Native Module Wrappers",
+    en: "Six-layer Agent technology stack from Applications and Library Layer down through WASM Module Layer, WASI API, Vendor Native Module Wrappers, OS Layer, and Hardware Layer",
+  },
+  agent_capability_stack: {
+    zh: "按 Behaviors、Auxiliaries、Foundation Models 与 Capabilities、Guardrails、Benchmarks 划分的 3x3 Agent 能力矩阵",
+    en: "Three-by-three Agent capability matrix across Behaviors, Auxiliaries, Foundation Models and Capabilities, Guardrails, Benchmarks",
+  },
+};
+---
+
+<figure class="prose-diagram" data-diagram-id={name} role="img" aria-label={ALTS[name][locale]}>
+  {
+    name === "agent_tech_stack" ? (
+      <div class="dg-stack-wrap">
+        <div class="dg-tech-stack">
+          {/* Row 1: Applications */}
+          <div class="dg-ts-lbl">Applications</div>
+          <div class="dg-ts-band dg-ts-apps">
+            <div class="dg-ts-chip">Vendor Apps</div>
+            <div class="dg-ts-chip">AI Agents</div>
+            <div class="dg-ts-chip is-coral">Third-party Apps</div>
+          </div>
+
+          {/* Row 2: Library API */}
+          <div class="dg-ts-lbl is-api">Library API</div>
+          <div class="dg-ts-seam" />
+
+          {/* Row 3: Library Layer */}
+          <div class="dg-ts-lbl">Library Layer</div>
+          <div class="dg-ts-band dg-ts-libs">
+            <div class="dg-ts-libgroup">
+              <div class="dg-ts-subhead">Javascript / TypeScript for example</div>
+              <div class="dg-ts-js-grid">
+                <div class="dg-ts-chip">Vendor Official Vue SDK</div>
+                <div class="dg-ts-chip is-green">Vue</div>
+                <div class="dg-ts-chip is-coral dg-ts-span2">JS/TS packages</div>
+                <div class="dg-ts-chip">Vendor Official React SDK</div>
+                <div class="dg-ts-chip is-green">React</div>
+              </div>
+            </div>
+
+            <div class="dg-ts-libgroup">
+              <div class="dg-ts-subhead">Rust</div>
+              <div class="dg-ts-rust-grid">
+                <div class="dg-ts-chip">Unofficial Bindings of Vendor APIs</div>
+                <div class="dg-ts-chip is-coral">Rust crates</div>
+              </div>
+            </div>
+
+            <div class="dg-ts-libgroup is-headless">
+              <div class="dg-ts-chip is-fill">Other Languages compiled against WASM</div>
+            </div>
+          </div>
+
+          {/* Row 4: WASM Binding */}
+          <div class="dg-ts-lbl is-api">WASM Binding</div>
+          <div class="dg-ts-seam" />
+
+          {/* Rows 5-6: WASM Module Layer (container spans rows 5-7, subtitle row 5, left chips row 6) */}
+          <div class="dg-ts-lbl dg-ts-wml-lbl">WASM Module Layer</div>
+          <div class="dg-ts-wml-box" />
+          <div class="dg-ts-wml-sub">
+            Inter-module communication via WASI interfaces, agnostic to languages
+          </div>
+          <div class="dg-ts-wml-chips">
+            <div class="dg-ts-chip">Vendor WASM Modules</div>
+            <div class="dg-ts-chip is-green">JS/TS Runtime</div>
+            <div class="dg-ts-chip is-coral">WASM Module Ecosystem</div>
+          </div>
+
+          {/* Right straddling card spanning WASM Module Layer, WASI API, and WASM Layer */}
+          <div class="dg-ts-native">
+            Vendor Native Module Wrappers (e.g., IoT, Sensors, 3D Engines)
+          </div>
+
+          {/* Row 7: WASI API (stops before col 4 native wrapper) */}
+          <div class="dg-ts-lbl is-api dg-ts-wasi-lbl">WASI API</div>
+          <div class="dg-ts-seam is-split dg-ts-wasi-seam" />
+
+          {/* Row 8: WASM Layer */}
+          <div class="dg-ts-lbl dg-ts-wasm-lbl">WASM Layer</div>
+          <div class="dg-ts-band is-split dg-ts-wasm-box">
+            <div class="dg-ts-chip">WASM Runtime</div>
+          </div>
+
+          {/* Row 9: OS API */}
+          <div class="dg-ts-lbl is-api">OS API</div>
+          <div class="dg-ts-seam" />
+
+          {/* Row 10: OS Layer */}
+          <div class="dg-ts-lbl">OS Layer</div>
+          <div class="dg-ts-band dg-ts-os">
+            <div class="dg-ts-chip">Linux</div>
+            <div class="dg-ts-chip">Android</div>
+            <div class="dg-ts-chip">Robot OS</div>
+            <div class="dg-ts-chip">Others</div>
+          </div>
+
+          {/* Row 11: HAL */}
+          <div class="dg-ts-lbl is-api">HAL</div>
+          <div class="dg-ts-seam" />
+
+          {/* Row 12: Hardware Layer */}
+          <div class="dg-ts-lbl">Hardware Layer</div>
+          <div class="dg-ts-band dg-ts-hw">
+            <div class="dg-ts-chip">Cars</div>
+            <div class="dg-ts-chip">Smart Phones</div>
+            <div class="dg-ts-chip">MR Glasses</div>
+            <div class="dg-ts-chip">Robots</div>
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div class="dg-stack-wrap">
+        <div class="dg-cap-matrix">
+          {/* Dashed vertical column frames spanning header + 3 rows */}
+          <div class="dg-cap-colframe is-cap" />
+          <div class="dg-cap-colframe is-grd" />
+          <div class="dg-cap-colframe is-bmk" />
+
+          {/* Row 1: Column Headers */}
+          <div class="dg-cap-colhead is-cap" style="grid-column: 2; grid-row: 1">Capabilities</div>
+          <div class="dg-cap-colhead is-grd" style="grid-column: 3; grid-row: 1">Guardrails</div>
+          <div class="dg-cap-colhead is-bmk" style="grid-column: 4; grid-row: 1">Benchmarks</div>
+
+          {/* Row 2: Behaviors */}
+          <div class="dg-cap-rowhead" style="grid-column: 1; grid-row: 2">Behaviors</div>
+          <div class="dg-cap-slot" style="grid-column: 2; grid-row: 2">
+            <div class="dg-cap-card is-slate">Prompt Engineering</div>
+          </div>
+          <div class="dg-cap-slot" style="grid-column: 3; grid-row: 2">
+            <div class="dg-cap-card is-blue">Prompt Injection Defense</div>
+          </div>
+          <div class="dg-cap-slot" style="grid-column: 4; grid-row: 2">
+            <div class="dg-cap-card is-green">Instruction Following</div>
+          </div>
+
+          <div class="dg-cap-rowsep" style="grid-row: 3" />
+
+          {/* Row 4: Auxiliaries */}
+          <div class="dg-cap-rowhead" style="grid-column: 1; grid-row: 4">Auxiliaries</div>
+          <div class="dg-cap-slot" style="grid-column: 2; grid-row: 4">
+            <div class="dg-cap-pair">
+              <div class="dg-cap-card is-slate">
+                Tool Accessibility (e.g., Function Calling, Code Interpreter, WASM Interfacing)
+              </div>
+              <div class="dg-cap-card is-slate">
+                Memory (e.g., databases, in-situ prompt modification, RAG)
+              </div>
+            </div>
+          </div>
+          <div class="dg-cap-slot" style="grid-column: 3; grid-row: 4">
+            <div class="dg-cap-pair">
+              <div class="dg-cap-card is-blue">I/O Filtering, Sandboxing, Authorization</div>
+              <div class="dg-cap-card is-blue">Memory Introspection, Retrospection</div>
+            </div>
+          </div>
+          <div class="dg-cap-slot" style="grid-column: 4; grid-row: 4">
+            <div class="dg-cap-card is-green">Tool Usage, Coding</div>
+          </div>
+
+          <div class="dg-cap-rowsep" style="grid-row: 5" />
+
+          {/* Row 6: Foundation Models */}
+          <div class="dg-cap-rowhead" style="grid-column: 1; grid-row: 6">Foundation Models</div>
+          <div class="dg-cap-slot" style="grid-column: 2; grid-row: 6">
+            <div class="dg-cap-fm-wrap">
+              <div class="dg-cap-card is-sub">MultiModalities</div>
+              <div class="dg-cap-card is-sub">Reasoning</div>
+              <div class="dg-cap-card is-sub">Planning</div>
+              <div class="dg-cap-card is-sub is-wide">Effective Attention / Long Context</div>
+            </div>
+          </div>
+          <div class="dg-cap-slot" style="grid-column: 3; grid-row: 6">
+            <div class="dg-cap-card is-blue">Alignments</div>
+          </div>
+          <div class="dg-cap-slot" style="grid-column: 4; grid-row: 6">
+            <div class="dg-cap-bmk-fm">
+              <div class="dg-cap-card is-green is-tall">MultiModality Benchmarks</div>
+              <div class="dg-cap-card is-green">Physics of Language Models benchmarks, Math benchmarks</div>
+              <div class="dg-cap-card is-green">HashHops, Needle in a haystack</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</figure>

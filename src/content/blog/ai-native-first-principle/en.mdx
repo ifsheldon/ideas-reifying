@@ -11,6 +11,8 @@ tags: ["ai", "ar"]
 cover: "./kokichi_muta.png"
 ---
 
+import AiNativeDiagram from "@/components/diagrams/AiNativeDiagram.astro";
+
 > ⚠️ This blog is approximately 25,000 words long. If you want AI to summarize the blog and skim through it, you might find unexpected results.
 >
 > As for debugging, you'll need to read at least up to the example of the [LLM Voice Conversation System](#llm-voice-conversation-system) :)
@@ -117,7 +119,7 @@ Imagine a person whose understanding of everything is entirely based on their pa
 >
 > This way, you don't need to blindly follow my reasoning but only believe in my examples. Starting from the examples and trusting your own reasoning, you can reach the same conclusion (I hope).
 
-## The Significance of AI's First Principles for System Design {#ai-fp-for-sys-design}
+## The Significance of AI's First Principles for System Design \{#ai-fp-for-sys-design\}
 
 The concept of AI's first principles has been briefly explained above, but what does it mean for system design? Here, "system" refers to AI models and larger systems comprised of AI models. I'll give a few examples and my thoughts. Note that these examples are not in chronological order.
 
@@ -131,7 +133,7 @@ In the tutorial, he mentioned that LLMs sometimes exhibit strange behaviors, spe
 - Why is LLM worse at non-English languages (e.g. Japanese)?
 - Why is LLM bad at simple arithmetic?
 - Why did GPT2 have more than necessary trouble coding in Python?
-- Why did my LLM abruptly halt when it sees the string "<|endoftext|>"?
+- Why did my LLM abruptly halt when it sees the string "&lt;|endoftext|&gt;"?
   - In fact, I broke GPT when trying to get help to translate this blog from Chinese to English due to this very token.
 - What is this weird warning I get about a "trailing whitespace"?
 - Why the LLM break if l ask it about "SolidGoldMagikarp"?
@@ -164,7 +166,7 @@ Large models process tokens by converting them into embeddings, then continuousl
 >
 > The overall process is illustrated below, with the top half showing the process and the bottom half providing an example. The double arrows indicate that embeddings are input into the model for forward processing and can also be updated in the backward pass.
 >
-> ![tokenization_embedding](./tokenization_embedding_en.png)
+> <AiNativeDiagram name="tokenization_embedding" locale="en" />
 
 However, the corpus used for training the large model might differ from the one used for iterating the tokenizer. In such cases, although the large model has embeddings for "SolidGoldMagikarp," it has never encountered this token during training, so the embeddings for this token have never been
 updated and remain the initial random numbers.
@@ -173,7 +175,7 @@ The large model can't understand these embeddings, which remain random, leading 
 In this example, at least three aspects involve (or can involve) heuristics:
 
 1. Which strings are considered a single token?
-   - For instance, we can manually add the string "\<|endoftext|\>" as a token.
+   - For instance, we can manually add the string "&lt;|endoftext|&gt;" as a token.
 2. Settings, iteration data, and strategies for the tokenizer
    - One example Andrej mentioned is using Sentencepiece to iterate the tokenizer, allowing the replacement of rare words with the "\<unk\>" token, where "unk" stands for "unknown character".
    - Regarding data for iteration, if the corpus used for iterating the tokenizer doesn't include Chinese, then the tokenizer is doomed to perform poorly in processing Chinese.
@@ -214,7 +216,7 @@ We need to reduce heuristics to train more powerful AIs.
 
 <br/>
 
-### \> Information Flow — The Example of the LLM Voice Conversation System {#llm-voice-conversation-system}
+### \> Information Flow — The Example of the LLM Voice Conversation System \{#llm-voice-conversation-system\}
 
 Another example is the LLM voice conversation, which might be easier to understand but is actually more complex.
 This is also a problem I've encountered: how people can converse with LLMs through voice. Conversation is bidirectional, meaning people should be able to speak, and LLMs should also be able to speak in response.
@@ -225,18 +227,18 @@ Then comes speech recognition. The accuracy of ASR is fairly decent, though it m
 LLM is not a big issue. I use [Dify](https://dify.ai) for prompt engineering, and as long as ASR's results aren't outrageously unfaithful, LLM has some ability to correct errors given the context;
 Finally, text-to-speech. Many cloud providers offer TTS services, so I just need to send the LLM's output to a server. Thus, the conceptual pipeline of the entire process looks something like this:
 
-![speech_conversation_concept](./speech_conversation_concept_en.png)
+<AiNativeDiagram name="speech_conversation_concept" locale="en" />
 
 Seeing this diagram, those who have learned from the first example's lessons might start to feel something is somewhat amiss. However, I didn't see any problems at the time; it seemed like a standard solution. Let's for now set aside our reservations and assume this is the right approach and
 implement
 it accordingly. Below is the flowchart of my first version of the implementation.
 
-![speech_conversation_implementation_v1](./speech_conversation_impl_v1_en.png)
+<AiNativeDiagram name="speech_conversation_impl_v1" locale="en" />
 
 The first engineering issue encountered was latency. This implementation is the simplest, but it resulted in delays of over ten seconds. Even in the Windows XP era, such latency would have made users terminate the process. However, it's obvious that the implementation can still be improved, so I
 continued to patch and modify it, akin to the first version of the tokenizer in Andrej's tutorial.
 
-![speech_conversation_implementation_final](./speech_conversation_impl_final_en.png)
+<AiNativeDiagram name="speech_conversation_impl_final" locale="en" />
 
 After a lot _Make Do and Mend_, the final implementation is shown above. All parts that could be streamlined were made to do so. Then the latency perceived by users, from the end of speaking to the start of playback of the
 first audio block, could be reduced to about 2-4 seconds. Latency could be further reduced by replacing the LLM with a fine-tuned smaller model.
@@ -261,7 +263,7 @@ But what's the key difference between my final implementation and the unified bl
 In this system, the data interface between components is represented as text. ASR provides text to LLM, and LLM passes text to TTS.
 Not mentioning other heuristics, just the tokenizer alone, this system has three different ones.
 
-![speech_conversation_tokenizers](./speech_conversation_tokenizers_en.png)
+<AiNativeDiagram name="speech_conversation_tokenizers" locale="en" />
 
 > One tokenizer is on the ASR output side, one on both the LLM input and output, and another on the TTS input.
 
@@ -298,11 +300,11 @@ And the (ASR + LLM) part of our LLM voice conversation system is strikingly simi
 
 Imagine if an LLM could directly understand text and audio, our voice conversation system's architecture could be significantly simplified.
 
-![audio_llm_flow](./audio_llm_flow_en.png)
+<AiNativeDiagram name="audio_llm_flow" locale="en" />
 
 Combining GPT-4 Vision's visual capabilities, we can slightly expand the LLM architecture, resulting in a multimodal model like the following:
 
-![multimodal_model_architecture](./multimodal_model_architecture_en.png)
+<AiNativeDiagram name="multimodal_model_architecture" locale="en" />
 
 The light green parts are the components all current LLMs have; the light blue parts are the ones needed to understand and generate audio; the light yellow parts is for GPT-4 Vision to understand images; and the light red parts are needed for the large model to generate images.
 If you've been closely following LLMs, this architecture should be very familiar. This is also the consensus in academia and industry for developing multimodal large models, which is to retain the LLM backbone while continuously adding encoders and decoders for various
@@ -330,7 +332,7 @@ As mentioned earlier, GPT-4 can now see and understand image but cannot create. 
 As for "Sora being a world simulator" or building a world model through Sora, that's just a small part of the AGI blueprint, a means rather than an end. OpenAI's vision is one and only: realizing AGI.
 OpenAI's Vision aside, but what does Sora's next step have to do with AI's first principles? Let's analyze based on input and output supported by Sora.
 
-![sora_input_output](./sora_io_en.png)
+<AiNativeDiagram name="sora_io" locale="en" />
 
 Its input and output modalities are asymmetrical, but why is that a problem? It's an issue of information flow, specifically communication. No doubt Sora is impressive, but I don't think it's reached the point of **revolutionizing** the film industry, as some claim.
 I work in AIGC for the film industry, and based on my interviews and observations, a significant portion of creators' efforts is spent on communication and collaboration.
@@ -398,7 +400,7 @@ Even without considering the above questions, the development and training proce
 When we view AI model development through the lens of product desigh thinking, we can gain a deeper understanding of AI technology.
 Just as product development needs precise positioning and locating needs, so does AI model development; just as product development faces uncertainties, so does AI model development; just as product development ultimately needs user validation, so does AI model evaluation.
 
-### \> Hello! How can I assist you today™ {#chatgpt-product-example}
+### \> Hello! How can I assist you today™ \{#chatgpt-product-example\}
 
 When we decide on the model's capability scope in product design and embed these capabilities directly into the model through engineering, training, and iteration until they become part of the model, the model becomes a product.
 OpenAI's 2023 DevDay presentation was very enlightening, showing the extensive product research behind LLMs. The presentation was titled [Research × Product](https://youtu.be/YXiRbRacTF0?si=AMPRRhnSVhTnn_1l).
@@ -471,7 +473,7 @@ Is Rabbit's product entirely without merit? I don't think so, at least the Rabbi
 attempting to solve application problems at the model level. This direction aligns with AI's first principles.
 As LAM acquires more capabilities, perhaps Rabbit R2 will be AI-empowered smart glasses? That would be revolutionary!
 
-### \> AI OS {#ai-os}
+### \> AI OS \{#ai-os\}
 
 > ⚠️ This section requires some prerequisite knowledge, including a basic grasp of tokenizers, embeddings, and a solid understanding of backpropagation.
 >
@@ -497,12 +499,12 @@ AI OS is undoubtedly a platform, so let's first put aside technical details and 
 
 In an OS, these three roles can interact with each other. For example, end users can directly use the OS's capabilities or use applications; applications that developers provide need to call the OS's capabilities and also serve end users.
 
-![os_roles](./os_roles_en.png)
+<AiNativeDiagram name="os_roles" locale="en" />
 
 For instance, Rabbit also developed a [Rabbit OS](https://www.rabbit.tech/rabbit-os). In Rabbit OS, end users can use the OS's capabilities and also use the Teach Mode to add more capabilities to the OS, making the interaction bidirectional.
 However, Rabbit OS can currently call existing applications' capabilities, but existing applications can't call Rabbit OS's capabilities. Thus, based on our analysis, Rabbit OS cannot yet be considered an OS.
 
-![rabbit_os_roles](./rabbit_os_roles_en.png)
+<AiNativeDiagram name="rabbit_os_roles" locale="en" />
 
 This analysis is from the perspective of platform's roles, but technically, what would AI OS's APIs look like? Looking back at history, current APIs mainly come in two forms: text and binary formats. For example, when you call a library in your code, the API is in binary form; when you send and
 receive
@@ -525,7 +527,7 @@ The other analogy compared LLM to the brain, think about it, does our brain comm
 Just as text is not the signal of our brain, LLM's API is not based on text or binary numbers. When we view the LLM voice conversation example in the context of AI OS, LLM is the kernel of AI OS, while ASR and TTS are peripheries.
 However, in this application, the bottleneck of information is text.
 
-![llm_voice_system_in_ai_os](./llm_voice_system_in_ai_os.png)
+<AiNativeDiagram name="llm_voice_system_in_ai_os" locale="en" />
 
 Based on text, AI OS's API is the most limited heuristics we impose on AI OS. To unleash AI OS's capabilities, we must remove this limitation, allowing LLM to interact with peripheries in a way it understands best and retains the most information.
 
@@ -538,7 +540,7 @@ Those deeply familiar with DL might have already guessed. Yes, it's embeddings.
 But let's not jump into conclusion but further destruct GPT, a type of LLM. As an LLM system, it typically includes four components: tokenizer, embedder, backbone network, and classifier/decoder.
 As a DL model, GPT **only** contains three parts: embedder/encoder, backbone network, and classifier/decoder.
 
-![gpt_components](./gpt_components_en.png)
+<AiNativeDiagram name="gpt_components" locale="en" />
 
 > GPT can process images through an image encoder/embedder or use a special image tokenizer.
 >
@@ -561,7 +563,7 @@ focusing more on model training and treating them as training techniques for dif
 As mentioned earlier, models are products, extending to the idea that LLM's APIs are also worth considering and designing from the perspectives of products, users, and ecosystems.
 Next, I will provide several examples to further explain the key questions of these three new APIs, namely "What", "Why", and "How". Let's first view GPT from another perspective:
 
-![llm_pipeline](./llm_pipeline_en.png)
+<AiNativeDiagram name="llm_pipeline" locale="en" />
 
 We take GPT as a pipeline, with the backbone network as the divider. Components that feed information to the backbone network are upstream, while components that receive information from the backbone network are downstream.
 Whether upstream or downstream, these components can be learning-based models, such as neural networks, or non-learning programs, such as tokenizers.
@@ -584,11 +586,11 @@ The T5 model is a language model with 4.7 billion parameters, accounting for mor
 
 When we limit GPT's components to learnable components, we can start discussing the significance of the Gradient API. The Gradient API is mainly for training new **upstream learnable components**. Note that there are two keyword here: "upstream" and "learnable components."
 
-![training_forward_pass](./training_forward_pass_en.png)
+<AiNativeDiagram name="training_forward_pass" locale="en" />
 
 The image above shows the forward pass of model training, while the image below depicts the backward pass of model training.
 
-![training_backward_pass](./training_backward_pass_en.png)
+<AiNativeDiagram name="training_backward_pass" locale="en" />
 
 If we want to train new downstream learning components, the gradient propagation and parameter update process during backpropagation will stop at the downstream learning components, so there's no need for the LLM backbone network, i.e., the AI OS kernel, to provide a Gradient API;
 However, if we want to train a new upstream learning component, gradient propagation must pass through the AI OS kernel, necessitating a Gradient API by the AI OS.
@@ -597,11 +599,11 @@ When the scale of the GPT backbone is still manageable, we can run DL training f
 An example is [MiniGPT-4](https://github.com/Vision-CAIR/MiniGPT-4). My senior fellow used KAUST's GPU servers to train an image embedder (more precisely, the embedder's projection layer).
 For the GPT at the time (LLaMA 1 / Alpaca), this image embedder served as a new upstream component, enabling GPT to "see" images.
 
-![mini-gpt-4](./minigpt4_en.png)
+<AiNativeDiagram name="minigpt4" locale="en" />
 
 When the scale of the GPT backbone exceeds what most people and organizations (including KAUST) can handle, we'll need the LLM provider to help us compute gradients, specifically the part shown below.
 
-![gradient_api](./gradient_api_en.png)
+<AiNativeDiagram name="gradient_api" locale="en" />
 
 In fact, we can consider the network that computes gradients as another model. It has the same number of parameters as the original GPT but performs entirely different computations. It accepts gradients (of latent vectors) as input and outputs gradients.
 
@@ -618,7 +620,7 @@ At this point, AI modules have "neural links," similar to the creatures on Pando
 > If the prompt is too long, it occupies valuable context window space.
 > However, by training Gist Tokens, we can compress the information of a long sequence of latent vectors of prompt tokens into a few latent vectors. "Gist Token" isn't quite the right name; it should be "Gist Latents".
 >
-> ![gist_token_training](./gist_token_training_en.png)
+> <AiNativeDiagram name="gist_token_training" locale="en" />
 >
 > The image above illustrates the training of Gist Tokens. During the forward pass, the latent vectors of prompt tokens form a sequence, followed by inserting _N_ Gist Token latent vectors. Combined with attention masking, GPT predicts the answer while only seeing Gist Token latent vectors, not the
 > prompt tokens.
@@ -636,7 +638,7 @@ enhancing the entire AI OS system's capabilities at the textual level.
 When we closely examine the components of AI OS, we find a bridging layer between human-understandable language (i.e., text) and LLM-understandable language (i.e., latent vectors). Language is the manifestation of thought.
 Text carries human thoughts and logic, while latent vectors contain LLM's thoughts and logic. The bridging layer consists of the text tokenizer, token embedder, and token classifier.
 
-![llm_human_bridge](./llm_human_bridge_en.png)
+<AiNativeDiagram name="llm_human_bridge" locale="en" />
 
 The above paragraph might seem abstract, but we actually have a very practical example—[AnyGPT](https://arxiv.org/abs/2402.12226).
 
@@ -713,7 +715,7 @@ In fact, the inspiration for the Tokenizer API came from the second friend. My c
 On a broader level, I firmly believe this wave of AI, started from LLMs, can profoundly change our society for the better. At the very least, I hope everyone can access the knowledge they seek through LLMs. I believe knowledge should be affordable for everyone. If you're interested in using LLMs to
 bridge the knowledge gap, feel free to come and chat. Perhaps we can do something different together :)
 
-## 2024.08.31 Update: MiniMax Link Day {#minimax-linkday}
+## 2024.08.31 Update: MiniMax Link Day \{#minimax-linkday\}
 
 ![minimax_linkday](./minimax_linkday.png)
 

@@ -1,0 +1,111 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const alt =
+  locale === "zh"
+    ? "三维多面体沿虚拟光线法线方向向二维交互平面做平行投影得到二维多边形的等轴测示意图"
+    : "Isometric projection showing a 3D stepped block projected along parallel dashed rays onto a tilted 2D interaction plane";
+
+// Projection geometry (computed cleanly from identical rays + plane projection):
+// Left tilted 2D plane corners:
+const planePts = "82,34 328,88 328,348 82,294";
+
+// 2D projected silhouette vertices on the tilted plane:
+const pBL = [174, 210] as const;
+const pBR = [234, 224] as const;
+const pMR = [234, 198] as const;
+const pUR = [234, 174] as const;
+const pTop = [204, 166] as const;
+const pTL = [174, 184] as const;
+
+// Parallel ray offset (dx, dy) from plane to front-left 3D face vertices:
+const dx = 186;
+const dy = -48;
+const t = (p: readonly [number, number], ox = 0, oy = 0) => [p[0] + ox, p[1] + oy] as const;
+
+// 3D front face on the block (stepped L-prism with slanted top):
+const fBL = t(pBL, dx, dy); // [360, 162]
+const fBR = t(pBR, dx, dy); // [420, 176]
+const fMR = t(pMR, dx, dy); // [420, 150]
+const fML = [360, 136] as const;
+const fSL = [374, 128] as const;
+const fSR = [434, 142] as const;
+const fUL = t(pTop, dx + 14, dy - 16); // [404, 102]
+const fUR = t(pUR, dx + 14, dy - 16); // [434, 110]
+// Back right thickness offset:
+const bx = 42;
+const by = -10;
+const bTopR = [fUR[0] + bx, fUR[1] + by] as const;
+const bTopL = [fUL[0] + bx, fUL[1] + by] as const;
+const bStepR = [fSR[0] + bx, fSR[1] + by] as const;
+const bMidR = [fMR[0] + bx, fMR[1] + by] as const;
+const bBotR = [fBR[0] + bx, fBR[1] + by] as const;
+
+const pts = (list: ReadonlyArray<readonly [number, number]>) => list.map(([x, y]) => `${x},${y}`).join(" ");
+---
+
+<figure class="prose-diagram" data-diagram-id="ar_mapping">
+  <svg viewBox="0 0 560 376" style="max-width: 560px" role="img" aria-label={alt}>
+    {/* Tilted 2D interaction plane */}
+    <polygon points={planePts} fill="var(--dg-node)" fill-opacity="0.72" stroke="var(--dg-node-stroke)" stroke-width="1.8" />
+
+    {/* Projected 2D silhouette */}
+    <polygon
+      points={pts([pTL, pTop, pUR, pBR, pBL])}
+      fill="none"
+      stroke="var(--ink-primary)"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <line x1={pTL[0]} y1={pTL[1]} x2={pMR[0]} y2={pMR[1]} stroke="var(--ink-primary)" stroke-width="1.8" />
+
+    {/* Projection rays from 3D object onto plane */}
+    {[
+      [pTop, fUL],
+      [pUR, fUR],
+      [pTL, fML],
+      [pMR, fMR],
+      [pBR, fBR],
+      [pBL, fBL],
+    ].map(([p2d, p3d]) => (
+      <g>
+        <line
+          x1={p2d[0]}
+          y1={p2d[1]}
+          x2={p3d[0]}
+          y2={p3d[1]}
+          stroke="var(--dg-coral-stroke)"
+          stroke-width="1.4"
+          stroke-dasharray="5 5"
+        />
+        <circle cx={p2d[0]} cy={p2d[1]} r="2.6" fill="var(--dg-coral-stroke)" />
+        <circle cx={p3d[0]} cy={p3d[1]} r="2.6" fill="var(--ink-primary)" />
+      </g>
+    ))}
+
+    {/* 3D stepped green prism faces */}
+    {/* Top flat cap */}
+    <polygon points={pts([fUL, fUR, bTopR, bTopL])} fill="#6ec077" stroke="var(--ink-primary)" stroke-width="1.6" stroke-linejoin="round" />
+    {/* Slanted upper ramp */}
+    <polygon points={pts([fSL, fSR, fUR, fUL])} fill="#5eb367" stroke="var(--ink-primary)" stroke-width="1.6" stroke-linejoin="round" />
+    {/* Step horizontal shelf */}
+    <polygon points={pts([fML, fMR, fSR, fSL])} fill="#75c77e" stroke="var(--ink-primary)" stroke-width="1.6" stroke-linejoin="round" />
+    {/* Front lower vertical step */}
+    <polygon points={pts([fBL, fBR, fMR, fML])} fill="#4f9e58" stroke="var(--ink-primary)" stroke-width="1.6" stroke-linejoin="round" />
+    {/* Right side profile */}
+    <polygon
+      points={pts([fBR, bBotR, bTopR, fUR, fSR, fMR])}
+      fill="#3e8446"
+      stroke="var(--ink-primary)"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    {/* Suppress unused variable warning by explicitly rendering step-back helper edge if needed */}
+    <line x1={bMidR[0]} y1={bMidR[1]} x2={bStepR[0]} y2={bStepR[1]} stroke="none" />
+  </svg>
+</figure>

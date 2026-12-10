@@ -1,0 +1,231 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+export type AsyncOpenAiDiagramName = "event_flow" | "stream_implementation";
+
+interface Props {
+  name: AsyncOpenAiDiagramName;
+  locale: Locale;
+}
+
+const { name, locale } = Astro.props;
+const mid = (suffix: string) => `dg-${name}-${suffix}`;
+
+const ALTS: Record<AsyncOpenAiDiagramName, Record<Locale, string>> = {
+  event_flow: {
+    zh: "OpenAI SSE 事件流按 OPEN、多条 MESSAGE 与 [DONE] 顺序抵达客户端的时间线图",
+    en: "SSE event sequence flowing from OpenAI to Client: OPEN, ordered MESSAGE chunks, and [DONE]",
+  },
+  stream_implementation: {
+    zh: "async-openai-wasm 将 EventSource 与通道发送端移交后台异步任务并返回本地 Stream，事件随后沿对角线发往调用方时间线",
+    en: "Architecture of async-openai-wasm handing EventSource and tx to a spawned task worker to forward SSE events into Caller's async Stream",
+  },
+};
+
+const EVENT_FLOW_PACKETS = [
+  { x: 146, l1: "MESSAGE", l2: '"[DONE]"', w: 106 },
+  { x: 262, l1: "MESSAGE", l2: '"last str data"', w: 122 },
+  { x: 432, l1: "MESSAGE", l2: '"2nd str data"', w: 118 },
+  { x: 560, l1: "MESSAGE", l2: '"1st str data"', w: 118 },
+];
+
+const STREAM_PACKETS = [
+  { x: 136, l1: "MESSAGE", l2: '"[DONE]"', w: 100 },
+  { x: 244, l1: "MESSAGE", l2: '"last str data"', w: 116 },
+  { x: 404, l1: "MESSAGE", l2: '"2nd str data"', w: 112 },
+  { x: 524, l1: "MESSAGE", l2: '"1st str data"', w: 112 },
+];
+---
+
+<figure class="prose-diagram" data-diagram-id={name}>
+  {
+    name === "event_flow" && (
+      <svg viewBox="0 0 900 186" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 2 1.5 L 8.5 5 L 2 8.5" fill="none" stroke="var(--dg-arrow)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* OpenAI D-node */}
+        <path d="M 24 30 H 78 A 34 38 0 0 1 78 106 H 24 Z" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="64" y="73" text-anchor="middle" font-size="14" font-weight="500">OpenAI</text>
+        <line x1="112" y1="68" x2="146" y2="68" stroke="var(--dg-arrow)" stroke-width="1.5" />
+
+        {/* Flat-left pointed-right pentagon SSE packets */}
+        {EVENT_FLOW_PACKETS.map((p) => (
+          <g>
+            <polygon
+              points={`${p.x},32 ${p.x + p.w - 14},32 ${p.x + p.w},68 ${p.x + p.w - 14},104 ${p.x},104`}
+              fill="var(--bg-canvas)"
+              stroke="var(--dg-node-stroke)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <text x={p.x + (p.w - 8) / 2} y="62" text-anchor="middle" font-size="12" font-weight="500" class="dg-mono">
+              {p.l1}
+            </text>
+            <text x={p.x + (p.w - 8) / 2} y="82" text-anchor="middle" font-size="11.5" class="dg-sub dg-mono">
+              {p.l2}
+            </text>
+          </g>
+        ))}
+
+        {/* Dotted continuation gap */}
+        <line x1="390" y1="68" x2="426" y2="68" stroke="var(--dg-arrow)" stroke-width="2" stroke-dasharray="3 5" />
+
+        {/* OPEN pentagon */}
+        <polygon
+          points="688,32 752,32 766,68 752,104 688,104"
+          fill="var(--bg-canvas)"
+          stroke="var(--dg-node-stroke)"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <text x="724" y="73" text-anchor="middle" font-size="13" font-weight="500" class="dg-mono">OPEN</text>
+
+        <line x1="766" y1="68" x2="796" y2="68" stroke="var(--dg-arrow)" stroke-width="1.5" />
+        <circle cx="834" cy="68" r="36" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="834" y="73" text-anchor="middle" font-size="14" font-weight="500">Client</text>
+
+        {/* Bottom dashed timeline arrow pointing left -> right */}
+        <line
+          x1="76"
+          y1="146"
+          x2="834"
+          y2="146"
+          stroke="var(--dg-arrow)"
+          stroke-width="1.5"
+          stroke-dasharray="5 4"
+          marker-end={`url(#${mid("arr")})`}
+        />
+        <text x="455" y="172" text-anchor="middle" font-size="12.5" class="dg-sub dg-mono">time -&gt;</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "stream_implementation" && (
+      <svg viewBox="0 0 900 400" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 2 1.5 L 8.5 5 L 2 8.5" fill="none" stroke="var(--dg-arrow)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Top SSE wire */}
+        <path d="M 24 22 H 74 A 30 34 0 0 1 74 90 H 24 Z" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="60" y="61" text-anchor="middle" font-size="13" font-weight="500">OpenAI</text>
+        <line x1="104" y1="56" x2="136" y2="56" stroke="var(--dg-arrow)" stroke-width="1.4" />
+
+        {STREAM_PACKETS.map((p) => (
+          <g>
+            <polygon
+              points={`${p.x},22 ${p.x + p.w - 13},22 ${p.x + p.w},56 ${p.x + p.w - 13},90 ${p.x},90`}
+              fill="var(--bg-canvas)"
+              stroke="var(--dg-node-stroke)"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+            <text x={p.x + (p.w - 7) / 2} y="51" text-anchor="middle" font-size="11.5" font-weight="500" class="dg-mono">
+              {p.l1}
+            </text>
+            <text x={p.x + (p.w - 7) / 2} y="70" text-anchor="middle" font-size="11" class="dg-sub dg-mono">
+              {p.l2}
+            </text>
+          </g>
+        ))}
+
+        <line x1="366" y1="56" x2="398" y2="56" stroke="var(--dg-arrow)" stroke-width="1.8" stroke-dasharray="3 4" />
+
+        <polygon points="646,22 706,22 720,56 706,90 646,90" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.4" stroke-linejoin="round" />
+        <text x="680" y="61" text-anchor="middle" font-size="12" font-weight="500" class="dg-mono">OPEN</text>
+
+        <line x1="720" y1="56" x2="758" y2="56" stroke="var(--dg-arrow)" stroke-width="1.4" />
+        <circle cx="792" cy="56" r="32" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="792" y="61" text-anchor="middle" font-size="13" font-weight="500">Client</text>
+
+        {/* Dashed elbow routing down-left from Client to left EventSource D-node */}
+        <path
+          d="M 792 88 V 126 Q 792 136 782 136 H 82 Q 72 136 72 146 V 202"
+          fill="none"
+          stroke="var(--dg-arrow)"
+          stroke-width="1.5"
+          stroke-dasharray="5 4"
+          marker-end={`url(#${mid("arr")})`}
+        />
+
+        {/* Middle Left-to-Right Lane: EventSource -> Current Worker -> make rx into a stream -> Caller ---> */}
+        <path
+          d="M 28 206 H 96 A 26 28 0 0 1 96 262 H 28 Z"
+          fill="var(--dg-pill)"
+          stroke="var(--dg-node-stroke)"
+          stroke-width="1.5"
+        />
+        <text x="70" y="239" text-anchor="middle" font-size="12" class="dg-mono">EventSource</text>
+
+        <line x1="122" y1="234" x2="158" y2="234" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="162" y="206" width="114" height="56" rx="4" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="219" y="230" text-anchor="middle" font-size="12.5">
+          Current
+          <tspan x="219" dy="16">Worker</tspan>
+        </text>
+
+        <line x1="276" y1="234" x2="460" y2="234" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="298" y="222" width="142" height="22" rx="3" fill="var(--bg-elevated)" />
+        <text x="369" y="237" text-anchor="middle" font-size="11.5" class="dg-sub dg-mono">make rx into a stream</text>
+
+        <rect x="464" y="210" width="84" height="48" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="506" y="239" text-anchor="middle" font-size="13" font-weight="500">Caller</text>
+
+        {/* Caller rightward dashed Stream timeline */}
+        <line
+          x1="548"
+          y1="234"
+          x2="872"
+          y2="234"
+          stroke="var(--dg-arrow)"
+          stroke-width="1.5"
+          stroke-dasharray="5 4"
+          marker-end={`url(#${mid("arr")})`}
+        />
+
+        {/* Downward handover elbow from Current Worker -> Spawned Task Worker */}
+        <path d="M 219 262 V 344 H 316" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="148" y="286" width="142" height="32" rx="3" fill="var(--bg-elevated)" />
+        <text x="219" y="300" text-anchor="middle" font-size="11" class="dg-sub dg-mono">
+          Handover event_source
+          <tspan x="219" dy="14">and tx</tspan>
+        </text>
+
+        <rect x="320" y="320" width="170" height="48" rx="4" fill="var(--dg-amber)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="405" y="349" text-anchor="middle" font-size="12.5" font-weight="500">Spawned Task Worker</text>
+
+        {/* Spawned Task Worker rightward dashed timeline ending in dot */}
+        <line x1="490" y1="344" x2="844" y2="344" stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="5 4" />
+        <circle cx="844" cy="344" r="4.5" fill="var(--dg-arrow)" />
+
+        {/* Three diagonal Event/Message arrows rising up-right onto Caller's stream */}
+        {[556, 662, 768].map((xStart) => (
+          <g>
+            <line
+              x1={xStart}
+              y1="344"
+              x2={xStart + 58}
+              y2="240"
+              stroke="var(--dg-arrow)"
+              stroke-width="1.4"
+              marker-end={`url(#${mid("arr")})`}
+            />
+            <rect x={xStart + 6} y="276" width="46" height="28" rx="3" fill="var(--bg-elevated)" />
+            <text x={xStart + 29} y="288" text-anchor="middle" font-size="10.5" class="dg-sub">
+              Event/
+              <tspan x={xStart + 29} dy="13">Message</tspan>
+            </text>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+</figure>

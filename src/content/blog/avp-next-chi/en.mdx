@@ -10,6 +10,8 @@ tags: ["hci", "apple", "vision-pro", "ar"]
 cover: "./nice.png"
 ---
 
+import PalmKeymapDiagram from "@/components/diagrams/PalmKeymapDiagram.astro";
+
 **"Where is the Next Frontier for Computer Human Interaction on Vision Pro"**
 
 Many might have pondered more or less the same question, and I've been thinking about this since when I watched the
@@ -159,7 +161,7 @@ create a two-by-four grid pinyin input method? When the thumbs press other finge
 Pinyin combination. With corresponding UI, humans can learn this mapping very quickly, and it doesn't require your eyes
 staring at your hands.
 
-![palms](./palms.png)
+<PalmKeymapDiagram locale="en" />
 
 > This also applies to English typing. With fuzzy matching, you can quickly type, say "hi", by pressing \[GHI\] twice, because the 3 × 3 combinations contains only a few that make sense.
 

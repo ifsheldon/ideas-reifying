@@ -10,6 +10,8 @@ tags: ["ai", "llm", "random-thoughts"]
 cover: "./stack.png"
 ---
 
+import AgentStacksDiagram from "@/components/diagrams/AgentStacksDiagram.astro";
+
 This article stems from a discussion with two friends. One friend is developing a foundational software framework for agents, enabling them to interact with various applications and be embedded within them. The other is contemplating what constitutes an agent.
 
 ## Agent Software Foundation Framework
@@ -28,7 +30,7 @@ But what is the cost or the preparation work behind this advantage? It's akin to
 
 This perspective views the framework and ecosystem as relatively closed or fully controlled, but perhaps there's a more open (and cheaper) solution?
 
-![agent_tech_stack](./agent_tech_stack.png)
+<AgentStacksDiagram name="agent_tech_stack" locale="en" />
 
 I think WASM and WASI offer a potential approach. More specifically, [WASI 0.2](https://bytecodealliance.org/articles/WASI-0.2) is the key.
 
@@ -52,7 +54,7 @@ Imagine a humanoid robot:
 
 ## Agent Capability Framework
 
-![agent_capability_stack](./agent_capability_stack.png)
+<AgentStacksDiagram name="agent_capability_stack" locale="en" />
 
 Currently, many people speak highly of agents, as if they can solve numerous problems, even AGI. However, I believe agents are just a combination of three major components:
 

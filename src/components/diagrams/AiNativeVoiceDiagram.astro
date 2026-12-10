@@ -1,0 +1,806 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+export type VoiceDiagramName =
+  | "tokenization_embedding"
+  | "speech_conversation_concept"
+  | "speech_conversation_impl_v1"
+  | "speech_conversation_impl_final"
+  | "speech_conversation_tokenizers"
+  | "audio_llm_flow"
+  | "multimodal_model_architecture"
+  | "sora_io";
+
+interface Props {
+  name: VoiceDiagramName;
+  locale: Locale;
+}
+
+const { name, locale } = Astro.props;
+const zh = locale === "zh";
+const mid = (suffix: string) => `dg-${name}-${suffix}`;
+
+const ALTS: Record<VoiceDiagramName, Record<Locale, string>> = {
+  tokenization_embedding: {
+    zh: "文字经分词器转为词元，再转为词嵌入向量输入大模型骨干的双行对比示意图",
+    en: "Concept and example pipeline showing text tokenization into tokens and word embeddings for the LLM backbone",
+  },
+  speech_conversation_concept: {
+    zh: "传统语音对话系统的语音识别、LLM 与文字转语音串联概念图",
+    en: "Conceptual speech conversation pipeline linking ASR, LLM, and TTS with auxiliary controls",
+  },
+  speech_conversation_impl_v1: {
+    zh: "串行批处理语音对话在各阶段的累计等待延迟瀑布图",
+    en: "Waterfall timeline showing accumulated end-to-end latency in a serialized speech pipeline",
+  },
+  speech_conversation_impl_final: {
+    zh: "音频与文本流式分块传输压缩语音对话延迟的瀑布图",
+    en: "Streaming chunked speech pipeline timeline reducing waiting latency between ASR, LLM, and TTS",
+  },
+  speech_conversation_tokenizers: {
+    zh: "语音识别、大语言模型与语音合成各自包含独立分词器的数据流图",
+    en: "Diagram highlighting four separate tokenizers embedded across ASR, LLM, and TTS stages",
+  },
+  audio_llm_flow: {
+    zh: "音频与文字块直接交错输入多模态 LLM 并流式播放音频的示意图",
+    en: "Interleaved text and audio block sequence fed directly into an LLM with streaming audio output",
+  },
+  multimodal_model_architecture: {
+    zh: "文字、声音与图像统一映射到共享词元与 LLM 骨干的多模态编解码架构图",
+    en: "Symmetric multimodal architecture encoding and decoding text, audio, and image through unified LLM tokens",
+  },
+  sora_io: {
+    zh: "Sora 多类型媒体条件输入与图像视频输出示意图",
+    en: "Sora input modalities (text, images, video clips, or combinations) mapped to generated image or video outputs",
+  },
+};
+---
+
+<figure class="prose-diagram" data-diagram-id={name}>
+  {
+    name === "tokenization_embedding" && (
+      <svg viewBox="0 0 920 222" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+          <marker id={mid("hollow")} viewBox="0 0 12 12" refX="1.5" refY="6" markerWidth="10.5" markerHeight="10.5" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M10.5 1.5 L1.5 6 L10.5 10.5 Z" fill="var(--bg-elevated)" stroke="var(--dg-arrow)" stroke-width="1.6" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Top conceptual row */}
+        <rect x="20" y="22" width="102" height="62" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="71" y="58" text-anchor="middle" font-size="14">{zh ? "文字" : "Text"}</text>
+
+        <line x1="122" y1="53" x2="306" y2="53" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+        <rect x="148" y="40" width="128" height="24" rx="3" fill="var(--bg-elevated)" />
+        <text x="212" y="57" text-anchor="middle" font-size="13" class="dg-sub">{zh ? "分词器进行分词" : "Tokenization"}</text>
+
+        <rect x="310" y="22" width="102" height="62" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="361" y="58" text-anchor="middle" font-size="14">{zh ? "词元" : "Tokens"}</text>
+
+        <line x1="412" y1="53" x2="570" y2="53" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+        <rect x="440" y="40" width="100" height="24" rx="3" fill="var(--bg-elevated)" />
+        <text x="490" y="57" text-anchor="middle" font-size="13" class="dg-sub">{zh ? "词嵌入处理" : "Embedding"}</text>
+
+        <rect x="574" y="22" width="126" height="62" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        {zh ? (
+          <text x="637" y="58" text-anchor="middle" font-size="14">词嵌入</text>
+        ) : (
+          <text x="637" y="49" text-anchor="middle" font-size="13.5">
+            Word
+            <tspan x="637" dy="18">Embeddings</tspan>
+          </text>
+        )}
+
+        <line x1="704" y1="53" x2="788" y2="53" stroke="var(--dg-arrow)" stroke-width="1.6" marker-start={`url(#${mid("hollow")})`} marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="792" y="22" width="108" height="62" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="846" y="58" text-anchor="middle" font-size="14">{zh ? "大模型骨干" : "LLM Backbone"}</text>
+
+        {/* Bottom concrete example row */}
+        <rect x="20" y="136" width="102" height="62" rx="31" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="71" y="172" text-anchor="middle" font-size="14" class="dg-mono">"word"</text>
+
+        <line x1="122" y1="167" x2="304" y2="167" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="308" y="136" width="106" height="62" rx="31" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="361" y="162" text-anchor="middle" font-size="13.5" class="dg-mono">
+          "wo"
+          <tspan x="361" dy="18">"rd"</tspan>
+        </text>
+
+        <line x1="414" y1="167" x2="564" y2="167" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="568" y="136" width="138" height="62" rx="31" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="637" y="162" text-anchor="middle" font-size="12" class="dg-mono">
+          [0.1, 0.2, ...]
+          <tspan x="637" dy="17">[0.9, 0.1, ...]</tspan>
+        </text>
+
+        <line x1="710" y1="167" x2="788" y2="167" stroke="var(--dg-arrow)" stroke-width="1.6" marker-start={`url(#${mid("hollow")})`} marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="792" y="136" width="108" height="62" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="846" y="172" text-anchor="middle" font-size="14">{zh ? "大模型骨干" : "LLM Backbone"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "speech_conversation_concept" && (
+      <svg viewBox="0 0 920 258" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Top flow */}
+        <circle cx="62" cy="60" r="40" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="62" y={zh ? 55 : 46} text-anchor="middle" font-size="13.5">
+          {zh ? (
+            <>
+              用户语音
+              <tspan x="62" dy="18">输入</tspan>
+            </>
+          ) : (
+            <>
+              User
+              <tspan x="62" dy="16">Voice</tspan>
+              <tspan x="62" dy="16">Input</tspan>
+            </>
+          )}
+        </text>
+
+        <line x1="102" y1="60" x2="166" y2="60" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="170" y="24" width="132" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="236" y="65" text-anchor="middle" font-size="14.5">{zh ? "语音识别" : "ASR"}</text>
+
+        <line x1="302" y1="60" x2="424" y2="60" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+        <rect x="331" y="47" width="66" height="24" rx="3" fill="var(--bg-elevated)" />
+        <text x="364" y="64" text-anchor="middle" font-size="13" class="dg-sub">{zh ? "识别文字" : "Text"}</text>
+
+        <rect x="428" y="24" width="132" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="494" y="65" text-anchor="middle" font-size="14.5">LLM</text>
+
+        <line x1="560" y1="60" x2="622" y2="60" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="626" y="24" width="132" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="692" y="65" text-anchor="middle" font-size="14.5">{zh ? "文字转语音" : "TTS"}</text>
+
+        <line x1="758" y1="60" x2="818" y2="60" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="822" y="18" width="78" height="84" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="861" y={zh ? 65 : 55} text-anchor="middle" font-size="13.5">
+          {zh ? (
+            "语音输出"
+          ) : (
+            <>
+              Voice
+              <tspan x="861" dy="18">Output</tspan>
+            </>
+          )}
+        </text>
+
+        {/* Three database cylinders */}
+        {[
+          { cx: 236, zhL: ["热词"], enL: ["Hot", "Words"] },
+          { cx: 494, zhL: ["提示词", "工程"], enL: ["Prompt", "Engineering"] },
+          { cx: 692, zhL: ["自定义", "音色、情感"], enL: ["Custom", "Voice &", "Emotion"] },
+        ].map((cyl) => (
+          <g>
+            <line x1={cyl.cx} y1="146" x2={cyl.cx} y2="100" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+            <path
+              d={`M ${cyl.cx - 44} 162 L ${cyl.cx - 44} 226 A 44 12 0 0 0 ${cyl.cx + 44} 226 L ${cyl.cx + 44} 162 Z`}
+              fill="var(--dg-green)"
+              stroke="var(--dg-node-stroke)"
+              stroke-width="1.6"
+            />
+            <ellipse cx={cyl.cx} cy="162" rx="44" ry="12" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+            {(zh ? cyl.zhL : cyl.enL).map((line, i, arr) => (
+              <text
+                x={cyl.cx}
+                y={206 + (i - (arr.length - 1) / 2) * 17}
+                text-anchor="middle"
+                dominant-baseline="central"
+                font-size="13"
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        ))}
+      </svg>
+    )
+  }
+
+  {
+    name === "speech_conversation_impl_v1" && (
+      <svg viewBox="0 0 920 538" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Start / stop recording arrows */}
+        <text x="64" y="16" text-anchor="middle" font-size="12" class="dg-sub">
+          {zh ? (
+            <>
+              用户点击按钮，
+              <tspan x="64" dy="15">开始录音</tspan>
+            </>
+          ) : (
+            <>
+              User press button,
+              <tspan x="64" dy="15">start recording</tspan>
+            </>
+          )}
+        </text>
+        <line x1="64" y1="38" x2="64" y2="82" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+
+        <text x="198" y="16" text-anchor="middle" font-size="12" class="dg-sub">
+          {zh ? (
+            <>
+              用户点击按钮，
+              <tspan x="198" dy="15">结束录音</tspan>
+            </>
+          ) : (
+            <>
+              User press button,
+              <tspan x="198" dy="15">stop recording</tspan>
+            </>
+          )}
+        </text>
+        <line x1="198" y1="38" x2="198" y2="82" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+
+        {/* Coral dashed latency boundary */}
+        <rect x="198" y="68" width="570" height="428" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="1.4" stroke-dasharray="4 4" />
+        <text x="483" y="484" text-anchor="middle" font-size="13.5" fill="var(--dg-coral-stroke)" style="fill: var(--dg-coral-stroke)">
+          {zh ? "延迟" : "Latency"}
+        </text>
+
+        {/* Stepped blocks */}
+        <rect x="64" y="86" width="134" height="30" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="131" y="106" text-anchor="middle" font-size="13.5">{zh ? "录音" : "Recording"}</text>
+
+        <line x1="198" y1="116" x2="198" y2="172" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="133" y="134" width="130" height="16" rx="3" fill="var(--bg-elevated)" />
+        <text x="198" y="142" text-anchor="middle" dominant-baseline="central" font-size="12" class="dg-sub">{zh ? "完整录音发送到 ASR" : "Full Recording to ASR"}</text>
+
+        <rect x="198" y="176" width="152" height="30" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="274" y="196" text-anchor="middle" font-size="13.5">{zh ? "语音识别" : "ASR"}</text>
+
+        <line x1="350" y1="206" x2="350" y2="262" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="314" y="224" width="72" height="16" rx="3" fill="var(--bg-elevated)" />
+        <text x="350" y="232" text-anchor="middle" dominant-baseline="central" font-size="12" class="dg-sub">{zh ? "完整文本" : "Full Text"}</text>
+
+        <rect x="350" y="266" width="228" height="32" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="464" y="287" text-anchor="middle" font-size="13.5">{zh ? "LLM 回复" : "LLM Reply"}</text>
+
+        <line x1="578" y1="298" x2="578" y2="354" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="514" y="316" width="128" height="16" rx="3" fill="var(--bg-elevated)" />
+        <text x="578" y="324" text-anchor="middle" dominant-baseline="central" font-size="12" class="dg-sub">{zh ? "完整回复发送给 TTS" : "Full Reply to TTS"}</text>
+
+        <rect x="578" y="358" width="190" height="30" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="673" y="378" text-anchor="middle" font-size="13.5">{zh ? "文字转语音" : "TTS"}</text>
+
+        <line x1="768" y1="388" x2="768" y2="444" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="728" y="406" width="80" height="16" rx="3" fill="var(--bg-elevated)" />
+        <text x="768" y="414" text-anchor="middle" dominant-baseline="central" font-size="12" class="dg-sub">{zh ? "完整语音" : "Full Audio"}</text>
+
+        <rect x="768" y="448" width="114" height="30" rx="4" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="825" y="468" text-anchor="middle" font-size="13.5">{zh ? "播放音频" : "Audio Play"}</text>
+
+        {/* Bottom time axis */}
+        <line x1="20" y1="516" x2="898" y2="516" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+      </svg>
+    )
+  }
+
+  {
+    name === "speech_conversation_impl_final" && (
+      <svg viewBox="0 0 940 614" style="max-width: 880px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {!zh && (
+          <text x="24" y="168" font-size="12.5" font-weight="600" class="dg-sub">
+            A Block: Audio Block
+            <tspan x="24" dy="18">T Block: Text Block</tspan>
+          </text>
+        )}
+
+        {/* Start / stop recording arrows */}
+        <text x="98" y="20" text-anchor="middle" font-size="12" class="dg-sub">
+          {zh ? (
+            "用户点击按钮，开始录音"
+          ) : (
+            <>
+              User press button,
+              <tspan x="98" dy="15">start recording</tspan>
+            </>
+          )}
+        </text>
+        <line x1="98" y1="34" x2="98" y2="82" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+
+        <text x="304" y="20" text-anchor="middle" font-size="12" class="dg-sub">
+          {zh ? (
+            "用户点击按钮，结束录音"
+          ) : (
+            <>
+              User press button,
+              <tspan x="304" dy="15">stop recording</tspan>
+            </>
+          )}
+        </text>
+        <line x1="304" y1="34" x2="304" y2="82" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+
+        {/* Narrowed coral dashed latency window */}
+        <rect x="304" y="64" width="302" height="506" fill="none" stroke="var(--dg-coral-stroke)" stroke-width="1.4" stroke-dasharray="4 4" />
+        <text x="455" y="562" text-anchor="middle" font-size="13.5" style="fill: var(--dg-coral-stroke)">
+          {zh ? "延迟" : "Latency"}
+        </text>
+
+        {/* Row 1: Recording */}
+        <text x="201" y="76" text-anchor="middle" font-size="14">{zh ? "录音" : "Recording"}</text>
+        <rect x="98" y="84" width="206" height="36" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        {[112, 172, 232].map((bx) => (
+          <g>
+            <rect x={bx} y="90" width="52" height="24" rx="4" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.2" />
+            <text x={bx + 26} y="106" text-anchor="middle" font-size="11.5">{zh ? "音频块" : "A Block"}</text>
+          </g>
+        ))}
+
+        {/* Stream Recording -> ASR */}
+        {[138, 198, 258].map((bx) => (
+          <line x1={bx} y1="114" x2={bx + 42} y2="154" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        ))}
+        <text x="318" y="142" font-size="12" class="dg-sub">{zh ? "流式传输" : "Streaming"}</text>
+
+        {/* Row 2: ASR */}
+        <rect x="150" y="158" width="190" height="34" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="245" y="180" text-anchor="middle" font-size="14">{zh ? "语音识别" : "ASR"}</text>
+
+        {/* Stream ASR -> Text Buffer */}
+        {[190, 245, 300].map((bx) => (
+          <line x1={bx} y1="192" x2={bx + 36} y2="228" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        ))}
+        <text x="352" y="216" font-size="12" class="dg-sub">{zh ? "流式传输" : "Streaming"}</text>
+
+        {/* Row 3: Text Buffer */}
+        <text x="184" y="255" text-anchor="end" font-size="13.5">{zh ? "文字缓存" : "Text Buffer"}</text>
+        <rect x="200" y="232" width="196" height="36" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        {[212, 272, 332].map((bx) => (
+          <g>
+            <rect x={bx} y="238" width="52" height="24" rx="4" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.2" />
+            <text x={bx + 26} y="254" text-anchor="middle" font-size="11.5">{zh ? "文字块" : "T Block"}</text>
+          </g>
+        ))}
+
+        {/* Full Text -> LLM Start Reply */}
+        <line x1="396" y1="268" x2="396" y2="328" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        <rect x="358" y="287" width="76" height="16" rx="3" fill="var(--bg-elevated)" />
+        <text x="396" y="295" text-anchor="middle" dominant-baseline="central" font-size="12" class="dg-sub">{zh ? "完整文本" : "Full Text"}</text>
+
+        {/* Row 4: LLM Start Reply + Text Buffer */}
+        <rect x="396" y="332" width="130" height="36" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="461" y="355" text-anchor="middle" font-size="13.5">{zh ? "LLM 开始回复" : "LLM Start Reply"}</text>
+        <rect x="530" y="332" width="186" height="36" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        {[538, 596, 654].map((bx) => (
+          <g>
+            <rect x={bx} y="338" width="52" height="24" rx="4" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.2" />
+            <text x={bx + 26} y="354" text-anchor="middle" font-size="11.5">{zh ? "文字块" : "T Block"}</text>
+          </g>
+        ))}
+        <text x="732" y="355" font-size="13.5">{zh ? "文字缓存" : "Text Buffer"}</text>
+
+        {/* Stream LLM Text Buffer -> TTS */}
+        {[564, 622, 680].map((bx) => (
+          <line x1={bx} y1="362" x2={bx + 28} y2="408" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        ))}
+        <text x="720" y="392" font-size="12" class="dg-sub">{zh ? "流式传输" : "Streaming"}</text>
+
+        {/* Row 5: TTS */}
+        <rect x="532" y="412" width="248" height="34" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="656" y="434" text-anchor="middle" font-size="14">{zh ? "文字转语音" : "TTS"}</text>
+
+        {/* Stream TTS -> Audio Buffer */}
+        {[592, 650, 708].map((bx) => (
+          <line x1={bx} y1="446" x2={bx + 36} y2="480" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        ))}
+        <text x="748" y="469" font-size="12" class="dg-sub">{zh ? "流式传输" : "Streaming"}</text>
+
+        {/* Row 6: Audio Buffer */}
+        <rect x="606" y="484" width="186" height="36" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        {[614, 672, 730].map((bx) => (
+          <g>
+            <rect x={bx} y="490" width="52" height="24" rx="4" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.2" />
+            <text x={bx + 26} y="506" text-anchor="middle" font-size="11.5">{zh ? "语音块" : "A Block"}</text>
+          </g>
+        ))}
+        <text x="808" y="507" font-size="13.5">{zh ? "语音缓存" : "Audio Buffer"}</text>
+
+        {/* Stream Audio Buffer -> Play */}
+        {[640, 698, 756].map((bx) => (
+          <line x1={bx} y1="514" x2={bx + 12} y2="542" stroke="var(--dg-arrow)" stroke-width="1.4" marker-end={`url(#${mid("arr")})`} />
+        ))}
+
+        {/* Row 7: Stream Audio */}
+        <rect x="614" y="546" width="188" height="34" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="708" y="568" text-anchor="middle" font-size="14">{zh ? "流式播放音频" : "Stream audio"}</text>
+
+        {/* Bottom time axis */}
+        <line x1="20" y1="598" x2="914" y2="598" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+      </svg>
+    )
+  }
+
+  {
+    name === "speech_conversation_tokenizers" && (
+      <svg viewBox="0 0 920 132" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        <circle cx="56" cy="66" r="40" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+        <text x="56" y="61" text-anchor="middle" font-size="13">
+          {zh ? (
+            <>
+              用户语音
+              <tspan x="56" dy="18">输入</tspan>
+            </>
+          ) : (
+            <>
+              Voice
+              <tspan x="56" dy="17">Input</tspan>
+            </>
+          )}
+        </text>
+
+        <line x1="96" y1="66" x2="152" y2="66" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        {/* ASR + internal green tokenizer */}
+        <rect x="156" y="30" width="144" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="204" y="71" text-anchor="middle" font-size="14">{zh ? "语音识别" : "ASR"}</text>
+        <rect x="252" y="35" width="42" height="62" rx="6" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.3" />
+        <text x="273" y={zh ? 55.5 : 62.8} text-anchor="middle" font-size={zh ? "12" : "10.5"}>
+          {zh ? (
+            <>
+              分
+              <tspan x="273" dy="15">词</tspan>
+              <tspan x="273" dy="15">器</tspan>
+            </>
+          ) : (
+            <>
+              Toke-
+              <tspan x="273" dy="14">nizer</tspan>
+            </>
+          )}
+        </text>
+
+        <line x1="300" y1="66" x2="404" y2="66" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+        <rect x="322" y="54" width="60" height="22" rx="3" fill="var(--bg-elevated)" />
+        <text x="352" y="70" text-anchor="middle" font-size="13" class="dg-sub">{zh ? "识别文字" : "Text"}</text>
+
+        {/* LLM + two amber tokenizers */}
+        <rect x="408" y="30" width="166" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <rect x="414" y="35" width="40" height="62" rx="6" fill="var(--dg-amber)" stroke="var(--dg-node-stroke)" stroke-width="1.3" />
+        <text x="434" y={zh ? 55.5 : 62.8} text-anchor="middle" font-size={zh ? "12" : "10.5"}>
+          {zh ? (
+            <>
+              分
+              <tspan x="434" dy="15">词</tspan>
+              <tspan x="434" dy="15">器</tspan>
+            </>
+          ) : (
+            <>
+              Toke-
+              <tspan x="434" dy="14">nizer</tspan>
+            </>
+          )}
+        </text>
+        <text x="491" y="71" text-anchor="middle" font-size="14">LLM</text>
+        <rect x="528" y="35" width="40" height="62" rx="6" fill="var(--dg-amber)" stroke="var(--dg-node-stroke)" stroke-width="1.3" />
+        <text x="548" y={zh ? 55.5 : 62.8} text-anchor="middle" font-size={zh ? "12" : "10.5"}>
+          {zh ? (
+            <>
+              分
+              <tspan x="548" dy="15">词</tspan>
+              <tspan x="548" dy="15">器</tspan>
+            </>
+          ) : (
+            <>
+              Toke-
+              <tspan x="548" dy="14">nizer</tspan>
+            </>
+          )}
+        </text>
+
+        <line x1="574" y1="66" x2="628" y2="66" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        {/* TTS + coral tokenizer */}
+        <rect x="632" y="30" width="144" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <rect x="638" y="35" width="42" height="62" rx="6" fill="var(--dg-coral)" stroke="var(--dg-node-stroke)" stroke-width="1.3" />
+        <text x="659" y={zh ? 55.5 : 62.8} text-anchor="middle" font-size={zh ? "12" : "10.5"}>
+          {zh ? (
+            <>
+              分
+              <tspan x="659" dy="15">词</tspan>
+              <tspan x="659" dy="15">器</tspan>
+            </>
+          ) : (
+            <>
+              Toke-
+              <tspan x="659" dy="14">nizer</tspan>
+            </>
+          )}
+        </text>
+        <text x="726" y="71" text-anchor="middle" font-size="14">{zh ? "文字转语音" : "TTS"}</text>
+
+        <line x1="776" y1="66" x2="826" y2="66" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="830" y="24" width="76" height="84" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="868" y={zh ? 71 : 61} text-anchor="middle" font-size="13">
+          {zh ? (
+            "语音输出"
+          ) : (
+            <>
+              Audio
+              <tspan x="868" dy="18">Output</tspan>
+            </>
+          )}
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    name === "audio_llm_flow" && (
+      <svg viewBox="0 0 920 468" style="max-width: 840px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 1 1.3 L 9 5 L 1 8.7 Z" fill="var(--dg-arrow)" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {!zh && (
+          <text x="20" y="108" font-size="12.5" font-weight="600" class="dg-sub">
+            A Block: Audio Block
+            <tspan x="20" dy="18">T Block: Text Block</tspan>
+          </text>
+        )}
+
+        {/* User input sequence */}
+        <text x={zh ? 216 : 316} y="82" text-anchor="middle" font-size="15">{zh ? "用户输入" : "User Input"}</text>
+        <rect x={zh ? 24 : 164} y="92" width="386" height="60" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        {(zh ? ["文字块", "音频块", "文字块", "音频块", "音频块", "音频块"] : ["T", "A", "T", "A", "A", "A"]).map((lbl, i) => {
+          const x0 = (zh ? 34 : 174) + i * 62;
+          return (
+            <g>
+              <rect x={x0} y="101" width="54" height="42" rx="4" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.3" />
+              {zh ? (
+                <text x={x0 + 27} y="126" text-anchor="middle" font-size="12">{lbl}</text>
+              ) : (
+                <text x={x0 + 27} y="119" text-anchor="middle" font-size="11.5">
+                  {lbl}
+                  <tspan x={x0 + 27} dy="14">Block</tspan>
+                </text>
+              )}
+            </g>
+          );
+        })}
+
+        {/* End of Input arrow + LLM */}
+        <line x1={zh ? 410 : 550} y1="18" x2={zh ? 410 : 550} y2="88" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x={zh ? 370 : 510} y="43" width="80" height="16" rx="3" fill="var(--bg-elevated)" />
+        <text x={zh ? 410 : 550} y="51" text-anchor="middle" dominant-baseline="central" font-size="12" class="dg-sub">{zh ? "输入完毕" : "End of Input"}</text>
+
+        <line x1={zh ? 410 : 550} y1="152" x2={zh ? 410 : 550} y2="196" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x={zh ? 410 : 550} y="200" width="96" height="58" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x={zh ? 458 : 598} y="234" text-anchor="middle" font-size="15.5">LLM</text>
+
+        {/* Streaming down to output blocks */}
+        <line x1={zh ? 506 : 646} y1="258" x2={zh ? 506 : 646} y2="320" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x={zh ? 470 : 610} y="278" width="72" height="16" rx="3" fill="var(--bg-elevated)" />
+        <text x={zh ? 506 : 646} y="286" text-anchor="middle" dominant-baseline="central" font-size="12" class="dg-sub">{zh ? "流式输出" : "Streaming"}</text>
+
+        <rect x="506" y="324" width="386" height="60" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        {(zh ? ["文字块", "音频块", "文字块", "音频块", "音频块", "音频块"] : ["T", "A", "T", "A", "A", "A"]).map((lbl, i) => {
+          const x0 = 516 + i * 62;
+          const isAudio = i === 1 || i >= 3;
+          return (
+            <g>
+              <rect x={x0} y="333" width="54" height="42" rx="4" fill="var(--bg-canvas)" stroke="var(--dg-node-stroke)" stroke-width="1.3" />
+              {zh ? (
+                <text x={x0 + 27} y="358" text-anchor="middle" font-size="12">{lbl}</text>
+              ) : (
+                <text x={x0 + 27} y="351" text-anchor="middle" font-size="11.5">
+                  {lbl}
+                  <tspan x={x0 + 27} dy="14">Block</tspan>
+                </text>
+              )}
+              {isAudio && (
+                <line x1={x0 + 27} y1="375" x2={x0 + 27} y2="411" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+              )}
+            </g>
+          );
+        })}
+
+        <rect x="506" y="415" width="386" height="40" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="699" y="440" text-anchor="middle" font-size="14">{zh ? "音频播放器" : "Audio Streaming"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "multimodal_model_architecture" && (
+      <svg viewBox="0 0 980 282" style="max-width: 940px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+          <marker id={mid("start")} viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 9.2 1.1 L 0.8 5 L 9.2 8.9 Z" fill="var(--dg-arrow)" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Left Inputs */}
+        {[
+          { cy: 48, lbl: zh ? "文字" : "Text" },
+          { cy: 141, lbl: zh ? "声音" : "Audio" },
+          { cy: 234, lbl: zh ? "图像" : "Image" },
+        ].map((inp) => (
+          <g>
+            <circle cx="44" cy={inp.cy} r="30" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+            <text x="44" y={inp.cy + 5} text-anchor="middle" font-size="13">{inp.lbl}</text>
+          </g>
+        ))}
+
+        {/* Left Encoders */}
+        <line x1="74" y1="48" x2="96" y2="48" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="100" y="18" width="90" height="60" rx="5" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="145" y="53" text-anchor="middle" font-size="13">{zh ? "分词器" : "Tokenizer"}</text>
+        <line x1="190" y1="48" x2="216" y2="48" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="220" y="18" width="94" height="60" rx="5" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="267" y={zh ? 53 : 45} text-anchor="middle" font-size="13">
+          {zh ? (
+            "词嵌入"
+          ) : (
+            <>
+              Word
+              <tspan x="267" dy="16">Embedding</tspan>
+            </>
+          )}
+        </text>
+
+        <line x1="74" y1="141" x2="216" y2="141" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="220" y="111" width="94" height="60" rx="5" fill="var(--dg-blue)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="267" y="146" text-anchor="middle" font-size="12.5">{zh ? "音频编码器" : "Audio Encoder"}</text>
+
+        <line x1="74" y1="234" x2="216" y2="234" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="220" y="204" width="94" height="60" rx="5" fill="var(--dg-amber)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="267" y="239" text-anchor="middle" font-size="12.5">{zh ? "图像编码器" : "Image Encoder"}</text>
+
+        {/* Bracket merge to LLM */}
+        <path d="M 318 48 H 352 Q 362 48 362 58 V 131 Q 362 141 372 141 H 398" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+        <path d="M 318 234 H 352 Q 362 234 362 224 V 151 Q 362 141 372 141" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-start={`url(#${mid("start")})`} />
+        <line x1="318" y1="141" x2="362" y2="141" stroke="var(--dg-arrow)" stroke-width="1.5" marker-start={`url(#${mid("start")})`} />
+
+        {/* Center LLM Backbone & Unified Tokens */}
+        <rect x="402" y="112" width="96" height="58" rx="5" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="450" y="146" text-anchor="middle" font-size="13">{zh ? "LLM 骨干" : "LLM Backbone"}</text>
+
+        <line x1="502" y1="141" x2="532" y2="141" stroke="var(--dg-arrow)" stroke-width="1.5" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="536" y="112" width="94" height="58" rx="5" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="583" y="146" text-anchor="middle" font-size="12.5">{zh ? "统一词元" : "Unified Tokens"}</text>
+
+        {/* Bracket split to Decoders */}
+        <path d="M 634 141 H 646 Q 656 141 656 131 V 58 Q 656 48 666 48 H 674" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+        <path d="M 646 141 Q 656 141 656 151 V 224 Q 656 234 666 234 H 674" fill="none" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <line x1="656" y1="141" x2="674" y2="141" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+
+        {/* Decoders + Outputs */}
+        <rect x="678" y="18" width="92" height="60" rx="5" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="724" y="53" text-anchor="middle" font-size="12.5">{zh ? "文字解码器" : "Text Decoder"}</text>
+        <line x1="770" y1="48" x2="788" y2="48" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="792" y="18" width="84" height="60" rx="5" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="834" y="53" text-anchor="middle" font-size="12.5">{zh ? "分词器" : "Tokenizer"}</text>
+        <line x1="876" y1="48" x2="894" y2="48" stroke="var(--dg-arrow)" stroke-width="1.5" marker-end={`url(#${mid("arr")})`} />
+        <rect x="898" y="18" width="70" height="60" rx="5" fill="var(--dg-green)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="933" y="53" text-anchor="middle" font-size="12.5">{zh ? "文字输出" : "Text Output"}</text>
+
+        <rect x="678" y="111" width="92" height="60" rx="5" fill="var(--dg-blue)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="724" y="146" text-anchor="middle" font-size="12.5">{zh ? "音频解码器" : "Audio Decoder"}</text>
+        <line x1="774" y1="141" x2="894" y2="141" stroke="var(--dg-arrow)" stroke-width="1.5" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+        <rect x="898" y="111" width="70" height="60" rx="5" fill="var(--dg-blue)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="933" y="146" text-anchor="middle" font-size="12">{zh ? "音频输出" : "Audio Output"}</text>
+
+        <rect x="678" y="204" width="92" height="60" rx="5" fill="var(--dg-coral)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="724" y="239" text-anchor="middle" font-size="12.5">{zh ? "图像解码器" : "Image Decoder"}</text>
+        <line x1="774" y1="234" x2="894" y2="234" stroke="var(--dg-arrow)" stroke-width="1.5" marker-start={`url(#${mid("start")})`} marker-end={`url(#${mid("arr")})`} />
+        <rect x="898" y="204" width="70" height="60" rx="5" fill="var(--dg-coral)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+        <text x="933" y="239" text-anchor="middle" font-size="12">{zh ? "图像输出" : "Image Output"}</text>
+      </svg>
+    )
+  }
+
+  {
+    name === "sora_io" && (
+      <svg viewBox="0 0 760 404" style="max-width: 700px" role="img" aria-label={ALTS[name][locale]}>
+        <defs>
+          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+          </marker>
+        </defs>
+
+        {/* Left Inputs */}
+        <rect x="28" y="22" width="136" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="96" y="63" text-anchor="middle" font-size="14">{zh ? "一段文字" : "Text"}</text>
+
+        <rect x="28" y="116" width="136" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="96" y={zh ? 147 : 157} text-anchor="middle" font-size="14">
+          {zh ? (
+            <>
+              图片
+              <tspan x="96" dy="19">(一张或多张)</tspan>
+            </>
+          ) : (
+            "Image(s)"
+          )}
+        </text>
+
+        <rect x="28" y="210" width="136" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="96" y="251" text-anchor="middle" font-size="14">{zh ? "视频片段" : "Video Clip(s)"}</text>
+
+        <rect x="28" y="304" width="136" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="96" y={zh ? 345 : 326} text-anchor="middle" font-size="13.5">
+          {zh ? (
+            "上面的任意组合"
+          ) : (
+            <>
+              Any
+              <tspan x="96" dy="18">combination of</tspan>
+              <tspan x="96" dy="18">above</tspan>
+            </>
+          )}
+        </text>
+
+        {/* Merge curves into Sora */}
+        {[58, 152, 246, 340].map((y0) => (
+          <path
+            d={`M 168 ${y0} H 236 Q 248 ${y0} 248 ${y0 < 199 ? y0 + 12 : y0 - 12} V ${y0 < 199 ? 187 : 211} Q 248 199 260 199`}
+            fill="none"
+            stroke="var(--dg-arrow)"
+            stroke-width="1.6"
+          />
+        ))}
+        <line x1="258" y1="199" x2="338" y2="199" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        {/* Sora box */}
+        <rect x="342" y="162" width="120" height="74" rx="6" fill="var(--dg-coral-solid)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="402" y="205" text-anchor="middle" font-size="16" class="dg-core-text">Sora</text>
+
+        {/* Branch to Outputs */}
+        <path d="M 466 199 H 516 Q 528 199 528 187 V 162 Q 528 150 540 150 H 592" fill="none" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+        <path d="M 516 199 Q 528 199 528 211 V 236 Q 528 248 540 248 H 592" fill="none" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+        <rect x="596" y="114" width="136" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="664" y="155" text-anchor="middle" font-size="14">{zh ? "一张图片" : "Image"}</text>
+
+        <rect x="596" y="212" width="136" height="72" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+        <text x="664" y="253" text-anchor="middle" font-size="14">{zh ? "视频片段" : "Video"}</text>
+      </svg>
+    )
+  }
+</figure>
