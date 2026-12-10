@@ -5,7 +5,7 @@
 .home-serif-title,
 .brand,
 html[lang="en"] .series-feature-title,
-.about-prose h1 {
+.page-header-title {
   font-size-adjust: 0.4;
 }
 
@@ -13,14 +13,14 @@ html[lang="en"] .series-feature-title,
   .home-serif-title,
   .brand,
   html[lang="en"] .series-feature-title,
-  .about-prose h1 {
+  .page-header-title {
     font-size-adjust: from-font;
   }
 }
 
 @supports not (font-size-adjust: 0.4) {
-  html[lang="zh"] .about-prose h1 {
-    font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+  html[lang="zh"] .page-header-title {
+    font-size: clamp(1.7rem, 2.8vw, 2.15rem);
   }
 }
 
@@ -51,6 +51,15 @@ html[lang="en"] .series-feature-title,
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -113,6 +122,8 @@ html[data-vt="fade"]::view-transition-new(root) {
 
 ::view-transition {
   pointer-events: none;
+  background-color: var(--bg-canvas);
+  overflow: clip;
 }
 
 html[data-vt],
@@ -128,43 +139,59 @@ html[data-vt="paper-backward"] .site-header {
   view-transition-name: site-header;
 }
 
-html[data-vt="paper-forward"] .page-sheet,
-html[data-vt="paper-backward"] .page-sheet {
-  view-transition-name: page-sheet;
+html[data-vt="paper-forward"] .scroll-progress,
+html[data-vt="paper-backward"] .scroll-progress {
+  view-transition-name: scroll-progress;
 }
 
 ::view-transition-group(site-header) {
   z-index: 10;
+  animation: none;
 }
 
+::view-transition-group(scroll-progress) {
+  z-index: 11;
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
 ::view-transition-old(site-header),
 ::view-transition-new(site-header),
-::view-transition-old(page-sheet),
-::view-transition-new(page-sheet) {
+::view-transition-old(scroll-progress),
+::view-transition-new(scroll-progress) {
   mix-blend-mode: normal;
 }
 
 ::view-transition-old(site-header) {
-  animation: vt-hold 260ms linear both;
+  animation: vt-hold 300ms linear both;
 }
 
 ::view-transition-new(site-header) {
   animation: vt-fade-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-html[data-vt="paper-forward"]::view-transition-old(page-sheet) {
+::view-transition-old(scroll-progress) {
+  animation: vt-fade-out 200ms linear both;
+}
+
+::view-transition-new(scroll-progress) {
+  animation: vt-fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-vt="paper-forward"]::view-transition-old(root) {
   animation: vt-paper-out-to-left 240ms cubic-bezier(0.32, 0, 0.67, 0) both;
 }
 
-html[data-vt="paper-forward"]::view-transition-new(page-sheet) {
+html[data-vt="paper-forward"]::view-transition-new(root) {
   animation: vt-paper-in-from-right 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-html[data-vt="paper-backward"]::view-transition-old(page-sheet) {
+html[data-vt="paper-backward"]::view-transition-old(root) {
   animation: vt-paper-out-to-right 240ms cubic-bezier(0.32, 0, 0.67, 0) both;
 }
 
-html[data-vt="paper-backward"]::view-transition-new(page-sheet) {
+html[data-vt="paper-backward"]::view-transition-new(root) {
   animation: vt-paper-in-from-left 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 

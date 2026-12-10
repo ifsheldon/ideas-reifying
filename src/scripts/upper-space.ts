@@ -5,7 +5,7 @@ const lowerEl = document.getElementById("lower-space") as HTMLElement | null;
 let controlApi: {
   getCurrentSpace: () => "canopy" | "content";
   setSpaceImmediate: (space: "canopy" | "content") => void;
-  descendFromCanopy: (resetSavedScroll?: boolean) => void;
+  descendFromCanopy: (resetOrTargetScroll?: boolean | number) => void;
   ascendToCanopy: () => void;
 } = {
   getCurrentSpace: () => (root.dataset.space === "canopy" ? "canopy" : "content"),
@@ -28,8 +28,8 @@ export function setSpaceImmediate(space: "canopy" | "content"): void {
   controlApi.setSpaceImmediate(space);
 }
 
-export function descendFromCanopy(resetSavedScroll = false): void {
-  controlApi.descendFromCanopy(resetSavedScroll);
+export function descendFromCanopy(resetOrTargetScroll: boolean | number = false): void {
+  controlApi.descendFromCanopy(resetOrTargetScroll);
 }
 
 export function ascendToCanopy(): void {
@@ -90,7 +90,7 @@ if (canopyEl && lowerEl) {
     const nextHash = space === "content" ? "#writing" : "";
     if (url.hash !== nextHash) {
       url.hash = nextHash;
-      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
     }
   }
 
@@ -424,8 +424,10 @@ if (canopyEl && lowerEl) {
       momentumLock = window.scrollY > 4;
       syncInert(space);
     },
-    descendFromCanopy: (resetSavedScroll = false) => {
-      if (resetSavedScroll) {
+    descendFromCanopy: (resetOrTargetScroll = false) => {
+      if (typeof resetOrTargetScroll === "number") {
+        savedScrollY = Math.max(0, resetOrTargetScroll);
+      } else if (resetOrTargetScroll) {
         savedScrollY = 0;
       }
       animateSheets("content", false);

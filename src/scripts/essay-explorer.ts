@@ -18,8 +18,13 @@ export function initEssayExplorer(): void {
   const matchButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tag-match]"));
   const advClearBtn = document.querySelector<HTMLButtonElement>("[data-adv-clear]");
   const clearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-clear-tag]"));
+  const explorerMain = list.parentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const itemAnimations = new Map<HTMLElement, Animation>();
+  let cancelContainerTransition: (() => void) | null = null;
 
   const items = Array.from(listEl.querySelectorAll<HTMLLIElement>(".essay-item"));
+  const topicOrder = topicButtons.map((b) => b.dataset.topicFilter ?? "");
   const validTagIds = new Set(advTagButtons.map((btn) => btn.dataset.advTag).filter((id): id is string => Boolean(id)));
   const tagLabels = new Map<string, string>();
   for (const btn of advTagButtons) {
@@ -95,7 +100,10 @@ export function initEssayExplorer(): void {
 
     const qs = next.toString();
     const target = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
-    window.history.replaceState(null, "", target);
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (target !== current) {
+      window.history.replaceState(window.history.state, "", target);
+    }
   }
 
   function renderExplorer() {
@@ -113,10 +121,10 @@ export function initEssayExplorer(): void {
     });
 
     const selected = Array.from(selectedTags);
-    let visible = 0;
+    const visibleItems: HTMLLIElement[] = [];
+    const hiddenItems: HTMLLIElement[] = [];
 
     for (const item of sorted) {
-      list.appendChild(item);
       const topics = (item.dataset.topics ?? "").split(",");
       const tags = (item.dataset.tags ?? "").split(",");
       const matchTopic = currentTopic === "all" || topics.includes(currentTopic);
@@ -129,8 +137,22 @@ export function initEssayExplorer(): void {
 
       const show = matchTopic && matchTag;
       item.hidden = !show;
-      if (show) visible += 1;
+      if (show) {
+        visibleItems.push(item);
+      } else {
+        hiddenItems.push(item);
+      }
     }
+
+    const desiredOrder = [...visibleItems, ...hiddenItems];
+    for (let i = 0; i < desiredOrder.length; i++) {
+      const node = desiredOrder[i];
+      if (list.children[i] !== node) {
+        list.insertBefore(node, list.children[i] ?? null);
+      }
+    }
+
+    const visible = visibleItems.length;
 
     topicButtons.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.topicFilter === currentTopic));
@@ -173,31 +195,272 @@ export function initEssayExplorer(): void {
     syncScrollProgress();
   }
 
+  function getExplorerTopScrollY(): number {
+    const stage = document.querySelector<HTMLElement>(".explorer-stage");
+    if (!stage) return 0;
+    const stageDocTop = window.scrollY + stage.getBoundingClientRect().top;
+    const headerH = document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 60;
+    const gap = window.innerWidth >= 1240 ? 24 : 16;
+    return Math.max(0, Math.round(stageDocTop - (headerH + gap)));
+  }
+
+  function commitExplorerUpdate(targetScrollY?: number): void {
+    renderExplorer();
+    if (typeof targetScrollY === "number" && window.scrollY !== targetScrollY) {
+      window.scrollTo({ top: targetScrollY, behavior: "auto" });
+    }
+    const prevState =
+      typeof window.history.state === "object" && window.history.state !== null
+        ? (window.history.state as Record<string, unknown>)
+        : {};
+    window.history.replaceState({ ...prevState, scrollY: window.scrollY, space: "content" }, "", window.location.href);
+    syncScrollProgress();
+    window.dispatchEvent(new CustomEvent("reifying:explorer-change"));
+  }
+
+  function cancelAllItemAnimations(): void {
+    for (const anim of itemAnimations.values()) {
+      anim.cancel();
+    }
+    itemAnimations.clear();
+  }
+
+  function startPaperItemAnimation(el: HTMLElement, shiftX: number, delay: number): void {
+    itemAnimations.get(el)?.cancel();
+    const anim = el.animate(
+      [
+        { opacity: 0, transform: `translate3d(${shiftX}px, 0, 0)` },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+      ],
+      {
+        duration: 260,
+        delay,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards",
+      },
+    );
+    itemAnimations.set(el, anim);
+    const cleanup = () => {
+      if (itemAnimations.get(el) === anim) {
+        itemAnimations.delete(el);
+      }
+    };
+    anim.addEventListener("finish", cleanup, { once: true });
+    anim.addEventListener("cancel", cleanup, { once: true });
+  }
+
+  function applyExplorerChange(direction: "forward" | "backward", mutateState: () => void): void {
+    const explorerTopY = getExplorerTopScrollY();
+    const isScrolledPastListTop = window.scrollY > explorerTopY + 4;
+
+    if (!isScrolledPastListTop) {
+      cancelContainerTransition?.();
+
+      const prevListTop = list.getBoundingClientRect().top;
+      const prevVisibleItems = Array.from(list.children).filter(
+        (node): node is HTMLLIElement => node instanceof HTMLLIElement && !node.hidden,
+      );
+      const prevOffsets = new Map<HTMLLIElement, number>();
+      for (const item of prevVisibleItems) {
+        prevOffsets.set(item, item.getBoundingClientRect().top - prevListTop);
+      }
+      const wasEmptyHidden = emptyEl ? emptyEl.hidden : true;
+
+      mutateState();
+      commitExplorerUpdate();
+
+      for (const [el, anim] of itemAnimations) {
+        if (el.hidden) {
+          anim.cancel();
+          itemAnimations.delete(el);
+        }
+      }
+
+      if (reducedMotion.matches) return;
+
+      const nextListTop = list.getBoundingClientRect().top;
+      const nextVisibleItems = Array.from(list.children).filter(
+        (node): node is HTMLLIElement => node instanceof HTMLLIElement && !node.hidden,
+      );
+      const shiftX = direction === "forward" ? 28 : -28;
+      let staggerIndex = 0;
+
+      for (let idx = 0; idx < nextVisibleItems.length; idx++) {
+        const item = nextVisibleItems[idx];
+        const rect = item.getBoundingClientRect();
+        const nextOffset = rect.top - nextListTop;
+        const prevOffset = prevOffsets.get(item);
+        const isUnchangedSlot =
+          prevVisibleItems[idx] === item && prevOffset !== undefined && Math.abs(nextOffset - prevOffset) <= 4;
+
+        if (isUnchangedSlot) continue;
+
+        if (rect.bottom > 0 && rect.top < window.innerHeight + 60) {
+          const delay = Math.min(staggerIndex * 18, 72);
+          staggerIndex += 1;
+          startPaperItemAnimation(item, shiftX, delay);
+        }
+      }
+
+      if (emptyEl && wasEmptyHidden && !emptyEl.hidden) {
+        startPaperItemAnimation(emptyEl, shiftX, 0);
+      }
+      return;
+    }
+
+    cancelAllItemAnimations();
+    cancelContainerTransition?.();
+
+    if (reducedMotion.matches || !explorerMain) {
+      mutateState();
+      commitExplorerUpdate(explorerTopY);
+      return;
+    }
+
+    const headerBottom = document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().bottom ?? 60;
+    const oldVisibleItems = Array.from(list.children).filter(
+      (node): node is HTMLLIElement => node instanceof HTMLLIElement && !node.hidden,
+    );
+    let firstOldViewportTop: number | null = null;
+    const clones: HTMLElement[] = [];
+    let cloneTag: "ul" | "div" = "ul";
+
+    for (const item of oldVisibleItems) {
+      const rect = item.getBoundingClientRect();
+      if (rect.bottom > headerBottom && rect.top < window.innerHeight) {
+        if (firstOldViewportTop === null) firstOldViewportTop = rect.top;
+        const clone = item.cloneNode(true) as HTMLLIElement;
+        const origRow = item.querySelector<HTMLElement>(".essay-row");
+        const cloneRow = clone.querySelector<HTMLElement>(".essay-row");
+        if (origRow && cloneRow) {
+          cloneRow.style.paddingTop = getComputedStyle(origRow).paddingTop;
+        }
+        clones.push(clone);
+      }
+    }
+
+    if (clones.length === 0 && emptyEl && !emptyEl.hidden) {
+      const emptyRect = emptyEl.getBoundingClientRect();
+      if (emptyRect.bottom > headerBottom && emptyRect.top < window.innerHeight) {
+        firstOldViewportTop = emptyRect.top;
+        const emptyClone = emptyEl.cloneNode(true) as HTMLElement;
+        emptyClone.removeAttribute("data-empty-state");
+        clones.push(emptyClone);
+        cloneTag = "div";
+      }
+    }
+
+    mutateState();
+    commitExplorerUpdate(explorerTopY);
+
+    const newMainTop = explorerMain.getBoundingClientRect().top;
+    const inShiftX = direction === "forward" ? 44 : -44;
+    const outShiftX = direction === "forward" ? -32 : 32;
+
+    let ghostLayer: HTMLElement | null = null;
+    let ghostAnim: Animation | null = null;
+
+    if (firstOldViewportTop !== null && clones.length > 0) {
+      ghostLayer = document.createElement(cloneTag);
+      ghostLayer.className = cloneTag === "ul" ? "essay-list explorer-ghost-layer" : "explorer-ghost-layer";
+      ghostLayer.setAttribute("aria-hidden", "true");
+      ghostLayer.style.top = `${Math.round(firstOldViewportTop - newMainTop)}px`;
+      for (const clone of clones) {
+        ghostLayer.appendChild(clone);
+      }
+      explorerMain.appendChild(ghostLayer);
+
+      ghostAnim = ghostLayer.animate(
+        [
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+          { opacity: 0, transform: `translate3d(${outShiftX}px, 0, 0)` },
+        ],
+        {
+          duration: 220,
+          easing: "cubic-bezier(0.32, 0, 0.67, 0)",
+          fill: "forwards",
+        },
+      );
+    }
+
+    const incomingEl: HTMLElement = emptyEl && !emptyEl.hidden ? emptyEl : list;
+    const inAnim = incomingEl.animate(
+      [
+        { opacity: 0, transform: `translate3d(${inShiftX}px, 0, 0)` },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+      ],
+      {
+        duration: 280,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards",
+      },
+    );
+
+    let cleanedUp = false;
+    const cleanup = () => {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      ghostAnim?.cancel();
+      inAnim.cancel();
+      ghostLayer?.remove();
+      if (cancelContainerTransition === cleanup) {
+        cancelContainerTransition = null;
+      }
+    };
+    cancelContainerTransition = cleanup;
+
+    ghostAnim?.addEventListener(
+      "finish",
+      () => {
+        ghostLayer?.remove();
+      },
+      { once: true },
+    );
+    inAnim.addEventListener("finish", cleanup, { once: true });
+    inAnim.addEventListener("cancel", cleanup, { once: true });
+  }
+
   function toggleTag(tagId: string) {
     if (!tagId || !validTagIds.has(tagId)) return;
-    if (selectedTags.has(tagId)) {
-      selectedTags.delete(tagId);
-    } else {
-      selectedTags.add(tagId);
-    }
-    if (selectedTags.size > 0) {
-      currentTopic = "all";
-    }
-    renderExplorer();
+    const adding = !selectedTags.has(tagId);
+    applyExplorerChange(adding ? "forward" : "backward", () => {
+      if (adding) {
+        selectedTags.add(tagId);
+      } else {
+        selectedTags.delete(tagId);
+      }
+      if (selectedTags.size > 0) {
+        currentTopic = "all";
+      }
+    });
   }
 
   topicButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      currentTopic = btn.dataset.topicFilter ?? "all";
-      selectedTags.clear();
-      renderExplorer();
+      const nextTopic = btn.dataset.topicFilter ?? "all";
+      if (nextTopic === currentTopic && selectedTags.size === 0) {
+        if (window.scrollY <= getExplorerTopScrollY() + 4) return;
+        applyExplorerChange("backward", () => {});
+        return;
+      }
+      const prevIdx = topicOrder.indexOf(currentTopic);
+      const nextIdx = topicOrder.indexOf(nextTopic);
+      const direction: "forward" | "backward" =
+        selectedTags.size > 0 && nextTopic === "all" ? "backward" : nextIdx >= prevIdx ? "forward" : "backward";
+      applyExplorerChange(direction, () => {
+        currentTopic = nextTopic;
+        selectedTags.clear();
+      });
     });
   });
 
   sortButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      currentSort = btn.dataset.sortMode === "latest" ? "latest" : "curated";
-      renderExplorer();
+      const nextSort: "curated" | "latest" = btn.dataset.sortMode === "latest" ? "latest" : "curated";
+      if (nextSort === currentSort && window.scrollY <= getExplorerTopScrollY() + 4) return;
+      applyExplorerChange(nextSort === "latest" ? "forward" : "backward", () => {
+        currentSort = nextSort;
+      });
     });
   });
 
@@ -215,15 +478,25 @@ export function initEssayExplorer(): void {
 
   matchButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      tagMatchMode = btn.dataset.tagMatch === "all" ? "all" : "any";
-      renderExplorer();
+      const nextMatch: "any" | "all" = btn.dataset.tagMatch === "all" ? "all" : "any";
+      if (nextMatch === tagMatchMode) return;
+      if (selectedTags.size <= 1) {
+        tagMatchMode = nextMatch;
+        renderExplorer();
+        return;
+      }
+      applyExplorerChange(nextMatch === "all" ? "forward" : "backward", () => {
+        tagMatchMode = nextMatch;
+      });
     });
   });
 
   clearButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      selectedTags.clear();
-      renderExplorer();
+      if (selectedTags.size === 0) return;
+      applyExplorerChange("backward", () => {
+        selectedTags.clear();
+      });
     });
   });
 

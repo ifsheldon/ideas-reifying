@@ -59,7 +59,12 @@
   border-bottom-color: var(--accent);
 }
 
+.explorer-stage {
+  min-height: calc(100dvh - 10.5rem);
+}
+
 .explorer-aside {
+  background-color: var(--bg-canvas);
   padding-bottom: 1.15rem;
   margin-bottom: 0.25rem;
   border-bottom: 1px solid var(--hairline);
@@ -344,7 +349,18 @@
 
 /* Essay Stream */
 .explorer-main {
+  position: relative;
   min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.explorer-ghost-layer {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .essay-list {
@@ -449,16 +465,6 @@
 
 /* Wide Screen Floating Left Rail (mirrors right-margin TOC at >= 1240px) */
 @media (min-width: 1240px) {
-  .explorer-stage {
-    --rail-width: clamp(182px, calc((100vw - 740px) / 2 - 4.25rem), 216px);
-    --rail-gap: 3rem;
-    display: grid;
-    grid-template-columns: var(--rail-width) minmax(0, 1fr);
-    column-gap: var(--rail-gap);
-    margin-left: calc(-1 * (var(--rail-width) + var(--rail-gap)));
-    align-items: start;
-  }
-
   .explorer-aside {
     position: sticky;
     top: 5.25rem;
