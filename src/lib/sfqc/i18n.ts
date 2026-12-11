@@ -22,8 +22,6 @@ export interface UiText {
   gback: string;
   /** shown after the reference list */
   checked: string;
-  /** pointer under the key instance in Step 13 */
-  productPointer: string;
   /** pointer under Step 10's examples */
   overlapPointer: string;
   /** stage names shown as tooltips on the part icons */
@@ -61,8 +59,7 @@ export const T: Record<Lang, UiText> = {
       11: "Bit vectors and check matrices",
       12: "CSS codes",
       13: "Three recipes",
-      14: "Boundaries and logicals",
-      15: "How the families relate",
+      14: "Sorting the families",
     },
     subs: {
       "assumed-knowledge": "Assumed knowledge",
@@ -75,7 +72,6 @@ export const T: Record<Lang, UiText> = {
     foot: "Built from the teaching doc “CSS codes for CS students: a problem-first teaching path”, December 2026. Every figure computes its numbers live in your browser.",
     gback: "Where this term is introduced",
     checked: "Every link above was checked on December 6, 2026.",
-    productPointer: 'See it built, with its boundaries, in <a href="#fig-product">the product figure in Step 14</a>.',
     overlapPointer:
       'Try both pairs in <a href="#fig-overlap">the figure in Step 9</a>: the presets “$Z_0$ and $X_0$” and “$Z_0Z_1$ and $X_0X_1$”.',
     stages: {
@@ -89,7 +85,7 @@ export const T: Record<Lang, UiText> = {
       1: ["part-1", "Part 1", " uses only circuits"],
       7: ["part-2", "Part 2", " adds matrices"],
       11: ["part-3", "Part 3", " turns everything into bits"],
-      13: ["part-4", "Part 4", " places the code families on one map"],
+      13: ["part-4", "Part 4", " builds CSS codes and sorts them into families"],
     },
   },
   zh: {
@@ -120,8 +116,7 @@ export const T: Record<Lang, UiText> = {
       11: "比特向量与校验矩阵",
       12: "CSS 码",
       13: "三种配方",
-      14: "边界与逻辑算符",
-      15: "各码族之间的关系",
+      14: "给码分门别类",
     },
     subs: {
       "assumed-knowledge": "预备知识",
@@ -133,7 +128,6 @@ export const T: Record<Lang, UiText> = {
     foot: "本指南由教学文档“CSS codes for CS students: a problem-first teaching path”（2026 年 12 月）改编而成。每幅图中的数字，都在你的浏览器里实时算出。",
     gback: "此术语首次出现的位置",
     checked: "以上链接均于 2026 年 12 月 6 日核实。",
-    productPointer: '在<a href="#fig-product">第 14 步的乘积图</a>中，可以看到它是怎样构造出来的，以及它的边界。',
     overlapPointer:
       '在<a href="#fig-overlap">第 9 步的图</a>中试试这两对：预设“$Z_0$ 与 $X_0$”和“$Z_0Z_1$ 与 $X_0X_1$”。',
     stages: {
@@ -147,7 +141,7 @@ export const T: Record<Lang, UiText> = {
       1: ["part-1", "第一部分", "只用电路"],
       7: ["part-2", "第二部分", "引入矩阵"],
       11: ["part-3", "第三部分", "把一切化为比特"],
-      13: ["part-4", "第四部分", "把各码族放进同一张地图"],
+      13: ["part-4", "第四部分", "构造 CSS 码，并把它们分成码族"],
     },
   },
 };

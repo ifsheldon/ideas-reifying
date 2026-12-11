@@ -7,6 +7,7 @@ import { type Lang, type PartId, T } from "./i18n";
 import { FLAG, TENT } from "./icons";
 import { mdToHtml } from "./markdown";
 import { CONTENT, MathStore, PH_RE, unmath, unmeasured } from "./math";
+import { formatRefs } from "./refs";
 
 export interface TocItem {
   id: string;
@@ -68,11 +69,13 @@ function buildGuide(lang: Lang): Guide {
       .replace(/\$\$([\s\S]+?)\$\$/g, (_m, x: string) => M.ph(decodeHTML(x), true))
       .replace(/\$([^$\n]+?)\$/g, (_m, x: string) => M.ph(decodeHTML(x), false));
 
+  let eqNo = 0;
   body = body.replace(/<p>\s*(\d+)\s*<\/p>/g, (m0, i: string) => {
     const it = M.items[+i];
     if (!it.display) return m0;
     const big = it.tex.startsWith("H_X\\, H_Z^") ? " big" : "";
-    return `<div class="eq${big}">${i}</div>`;
+    const n = ++eqNo;
+    return `<div class="eq${big}" id="eq-${n}"><div class="eqf">${i}</div><span class="eqno">(${n})</span></div>`;
   });
 
   // ---------- heading ids ----------
@@ -127,8 +130,8 @@ function buildGuide(lang: Lang): Guide {
   body = body.replace(/<table>([\s\S]*?)<\/table>/g, '<div class="tbl"><table class="stack">$1</table></div>');
   assert(!body.includes("<pre"), "unexpected code block");
 
-  // ---------- references: IEEE-style numbers ----------
-  const REFS: Record<string, string> = JSON.parse(read("refs.json"));
+  // ---------- references: [@key; @key2] become IEEE-style numbers ----------
+  const REFS = formatRefs(read("refs.bib"), read("ieee.csl"));
   const ORDER: string[] = [];
   body = body.replace(/\s*\[(@[^\]]+)\]/g, (_m, keys: string) => {
     const out = keys.split(";").map((k0) => {
@@ -156,11 +159,15 @@ function buildGuide(lang: Lang): Guide {
 
   // ---------- figures and side notes ----------
   const FIG: Record<string, string> = {};
-  for (const k of ["parity", "rep", "disc", "basis", "two", "overlap", "css", "product", "map"])
+  for (const k of ["parity", "rep", "disc", "basis", "two", "overlap", "css", "geom", "product", "map"])
     FIG[k] = mathify(read(lang, "figs", `${k}.html`));
   const NOTE: Record<string, string> = {};
   for (const f of fs.readdirSync(path.join(CONTENT, lang, "notes")).sort())
-    if (f.endsWith(".html")) NOTE[f.slice(0, -5)] = mathify(read(lang, "notes", f));
+    if (f.endsWith(".html"))
+      NOTE[f.slice(0, -5)] = mathify(read(lang, "notes", f)).replace(
+        /<(aside|details) class="(note|more)"/,
+        `<$1 id="note-${f.slice(0, -5)}" class="$2"`,
+      );
 
   const after = (anchor: string, html: string, before = false) => {
     assert(typeof html === "string", `nothing to place at ${anchor}`);
@@ -178,9 +185,10 @@ function buildGuide(lang: Lang): Guide {
     "rep-note": ["<p><strong>问题：</strong>在不获知 ", "<p><strong>Problem.</strong> Find and undo a bit flip"],
     codewords: ["<p><strong>码字：</strong>", "<p><strong>Codewords.</strong>"],
     phase: ["<p><strong>相位奇偶校验：</strong>", "<p><strong>The phase-parity check.</strong>"],
-    gate: ["<p>看看这对答案为 1 的态", "<p>Look at what this does to a state whose answer is 1"],
+    gate: ["能撤销自己，电路可以运行它", "undoes itself, and a circuit can run it"],
+    minus: ["第 8 步会回到答案确定的态", "Step 8 returns to the states with a definite answer"],
     goal: ["<p><strong>回到目标：</strong>", "<p><strong>Back to the goal.</strong>"],
-    htest: ["<p>现在拿 ", "<p>Now run the kickback circuit"],
+    htest: ["<p>两个分支里现在分别是", "<p>The two branches now hold"],
     signxor: ["<p>所以比特奇偶校验是 ", "<p>So the bit-parity check is "],
     definite: ["<p><strong>确定的答案：</strong>", "<p><strong>Definite answers.</strong>"],
     onebit: ["<p><strong>一次比特翻转：</strong>", "<p><strong>One bit flip.</strong>"],
@@ -191,8 +199,8 @@ function buildGuide(lang: Lang): Guide {
       "<p><strong>哪些是必然的，哪些是选择的</strong></p>",
       "<p><strong>What is forced and what is chosen</strong></p>",
     ],
-    product: ["<p><strong>乘积视角解释了", "<p><strong>The product view explains"],
-    key: ["<p>关键实例：<mark>两个重复码的乘积", "<p>The key instance: <mark>the product of two repetition codes"],
+    geom: ["<p><strong>为什么重叠总是偶数：</strong>", "<p><strong>Why every overlap is even.</strong>"],
+    key: ["<p><strong>关键实例：</strong>", "<p><strong>The key instance.</strong>"],
     revisit: ["<p><strong>重温第 6 步的例子：</strong>", "<p><strong>Step 6’s examples, revisited.</strong>"],
   };
   const AT = Object.fromEntries(Object.entries(AT_BOTH).map(([k, v]) => [k, ZH ? v[0] : v[1]]));
@@ -200,6 +208,7 @@ function buildGuide(lang: Lang): Guide {
   after(AT.codewords, NOTE["rep-valid"]);
   after(AT.phase, NOTE["phase-two-ways"]);
   after(AT.gate, NOTE["gate-or-question"]);
+  after(AT.minus, NOTE["why-minus-one"]);
   after(AT.signxor, NOTE["sign-xor"], true);
   after(AT.htest, NOTE["hadamard-test"], true);
   after(AT.goal, NOTE["flip-notation"]);
@@ -209,7 +218,8 @@ function buildGuide(lang: Lang): Guide {
   after(AT.basis, FIG.basis);
   after(AT.overlap, FIG.overlap);
   after(AT.css, FIG.css, true);
-  after(AT.product, FIG.product, true);
+  after(AT.geom, FIG.geom);
+  after(AT.key, FIG.product);
 
   [body, n] = subn(
     body,
@@ -222,9 +232,8 @@ function buildGuide(lang: Lang): Guide {
     /<p>FIGMAP<\/p>|<p>(?:&amp;#91;|&#91;|\[)embedded content: code families[\s\S]*?<\/p>\s*<p>Stabilizer codes contain CSS codes\.[\s\S]*?<\/p>/,
     () => FIG.map,
   );
-  assert(n === 1, "step 15 figure placeholder");
+  assert(n === 1, "step 14 figure placeholder");
 
-  after(AT.key, `<p class="try">${t.productPointer}</p>`);
   after(
     body.includes(AT.revisit) ? AT.revisit : "<p><strong>Step 6's examples, revisited.</strong>",
     mathify(`<p class="try">${t.overlapPointer}</p>`),
@@ -260,7 +269,8 @@ function buildGuide(lang: Lang): Guide {
         ["校验矩阵", "<dfn>校验矩阵</dfn>"],
         ["CSS 码", "<dfn>CSS 码</dfn>"],
         ["", "<strong>比特：</strong>"],
-        ["边界", "<dfn>边界</dfn>"],
+        ["自正交码", "<dfn>自正交码</dfn>"],
+        ["两个码的乘积", "<strong>配方 3 · 两个经典码相乘：</strong>"],
       ]
     : [
         ["Bit flip", "<strong>Bit flip</strong>"],
@@ -290,7 +300,8 @@ function buildGuide(lang: Lang): Guide {
         ["Check matrix", "<dfn>check matrices</dfn>"],
         ["CSS code", "<dfn>CSS code</dfn>"],
         ["", "<strong>Bits.</strong>"],
-        ["Boundary", "<dfn>boundaries</dfn>"],
+        ["Self-orthogonal code", "<dfn>self-orthogonal</dfn>"],
+        ["Product of two codes", "<strong>Recipe 3: multiply two classical codes.</strong>"],
       ];
 
   let g0 = body.indexOf('<h2 id="glossary">');
@@ -351,7 +362,7 @@ function buildGuide(lang: Lang): Guide {
         }
         return row;
       });
-      assert(k === 15 && count(out, 'class="grp"') === 4, "map of steps rows");
+      assert(k === 14 && count(out, 'class="grp"') === 4, "map of steps rows");
       return out;
     },
   );
@@ -413,13 +424,13 @@ function buildGuide(lang: Lang): Guide {
     if (ZH)
       return seg.replace(/第 (\d{1,2}(?:(?: 至 | 和 |、| 到 )\d{1,2})*) 步/g, (m0, nums: string) => {
         const ns = nums.match(/\d+/g) ?? [];
-        if (ns.some((x) => +x > 15)) return m0;
+        if (ns.some((x) => +x > 14)) return m0;
         if (ns.length === 1) return `<a href="#step-${ns[0]}">第\u00a0${ns[0]}\u00a0步</a>`;
         return `第\u00a0${nums.replace(/\d+/g, (d) => `<a href="#step-${d}">${d}</a>`)}\u00a0步`;
       });
     return seg.replace(/\b(Steps?) (\d{1,2}(?:(?:, | and | to )\d{1,2})*)/g, (m0, word: string, nums: string) => {
       const ns = nums.match(/\d+/g) ?? [];
-      if (ns.some((x) => +x > 15)) return m0;
+      if (ns.some((x) => +x > 14)) return m0;
       if (ns.length === 1) return `<a href="#step-${ns[0]}">${word}\u00a0${ns[0]}</a>`;
       return `${word}\u00a0${nums.replace(/\d+/g, (d) => `<a href="#step-${d}">${d}</a>`)}`;
     });
@@ -473,7 +484,7 @@ function buildGuide(lang: Lang): Guide {
       toc.push({ id, kind: "pt", label });
     }
   }
-  assert(toc.length === 26, `contents has ${toc.length} entries`);
+  assert(toc.length === 25, `contents has ${toc.length} entries`);
 
   return {
     lang,

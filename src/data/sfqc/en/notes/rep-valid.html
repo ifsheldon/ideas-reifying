@@ -39,6 +39,6 @@
 <p>Three bits give 8 strings. The repetition code allows 2 of them, 000 and 111, and the other 6 are invalid. Each invalid string is one flip from exactly one codeword, which is why the vote can repair it. The two codewords are three flips apart, which is the distance.</p>
 </div>
 </div>
-<p>The checks give 001 and 110 the same syndrome, (1, 0): the syndrome names the flipped position, not the data.</p>
-<p>For qubits, valid means that every branch is a valid string, as in $a\ket{000} + b\ket{111}$ for any $a$ and $b$. Then every check reads 0 with certainty. After a flip on qubit 0 the branches are 001 and 110, both invalid, and the checks read (1, 0) instead.</p>
+<p>The checks give 100 and 011 the same syndrome, (1, 0): the syndrome names the flipped position, not the data.</p>
+<p>For qubits, valid means that every branch is a valid string, as in $a\ket{000} + b\ket{111}$ for any $a$ and $b$. Then every check reads 0 with certainty. After a flip on qubit 0 the branches are 100 and 011, both invalid, and the checks read (1, 0) instead.</p>
 </aside>

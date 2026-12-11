@@ -1,4 +1,5 @@
 <figure class="viz wide" id="fig-css">
+<figcaption class="top">选一个码，再点击两行翻转里的单元格，给量子比特放上比特翻转和符号翻转。每个校验的校正子显示在它那一行末尾的圆灯里。各列依次是量子比特 0、1、2……，各行也从 0 开始计数。</figcaption>
 <div class="ctl presets">
 <button type="button" data-k="rep">重复码</button>
 <button type="button" data-k="c422">$[[4, 2, 2]]$</button>
@@ -9,17 +10,7 @@
 <button type="button" data-k="broken">不合格的一对</button>
 </div>
 <div class="cssg">
-<div class="scroll"><table class="mat ed" aria-label="翻转与校验矩阵；点击单元格可切换"></table></div>
-<div><p class="lab">共享的量子比特：$H_X H_Z^{\T}$，取模 2 之前</p><div class="scroll ovg"></div></div>
-</div>
-<div class="ctl edit">
-<button type="button" data-e="z+">添加比特奇偶校验行</button>
-<button type="button" data-e="x+">添加相位奇偶校验行</button>
-<button type="button" data-e="z-">删除比特奇偶校验行</button>
-<button type="button" data-e="x-">删除相位奇偶校验行</button>
-<button type="button" data-e="n+">添加量子比特</button>
-<button type="button" data-e="n-">删除量子比特</button>
-</div>
+<div class="scroll"><table class="mat ed" aria-label="翻转与校验矩阵；点击翻转行的单元格可切换"></table></div>
 <div class="out" aria-live="polite"></div>
-<figcaption>选一个码，或点击单元格来编辑它。各列依次是量子比特 0、1、2……，各行也从 0 开始计数。“共享的量子比特”网格里的每个数，表示 $H_X$ 的一个相位奇偶校验行（网格的行）与 $H_Z$ 的一个比特奇偶校验行（网格的列）共享几个量子比特；只有所有计数都是偶数，这一对矩阵才构成 CSS 码。点击最上面两行，可以放置比特翻转和符号翻转，并读出它们的校正子。</figcaption>
+</div>
 </figure>
