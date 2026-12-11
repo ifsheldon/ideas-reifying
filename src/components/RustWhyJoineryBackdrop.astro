@@ -1,0 +1,163 @@
+---
+// Quiet, restrained architectural isometric joinery backdrop for RustWhy.
+
+const COS30 = Math.sqrt(3) / 2;
+const SIN30 = 0.5;
+const OX = 895;
+const OY = 595;
+
+type Pt3 = readonly [number, number, number];
+
+function iso(u: number, v: number, z: number): [number, number] {
+  return [OX + (u - v) * COS30, OY + (u + v) * SIN30 - z];
+}
+
+function ptStr(u: number, v: number, z: number): string {
+  const [x, y] = iso(u, v, z);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+}
+
+function polyPoints(pts: readonly Pt3[]): string {
+  return pts.map(([u, v, z]) => ptStr(u, v, z)).join(" ");
+}
+
+function quad(a: Pt3, b: Pt3, c: Pt3, d: Pt3): string {
+  return polyPoints([a, b, c, d]);
+}
+
+// Piece 1: Grounded Mortise Base Beam (u in [-150, 195], v in [-72, 72], z in [0, 120])
+// Central mortise saddle: u in [-46, 46], floor z = 68 (52u deep)
+const p1LeftTop = quad([-150, -72, 120], [-46, -72, 120], [-46, 72, 120], [-150, 72, 120]);
+const p1InnerNotchWall = quad([-46, -72, 68], [-46, -72, 120], [-46, 72, 120], [-46, 72, 68]);
+const p1MortiseFloor = quad([-46, -72, 68], [46, -72, 68], [46, 72, 68], [-46, 72, 68]);
+const p1RightTop = quad([46, -72, 120], [195, -72, 120], [195, 72, 120], [46, 72, 120]);
+const p1RightEndU = quad([195, -72, 0], [195, -72, 120], [195, 72, 120], [195, 72, 0]);
+const p1FrontNotchedV = polyPoints([
+  [-150, 72, 0],
+  [-150, 72, 120],
+  [-46, 72, 120],
+  [-46, 72, 68],
+  [46, 72, 68],
+  [46, 72, 120],
+  [195, 72, 120],
+  [195, 72, 0],
+]);
+
+// Piece 2: Poised Interlocking Cross-Beam (u in [-46, 46], v in [-126, 118], z in [204, 284])
+// Protruding tenon: v in [-72, 72], z in [150, 204] (54u deep, clears 46u front wing cleanly)
+const p2TenonFrontV = quad([-46, 72, 150], [46, 72, 150], [46, 72, 204], [-46, 72, 204]);
+const p2SteppedRightU = polyPoints([
+  [46, -126, 204],
+  [46, -126, 284],
+  [46, 118, 284],
+  [46, 118, 204],
+  [46, 72, 204],
+  [46, 72, 150],
+  [46, -72, 150],
+  [46, -72, 204],
+]);
+const p2WingFrontV = quad([-46, 118, 204], [46, 118, 204], [46, 118, 284], [-46, 118, 284]);
+const p2Top = quad([-46, -126, 284], [46, -126, 284], [46, 118, 284], [-46, 118, 284]);
+
+// Subtle isometric ground extension lines (z = 0)
+const axisU0 = iso(-390, 72, 0);
+const axisU1 = iso(260, 72, 0);
+const axisV0 = iso(46, -200, 0);
+const axisV1 = iso(46, 290, 0);
+
+// Vertical registration guides between tenon bottom (z=150) and mortise floor (z=68)
+const guideCorners: Pt3[] = [
+  [-46, -72, 0],
+  [46, -72, 0],
+  [46, 72, 0],
+  [-46, 72, 0],
+];
+const guideLines = guideCorners.map(([u, v]) => {
+  const [xTop, yTop] = iso(u, v, 150);
+  const [xBot, yBot] = iso(u, v, 68);
+  return { xTop: xTop.toFixed(1), yTop: yTop.toFixed(1), xBot: xBot.toFixed(1), yBot: yBot.toFixed(1) };
+});
+
+// Visible mortise floor registration dots (back-right, front-right, front-left)
+const floorNodes = guideLines.slice(1);
+---
+
+<svg
+  class="series-backdrop-svg"
+  viewBox="0 0 1160 760"
+  preserveAspectRatio="xMaxYMax meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="rw-axis-u-fade" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="var(--rw-line)" stop-opacity="0" />
+      <stop offset="0.35" stop-color="var(--rw-line)" />
+      <stop offset="1" stop-color="var(--rw-line)" stop-opacity="0.2" />
+    </linearGradient>
+
+    <linearGradient id="rw-axis-v-fade" x1="0.8" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="var(--rw-line)" stop-opacity="0.25" />
+      <stop offset="0.55" stop-color="var(--rw-line)" />
+      <stop offset="1" stop-color="var(--rw-line)" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="rw-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--bg-canvas)" stop-opacity="0" />
+      <stop offset="1" stop-color="var(--bg-canvas)" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+
+  {/* Faint isometric drafting ground axes */}
+  <line
+    x1={axisU0[0].toFixed(1)}
+    y1={axisU0[1].toFixed(1)}
+    x2={axisU1[0].toFixed(1)}
+    y2={axisU1[1].toFixed(1)}
+    stroke="url(#rw-axis-u-fade)"
+    stroke-width="0.85"
+    stroke-dasharray="4 7"
+  />
+  <line
+    x1={axisV0[0].toFixed(1)}
+    y1={axisV0[1].toFixed(1)}
+    x2={axisV1[0].toFixed(1)}
+    y2={axisV1[1].toFixed(1)}
+    stroke="url(#rw-axis-v-fade)"
+    stroke-width="0.85"
+    stroke-dasharray="4 7"
+  />
+
+  {/* Piece 1: Grounded Mortise Base Beam (quiet paper-relief cool slate) */}
+  <g stroke="var(--rw-stroke)" stroke-width="0.95" stroke-linejoin="round">
+    <polygon points={p1LeftTop} fill="var(--rw-steel-top)" />
+    <polygon points={p1InnerNotchWall} fill="var(--rw-steel-right)" />
+    <polygon points={p1MortiseFloor} fill="var(--rw-steel-top)" />
+    <polygon points={p1RightTop} fill="var(--rw-steel-top)" />
+    <polygon points={p1RightEndU} fill="var(--rw-steel-right)" />
+    <polygon points={p1FrontNotchedV} fill="var(--rw-steel-left)" />
+  </g>
+
+  {/* Vertical dashed assembly guides linking tenon to mortise */}
+  <g fill="none" stroke="var(--rw-accent)" stroke-width="0.95" stroke-dasharray="4 6">
+    {guideLines.map((g) => (
+      <line x1={g.xTop} y1={g.yTop} x2={g.xBot} y2={g.yBot} />
+    ))}
+  </g>
+  <g fill="var(--bg-canvas)" stroke="var(--rw-accent)" stroke-width="1.1">
+    {floorNodes.map((n) => (
+      <circle cx={n.xBot} cy={n.yBot} r="2.3" />
+    ))}
+  </g>
+
+  {/* Piece 2: Hovering Interlocking Cross-Beam with Tenon (quiet paper-relief warm rust) */}
+  <g stroke="var(--rw-rust-stroke)" stroke-width="0.95" stroke-linejoin="round">
+    <polygon points={p2TenonFrontV} fill="var(--rw-rust-left)" />
+    <polygon points={p2SteppedRightU} fill="var(--rw-rust-right)" />
+    <polygon points={p2WingFrontV} fill="var(--rw-rust-left)" />
+    <polygon points={p2Top} fill="var(--rw-rust-top)" />
+  </g>
+
+  {/* Soft bottom mist dissolve into page canvas */}
+  <rect y="625" width="1160" height="135" fill="url(#rw-mist)" />
+</svg>
