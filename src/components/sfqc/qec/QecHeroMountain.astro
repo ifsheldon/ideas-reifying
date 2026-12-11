@@ -45,9 +45,58 @@ const camps = zh
       c2Steps: "Steps 7–10",
       c3Title: "Camp 3 · Bits",
       c3Steps: "Steps 11–12",
-      summitTitle: "Summit · CSS codes and their families",
+      summitTitle: "Summit · CSS codes & families",
       summitSteps: "Steps 13–15",
     };
+
+const northSlopeCrevasses = [
+  {
+    d: "M 510 158 L 532 155 L 524 169 Z",
+    lx: 472,
+    rx: 506,
+    y: 162,
+    tx: 464,
+    label: holeLabels.stabilizer,
+  },
+  {
+    d: "M 456 245 L 479 242 L 470 256 Z",
+    lx: 422,
+    rx: 452,
+    y: 248,
+    tx: 414,
+    label: holeLabels.anticommutation,
+  },
+  {
+    d: "M 405 327 L 429 324 L 420 338 Z",
+    lx: 366,
+    rx: 401,
+    y: 330,
+    tx: 358,
+    label: holeLabels.pauli,
+  },
+  {
+    d: "M 353 408 L 385 404 L 372 426 L 362 431 Z",
+    lx: 304,
+    rx: 349,
+    y: 412,
+    tx: 296,
+    label: holeLabels.measure,
+  },
+  {
+    d: "M 301 493 L 325 490 L 315 505 Z",
+    lx: 262,
+    rx: 297,
+    y: 496,
+    tx: 254,
+    label: holeLabels.observables,
+  },
+];
+
+const southCamps = [
+  { x: 876, y: 532, title: camps.c1Title, steps: camps.c1Steps },
+  { x: 814, y: 428, title: camps.c2Title, steps: camps.c2Steps },
+  { x: 756, y: 326, title: camps.c3Title, steps: camps.c3Steps },
+];
 ---
 
 <figure class="sfqc-hero-mtn">
@@ -62,232 +111,371 @@ const camps = zh
           : "A mountain seen from the side. On the left, the steep north face in shadow: two roped physicists climb it past crevasses labelled observables, “measure Z0Z1”, Pauli group, anticommutation and stabilizer formalism, and a CS learner hangs from the lip of the “measure Z0Z1” crevasse. On the right, the sunlit south face: CS learners with backpacks walk a switchback trail from the trailhead past Camp 1 (circuits), Camp 2 (matrices) and Camp 3 (bits). At the summit, under a flag reading CSS codes, an AI guide points down the north face and says “This way is quicker!”"
       }
     </desc>
+
     <defs>
-      <linearGradient id="mtn-sky" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#060e28" />
-        <stop offset=".5" stop-color="#11275c" />
-        <stop offset="1" stop-color="#3b3b78" />
+      <linearGradient id="hm-atm-cool" x1="0" y1="0" x2="0.52" y2="0.58">
+        <stop offset="0" stop-color="var(--hm-atm-north)" />
+        <stop offset="1" stop-color="var(--hm-atm-north)" stop-opacity="0" />
       </linearGradient>
-      <linearGradient id="mtn-dawn" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ff9e5e" stop-opacity="0" />
-        <stop offset="1" stop-color="#ffb070" stop-opacity=".5" />
-      </linearGradient>
-      <radialGradient id="mtn-sun" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#ffe7a3" />
-        <stop offset=".45" stop-color="#ffc56b" stop-opacity=".85" />
-        <stop offset="1" stop-color="#ff9e5e" stop-opacity="0" />
+
+      <radialGradient id="hm-sun-wash" cx="0.89" cy="0.16" r="0.5">
+        <stop offset="0" stop-color="var(--hm-atm-sun)" />
+        <stop offset="0.45" stop-color="var(--hm-atm-sun)" stop-opacity="0.32" />
+        <stop offset="1" stop-color="var(--hm-atm-sun)" stop-opacity="0" />
       </radialGradient>
-      <radialGradient id="mtn-glow" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#9be7ff" stop-opacity=".55" />
-        <stop offset="1" stop-color="#9be7ff" stop-opacity="0" />
+
+      <radialGradient id="hm-sun-halo" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="var(--hm-sun-core)" />
+        <stop offset="0.45" stop-color="var(--hm-atm-sun)" />
+        <stop offset="1" stop-color="var(--hm-atm-sun)" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="mtn-n" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#2a3866" />
-        <stop offset="1" stop-color="#101833" />
+
+      <linearGradient id="hm-north-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0" stop-color="var(--hm-north-top)" />
+        <stop offset="1" stop-color="var(--hm-north-bottom)" />
       </linearGradient>
-      <linearGradient id="mtn-s" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#b3bfdc" />
-        <stop offset=".5" stop-color="#8197b8" />
-        <stop offset="1" stop-color="#63809a" />
+
+      <linearGradient id="hm-south-grad" x1="0.25" y1="0" x2="0.8" y2="1">
+        <stop offset="0" stop-color="var(--hm-south-top)" />
+        <stop offset="0.55" stop-color="var(--hm-south-mid)" />
+        <stop offset="1" stop-color="var(--hm-south-bottom)" />
       </linearGradient>
-      <clipPath id="mtn-clip"><rect width="1200" height="600" rx="16" /></clipPath>
     </defs>
-    <g clip-path="url(#mtn-clip)">
-      <rect width="1200" height="600" fill="url(#mtn-sky)" />
-      <rect x="560" y="180" width="640" height="420" fill="url(#mtn-dawn)" />
-      <circle cx="1100" cy="100" r="85" fill="url(#mtn-sun)" />
-      <circle cx="1100" cy="100" r="26" fill="#ffe2a0" />
-      <circle cx="24" cy="30" r="1.6" fill="#dfe7ff" opacity=".75" />
-      <circle cx="120" cy="60" r="1.2" fill="#dfe7ff" opacity=".75" />
-      <circle cx="205" cy="24" r="1.8" fill="#dfe7ff" opacity=".75" />
-      <circle cx="262" cy="92" r="1.2" fill="#dfe7ff" opacity=".75" />
-      <circle cx="330" cy="70" r="1.4" fill="#dfe7ff" opacity=".75" />
-      <circle cx="88" cy="110" r="1.1" fill="#dfe7ff" opacity=".75" />
-      <circle cx="250" cy="250" r="1.3" fill="#dfe7ff" opacity=".75" />
-      <circle cx="430" cy="88" r="1.1" fill="#dfe7ff" opacity=".75" />
-      <circle cx="30" cy="330" r="1.2" fill="#dfe7ff" opacity=".75" />
-      <circle cx="150" cy="280" r="1.5" fill="#dfe7ff" opacity=".75" />
-      <circle cx="300" cy="160" r="1.2" fill="#dfe7ff" opacity=".75" />
-      <circle cx="60" cy="240" r="1.0" fill="#dfe7ff" opacity=".75" />
-      <circle cx="210" cy="350" r="1.1" fill="#dfe7ff" opacity=".75" />
-      <circle cx="110" cy="380" r="1.4" fill="#dfe7ff" opacity=".75" />
-      <circle cx="380" cy="120" r="1.0" fill="#dfe7ff" opacity=".75" />
-      <circle cx="160" cy="130" r="1.0" fill="#dfe7ff" opacity=".75" />
-      <polygon points="0,600 0,452 50,420 95,446 150,398 205,440 240,426 290,600" fill="#18234d" />
-      <polygon points="1060,600 1150,322 1200,348 1200,600" fill="#5a5d8e" opacity=".55" />
-      <polygon
-        points="540,64 538,88 507,111 504,135 483,159 484,183 452,206 452,230 432,254 430,278 398,301 401,325 380,349 375,372 346,396 351,420 327,444 321,467 294,491 300,515 272,539 267,562 250,586 1200,586 1200,452 1130,418 1060,368 980,322 900,282 830,238 760,196 690,160 630,118 580,92 562,78 540,64"
-        fill="url(#mtn-s)"
+
+    {/* Base drafting plate sky & ambient light split */}
+    <rect width="1200" height="600" fill="var(--hm-sky-base)" />
+    <rect width="1200" height="576" fill="url(#hm-atm-cool)" />
+    <rect width="1200" height="576" fill="url(#hm-sun-wash)" />
+
+    {/* Subtle architectural solar emblem & elevation reference ticks */}
+    <circle cx="1078" cy="94" r="96" fill="url(#hm-sun-halo)" />
+    <circle cx="1078" cy="94" r="34" fill="none" stroke="var(--hm-sun-ring)" stroke-width="0.9" stroke-dasharray="3 4" />
+    <circle cx="1078" cy="94" r="22" fill="none" stroke="var(--hm-sun-ring)" stroke-width="0.9" />
+    <circle cx="1078" cy="94" r="14" fill="var(--hm-sun-core)" />
+
+    <g stroke="var(--hm-grid)" stroke-width="1">
+      <line x1="18" y1="162" x2="26" y2="162" />
+      <line x1="18" y1="330" x2="26" y2="330" />
+      <line x1="18" y1="496" x2="26" y2="496" />
+      <line x1="1174" y1="162" x2="1182" y2="162" />
+      <line x1="1174" y1="330" x2="1182" y2="330" />
+      <line x1="1174" y1="496" x2="1182" y2="496" />
+    </g>
+
+    {/* Distant atmospheric ridges for spatial depth */}
+    <polygon
+      points="0,576 0,468 58,426 112,456 174,394 234,442 292,408 354,576"
+      fill="var(--hm-far-north)"
+    />
+    <polygon
+      points="910,576 1054,322 1142,276 1200,308 1200,576"
+      fill="var(--hm-far-south)"
+    />
+
+    {/* Sunlit South Face (right slope) */}
+    <polygon
+      points="548,102 610,150 686,202 774,256 872,308 976,358 1088,404 1200,444 1200,576 614,576 598,462 580,342 564,218"
+      fill="url(#hm-south-grad)"
+    />
+
+    {/* Topographic contour lines across South Face */}
+    <g fill="none" stroke="var(--hm-south-contour)" stroke-width="1" stroke-linecap="round">
+      <path d="M 564 218 Q 666 244 774 256" />
+      <path d="M 576 310 Q 758 342 930 336" />
+      <path d="M 588 400 Q 832 436 1088 404" />
+      <path d="M 600 486 Q 890 518 1196 462" />
+    </g>
+
+    {/* Gentle alpine meadow apron & sparse geometric conifers at trailhead */}
+    <path d="M 670 576 C 845 538 1018 500 1200 470 L 1200 576 Z" fill="var(--hm-meadow)" />
+    <g fill="var(--hm-tree)">
+      <path d="M 1068 498 L 1058 526 L 1078 526 Z" />
+      <path d="M 1094 490 L 1085 516 L 1103 516 Z" />
+      <path d="M 1118 504 L 1108 532 L 1128 532 Z" />
+    </g>
+
+    {/* Steep Shaded North Face (left slope) & secondary rock shadow facet */}
+    <polygon
+      points="548,102 518,150 492,192 462,240 436,282 406,330 380,372 352,418 324,462 298,504 272,544 252,576 614,576 598,462 580,342 564,218"
+      fill="url(#hm-north-grad)"
+    />
+    <polygon
+      points="548,102 492,192 436,282 380,372 324,462 428,452 478,360 514,274 538,184"
+      fill="var(--hm-north-facet)"
+    />
+
+    {/* Glacial rock hatch marks on steep North Face */}
+    <g fill="none" stroke="var(--hm-north-hatch)" stroke-width="1" stroke-linecap="round">
+      <path d="M 540 156 L 518 192" />
+      <path d="M 518 228 L 490 268" />
+      <path d="M 488 308 L 458 348" />
+      <path d="M 456 392 L 424 434" />
+      <path d="M 424 474 L 390 520" />
+      <path d="M 382 528 L 352 566" />
+    </g>
+
+    {/* Crisp faceted summit snow crest */}
+    <polygon points="548,102 531,129 544,126 552,135 562,123 576,124" fill="var(--hm-snow)" />
+    <polygon points="548,102 531,129 544,126 552,135" fill="var(--hm-north-facet)" opacity="0.55" />
+
+    {/* Architectural ridge contours & central divide line */}
+    <polyline
+      points="252,576 272,544 298,504 324,462 352,418 380,372 406,330 436,282 462,240 492,192 518,150 548,102"
+      fill="none"
+      stroke="var(--hm-ridge-north)"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <polyline
+      points="548,102 610,150 686,202 774,256 872,308 976,358 1088,404 1200,444"
+      fill="none"
+      stroke="var(--hm-ridge-south)"
+      stroke-width="1.2"
+      stroke-linejoin="round"
+    />
+    <polyline
+      points="548,102 564,218 580,342 598,462 614,576"
+      fill="none"
+      stroke="var(--hm-divide)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    />
+
+    {/* Ground baseline strip */}
+    <rect y="576" width="1200" height="24" fill="var(--hm-ground)" />
+    <line x1="0" y1="576" x2="1200" y2="576" stroke="var(--hm-grid)" stroke-width="1.2" />
+
+    {/* North Face Crevasses & Leader Labels */}
+    {
+      northSlopeCrevasses.map((item) => (
+        <g>
+          <path d={item.d} fill="var(--hm-crevasse-fill)" stroke="var(--hm-crevasse-rim)" stroke-width="1.15" />
+          <line
+            class="mt-hole-ln"
+            x1={item.lx}
+            y1={item.y}
+            x2={item.rx}
+            y2={item.y}
+            stroke="var(--hm-leader)"
+            stroke-width="1"
+            stroke-dasharray="2.5 3.5"
+          />
+          <circle class="mt-hole-ln" cx={item.rx} cy={item.y} r="1.9" fill="var(--hm-crevasse-rim)" />
+          <text class="mt-hole" x={item.tx} y={item.y + 5} text-anchor="end">
+            {item.label}
+          </text>
+        </g>
+      ))
+    }
+
+    {/* Roped Alpine Physicists on the steep North Face */}
+    <path d="M 488 214 C 464 238 456 264 438 292" fill="none" stroke="var(--hm-rope)" stroke-width="1.45" />
+    <circle cx="464" cy="242" r="2.2" fill="var(--hm-rope)" />
+
+    {/* Upper physicist */}
+    <g transform="translate(490 218) rotate(26)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 -12 L -5 0 M 0 -12 L 5 -1" stroke="var(--hm-climber)" stroke-width="2.3" fill="none" />
+      <path d="M 0 -24 L 0 -11" stroke="var(--hm-climber)" stroke-width="4.4" fill="none" />
+      <rect x="-6.5" y="-23" width="4.5" height="10" rx="1.5" fill="var(--hm-climber-pack)" />
+      <path d="M 0 -21 L 7 -15" stroke="var(--hm-climber)" stroke-width="2.1" fill="none" />
+      <path d="M 7 -15 L 12 -30 M 8.5 -31 L 15.5 -28" stroke="var(--hm-snow)" stroke-width="1.4" fill="none" />
+      <circle cx="0" cy="-29.5" r="3.6" fill="var(--hm-climber)" />
+    </g>
+
+    {/* Lower physicist */}
+    <g transform="translate(438 296) rotate(26)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 -12 L -5 0 M 0 -12 L 5 -1" stroke="var(--hm-climber)" stroke-width="2.3" fill="none" />
+      <path d="M 0 -24 L 0 -11" stroke="var(--hm-climber)" stroke-width="4.4" fill="none" />
+      <rect x="-6.5" y="-23" width="4.5" height="10" rx="1.5" fill="var(--hm-climber-pack)" />
+      <path d="M 0 -21 L 7 -15" stroke="var(--hm-climber)" stroke-width="2.1" fill="none" />
+      <path d="M 7 -15 L 12 -30 M 8.5 -31 L 15.5 -28" stroke="var(--hm-snow)" stroke-width="1.4" fill="none" />
+      <circle cx="0" cy="-29.5" r="3.6" fill="var(--hm-climber)" />
+    </g>
+
+    {/* CS learner clinging at "measure Z0Z1" crevasse + clean '?' marker badge */}
+    <g transform="translate(366 440)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 -11 L -3 1 M 0 -11 L 3 1" stroke="var(--hm-climber)" stroke-width="2.2" fill="none" />
+      <path d="M 0 -23 L 0 -10" stroke="var(--hm-hiker-pack)" stroke-width="4.4" fill="none" />
+      <rect x="3" y="-23" width="5.5" height="11" rx="1.5" fill="var(--hm-rope)" />
+      <path d="M -2 -21 L -6 -32 M 2 -21 L 6 -32" stroke="var(--hm-climber)" stroke-width="2" fill="none" />
+      <circle cx="0" cy="-28.5" r="3.6" fill="var(--hm-climber)" />
+    </g>
+    <g>
+      <circle cx="388" cy="434" r="9.5" fill="var(--hm-callout-bg)" stroke="var(--hm-hiker-pack)" stroke-width="1.2" />
+      <text class="mt-q" x="388" y="438.5" text-anchor="middle">?</text>
+    </g>
+
+    {/* South Face Gentle Switchback Trail */}
+    <polyline
+      points="1152,574 876,532 1048,468 814,428 938,378 756,326 818,296 668,240 696,226 616,176 554,106"
+      fill="none"
+      stroke="var(--hm-trail)"
+      stroke-width="2.2"
+      stroke-dasharray="5 6"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+
+    {/* Trailhead Waypoint Post & Label */}
+    <g>
+      <circle cx="1152" cy="574" r="3.5" fill="var(--hm-sky-base)" stroke="var(--hm-trail)" stroke-width="1.6" />
+      <line x1="1152" y1="570" x2="1152" y2="546" stroke="var(--hm-tent-stroke)" stroke-width="1.8" />
+      <rect x="1136" y="536" width="26" height="11" rx="2" fill="var(--hm-tent-shade)" stroke="var(--hm-tent-stroke)" stroke-width="1" />
+      <text class="mt-trailhead" x="1166" y="527" text-anchor="end">{camps.trailhead}</text>
+    </g>
+
+    {/* South Face Camps 1-3 (Architectural Dual-Tone A-Frame Tents) */}
+    {
+      southCamps.map((camp) => (
+        <g>
+          <path
+            d={`M ${camp.x - 16} ${camp.y} L ${camp.x} ${camp.y - 20} L ${camp.x + 16} ${camp.y} Z`}
+            fill="var(--hm-tent-light)"
+            stroke="var(--hm-tent-stroke)"
+            stroke-width="1.15"
+            stroke-linejoin="round"
+          />
+          <path
+            d={`M ${camp.x} ${camp.y - 20} L ${camp.x + 16} ${camp.y} L ${camp.x} ${camp.y} Z`}
+            fill="var(--hm-tent-shade)"
+          />
+          <path
+            d={`M ${camp.x} ${camp.y - 20} L ${camp.x} ${camp.y - 34} L ${camp.x + 12} ${camp.y - 30} L ${camp.x} ${camp.y - 25}`}
+            fill="var(--hm-trail)"
+            stroke="var(--hm-trail)"
+            stroke-width="1"
+            stroke-linejoin="round"
+          />
+          <circle cx={camp.x} cy={camp.y} r="3" fill="var(--hm-sky-base)" stroke="var(--hm-trail)" stroke-width="1.5" />
+          <text class="mt-camp" x={camp.x - 24} y={camp.y - 9} text-anchor="end">
+            {camp.title}
+          </text>
+          <text class="mt-steps" x={camp.x - 24} y={camp.y + 8} text-anchor="end">
+            {camp.steps}
+          </text>
+        </g>
+      ))
+    }
+
+    {/* Ascending CS Learners along South Switchbacks (calm unified editorial silhouettes) */}
+    {/* Hiker 1 near base (moving left) */}
+    <g transform="translate(1018 552) rotate(-2) scale(0.95)" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
+      <path d="M 0 -12 L 4.5 0 M 0 -12 L -5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
+      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
+      <path d="M 0 -22 L -6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
+      <line x1="-6" y1="-16" x2="-9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
+      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
+    </g>
+
+    {/* Hiker 2 between Camp 1 & Camp 2 (moving left/up) */}
+    <g transform="translate(956 452) rotate(-4) scale(0.9)" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
+      <path d="M 0 -12 L 4.5 0 M 0 -12 L -5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
+      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
+      <path d="M 0 -22 L -6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
+      <line x1="-6" y1="-16" x2="-9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
+      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
+    </g>
+
+    {/* Hiker 3 above Camp 2 (moving left) */}
+    <g transform="translate(866 356) rotate(-4) scale(0.84)" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
+      <path d="M 0 -12 L 4.5 0 M 0 -12 L -5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
+      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
+      <path d="M 0 -22 L -6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
+      <line x1="-6" y1="-16" x2="-9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
+      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
+    </g>
+
+    {/* Hiker 4 upper slope near summit (moving right/up) */}
+    <g transform="translate(744 268) rotate(3) scale(0.78)" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-10" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
+      <path d="M 0 -12 L -4.5 0 M 0 -12 L 5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
+      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
+      <path d="M 0 -22 L 6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
+      <line x1="6" y1="-16" x2="9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
+      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
+    </g>
+
+    {/* Summit Pennant & Title */}
+    <line x1="560" y1="104" x2="560" y2="48" stroke="var(--hm-ink)" stroke-width="1.8" />
+    <polygon points="560,48 606,57 560,67" fill="var(--hm-trail)" />
+    <text class="mt-summit-title" x="618" y="57">{camps.summitTitle}</text>
+    <text class="mt-summit-steps" x="618" y="75">{camps.summitSteps}</text>
+
+    {/* Minimalist AI Guide at Summit + Spark Emblem + Editorial Callout */}
+    <g>
+      <circle cx="534" cy="54" r="14" fill="none" stroke="var(--hm-ai)" stroke-opacity="0.24" stroke-width="1" />
+      <path d="M 534 45 L 535.8 52.2 L 543 54 L 535.8 55.8 L 534 63 L 532.2 55.8 L 525 54 L 532.2 52.2 Z" fill="var(--hm-ai)" />
+      <g transform="translate(534 102)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 0 -12 L 4.5 0 M 0 -12 L -5 -1" stroke="var(--hm-ink)" stroke-width="2.4" fill="none" />
+        <path d="M 0 -25 L 0 -11" stroke="var(--hm-ai)" stroke-width="4.6" fill="none" />
+        <path d="M 0 -22 L -19 -28" stroke="var(--hm-ai)" stroke-width="2.2" fill="none" />
+        <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-ai)" />
+      </g>
+    </g>
+
+    <g class="mt-bubble">
+      <rect
+        x={zh ? 336 : 292}
+        y="24"
+        width={zh ? 152 : 196}
+        height="34"
+        rx="4"
+        fill="var(--hm-callout-bg)"
+        stroke="var(--hm-callout-border)"
+        stroke-width="1.15"
       />
       <polygon
-        points="540,64 538,88 507,111 504,135 483,159 484,183 452,206 452,230 432,254 430,278 398,301 401,325 380,349 375,372 346,396 351,420 327,444 321,467 294,491 300,515 272,539 267,562 250,586 628,586 606,450 585,330 562,240 552,150 540,64"
-        fill="url(#mtn-n)"
-      />
-      <path d="M554 110 L528 156" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M526 162 L500 208" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M497 214 L471 260" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M468 266 L442 312" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M439 318 L413 364" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M410 370 L384 416" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M381 422 L355 468" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M352 474 L326 520" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M323 526 L297 572" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28" />
-      <path d="M640 150 C 700 190 760 205 820 250" stroke="#e7edf9" stroke-width="2" fill="none" opacity=".25" />
-      <path d="M650 260 C 760 300 860 320 960 352" stroke="#e7edf9" stroke-width="2" fill="none" opacity=".25" />
-      <path d="M640 390 C 780 410 900 420 1040 410" stroke="#e7edf9" stroke-width="2" fill="none" opacity=".25" />
-      <path d="M540 64 L528 82 L522 78 L514 98 L527 92 L537 106 L549 93 L561 103 L574 91 L568 87 Z" fill="#eef3ff" />
-      <path d="M600 586 C 760 548 940 512 1200 478 L1200 586 Z" fill="#4f8a5c" opacity=".7" />
-      <path d="M1076 494 L1063 528 L1089 528 Z" fill="#2f6b45" />
-      <path d="M1100 487 L1089 516 L1111 516 Z" fill="#2f6b45" />
-      <path d="M1126 503 L1114 534 L1138 534 Z" fill="#2f6b45" />
-      <path d="M1050 520 L1040 546 L1060 546 Z" fill="#2f6b45" />
-      <path d="M1188 479 L1178 506 L1198 506 Z" fill="#2f6b45" />
-      <rect y="582" width="1200" height="18" fill="#0b1630" />
-      <path d="M504 146 L528 144 L522 156 L512 162 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3" />
-      <path class="mt-hole-ln" d="M480 142 L502 146" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3" />
-      <text class="mt-hole" x="476" y="146" text-anchor="end">{holeLabels.stabilizer}</text>
-      <path d="M471 234 L495 232 L489 244 L479 250 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3" />
-      <path class="mt-hole-ln" d="M431 230 L469 234" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3" />
-      <text class="mt-hole" x="427" y="234" text-anchor="end">{holeLabels.anticommutation}</text>
-      <path d="M442 322 L466 320 L460 332 L450 338 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3" />
-      <path class="mt-hole-ln" d="M382 318 L440 322" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3" />
-      <text class="mt-hole" x="378" y="322" text-anchor="end">{holeLabels.pauli}</text>
-      <path d="M400 405 L434 402 L425 422 L411 432 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3" />
-      <path class="mt-hole-ln" d="M335 404 L398 405" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3" />
-      <text class="mt-hole" x="331" y="408" text-anchor="end">{holeLabels.measure}</text>
-      <path d="M359 490 L383 488 L377 500 L367 506 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3" />
-      <path class="mt-hole-ln" d="M289 486 L357 490" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3" />
-      <text class="mt-hole" x="285" y="490" text-anchor="end">{holeLabels.observables}</text>
-      <path
-        d="M469 188 C 447 236 440 242 422 274 C 412 312 428 332 444 344"
-        stroke="#ffd166"
-        stroke-width="1.6"
-        fill="none"
-      />
-      <circle cx="444" cy="344" r="2.6" fill="#e8edf7" />
-      <g transform="translate(469 206) rotate(22) scale(1.0)" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0 -14 L-6 0 M0 -14 L7 -1" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#e63946" stroke-width="7" fill="none" />
-        <path d="M0 -26 L8 -19" stroke="#e63946" stroke-width="3.4" fill="none" />
-        <path d="M8 -19 L14 -36 M10 -38 L18 -34" stroke="#e8edf7" stroke-width="2" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-        <path d="M-6.5 -38 A6.5 6.5 0 0 1 6.5 -38 Z" fill="#ffd166" />
-      </g>
-      <g transform="translate(422 292) rotate(22) scale(1.0)" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0 -14 L-6 0 M0 -14 L7 -1" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#f77f00" stroke-width="7" fill="none" />
-        <path d="M0 -26 L8 -19" stroke="#f77f00" stroke-width="3.4" fill="none" />
-        <path d="M8 -19 L14 -36 M10 -38 L18 -34" stroke="#e8edf7" stroke-width="2" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-        <path d="M-6.5 -38 A6.5 6.5 0 0 1 6.5 -38 Z" fill="#ffd166" />
-      </g>
-      <g transform="translate(417 446) rotate(0) scale(1.0)" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="-32" width="10" height="15" rx="3" fill="#f4a261" />
-        <path d="M0 -14 L-3 0 M0 -14 L3 0" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#3a86ff" stroke-width="7" fill="none" />
-        <path d="M-2 -28 L-6 -48 M2 -28 L6 -48" stroke="#3a86ff" stroke-width="3.4" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-      </g>
-      <text class="mt-q" x="433" y="438">?</text>
-      <text class="mt-face" x="36" y="186">{zh ? "北　坡" : "NORTH FACE"}</text>
-      <text class="mt-note" x="36" y="212">{zh ? "物理学家的路线：" : "Physicists’ route:"}</text>
-      <text class="mt-note" x="36" y="232">{zh ? "陡峭、壮美，" : "steep, scenic, and full"}</text>
-      <text class="mt-note" x="36" y="252">{zh ? "处处暗藏冰裂缝" : "of hidden crevasses"}</text>
-      <polyline
-        points="1172,580 860,540 1060,468 800,430 960,372 742,318 862,282 680,220 734,188 608,128 548,68"
-        fill="none"
-        stroke="#fff6dc"
-        stroke-width="3"
-        stroke-dasharray="7 7"
+        points="488,36 501,42 488,48"
+        fill="var(--hm-callout-bg)"
+        stroke="var(--hm-callout-border)"
+        stroke-width="1.15"
         stroke-linejoin="round"
-        opacity=".95"
       />
-      <path d="M1178 582 L1178 552" stroke="#8a5a2b" stroke-width="3" />
-      <rect x="1150" y="540" width="40" height="14" rx="2" fill="#c98b4a" />
-      <text class="mt-steps" x="1190" y="532" text-anchor="end">{camps.trailhead}</text>
-      <path d="M842 540 L860 516 L878 540 Z" fill="#f4a261" stroke="#0b1630" stroke-width="1.2" />
-      <path d="M860 516 L856 540 L864 540 Z" fill="#0b1630" opacity=".55" />
-      <path d="M860 516 L860 500 L874 505 L860 510" fill="#ffd166" stroke="#ffd166" stroke-width="1.2" />
-      <text class="mt-camp" x="834" y="528" text-anchor="end">{camps.c1Title}</text>
-      <text class="mt-steps" x="834" y="548" text-anchor="end">{camps.c1Steps}</text>
-      <path d="M782 430 L800 406 L818 430 Z" fill="#f4a261" stroke="#0b1630" stroke-width="1.2" />
-      <path d="M800 406 L796 430 L804 430 Z" fill="#0b1630" opacity=".55" />
-      <path d="M800 406 L800 390 L814 395 L800 400" fill="#ffd166" stroke="#ffd166" stroke-width="1.2" />
-      <text class="mt-camp" x="774" y="418" text-anchor="end">{camps.c2Title}</text>
-      <text class="mt-steps" x="774" y="438" text-anchor="end">{camps.c2Steps}</text>
-      <path d="M724 318 L742 294 L760 318 Z" fill="#f4a261" stroke="#0b1630" stroke-width="1.2" />
-      <path d="M742 294 L738 318 L746 318 Z" fill="#0b1630" opacity=".55" />
-      <path d="M742 294 L742 278 L756 283 L742 288" fill="#ffd166" stroke="#ffd166" stroke-width="1.2" />
-      <text class="mt-camp" x="716" y="306" text-anchor="end">{camps.c3Title}</text>
-      <text class="mt-steps" x="716" y="326" text-anchor="end">{camps.c3Steps}</text>
-      <g transform="translate(1010 556) rotate(-3) scale(1.0)" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="-32" width="10" height="15" rx="3" fill="#ffd166" />
-        <path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#06d6a0" stroke-width="7" fill="none" />
-        <path d="M0 -26 L-8 -19" stroke="#06d6a0" stroke-width="3.4" fill="none" />
-        <path d="M-8 -19 L-12 1" stroke="#e8edf7" stroke-width="1.6" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-      </g>
-      <g transform="translate(990 457) rotate(-6) scale(1.0)" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="-32" width="10" height="15" rx="3" fill="#e9c46a" />
-        <path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#2a9d8f" stroke-width="7" fill="none" />
-        <path d="M0 -26 L-8 -19" stroke="#2a9d8f" stroke-width="3.4" fill="none" />
-        <path d="M-8 -19 L-12 1" stroke="#e8edf7" stroke-width="1.6" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-      </g>
-      <g transform="translate(880 352) rotate(-8) scale(1.0)" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="-32" width="10" height="15" rx="3" fill="#90e0ef" />
-        <path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#8338ec" stroke-width="7" fill="none" />
-        <path d="M0 -26 L-8 -19" stroke="#8338ec" stroke-width="3.4" fill="none" />
-        <path d="M-8 -19 L-12 1" stroke="#e8edf7" stroke-width="1.6" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-      </g>
-      <g transform="translate(712 205) rotate(6) scale(0.95)" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="-14" y="-32" width="10" height="15" rx="3" fill="#ffd166" />
-        <path d="M0 -14 L-6 0 M0 -14 L7 -1" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#e76f51" stroke-width="7" fill="none" />
-        <path d="M0 -26 L8 -19" stroke="#e76f51" stroke-width="3.4" fill="none" />
-        <path d="M8 -19 L12 1" stroke="#e8edf7" stroke-width="1.6" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-      </g>
-      <text class="mt-face" x="1185" y="250" text-anchor="end">{zh ? "南　坡" : "SOUTH FACE"}</text>
-      <text class="mt-note" x="1185" y="276" text-anchor="end">
+      <line x1="488" y1="36.8" x2="488" y2="47.2" stroke="var(--hm-callout-bg)" stroke-width="2" />
+      <text class="mt-say" x={zh ? 412 : 390} y="46" text-anchor="middle">
+        {zh ? "这边更快！" : "“This way is quicker!”"}
+      </text>
+    </g>
+    <text class="mt-guide" x="488" y="79" text-anchor="end">
+      {zh ? "AI 向导" : "AI guide"}
+    </text>
+
+    {/* Top-Left Editorial Annotation: NORTH FACE */}
+    <g>
+      <text class="mt-face mt-face-north" x="42" y="64">
+        {zh ? "北　坡" : "NORTH FACE"}
+      </text>
+      <text class="mt-note" x="42" y="88">
+        {zh ? "物理学家的路线：" : "Physicists’ route:"}
+      </text>
+      <text class="mt-note" x="42" y="107">
+        {zh ? "陡峭、壮美，" : "steep, scenic, and full"}
+      </text>
+      <text class="mt-note" x="42" y="126">
+        {zh ? "处处暗藏冰裂缝" : "of hidden crevasses"}
+      </text>
+    </g>
+
+    {/* Mid-Right Editorial Annotation: SOUTH FACE */}
+    <g>
+      <text class="mt-face mt-face-south" x="1158" y="218" text-anchor="end">
+        {zh ? "南　坡" : "SOUTH FACE"}
+      </text>
+      <text class="mt-note" x="1158" y="242" text-anchor="end">
         {zh ? "计算机背景学习者的路线（本指南）：" : "CS learners’ route (this guide):"}
       </text>
-      <text class="mt-note" x="1185" y="296" text-anchor="end">{zh ? "更长，也更平缓，" : "longer and gentler,"}</text>
-      <text class="mt-note" x="1185" y="316" text-anchor="end">
+      <text class="mt-note" x="1158" y="261" text-anchor="end">
+        {zh ? "更长，也更平缓，" : "longer and gentler,"}
+      </text>
+      <text class="mt-note" x="1158" y="280" text-anchor="end">
         {zh ? "每一部分设一座营地" : "with a camp at each part"}
       </text>
-      <path d="M556 66 L556 16" stroke="#e6ebfa" stroke-width="2.4" />
-      <path d="M556 16 L612 26 L556 38 Z" fill="#ffd166" />
-      <text class="mt-camp" x="626" y="30">{camps.summitTitle}</text>
-      <text class="mt-steps" x="626" y="50">{camps.summitSteps}</text>
-      <circle cx="534" cy="40" r="34" fill="url(#mtn-glow)" />
-      <path
-        d="M534 12 l2.2 5 5 2.2 -5 2.2 -2.2 5 -2.2 -5 -5 -2.2 5 -2.2 Z"
-        fill="#9be7ff"
-        transform="translate(-22 -4) scale(.8)"
-      />
-      <path d="M534 19 L534 12" stroke="#9be7ff" stroke-width="1.6" />
-      <circle cx="534" cy="10.5" r="2.4" fill="#9be7ff" />
-      <g transform="translate(534 66) rotate(0) scale(1.05)" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none" />
-        <path d="M0 -30 L0 -14" stroke="#9be7ff" stroke-width="7" fill="none" />
-        <path d="M0 -26 L-24 -31" stroke="#9be7ff" stroke-width="3.4" fill="none" />
-        <circle cx="0" cy="-37" r="6" fill="#f2c9a0" />
-      </g>
-      <g class="mt-bubble">
-        <path d="M486 38 L506 34 L494 50 Z" fill="#fff6dc" />
-        <rect x={zh ? 330 : 290} y="16" width={zh ? 162 : 202} height="38" rx="12" fill="#fff6dc" />
-        <text class="mt-say" x={zh ? 411 : 391} y="41" text-anchor="middle">
-          {zh ? "这边更快！" : "“This way is quicker!”"}
-        </text>
-      </g>
-      <text class="mt-guide" x={zh ? 512 : 522} y="90" text-anchor="end">{zh ? "AI 向导" : "AI guide"}</text>
     </g>
   </svg>
+
   <figcaption class="mtn-legend">
     {
       zh ? (

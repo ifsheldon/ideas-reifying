@@ -47,11 +47,242 @@
 }
 
 .sfqc-hero-mtn {
+  --hm-sky-base: #fbfaf7;
+  --hm-atm-north: rgba(31, 59, 82, 0.085);
+  --hm-atm-sun: rgba(214, 166, 102, 0.22);
+  --hm-sun-ring: rgba(180, 118, 46, 0.34);
+  --hm-sun-core: rgba(218, 168, 98, 0.44);
+  --hm-ground: #f1eee7;
+  --hm-grid: rgba(31, 59, 82, 0.14);
+  --hm-far-north: rgba(31, 59, 82, 0.085);
+  --hm-far-south: rgba(196, 166, 124, 0.16);
+  --hm-north-top: #2b465e;
+  --hm-north-bottom: #192c3e;
+  --hm-north-facet: rgba(15, 29, 42, 0.24);
+  --hm-north-hatch: rgba(214, 228, 242, 0.24);
+  --hm-south-top: #efe6d5;
+  --hm-south-mid: #e6d9c2;
+  --hm-south-bottom: #ddd0b8;
+  --hm-south-contour: rgba(148, 112, 68, 0.26);
+  --hm-meadow: rgba(104, 132, 108, 0.18);
+  --hm-tree: rgba(74, 104, 82, 0.4);
+  --hm-snow: #fdfcfa;
+  --hm-ridge-north: rgba(22, 42, 60, 0.55);
+  --hm-ridge-south: rgba(148, 108, 62, 0.45);
+  --hm-divide: rgba(31, 59, 82, 0.36);
+  --hm-crevasse-fill: #0d1824;
+  --hm-crevasse-rim: rgba(196, 218, 238, 0.65);
+  --hm-leader: rgba(31, 59, 82, 0.42);
+  --hm-rope: #d8a35d;
+  --hm-trail: #a85d28;
+  --hm-tent-light: #fbf8f2;
+  --hm-tent-shade: #d8975e;
+  --hm-tent-stroke: #7f461d;
+  --hm-climber: #e7eef6;
+  --hm-climber-pack: #7ba4c7;
+  --hm-hiker: #2c3d4d;
+  --hm-hiker-pack: #b5652d;
+  --hm-ai: #1f4f8a;
+  --hm-callout-bg: #fdfdfc;
+  --hm-callout-border: rgba(31, 79, 138, 0.36);
+  --hm-ink: #181a1c;
+  --hm-ink-sub: #575550;
+  --hm-halo: rgba(232, 220, 198, 0.72);
+  --hm-north-kicker: #1f3b52;
+  --hm-south-kicker: #9a521d;
   margin: 0;
   border: 1px solid var(--hairline);
   border-radius: 6px;
   overflow: hidden;
   background-color: var(--bg-surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  .sfqc-hero-mtn {
+    --hm-sky-base: #131415;
+    --hm-atm-north: rgba(130, 174, 212, 0.08);
+    --hm-atm-sun: rgba(218, 172, 108, 0.12);
+    --hm-sun-ring: rgba(224, 178, 114, 0.34);
+    --hm-sun-core: rgba(232, 186, 118, 0.38);
+    --hm-ground: #18191b;
+    --hm-grid: rgba(151, 186, 216, 0.16);
+    --hm-far-north: rgba(130, 174, 212, 0.08);
+    --hm-far-south: rgba(192, 158, 116, 0.085);
+    --hm-north-top: #24384c;
+    --hm-north-bottom: #141f2a;
+    --hm-north-facet: rgba(8, 14, 22, 0.34);
+    --hm-north-hatch: rgba(164, 200, 232, 0.2);
+    --hm-south-top: #2d271f;
+    --hm-south-mid: #241f19;
+    --hm-south-bottom: #1d1a16;
+    --hm-south-contour: rgba(212, 174, 124, 0.18);
+    --hm-meadow: rgba(98, 134, 106, 0.14);
+    --hm-tree: rgba(116, 152, 124, 0.34);
+    --hm-snow: #cfdbe6;
+    --hm-ridge-north: rgba(151, 186, 216, 0.42);
+    --hm-ridge-south: rgba(214, 174, 120, 0.36);
+    --hm-divide: rgba(151, 186, 216, 0.3);
+    --hm-crevasse-fill: #080d14;
+    --hm-crevasse-rim: rgba(151, 186, 216, 0.6);
+    --hm-leader: rgba(151, 186, 216, 0.45);
+    --hm-rope: #e4b472;
+    --hm-trail: #df9c5c;
+    --hm-tent-light: #382e24;
+    --hm-tent-shade: #b4743e;
+    --hm-tent-stroke: #e2a86c;
+    --hm-climber: #d2e2f2;
+    --hm-climber-pack: #8bb6da;
+    --hm-hiker: #dcd6cc;
+    --hm-hiker-pack: #e29c5b;
+    --hm-ai: #8ab8ff;
+    --hm-callout-bg: #1b1d20;
+    --hm-callout-border: rgba(138, 184, 255, 0.38);
+    --hm-ink: #eceae4;
+    --hm-ink-sub: #a3a098;
+    --hm-halo: rgba(36, 31, 25, 0.78);
+    --hm-north-kicker: #97bad8;
+    --hm-south-kicker: #e0a364;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sfqc-hero-mtn {
+  --hm-sky-base: #131415;
+  --hm-atm-north: rgba(130, 174, 212, 0.08);
+  --hm-atm-sun: rgba(218, 172, 108, 0.12);
+  --hm-sun-ring: rgba(224, 178, 114, 0.34);
+  --hm-sun-core: rgba(232, 186, 118, 0.38);
+  --hm-ground: #18191b;
+  --hm-grid: rgba(151, 186, 216, 0.16);
+  --hm-far-north: rgba(130, 174, 212, 0.08);
+  --hm-far-south: rgba(192, 158, 116, 0.085);
+  --hm-north-top: #24384c;
+  --hm-north-bottom: #141f2a;
+  --hm-north-facet: rgba(8, 14, 22, 0.34);
+  --hm-north-hatch: rgba(164, 200, 232, 0.2);
+  --hm-south-top: #2d271f;
+  --hm-south-mid: #241f19;
+  --hm-south-bottom: #1d1a16;
+  --hm-south-contour: rgba(212, 174, 124, 0.18);
+  --hm-meadow: rgba(98, 134, 106, 0.14);
+  --hm-tree: rgba(116, 152, 124, 0.34);
+  --hm-snow: #cfdbe6;
+  --hm-ridge-north: rgba(151, 186, 216, 0.42);
+  --hm-ridge-south: rgba(214, 174, 120, 0.36);
+  --hm-divide: rgba(151, 186, 216, 0.3);
+  --hm-crevasse-fill: #080d14;
+  --hm-crevasse-rim: rgba(151, 186, 216, 0.6);
+  --hm-leader: rgba(151, 186, 216, 0.45);
+  --hm-rope: #e4b472;
+  --hm-trail: #df9c5c;
+  --hm-tent-light: #382e24;
+  --hm-tent-shade: #b4743e;
+  --hm-tent-stroke: #e2a86c;
+  --hm-climber: #d2e2f2;
+  --hm-climber-pack: #8bb6da;
+  --hm-hiker: #dcd6cc;
+  --hm-hiker-pack: #e29c5b;
+  --hm-ai: #8ab8ff;
+  --hm-callout-bg: #1b1d20;
+  --hm-callout-border: rgba(138, 184, 255, 0.38);
+  --hm-ink: #eceae4;
+  --hm-ink-sub: #a3a098;
+  --hm-halo: rgba(36, 31, 25, 0.78);
+  --hm-north-kicker: #97bad8;
+  --hm-south-kicker: #e0a364;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .sfqc-hero-mtn {
+  --hm-sky-base: #fbfaf7;
+  --hm-atm-north: rgba(31, 59, 82, 0.085);
+  --hm-atm-sun: rgba(214, 166, 102, 0.22);
+  --hm-sun-ring: rgba(180, 118, 46, 0.34);
+  --hm-sun-core: rgba(218, 168, 98, 0.44);
+  --hm-ground: #f1eee7;
+  --hm-grid: rgba(31, 59, 82, 0.14);
+  --hm-far-north: rgba(31, 59, 82, 0.085);
+  --hm-far-south: rgba(196, 166, 124, 0.16);
+  --hm-north-top: #2b465e;
+  --hm-north-bottom: #192c3e;
+  --hm-north-facet: rgba(15, 29, 42, 0.24);
+  --hm-north-hatch: rgba(214, 228, 242, 0.24);
+  --hm-south-top: #efe6d5;
+  --hm-south-mid: #e6d9c2;
+  --hm-south-bottom: #ddd0b8;
+  --hm-south-contour: rgba(148, 112, 68, 0.26);
+  --hm-meadow: rgba(104, 132, 108, 0.18);
+  --hm-tree: rgba(74, 104, 82, 0.4);
+  --hm-snow: #fdfcfa;
+  --hm-ridge-north: rgba(22, 42, 60, 0.55);
+  --hm-ridge-south: rgba(148, 108, 62, 0.45);
+  --hm-divide: rgba(31, 59, 82, 0.36);
+  --hm-crevasse-fill: #0d1824;
+  --hm-crevasse-rim: rgba(196, 218, 238, 0.65);
+  --hm-leader: rgba(31, 59, 82, 0.42);
+  --hm-rope: #d8a35d;
+  --hm-trail: #a85d28;
+  --hm-tent-light: #fbf8f2;
+  --hm-tent-shade: #d8975e;
+  --hm-tent-stroke: #7f461d;
+  --hm-climber: #e7eef6;
+  --hm-climber-pack: #7ba4c7;
+  --hm-hiker: #2c3d4d;
+  --hm-hiker-pack: #b5652d;
+  --hm-ai: #1f4f8a;
+  --hm-callout-bg: #fdfdfc;
+  --hm-callout-border: rgba(31, 79, 138, 0.36);
+  --hm-ink: #181a1c;
+  --hm-ink-sub: #575550;
+  --hm-halo: rgba(232, 220, 198, 0.72);
+  --hm-north-kicker: #1f3b52;
+  --hm-south-kicker: #9a521d;
+}
+
+@supports (color: light-dark(white, black)) {
+  .sfqc-hero-mtn {
+    --hm-sky-base: light-dark(#fbfaf7, #131415);
+    --hm-atm-north: light-dark(rgba(31, 59, 82, 0.085), rgba(130, 174, 212, 0.08));
+    --hm-atm-sun: light-dark(rgba(214, 166, 102, 0.22), rgba(218, 172, 108, 0.12));
+    --hm-sun-ring: light-dark(rgba(180, 118, 46, 0.34), rgba(224, 178, 114, 0.34));
+    --hm-sun-core: light-dark(rgba(218, 168, 98, 0.44), rgba(232, 186, 118, 0.38));
+    --hm-ground: light-dark(#f1eee7, #18191b);
+    --hm-grid: light-dark(rgba(31, 59, 82, 0.14), rgba(151, 186, 216, 0.16));
+    --hm-far-north: light-dark(rgba(31, 59, 82, 0.085), rgba(130, 174, 212, 0.08));
+    --hm-far-south: light-dark(rgba(196, 166, 124, 0.16), rgba(192, 158, 116, 0.085));
+    --hm-north-top: light-dark(#2b465e, #24384c);
+    --hm-north-bottom: light-dark(#192c3e, #141f2a);
+    --hm-north-facet: light-dark(rgba(15, 29, 42, 0.24), rgba(8, 14, 22, 0.34));
+    --hm-north-hatch: light-dark(rgba(214, 228, 242, 0.24), rgba(164, 200, 232, 0.2));
+    --hm-south-top: light-dark(#efe6d5, #2d271f);
+    --hm-south-mid: light-dark(#e6d9c2, #241f19);
+    --hm-south-bottom: light-dark(#ddd0b8, #1d1a16);
+    --hm-south-contour: light-dark(rgba(148, 112, 68, 0.26), rgba(212, 174, 124, 0.18));
+    --hm-meadow: light-dark(rgba(104, 132, 108, 0.18), rgba(98, 134, 106, 0.14));
+    --hm-tree: light-dark(rgba(74, 104, 82, 0.4), rgba(116, 152, 124, 0.34));
+    --hm-snow: light-dark(#fdfcfa, #cfdbe6);
+    --hm-ridge-north: light-dark(rgba(22, 42, 60, 0.55), rgba(151, 186, 216, 0.42));
+    --hm-ridge-south: light-dark(rgba(148, 108, 62, 0.45), rgba(214, 174, 120, 0.36));
+    --hm-divide: light-dark(rgba(31, 59, 82, 0.36), rgba(151, 186, 216, 0.3));
+    --hm-crevasse-fill: light-dark(#0d1824, #080d14);
+    --hm-crevasse-rim: light-dark(rgba(196, 218, 238, 0.65), rgba(151, 186, 216, 0.6));
+    --hm-leader: light-dark(rgba(31, 59, 82, 0.42), rgba(151, 186, 216, 0.45));
+    --hm-rope: light-dark(#d8a35d, #e4b472);
+    --hm-trail: light-dark(#a85d28, #df9c5c);
+    --hm-tent-light: light-dark(#fbf8f2, #382e24);
+    --hm-tent-shade: light-dark(#d8975e, #b4743e);
+    --hm-tent-stroke: light-dark(#7f461d, #e2a86c);
+    --hm-climber: light-dark(#e7eef6, #d2e2f2);
+    --hm-climber-pack: light-dark(#7ba4c7, #8bb6da);
+    --hm-hiker: light-dark(#2c3d4d, #dcd6cc);
+    --hm-hiker-pack: light-dark(#b5652d, #e29c5b);
+    --hm-ai: light-dark(#1f4f8a, #8ab8ff);
+    --hm-callout-bg: light-dark(#fdfdfc, #1b1d20);
+    --hm-callout-border: light-dark(rgba(31, 79, 138, 0.36), rgba(138, 184, 255, 0.38));
+    --hm-ink: light-dark(#181a1c, #eceae4);
+    --hm-ink-sub: light-dark(#575550, #a3a098);
+    --hm-halo: light-dark(rgba(232, 220, 198, 0.72), rgba(36, 31, 25, 0.78));
+    --hm-north-kicker: light-dark(#1f3b52, #97bad8);
+    --hm-south-kicker: light-dark(#9a521d, #e0a364);
+  }
 }
 
 .sfqc-hero-mtn .mtn {
@@ -61,98 +292,117 @@
   border-radius: 0;
 }
 
-.sfqc-hero-mtn .mtn g[clip-path] {
-  clip-path: none;
-}
-
 .sfqc-hero-mtn .mtn text {
   font-family: var(--sans);
-  paint-order: stroke;
-  stroke-linejoin: round;
 }
 
 .sfqc-hero-mtn .mtn .mt-hole {
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 500;
-  fill: #d7e2ff;
-  stroke: #07112e;
-  stroke-width: 4;
+  fill: var(--hm-ink);
 }
 
 .sfqc-hero-mtn .mtn .mt-note {
-  font-size: 16px;
-  font-weight: 500;
-  fill: #fff6dc;
-  stroke: #0b1630;
-  stroke-width: 4;
+  font-size: 13.5px;
+  font-weight: 400;
+  fill: var(--hm-ink-sub);
 }
 
 .sfqc-hero-mtn .mtn .mt-face {
-  font: 700 17px var(--disp);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.16em;
-  fill: #fff;
-  opacity: 0.78;
-  stroke: #0b1630;
-  stroke-width: 3;
+}
+
+.sfqc-hero-mtn .mtn .mt-face-north {
+  fill: var(--hm-north-kicker);
+}
+
+.sfqc-hero-mtn .mtn .mt-face-south {
+  fill: var(--hm-south-kicker);
 }
 
 .sfqc-hero-mtn .mtn .mt-camp {
-  font-size: 16.5px;
-  font-weight: 700;
-  fill: #fff;
-  stroke: #1d2b4f;
-  stroke-width: 4;
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: var(--hm-ink);
+  paint-order: stroke;
+  stroke: var(--hm-halo);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.sfqc-hero-mtn .mtn .mt-summit-title {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--hm-ink);
 }
 
 .sfqc-hero-mtn .mtn .mt-steps {
-  font-size: 14px;
+  font-family: var(--mono);
+  font-size: 12.2px;
   font-weight: 500;
-  fill: #ffe2a0;
-  stroke: #1d2b4f;
-  stroke-width: 4;
+  fill: var(--hm-ink-sub);
+}
+
+.sfqc-hero-mtn .mtn .mt-summit-steps {
+  font-family: var(--mono);
+  font-size: 12.2px;
+  font-weight: 500;
+  fill: var(--hm-ink-sub);
+}
+
+.sfqc-hero-mtn .mtn .mt-trailhead {
+  font-family: var(--mono);
+  font-size: 12.2px;
+  font-weight: 500;
+  fill: var(--hm-ink-sub);
 }
 
 .sfqc-hero-mtn .mtn .mt-say {
-  font-size: 16.5px;
-  font-weight: 700;
-  fill: #0b1630;
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: var(--hm-ai);
 }
 
 .sfqc-hero-mtn .mtn .mt-guide {
-  font-size: 15px;
-  font-weight: 700;
-  fill: #9be7ff;
-  stroke: #07112e;
-  stroke-width: 4;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--hm-ai);
 }
 
 .sfqc-hero-mtn .mtn .mt-q {
-  font: 700 22px var(--disp);
-  fill: #ffd166;
-  stroke: #03060f;
-  stroke-width: 4;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--hm-hiker-pack);
 }
 
 @media (max-width: 700px) {
   .sfqc-hero-mtn .mtn .mt-hole,
   .sfqc-hero-mtn .mtn .mt-note,
   .sfqc-hero-mtn .mtn .mt-steps,
+  .sfqc-hero-mtn .mtn .mt-summit-steps,
+  .sfqc-hero-mtn .mtn .mt-trailhead,
   .sfqc-hero-mtn .mtn .mt-hole-ln {
     display: none;
   }
   .sfqc-hero-mtn .mtn .mt-face {
-    font-size: 30px;
+    font-size: 22px;
   }
-  .sfqc-hero-mtn .mtn .mt-camp {
-    font-size: 26px;
+  .sfqc-hero-mtn .mtn .mt-camp,
+  .sfqc-hero-mtn .mtn .mt-summit-title {
+    font-size: 20px;
   }
   .sfqc-hero-mtn .mtn .mt-bubble {
     transform-box: view-box;
-    transform-origin: 566px 48px;
-    transform: scale(1.6);
+    transform-origin: 488px 42px;
+    transform: scale(1.22);
   }
   .sfqc-hero-mtn .mtn .mt-guide {
-    font-size: 24px;
+    font-size: 17.5px;
   }
 }
 
