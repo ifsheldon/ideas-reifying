@@ -1,7 +1,7 @@
 ---
 import LangSwitchLink from "@/components/LangSwitchLink.astro";
 import ThemeToggleButton from "@/components/ThemeToggleButton.astro";
-import { aboutUrl, homeUrl, type Locale, type NavSection, rustwhyUrl, sfqcUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { aboutUrl, type Locale, type NavSection, rustwhyUrl, sfqcUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -15,8 +15,8 @@ const t = UI_COPY[locale];
 
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href={homeUrl(locale)} data-open-canopy>
-      <span>{t.siteTitle}</span>
+    <a class="brand" href={writingUrl(locale)}>
+      <span>{t.blogTitle}</span>
     </a>
 
     <nav class="header-nav" aria-label={locale === "zh" ? "主导航" : "Primary"}>

@@ -435,12 +435,6 @@ if (canopyEl && lowerEl) {
     const target = event.target as Element | null;
     if (!target) return;
 
-    if (target.closest("[data-open-canopy]")) {
-      event.preventDefault();
-      animateSheets("canopy", false);
-      return;
-    }
-
     if (target.closest("[data-close-canopy]")) {
       animateSheets("content", false);
     }

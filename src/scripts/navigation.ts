@@ -124,7 +124,6 @@ document.addEventListener("click", (event) => {
   if (!link) return;
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   if (link.target === "_blank" || link.hasAttribute("download")) return;
-  if (link.hasAttribute("data-open-canopy")) return;
 
   const rawHref = link.getAttribute("href") ?? "";
   if (!rawHref || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) return;
