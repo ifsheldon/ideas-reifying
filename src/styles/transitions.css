@@ -134,6 +134,11 @@ html[data-vt="paper-backward"] .scroll-progress {
   view-transition-name: scroll-progress;
 }
 
+html[data-vt="paper-forward"] .site-footer[data-vt-pin],
+html[data-vt="paper-backward"] .site-footer[data-vt-pin] {
+  view-transition-name: site-footer;
+}
+
 ::view-transition-group(site-header) {
   z-index: 10;
   animation: none;
@@ -144,12 +149,19 @@ html[data-vt="paper-backward"] .scroll-progress {
   animation: none;
 }
 
+::view-transition-group(site-footer) {
+  z-index: 9;
+  animation: none;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root),
 ::view-transition-old(site-header),
 ::view-transition-new(site-header),
 ::view-transition-old(scroll-progress),
-::view-transition-new(scroll-progress) {
+::view-transition-new(scroll-progress),
+::view-transition-old(site-footer),
+::view-transition-new(site-footer) {
   mix-blend-mode: normal;
 }
 
@@ -167,6 +179,25 @@ html[data-vt="paper-backward"] .scroll-progress {
 
 ::view-transition-new(scroll-progress) {
   animation: vt-fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(site-footer) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(site-footer) {
+  animation: vt-hold 300ms linear both;
+}
+
+html[data-vt="paper-forward"]::view-transition-old(site-footer):only-child {
+  opacity: 1;
+  animation: vt-paper-out-to-left 240ms cubic-bezier(0.32, 0, 0.67, 0) both;
+}
+
+html[data-vt="paper-backward"]::view-transition-old(site-footer):only-child {
+  opacity: 1;
+  animation: vt-paper-out-to-right 240ms cubic-bezier(0.32, 0, 0.67, 0) both;
 }
 
 html[data-vt="paper-forward"]::view-transition-old(root) {
