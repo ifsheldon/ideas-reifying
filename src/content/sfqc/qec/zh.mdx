@@ -36,6 +36,8 @@ toc:
   - { id: "self-check", label: "自测", kind: "part" }
   - { id: "glossary", label: "术语表", kind: "part" }
   - { id: "references", label: "参考文献", kind: "part" }
+  - { id: "metadata", label: "元数据", kind: "part" }
+  - { id: "changelog", label: "更新日志", kind: "sub", number: "", group: "metadata" }
 topSections:
   - { id: "intro", label: "引言" }
   - { id: "start", label: "出发之前" }
@@ -46,6 +48,7 @@ topSections:
   - { id: "self-check", label: "自测" }
   - { id: "glossary", label: "术语表" }
   - { id: "references", label: "参考文献" }
+  - { id: "metadata", label: "元数据" }
 ---
 
 import Cite from "@/components/editorial/Cite.astro";
@@ -843,3 +846,15 @@ $$
 ## 参考文献 \{#references\}
 
 <References bib={qecBib} />
+
+## 元数据 \{#metadata\}
+
+版本：0.1.0
+
+日期：2026-12-06
+
+版权协议：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+### 更新日志 \{#changelog\}
+
+2026.12.06：发布初版 v0.1.0
