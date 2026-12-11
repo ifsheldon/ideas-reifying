@@ -276,7 +276,6 @@ button {
   color: var(--ink-primary);
 }
 
-.page-header > .back-link,
 .article-header > .back-link-mobile,
 .sfqc-header > .back-link-mobile {
   margin-bottom: 1.25rem;

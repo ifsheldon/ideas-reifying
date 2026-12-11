@@ -1,20 +1,15 @@
 ---
-import BackLink from "@/components/BackLink.astro";
-
 interface Props {
-  backHref?: string;
-  backLabel?: string;
   title: string;
   lead: string | readonly string[];
   divider?: boolean;
 }
 
-const { backHref, backLabel, title, lead, divider = false } = Astro.props;
+const { title, lead, divider = false } = Astro.props;
 const leadParagraphs = typeof lead === "string" ? [lead] : lead;
 ---
 
 <header class:list={["page-header", divider && "page-header-divided"]}>
-  {backHref && backLabel && <BackLink href={backHref} label={backLabel} placement="header" />}
   <h1 class="page-header-title">{title}</h1>
   {leadParagraphs.map((paragraph) => <p class="page-header-lead">{paragraph}</p>)}
 </header>

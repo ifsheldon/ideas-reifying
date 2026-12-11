@@ -2,10 +2,10 @@
 interface Props {
   href: string;
   label: string;
-  placement?: "header" | "rail" | "mobile-header";
+  placement: "rail" | "mobile-header";
 }
 
-const { href, label, placement = "header" } = Astro.props;
+const { href, label, placement } = Astro.props;
 ---
 
 <a

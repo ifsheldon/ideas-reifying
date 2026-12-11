@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import wechatQr from "@/assets/about/wechat-qr-pay.jpg";
 import PageHeader from "@/components/PageHeader.astro";
-import { aboutUrl, type Locale, UI_COPY, writingUrl } from "@/i18n/ui";
+import { aboutUrl, type Locale, UI_COPY } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 interface Props {
@@ -27,12 +27,7 @@ const isZh = locale === "zh";
   langSwitchHref={aboutUrl(otherLocale)}
 >
   <article class="shell page-shell">
-    <PageHeader
-      backHref={writingUrl(locale)}
-      backLabel={t.backToIndex}
-      title={t.aboutHeading}
-      lead={t.aboutLead}
-    />
+    <PageHeader title={t.aboutHeading} lead={t.aboutLead} />
 
     <div class="about-prose">
 
