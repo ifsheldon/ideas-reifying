@@ -1,0 +1,11 @@
+---
+interface Props {
+  id?: string;
+  tag?: "dfn" | "span";
+}
+
+const { id, tag = "dfn" } = Astro.props;
+const Tag = tag;
+---
+
+<Tag id={id} class={id ? "gt" : undefined}><slot /></Tag>

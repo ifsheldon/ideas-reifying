@@ -1,9 +1,10 @@
 import type { SurfaceKind } from "@/i18n/ui";
 import { initArticleToc } from "@/scripts/article-toc";
 import { initEssayExplorer } from "@/scripts/essay-explorer";
+import { initMarginNotes } from "@/scripts/margin-notes";
 import { syncLanguageHint } from "@/scripts/preferences";
 import { syncScrollProgress } from "@/scripts/scroll-progress";
-import { initSfqcGuide } from "@/scripts/sfqc/layout";
+import { initSfqcFigures } from "@/scripts/sfqc/mount";
 import { setSavedLowerUrl, setSpaceImmediate } from "@/scripts/upper-space";
 
 const htmlCache = new Map<string, string>();
@@ -194,7 +195,8 @@ export function applySwappedDoc(
   applyScroll?.();
   setSpaceImmediate(nextSpace);
   initArticleToc();
-  initSfqcGuide();
+  initMarginNotes();
+  initSfqcFigures();
   syncLanguageHint();
   syncScrollProgress();
 }

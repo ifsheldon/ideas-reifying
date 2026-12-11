@@ -1,0 +1,21 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  id?: string;
+  title?: string;
+  label?: string;
+  locale?: Locale;
+  ariaLabel?: string;
+}
+
+const { id, title, label, locale = "zh", ariaLabel } = Astro.props;
+const resolvedLabel = label ?? (locale === "zh" ? "旁注" : "Side note");
+const resolvedAriaLabel = ariaLabel ?? (title ? `${resolvedLabel}: ${title}` : resolvedLabel);
+const hasTitleSlot = Astro.slots.has("title");
+---
+
+<aside id={id} class="note" aria-label={resolvedAriaLabel}>
+  <p class="nl"><span>{resolvedLabel}</span>{hasTitleSlot ? <slot name="title" /> : title}</p>
+  <slot />
+</aside>

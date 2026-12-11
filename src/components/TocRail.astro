@@ -8,6 +8,7 @@ export interface TocRailItem {
   depth?: 2 | 3;
   kind?: "item" | "part" | "sub";
   isFirst?: boolean;
+  group?: string;
 }
 
 interface Props {
@@ -42,6 +43,7 @@ const hideOnMobile = !mobileInline || items.length === 0;
               <li class={item.depth === 3 ? "toc-depth-3" : undefined}>
                 <a
                   href={`#${item.id}`}
+                  data-top-group={item.group}
                   class:list={[
                     item.number !== undefined && "has-num",
                     item.kind === "part" && "is-pt",

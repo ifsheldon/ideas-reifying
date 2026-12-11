@@ -4,6 +4,7 @@ import "@/styles/global.css";
 import "@/styles/canopy.css";
 import "@/styles/chrome.css";
 import "@/styles/article.css";
+import "@/styles/editorial.css";
 import "@/styles/diagrams.css";
 import "@/styles/diagrams-interactive.css";
 import "@/styles/explorer.css";
@@ -291,11 +292,13 @@ const canopyLangSwitchHref =
       import { syncLanguageHint } from "@/scripts/preferences";
       import { initArticleToc } from "@/scripts/article-toc";
       import { initEssayExplorer } from "@/scripts/essay-explorer";
-      import { initSfqcGuide } from "@/scripts/sfqc/layout";
+      import { initMarginNotes } from "@/scripts/margin-notes";
+      import { initSfqcFigures } from "@/scripts/sfqc/mount";
 
       initEssayExplorer();
       initArticleToc();
-      initSfqcGuide();
+      initMarginNotes();
+      initSfqcFigures();
       syncLanguageHint();
     </script>
   </body>

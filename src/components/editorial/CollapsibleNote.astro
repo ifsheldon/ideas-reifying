@@ -1,0 +1,15 @@
+---
+interface Props {
+  id?: string;
+  summary?: string;
+  open?: boolean;
+}
+
+const { id, summary, open = false } = Astro.props;
+const hasSummarySlot = Astro.slots.has("summary");
+---
+
+<details id={id} class="more" open={open}>
+  <summary>{hasSummarySlot ? <slot name="summary" /> : summary}</summary>
+  <slot />
+</details>

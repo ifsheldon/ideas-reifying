@@ -114,11 +114,29 @@ export function bindTocScrollSpy(rail: HTMLElement | null, options: TocScrollSpy
 
 let activeCleanup: (() => void) | null = null;
 
-/** Synchronizes the left-margin article table of contents with scroll position. */
+/** Synchronizes the left-margin table of contents (and optional top section bar) with scroll position. */
 export function initArticleToc(): void {
   activeCleanup?.();
   activeCleanup = null;
 
-  const aside = document.querySelector<HTMLElement>(".article-body > [data-toc-rail]");
-  activeCleanup = bindTocScrollSpy(aside, { enableBottomSnap: true }).cleanup;
+  const rail = document.querySelector<HTMLElement>(".article-body [data-toc-rail], .sfqc-workspace [data-toc-rail]");
+  const topNav = document.querySelector<HTMLElement>("nav.sfqc-top-toc");
+  const topLinks = topNav ? Array.from(topNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
+  const enableBottomSnap = Boolean(document.querySelector(".article-body > [data-toc-rail]"));
+
+  activeCleanup = bindTocScrollSpy(rail, {
+    enableBottomSnap,
+    onActiveIdChange:
+      topLinks.length > 0
+        ? (activeId) => {
+            const activeLink = rail?.querySelector<HTMLAnchorElement>('[data-toc-list] a[aria-current="location"]');
+            const topTarget = activeLink?.dataset.topGroup || activeId;
+            for (const a of topLinks) {
+              const id = a.getAttribute("href")?.slice(1) ?? "";
+              if (id && id === topTarget) a.setAttribute("aria-current", "location");
+              else a.removeAttribute("aria-current");
+            }
+          }
+        : undefined,
+  }).cleanup;
 }

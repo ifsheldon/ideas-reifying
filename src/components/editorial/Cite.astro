@@ -1,0 +1,19 @@
+---
+import type { Bibliography } from "@/lib/citations";
+
+interface Props {
+  bib: Bibliography;
+  keys: readonly string[];
+}
+
+const { bib, keys } = Astro.props;
+const items = keys.map((key) => {
+  const entry = bib.entries[key];
+  if (!entry) {
+    throw new Error(`Unknown citation key in <Cite>: ${key}`);
+  }
+  return entry;
+});
+---
+
+&#160;{items.map((entry, idx) => <>{idx > 0 && ",\u00a0"}<a class="cite" href={`#ref-${entry.num}`} title={entry.plain}>{`[${entry.num}]`}</a></>)}

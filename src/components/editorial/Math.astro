@@ -1,0 +1,25 @@
+---
+import katex from "katex";
+import { KATEX_MACROS } from "@/lib/math/katex-macros";
+
+interface Props {
+  tex: string;
+  display?: boolean;
+}
+
+const { tex, display = false } = Astro.props;
+
+let html = "";
+try {
+  html = katex.renderToString(tex, {
+    displayMode: display,
+    throwOnError: true,
+    strict: "error",
+    macros: { ...KATEX_MACROS },
+  });
+} catch (err) {
+  throw new Error(`KaTeX failed on ${JSON.stringify(tex)}: ${(err as Error).message}`);
+}
+---
+
+<Fragment set:html={html} />

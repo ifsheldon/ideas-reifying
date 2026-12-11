@@ -1,0 +1,25 @@
+---
+import type { Bibliography } from "@/lib/citations";
+
+interface Props {
+  bib: Bibliography;
+  checked?: string;
+}
+
+const { bib, checked } = Astro.props;
+const entries = bib.order.map((key) => bib.entries[key]);
+---
+
+<ol class="refs">
+  {
+    entries.map((entry) => (
+      <li id={`ref-${entry.num}`}>
+        <span class="rn">{`[${entry.num}]`}</span>
+        <span>
+          <Fragment set:html={entry.html} />
+        </span>
+      </li>
+    ))
+  }
+</ol>
+{checked && <p class="small">{checked}</p>}

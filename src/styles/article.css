@@ -292,6 +292,7 @@
   color: var(--ink-primary);
   border-bottom: 1.5px solid var(--ink-primary);
   background-color: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+  word-break: keep-all;
 }
 
 .prose tbody tr:hover td {

@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Site-Wide Editorial Components & Semantic Palette
+   Used by both regular essays (.prose) and column guides (.sfqc-guide).
+   ========================================================================== */
+
+:root {
+  --bg: var(--bg-canvas);
+  --fig: var(--bg-surface);
+  --ink: var(--ink-primary);
+  --mute: var(--ink-secondary);
+  --line: var(--hairline);
+  --onc: var(--bg-canvas);
+  --sans: var(--font-sans), "KaTeX_Main", sans-serif;
+  --disp: var(--font-sans), "KaTeX_Main", sans-serif;
+  --mono: var(--font-mono), "KaTeX_Main", monospace;
+  --math: KaTeX_Main, "Times New Roman", serif;
+  --mathi: KaTeX_Math, "Times New Roman", serif;
+  --bit: #c41656;
+  --sign: #1b5fd0;
+  --bit2: #fbe4ed;
+  --sign2: #e3edff;
+  --hi: #f9ecc2;
+  --def: #1f4f8a;
+  --sun: #b45309;
+  --warn: #a14d00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bit: #ff6b9f;
+    --sign: #74acff;
+    --bit2: #3d1428;
+    --sign2: #142952;
+    --hi: #3a3219;
+    --def: #8ab8ff;
+    --sun: #f5a962;
+    --warn: #ffb26b;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --bit: #ff6b9f;
+  --sign: #74acff;
+  --bit2: #3d1428;
+  --sign2: #142952;
+  --hi: #3a3219;
+  --def: #8ab8ff;
+  --sun: #f5a962;
+  --warn: #ffb26b;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  --bit: #c41656;
+  --sign: #1b5fd0;
+  --bit2: #fbe4ed;
+  --sign2: #e3edff;
+  --hi: #f9ecc2;
+  --def: #1f4f8a;
+  --sun: #b45309;
+  --warn: #a14d00;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bit: light-dark(#c41656, #ff6b9f);
+    --sign: light-dark(#1b5fd0, #74acff);
+    --bit2: light-dark(#fbe4ed, #3d1428);
+    --sign2: light-dark(#e3edff, #142952);
+    --hi: light-dark(#f9ecc2, #3a3219);
+    --def: light-dark(#1f4f8a, #8ab8ff);
+    --sun: light-dark(#b45309, #f5a962);
+    --warn: light-dark(#a14d00, #ffb26b);
+  }
+}
+
+/* Shared inline terms, highlights, prompts, and target flash */
+:is(.prose, .sfqc-guide .doc) dfn {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--def);
+}
+
+:is(.prose, .sfqc-guide .doc) mark {
+  background: var(--hi);
+  color: inherit;
+  padding: 0 0.2em;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:is(.prose, .sfqc-guide .doc) .try {
+  font-size: 0.94rem;
+  color: var(--mute);
+  border-left: 2px solid var(--hairline-strong);
+  padding-left: 0.85rem;
+}
+
+.nw {
+  white-space: nowrap;
+}
+
+@keyframes editorial-flash {
+  from {
+    background: var(--hi);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+:is(.prose, .sfqc-guide .doc) .gt:is(:target, .is-target-flash) {
+  animation: editorial-flash 2.4s ease-out;
+}
+
+:is(.prose, .sfqc-guide .doc) aside.note,
+:is(.prose, .sfqc-guide .doc) details.more {
+  scroll-margin-top: 96px;
+}
+
+:is(.prose, .sfqc-guide .doc) :is(aside.note, details.more):is(:target, .is-target-flash) {
+  animation: editorial-flash 2.4s ease-out;
+}
+
+/* Numbered Display Equations */
+:is(.prose, .sfqc-guide .doc) .eq {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) 2.6em;
+  align-items: center;
+  margin: 1.4rem auto;
+}
+
+:is(.prose, .sfqc-guide .doc) .eq .eqf {
+  grid-column: 2;
+  text-align: center;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+:is(.prose, .sfqc-guide .doc) .eq .eqno {
+  grid-column: 3;
+  justify-self: end;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:is(.prose, .sfqc-guide .doc) .eq .katex-display {
+  margin: 0;
+}
+
+:is(.prose, .sfqc-guide .doc) .eq .katex {
+  font-size: 1.2em;
+}
+
+:is(.prose, .sfqc-guide .doc) .eq.big .katex {
+  font-size: 1.52em;
+}
+
+@media (max-width: 700px) {
+  :is(.prose, .sfqc-guide .doc) .eq {
+    grid-template-columns: 0 minmax(0, 1fr) auto;
+    column-gap: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  :is(.prose, .sfqc-guide .doc) .eq .katex {
+    font-size: 1em;
+  }
+}
+
+/* Stacked Mobile Tables */
+:is(.prose, .sfqc-guide .doc) .stack tr.grp th {
+  padding: 1.1rem 0.6rem 0.4rem;
+  font: 500 0.94rem / 1.4 var(--sans);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+:is(.prose, .sfqc-guide .doc) .stack tr.grp a {
+  font-weight: 580;
+  color: var(--ink);
+  border-bottom: 0;
+}
+
+:is(.prose, .sfqc-guide .doc) .stack tr.grp a:hover {
+  text-decoration: underline;
+}
+
+:is(.prose, .sfqc-guide .doc) .stack tr.grp .eb {
+  color: var(--sun);
+  margin-right: 0.5rem;
+}
+
+:is(.prose, .sfqc-guide .doc) .stack tr.grp .eb svg {
+  width: 20px;
+  height: 16px;
+  vertical-align: -2px;
+}
+
+:is(.prose, .sfqc-guide .doc) tr.hl td {
+  background: var(--hi);
+}
+
+#rep-table tr {
+  transition: background 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rep-table tr {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  :is(.prose, .sfqc-guide .doc) .stack thead {
+    display: none;
+  }
+
+  :is(.prose, .sfqc-guide .doc) .stack tr {
+    display: grid;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  :is(.prose, .sfqc-guide .doc) .stack td {
+    display: flow-root;
+    border: 0;
+    padding: 3px 0;
+    padding-inline-start: 8em;
+    text-align: start;
+  }
+
+  :is(.prose, .sfqc-guide .doc) .stack td::before {
+    content: attr(data-l);
+    float: inline-start;
+    width: 7.5em;
+    margin-inline-start: -8em;
+    white-space: normal;
+    color: var(--mute);
+  }
+
+  :is(.prose, .sfqc-guide .doc) .stack td:empty {
+    display: none;
+  }
+
+  :is(.prose, .sfqc-guide .doc) .stack tr.grp {
+    display: block;
+    padding-block: 0;
+  }
+
+  :is(.prose, .sfqc-guide .doc) .stack tr.grp th {
+    display: block;
+    padding: 16px 0 4px;
+  }
+}
+
+/* Side Notes: Inline Card Below 1400px, Floating Right Outer Margin From 1400px */
+:is(.prose, .sfqc-guide .doc) > aside.note {
+  margin: 1.5rem 0 1.75rem;
+  padding: 0.9rem 1.2rem 0.25rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--hairline-strong);
+  border-radius: 6px;
+  background: var(--fig);
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+:is(.prose, .sfqc-guide .doc) .note .nl {
+  margin: 0 0 0.6rem;
+  font: 600 1.02rem / 1.3 var(--disp);
+  color: var(--ink-primary);
+}
+
+:is(.prose, .sfqc-guide .doc) .note .nl > span:first-child {
+  display: block;
+  font: 600 0.7rem / 1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+:is(.prose, .sfqc-guide .doc) .note p {
+  margin: 0 0 0.75rem;
+}
+
+:is(.prose, .sfqc-guide .doc) .note .neq,
+:is(.prose, .sfqc-guide .doc) .note .katex-display {
+  text-align: center;
+  margin: 0.5rem 0 0.75rem;
+}
+
+@media (min-width: 1400px) {
+  :is(.prose, .sfqc-guide .doc).margins {
+    position: relative;
+    --note-gap: clamp(2rem, 2vw, 3rem);
+    --note-outer-pad: clamp(1.75rem, 2.2vw, 3.25rem);
+  }
+
+  :is(.prose, .sfqc-guide .doc).margins > aside.note {
+    position: absolute;
+    left: calc(100% + var(--note-gap));
+    width: clamp(260px, calc((100vw - var(--container-max)) / 2 - var(--note-gap) - var(--note-outer-pad)), 480px);
+    max-width: none;
+    margin: 0;
+    padding: clamp(0.8rem, 0.9vw, 1.05rem) clamp(1rem, 1.15vw, 1.35rem) 0.25rem;
+    font-size: clamp(0.86rem, calc(0.3vw + 0.6rem), 0.96rem);
+    line-height: 1.56;
+  }
+
+  :is(.prose, .sfqc-guide .doc).margins .note .nl {
+    font-size: clamp(0.95rem, calc(0.32vw + 0.67rem), 1.05rem);
+  }
+
+  :is(.prose, .sfqc-guide .doc).margins .note p {
+    margin-bottom: 0.62rem;
+  }
+
+  @supports (width: 1dvw) {
+    :is(.prose, .sfqc-guide .doc).margins {
+      --note-gap: clamp(2rem, 2dvw, 3rem);
+      --note-outer-pad: clamp(1.75rem, 2.2dvw, 3.25rem);
+    }
+
+    :is(.prose, .sfqc-guide .doc).margins > aside.note {
+      width: clamp(260px, calc((100dvw - var(--container-max)) / 2 - var(--note-gap) - var(--note-outer-pad)), 480px);
+      padding: clamp(0.8rem, 0.9dvw, 1.05rem) clamp(1rem, 1.15dvw, 1.35rem) 0.25rem;
+      font-size: clamp(0.86rem, calc(0.3dvw + 0.6rem), 0.96rem);
+    }
+
+    :is(.prose, .sfqc-guide .doc).margins .note .nl {
+      font-size: clamp(0.95rem, calc(0.32dvw + 0.67rem), 1.05rem);
+    }
+  }
+}
+
+/* Collapsed Reasoning / Derivation Blocks */
+:is(.prose, .sfqc-guide .doc) > details.more {
+  margin: 1.15rem 0 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--fig);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+:is(.prose, .sfqc-guide .doc) .more > summary {
+  cursor: pointer;
+  padding: 0.7rem 1.05rem;
+  font-weight: 560;
+  color: var(--ink);
+}
+
+:is(.prose, .sfqc-guide .doc) .more[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+:is(.prose, .sfqc-guide .doc) .more > p {
+  margin: 0.75rem 1.05rem;
+}
+
+:is(.prose, .sfqc-guide .doc) .more .neq,
+:is(.prose, .sfqc-guide .doc) .more .katex-display {
+  text-align: center;
+  overflow-x: auto;
+  margin: 0.75rem 1.05rem;
+}
+
+/* IEEE References */
+:is(.prose, .sfqc-guide .doc) .cite {
+  border-bottom: 0;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+:is(.prose, .sfqc-guide .doc) .cite:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+}
+
+:is(.prose, .sfqc-guide .doc) ol.refs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+:is(.prose, .sfqc-guide .doc) .refs li {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+:is(.prose, .sfqc-guide .doc) .refs .rn {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.prose, .sfqc-guide .doc) .refs a {
+  overflow-wrap: anywhere;
+}
+
+:is(.prose, .sfqc-guide .doc) .refs li:target {
+  background: var(--hi);
+  border-radius: 4px;
+}

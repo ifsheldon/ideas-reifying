@@ -10,8 +10,8 @@ import {
   normalizeDocKey,
 } from "@/scripts/page-loader";
 import { setStoredLanguage, toggleThemeWithFade } from "@/scripts/preferences";
+import { captureReadingSpot, restoreReadingSpot } from "@/scripts/reading-spot";
 import { syncScrollProgress } from "@/scripts/scroll-progress";
-import { captureReadingSpot, restoreReadingSpot } from "@/scripts/sfqc/layout";
 import { ascendToCanopy, descendFromCanopy, getCurrentSpace, setSavedLowerUrl } from "@/scripts/upper-space";
 import { runViewTransition, type VtMode } from "@/scripts/view-transition";
 import {
