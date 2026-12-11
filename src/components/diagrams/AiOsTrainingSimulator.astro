@@ -1,0 +1,298 @@
+---
+import type { Locale } from "@/i18n/ui";
+
+export type TrainingSimVariant = "forward" | "backward";
+
+interface Props {
+  variant: TrainingSimVariant;
+  locale: Locale;
+}
+
+const { variant, locale } = Astro.props;
+const zh = locale === "zh";
+const mid = (suffix: string) => `dg-aios-${variant}-${suffix}`;
+const altText =
+  variant === "forward"
+    ? zh
+      ? "包含上下游可学习组件与残差监督连线的训练前向传播动画图"
+      : "Animated forward pass showing upstream learnable component, GPT backbone, downstream component, and loss computation"
+    : zh
+      ? "AI OS 两阶段反向传播与梯度 API 通路动画对比图"
+      : "Animated two-stage backpropagation comparison showing downstream-only training versus upstream training through the AI OS kernel";
+---
+
+<aios-training-sim class="dg-sim-host" data-variant={variant} data-locale={locale}>
+  <div class="dg-sim-toolbar">
+    <div class="dg-sim-controls">
+      <button type="button" class="dg-sim-btn" data-action="play" aria-pressed="false">
+        {zh ? "▶ 播放" : "▶ Play"}
+      </button>
+      <button type="button" class="dg-sim-btn" data-action="replay">
+        {zh ? "↻ 重播" : "↻ Replay"}
+      </button>
+    </div>
+  </div>
+
+  <div class="dg-sim-stage">
+    {
+      variant === "forward" ? (
+        <svg viewBox="0 0 920 192" style="max-width: 860px" role="img" aria-label={altText}>
+          <defs>
+            <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+            </marker>
+          </defs>
+
+          <path
+            data-fwd-wire="0"
+            d="M 60 80 V 30 Q 60 22 68 22 H 750 Q 758 22 758 30 V 76"
+            fill="none"
+            stroke="var(--dg-arrow)"
+            stroke-width="1.6"
+            marker-end={`url(#${mid("arr")})`}
+          />
+
+          <g data-fwd-node="0">
+            <circle cx="60" cy="118" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+            <text x="60" y="123" text-anchor="middle" font-size="14">{zh ? "数据" : "Data"}</text>
+          </g>
+
+          <line data-fwd-wire="0" x1="98" y1="118" x2="146" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+          <g data-fwd-node="1">
+            <rect x="150" y="80" width="118" height="76" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+            {zh ? (
+              <text x="209" y="123" text-anchor="middle" font-size="13.5">
+                上游<tspan style="fill: var(--dg-coral-stroke)">学习</tspan>组件
+              </text>
+            ) : (
+              <text x="209" y="103" text-anchor="middle" font-size="13">
+                Upstream
+                <tspan x="209" dy="18" style="fill: var(--dg-coral-stroke)">Learnable</tspan>
+                <tspan x="209" dy="18">Component</tspan>
+              </text>
+            )}
+          </g>
+
+          <line data-fwd-wire="1" x1="268" y1="118" x2="362" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+          <rect x="288" y="106" width="54" height="22" rx="3" fill="var(--bg-elevated)" />
+          <text x="315" y="122" text-anchor="middle" font-size="12.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+          <g data-fwd-node="2">
+            <rect x="366" y="80" width="108" height="76" rx="6" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+            <text x="420" y="123" text-anchor="middle" font-size="13" class="dg-core-text">
+              {zh ? "GPT 骨干网络" : "GPT Backbone"}
+            </text>
+          </g>
+
+          <line data-fwd-wire="2" x1="474" y1="118" x2="564" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+          <rect x="492" y="106" width="54" height="22" rx="3" fill="var(--bg-elevated)" />
+          <text x="519" y="122" text-anchor="middle" font-size="12.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+
+          <g data-fwd-node="3">
+            <rect x="568" y="80" width="118" height="76" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+            {zh ? (
+              <text x="627" y="123" text-anchor="middle" font-size="13.5">
+                下游<tspan style="fill: var(--dg-coral-stroke)">学习</tspan>组件
+              </text>
+            ) : (
+              <text x="627" y="103" text-anchor="middle" font-size="13">
+                Downstream
+                <tspan x="627" dy="18" style="fill: var(--dg-coral-stroke)">Learnable</tspan>
+                <tspan x="627" dy="18">Component</tspan>
+              </text>
+            )}
+
+            <line data-fwd-wire="3" x1="686" y1="118" x2="722" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+            <rect x="726" y="80" width="68" height="76" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
+            <text x="760" y={zh ? 123 : 113} text-anchor="middle" font-size="13">
+              {zh ? (
+                "损失函数"
+              ) : (
+                <>
+                  Loss
+                  <tspan x="760" dy="18">Function</tspan>
+                </>
+              )}
+            </text>
+
+            <line data-fwd-wire="3" x1="794" y1="118" x2="824" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
+
+            <circle cx="866" cy="118" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
+            <text x="866" y="123" text-anchor="middle" font-size="14">{zh ? "损失值" : "Loss"}</text>
+          </g>
+        </svg>
+      ) : (
+        <svg viewBox="0 0 1036 398" style="max-width: 960px" role="img" aria-label={altText}>
+          <defs>
+            <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
+            </marker>
+            <marker id={mid("grad")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10.5" markerHeight="10.5" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0.8 1.1 L 9.2 5 L 0.8 8.9 Z" fill="var(--dg-arrow)" stroke-dasharray="none" />
+            </marker>
+          </defs>
+
+          {[0, 1].map((row) => {
+            const yOff = 24 + row * 190;
+            return (
+              <g data-bwd-row={row}>
+                <text x="16" y={yOff + 4} font-size="12" font-weight="600" class="dg-sub">
+                  {row === 0
+                    ? zh
+                      ? "情况一：训练下游组件（梯度在下游终止，无需梯度 API）"
+                      : "Case 1: Train Downstream Component (Gradients stop here; no Gradient API required)"
+                    : zh
+                      ? "情况二：训练上游组件（梯度穿过 AI OS 核心，依赖梯度 API）"
+                      : "Case 2: Train Upstream Component (Gradients flow through AI OS kernel via Gradient API)"}
+                </text>
+
+                {/* Forward dashed cache wires */}
+                <g data-bwd-part="fwd">
+                  <path
+                    d={`M 52 ${yOff + 73} V ${yOff + 36} Q 52 ${yOff + 28} 60 ${yOff + 28} H 798 Q 806 ${yOff + 28} 806 ${yOff + 36} V ${yOff + 68}`}
+                    fill="none"
+                    stroke="var(--dg-arrow)"
+                    stroke-width="1.5"
+                    stroke-dasharray="4 3"
+                    marker-end={`url(#${mid("arr")})`}
+                  />
+                  <circle cx="52" cy={yOff + 108} r="35" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+                  <text x="52" y={yOff + 113} text-anchor="middle" font-size="13.5">{zh ? "数据" : "Data"}</text>
+                  <line x1="87" y1={yOff + 108} x2="142" y2={yOff + 108} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
+                </g>
+
+                {/* Upstream block */}
+                <g data-bwd-part="up">
+                  <rect
+                    x="146"
+                    y={yOff + 72}
+                    width="110"
+                    height="72"
+                    rx="6"
+                    fill={row === 1 ? "var(--dg-coral-solid)" : "var(--dg-node)"}
+                    stroke="var(--dg-node-stroke)"
+                    stroke-width="1.5"
+                  />
+                  {zh ? (
+                    <text x="201" y={yOff + 113} text-anchor="middle" font-size="13" class={row === 1 ? "dg-core-text" : undefined}>
+                      上游学习组件
+                    </text>
+                  ) : (
+                    <text x="201" y={yOff + 93} text-anchor="middle" font-size="12" class={row === 1 ? "dg-core-text" : undefined}>
+                      Upstream
+                      <tspan x="201" dy="16">Learnable</tspan>
+                      <tspan x="201" dy="16">Component</tspan>
+                    </text>
+                  )}
+
+                  {row === 0 ? (
+                    <>
+                      <line x1="256" y1={yOff + 108} x2="350" y2={yOff + 108} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
+                      <rect x={zh ? 286 : 278} y={yOff + 97} width={zh ? 38 : 54} height="22" rx="3" fill="var(--bg-elevated)" />
+                      <text x="305" y={yOff + 112} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+                    </>
+                  ) : (
+                    <>
+                      <line data-grad-wire="up" x1="354" y1={yOff + 108} x2="260" y2={yOff + 108} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+                      <rect x={zh ? 286 : 277} y={yOff + 97} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+                      <text x="305" y={yOff + 112} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+                      <text data-up-status x="201" y={yOff + 162} text-anchor="middle" font-size="11.5" class="dg-sub"></text>
+                    </>
+                  )}
+                </g>
+
+                {/* GPT Backbone (AI OS Kernel) */}
+                <g data-bwd-part="core">
+                  <rect x="354" y={yOff + 72} width="112" height="72" rx="6" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+                  <text x="410" y={yOff + 102} text-anchor="middle" font-size="12" class="dg-core-text">
+                    {zh ? (
+                      <>
+                        GPT 骨干网络
+                        <tspan x="410" dy="17">(AI OS 核心)</tspan>
+                      </>
+                    ) : (
+                      <>
+                        GPT Backbone
+                        <tspan x="410" dy="17">(AI OS kernel)</tspan>
+                      </>
+                    )}
+                  </text>
+
+                  {row === 0 ? (
+                    <>
+                      <line x1="466" y1={yOff + 108} x2="560" y2={yOff + 108} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
+                      <rect x={zh ? 496 : 488} y={yOff + 97} width={zh ? 38 : 54} height="22" rx="3" fill="var(--bg-elevated)" />
+                      <text x="515" y={yOff + 112} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
+                    </>
+                  ) : (
+                    <>
+                      <line data-grad-wire="core" x1="564" y1={yOff + 108} x2="470" y2={yOff + 108} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+                      <rect x={zh ? 496 : 487} y={yOff + 97} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+                      <text x="515" y={yOff + 112} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+                    </>
+                  )}
+                </g>
+
+                {/* Downstream block */}
+                <g data-bwd-part="down">
+                  <rect
+                    x="564"
+                    y={yOff + 72}
+                    width="110"
+                    height="72"
+                    rx="6"
+                    fill={row === 0 ? "var(--dg-coral-solid)" : "var(--dg-node)"}
+                    stroke="var(--dg-node-stroke)"
+                    stroke-width="1.5"
+                  />
+                  {zh ? (
+                    <text x="619" y={yOff + 113} text-anchor="middle" font-size="13" class={row === 0 ? "dg-core-text" : undefined}>
+                      下游学习组件
+                    </text>
+                  ) : (
+                    <text x="619" y={yOff + 93} text-anchor="middle" font-size="12" class={row === 0 ? "dg-core-text" : undefined}>
+                      Downstream
+                      <tspan x="619" dy="16">Learnable</tspan>
+                      <tspan x="619" dy="16">Component</tspan>
+                    </text>
+                  )}
+
+                  <line data-grad-wire="down" x1="772" y1={yOff + 108} x2="678" y2={yOff + 108} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+                  <rect x={zh ? 704 : 695} y={yOff + 97} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+                  <text x="723" y={yOff + 112} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+                  {row === 0 && <text data-down-status x="619" y={yOff + 162} text-anchor="middle" font-size="11.5" class="dg-sub"></text>}
+                </g>
+
+                {/* Loss Function + Loss */}
+                <g data-bwd-part="loss">
+                  <rect x="772" y={yOff + 72} width="68" height="72" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
+                  <text x="806" y={yOff + (zh ? 113 : 103)} text-anchor="middle" font-size="12.5">
+                    {zh ? (
+                      "损失函数"
+                    ) : (
+                      <>
+                        Loss
+                        <tspan x="806" dy="17">Function</tspan>
+                      </>
+                    )}
+                  </text>
+
+                  <line data-grad-wire="loss" x1="938" y1={yOff + 108} x2="844" y2={yOff + 108} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
+                  <rect x={zh ? 870 : 861} y={yOff + 97} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
+                  <text x="889" y={yOff + 112} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
+
+                  <circle cx="974" cy={yOff + 108} r="36" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
+                  <text x="974" y={yOff + 113} text-anchor="middle" font-size="13.5">{zh ? "损失值" : "Loss"}</text>
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+      )
+    }
+  </div>
+
+  <p class="dg-sim-readout" data-readout aria-live="polite"></p>
+</aios-training-sim>

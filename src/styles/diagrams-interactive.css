@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Interactive SVG Diagram Controls, Telemetry & State Styles
+   Scoped under .dg-sim so static figures and SFQC styles stay isolated.
+   ========================================================================== */
+
+.prose-diagram.dg-sim {
+  padding: clamp(0.95rem, 1.8vw, 1.35rem);
+  overflow-x: visible;
+}
+
+.dg-sim-host {
+  display: block;
+}
+
+.dg-sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.85rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dg-sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dg-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.28rem 0.72rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 5px;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 130ms ease,
+    background-color 130ms ease,
+    color 130ms ease;
+}
+
+.dg-sim-btn:hover {
+  border-color: var(--ink-secondary);
+}
+
+.dg-sim-btn[aria-pressed="true"],
+.dg-sim-btn.is-active {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-canvas);
+}
+
+.dg-sim-btn-mono {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.dg-sim-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.dg-sim-seg .dg-sim-btn {
+  border-radius: 0;
+}
+
+.dg-sim-seg .dg-sim-btn:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.dg-sim-seg .dg-sim-btn:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
+.dg-sim-seg .dg-sim-btn + .dg-sim-btn {
+  margin-left: -1px;
+}
+
+.dg-sim-seg .dg-sim-btn[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .dg-sim-seg {
+    gap: 0.3rem;
+  }
+
+  .dg-sim-seg .dg-sim-btn,
+  .dg-sim-seg .dg-sim-btn:first-child,
+  .dg-sim-seg .dg-sim-btn:last-child {
+    border-radius: 5px;
+    margin-left: 0;
+  }
+}
+
+.dg-sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.25rem 0.68rem;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background-color: var(--bg-canvas);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-sim-badge.is-coral {
+  border-color: var(--dg-coral-stroke);
+  background-color: var(--dg-coral);
+  color: var(--dg-coral-stroke);
+}
+
+.dg-sim-badge.is-green {
+  border-color: var(--dg-green-stroke);
+  background-color: var(--dg-green);
+  color: var(--dg-green-stroke);
+}
+
+/* Inner scrollable SVG stage so controls and readouts remain pinned */
+.dg-sim-stage {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+}
+
+.dg-sim-stage svg {
+  min-width: 560px;
+}
+
+@media (max-width: 640px) {
+  .dg-sim-stage svg {
+    min-width: 520px;
+  }
+}
+
+/* SVG interactive node/stage states */
+.dg-sim svg [data-packet-step] {
+  cursor: pointer;
+}
+
+.dg-sim svg .is-dim {
+  opacity: 0.25;
+}
+
+.dg-sim svg .is-active > rect:first-of-type,
+.dg-sim svg .is-active > polygon:first-of-type,
+.dg-sim svg .is-active > circle:first-of-type,
+.dg-sim svg .is-active > path:first-of-type {
+  stroke: var(--accent);
+  stroke-width: 2.3;
+}
+
+.dg-sim svg .is-hot-amber > rect:first-of-type,
+.dg-sim svg .is-hot-amber > polygon:first-of-type {
+  fill: var(--dg-amber);
+  stroke: var(--dg-amber-stroke);
+  stroke-width: 2.1;
+}
+
+.dg-sim svg .is-hot-green > rect:first-of-type {
+  fill: var(--dg-green);
+  stroke: var(--dg-green-stroke);
+  stroke-width: 2.1;
+}
+
+.dg-sim svg .is-hot-coral > rect:first-of-type,
+.dg-sim svg .is-hot-coral > path:first-of-type {
+  stroke: var(--dg-coral-stroke);
+  stroke-width: 2.2;
+}
+
+.dg-sim svg .is-wire-active {
+  stroke: var(--dg-tl-link);
+  stroke-width: 2.4;
+}
+
+.dg-sim svg .is-wire-grad {
+  stroke: var(--dg-coral-stroke);
+  stroke-width: 2.4;
+}
+
+.dg-sim svg [data-playhead],
+.dg-sim svg [data-wait-fill] {
+  transition: opacity 150ms ease;
+}
+
+.dg-sim-stage svg .dg-sim-pill-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-primary);
+}
+
+/* Live explanation readout below SVG */
+.dg-sim-readout {
+  margin: 0.85rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 5px;
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-canvas);
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.dg-sim-readout strong {
+  color: var(--ink-primary);
+  font-weight: 560;
+}
+
+.dg-sim-readout code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: var(--bg-surface);
+  padding: 0.08em 0.32em;
+  border-radius: var(--radius-sm);
+}
+
+/* 3-column Rust/SSE telemetry footer for SseStreamSimulator */
+.dg-sim-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .dg-sim-telemetry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dg-sim-telem-cell {
+  min-width: 0;
+  padding: 0.55rem 0.72rem;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background-color: var(--bg-canvas);
+}
+
+.dg-sim-telem-label {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.dg-sim-telem-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-sim-btn,
+  .dg-sim svg [data-playhead],
+  .dg-sim svg [data-wait-fill] {
+    transition: none;
+  }
+}

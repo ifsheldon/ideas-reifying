@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "@/i18n/ui";
+import AiOsTrainingSimulator from "./AiOsTrainingSimulator.astro";
 
 export type OsDiagramName =
   | "os_roles"
@@ -22,6 +23,7 @@ interface Props {
 const { name, locale } = Astro.props;
 const zh = locale === "zh";
 const mid = (suffix: string) => `dg-${name}-${suffix}`;
+const isInteractive = name === "training_forward_pass" || name === "training_backward_pass";
 
 const ALTS: Record<OsDiagramName, Record<Locale, string>> = {
   os_roles: {
@@ -71,7 +73,7 @@ const ALTS: Record<OsDiagramName, Record<Locale, string>> = {
 };
 ---
 
-<figure class="prose-diagram" data-diagram-id={name}>
+<figure class:list={["prose-diagram", { "dg-sim": isInteractive }]} data-diagram-id={name}>
   {
     name === "os_roles" && (
       <svg viewBox="0 0 380 284" style="max-width: 360px" role="img" aria-label={ALTS[name][locale]}>
@@ -438,230 +440,11 @@ const ALTS: Record<OsDiagramName, Record<Locale, string>> = {
   }
 
   {
-    name === "training_forward_pass" && (
-      <svg viewBox="0 0 920 192" style="max-width: 860px" role="img" aria-label={ALTS[name][locale]}>
-        <defs>
-          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
-          </marker>
-        </defs>
-
-        {/* Top Data -> Loss skip connection */}
-        <path d="M 60 80 V 30 Q 60 22 68 22 H 750 Q 758 22 758 30 V 76" fill="none" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
-
-        <circle cx="60" cy="118" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
-        <text x="60" y="123" text-anchor="middle" font-size="14">{zh ? "数据" : "Data"}</text>
-
-        <line x1="98" y1="118" x2="146" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
-
-        <rect x="150" y="80" width="118" height="76" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
-        {zh ? (
-          <text x="209" y="123" text-anchor="middle" font-size="13.5">
-            上游<tspan style="fill: var(--dg-coral-stroke)">学习</tspan>组件
-          </text>
-        ) : (
-          <text x="209" y="103" text-anchor="middle" font-size="13">
-            Upstream
-            <tspan x="209" dy="18" style="fill: var(--dg-coral-stroke)">Learnable</tspan>
-            <tspan x="209" dy="18">Component</tspan>
-          </text>
-        )}
-
-        <line x1="268" y1="118" x2="362" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
-        <rect x="288" y="106" width="54" height="22" rx="3" fill="var(--bg-elevated)" />
-        <text x="315" y="122" text-anchor="middle" font-size="12.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
-
-        <rect x="366" y="80" width="108" height="76" rx="6" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
-        <text x="420" y="123" text-anchor="middle" font-size="13" class="dg-core-text">{zh ? "GPT 骨干网络" : "GPT Backbone"}</text>
-
-        <line x1="474" y1="118" x2="564" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
-        <rect x="492" y="106" width="54" height="22" rx="3" fill="var(--bg-elevated)" />
-        <text x="519" y="122" text-anchor="middle" font-size="12.5" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
-
-        <rect x="568" y="80" width="118" height="76" rx="6" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
-        {zh ? (
-          <text x="627" y="123" text-anchor="middle" font-size="13.5">
-            下游<tspan style="fill: var(--dg-coral-stroke)">学习</tspan>组件
-          </text>
-        ) : (
-          <text x="627" y="103" text-anchor="middle" font-size="13">
-            Downstream
-            <tspan x="627" dy="18" style="fill: var(--dg-coral-stroke)">Learnable</tspan>
-            <tspan x="627" dy="18">Component</tspan>
-          </text>
-        )}
-
-        <line x1="686" y1="118" x2="722" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
-
-        <rect x="726" y="80" width="68" height="76" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.6" />
-        <text x="760" y={zh ? 123 : 113} text-anchor="middle" font-size="13">
-          {zh ? (
-            "损失函数"
-          ) : (
-            <>
-              Loss
-              <tspan x="760" dy="18">Function</tspan>
-            </>
-          )}
-        </text>
-
-        <line x1="794" y1="118" x2="824" y2="118" stroke="var(--dg-arrow)" stroke-width="1.6" marker-end={`url(#${mid("arr")})`} />
-
-        <circle cx="866" cy="118" r="38" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.6" />
-        <text x="866" y="123" text-anchor="middle" font-size="14">{zh ? "损失值" : "Loss"}</text>
-      </svg>
-    )
+    name === "training_forward_pass" && <AiOsTrainingSimulator variant="forward" locale={locale} />
   }
 
   {
-    name === "training_backward_pass" && (
-      <svg viewBox="0 0 1036 356" style="max-width: 960px" role="img" aria-label={ALTS[name][locale]}>
-        <defs>
-          <marker id={mid("arr")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-            <path d="M 2 1.3 L 8.8 5 L 2 8.7" fill="none" stroke="var(--dg-arrow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" />
-          </marker>
-          <marker id={mid("grad")} viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10.5" markerHeight="10.5" markerUnits="userSpaceOnUse" orient="auto">
-            <path d="M 0.8 1.1 L 9.2 5 L 0.8 8.9 Z" fill="var(--dg-arrow)" stroke-dasharray="none" />
-          </marker>
-        </defs>
-
-        {[0, 1].map((row) => {
-          const yOff = row * 176;
-          return (
-            <g>
-              {/* Dashed skip wire */}
-              <path
-                d={`M 52 ${yOff + 61} V ${yOff + 24} Q 52 ${yOff + 16} 60 ${yOff + 16} H 798 Q 806 ${yOff + 16} 806 ${yOff + 24} V ${yOff + 56}`}
-                fill="none"
-                stroke="var(--dg-arrow)"
-                stroke-width="1.5"
-                stroke-dasharray="4 3"
-                marker-end={`url(#${mid("arr")})`}
-              />
-
-              <circle cx="52" cy={yOff + 96} r="35" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
-              <text x="52" y={yOff + 101} text-anchor="middle" font-size="13.5">{zh ? "数据" : "Data"}</text>
-
-              <line x1="87" y1={yOff + 96} x2="142" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
-
-              {/* Upstream block (highlighted coral in row 1) */}
-              <rect
-                x="146"
-                y={yOff + 60}
-                width="110"
-                height="72"
-                rx="6"
-                fill={row === 1 ? "var(--dg-coral-solid)" : "var(--dg-node)"}
-                stroke="var(--dg-node-stroke)"
-                stroke-width="1.5"
-              />
-              {zh ? (
-                <text x="201" y={yOff + 101} text-anchor="middle" font-size="13" class={row === 1 ? "dg-core-text" : undefined}>上游学习组件</text>
-              ) : (
-                <text x="201" y={yOff + 81} text-anchor="middle" font-size="12" class={row === 1 ? "dg-core-text" : undefined}>
-                  Upstream
-                  <tspan x="201" dy="16">Learnable</tspan>
-                  <tspan x="201" dy="16">Component</tspan>
-                </text>
-              )}
-
-              {/* Gap 1 (256..354, 98px, center 305) */}
-              {row === 0 ? (
-                <>
-                  <line x1="256" y1={yOff + 96} x2="350" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
-                  <rect x={zh ? 286 : 278} y={yOff + 85} width={zh ? 38 : 54} height="22" rx="3" fill="var(--bg-elevated)" />
-                  <text x="305" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
-                </>
-              ) : (
-                <>
-                  <line x1="354" y1={yOff + 96} x2="260" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
-                  <line x1="260" y1={yOff + 96} x2="350" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("arr")})`} />
-                  <rect x={zh ? 286 : 277} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
-                  <text x="305" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
-                </>
-              )}
-
-              {/* GPT Backbone (AI OS Kernel) */}
-              <rect x="354" y={yOff + 60} width="112" height="72" rx="6" fill="var(--dg-core)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
-              <text x="410" y={yOff + 90} text-anchor="middle" font-size="12" class="dg-core-text">
-                {zh ? (
-                  <>
-                    GPT 骨干网络
-                    <tspan x="410" dy="17">(AI OS 核心)</tspan>
-                  </>
-                ) : (
-                  <>
-                    GPT Backbone
-                    <tspan x="410" dy="17">(AI OS kernel)</tspan>
-                  </>
-                )}
-              </text>
-
-              {/* Gap 2 (466..564, 98px, center 515) */}
-              {row === 0 ? (
-                <>
-                  <line x1="466" y1={yOff + 96} x2="560" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="1.5" stroke-dasharray="4 3" marker-end={`url(#${mid("arr")})`} />
-                  <rect x={zh ? 496 : 488} y={yOff + 85} width={zh ? 38 : 54} height="22" rx="3" fill="var(--bg-elevated)" />
-                  <text x="515" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "隐向量" : "Latents"}</text>
-                </>
-              ) : (
-                <>
-                  <line x1="564" y1={yOff + 96} x2="470" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
-                  <rect x={zh ? 496 : 487} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
-                  <text x="515" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
-                </>
-              )}
-
-              {/* Downstream block (highlighted coral in row 0) */}
-              <rect
-                x="564"
-                y={yOff + 60}
-                width="110"
-                height="72"
-                rx="6"
-                fill={row === 0 ? "var(--dg-coral-solid)" : "var(--dg-node)"}
-                stroke="var(--dg-node-stroke)"
-                stroke-width="1.5"
-              />
-              {zh ? (
-                <text x="619" y={yOff + 101} text-anchor="middle" font-size="13" class={row === 0 ? "dg-core-text" : undefined}>下游学习组件</text>
-              ) : (
-                <text x="619" y={yOff + 81} text-anchor="middle" font-size="12" class={row === 0 ? "dg-core-text" : undefined}>
-                  Downstream
-                  <tspan x="619" dy="16">Learnable</tspan>
-                  <tspan x="619" dy="16">Component</tspan>
-                </text>
-              )}
-
-              {/* Gap 3 (674..772, 98px, center 723): Loss Function -> Downstream */}
-              <line x1="772" y1={yOff + 96} x2="678" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
-              <rect x={zh ? 704 : 695} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
-              <text x="723" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
-
-              <rect x="772" y={yOff + 60} width="68" height="72" rx="2" fill="var(--dg-node)" stroke="var(--dg-node-stroke)" stroke-width="1.5" />
-              <text x="806" y={yOff + (zh ? 101 : 91)} text-anchor="middle" font-size="12.5">
-                {zh ? (
-                  "损失函数"
-                ) : (
-                  <>
-                    Loss
-                    <tspan x="806" dy="17">Function</tspan>
-                  </>
-                )}
-              </text>
-
-              {/* Gap 4 (840..938, 98px, center 889): Loss -> Loss Function */}
-              <line x1="938" y1={yOff + 96} x2="844" y2={yOff + 96} stroke="var(--dg-arrow)" stroke-width="2" marker-end={`url(#${mid("grad")})`} />
-              <rect x={zh ? 870 : 861} y={yOff + 85} width={zh ? 38 : 56} height="22" rx="3" fill="var(--bg-elevated)" />
-              <text x="889" y={yOff + 100} text-anchor="middle" font-size="12" class="dg-sub">{zh ? "梯度" : "Gradients"}</text>
-
-              <circle cx="974" cy={yOff + 96} r="36" fill="var(--dg-pill)" stroke="var(--dg-pill-stroke)" stroke-width="1.5" />
-              <text x="974" y={yOff + 101} text-anchor="middle" font-size="13.5">{zh ? "损失值" : "Loss"}</text>
-            </g>
-          );
-        })}
-      </svg>
-    )
+    name === "training_backward_pass" && <AiOsTrainingSimulator variant="backward" locale={locale} />
   }
 
   {
