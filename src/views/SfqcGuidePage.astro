@@ -4,6 +4,7 @@ import "@/styles/sfqc-prose.css";
 import "@/styles/sfqc-figures.css";
 import { render } from "astro:content";
 import BackLink from "@/components/BackLink.astro";
+import EssayMeta from "@/components/EssayMeta.astro";
 import QecHeroMountain from "@/components/sfqc/qec/QecHeroMountain.astro";
 import TocRail from "@/components/TocRail.astro";
 import { SFQC_SERIES } from "@/data/series";
@@ -69,6 +70,7 @@ const tocItems = data.toc
         {data.subtitle && <span class="h1-sub">{data.subtitle}</span>}
       </h1>
       {data.lead && <p class="sfqc-lead">{data.lead}</p>}
+      <EssayMeta locale={locale} pubDate={post.pubDate} updatedDate={post.updatedDate} showUpdated className="sfqc-dates" />
       {data.hero === "qec-mountain" && <QecHeroMountain locale={contentLocale} />}
     </header>
 
