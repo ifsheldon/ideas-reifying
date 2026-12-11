@@ -21,19 +21,17 @@
     "entities": "^9.0.0",
     "katex": "^0.19.1",
     "rehype-katex": "^7.0.1",
-    "rehype-raw": "^7.0.0",
-    "rehype-stringify": "^10.0.1",
-    "remark-gfm": "^4.0.1",
+    "remark-cjk-friendly": "^2.3.4",
     "remark-math": "^6.0.0",
-    "remark-parse": "^11.0.0",
-    "remark-rehype": "^11.1.2",
-    "sharp": "^0.35.6",
-    "unified": "^11.0.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.10",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "katex": "^0.19.1"
   }
 }
