@@ -1,0 +1,145 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-map">
+  <div
+    class="fam"
+    role="img"
+    aria-label={
+      zh
+        ? "码族地图：稳定子码包含 CSS 码；在 CSS 内部，码族按产生其矩阵的配方命名，有些码可由两种配方得到"
+        : "Map of code families: stabilizer codes contain CSS codes; inside CSS, families are named by the recipe that produced their matrices, and some codes are reached by two recipes"
+    }
+  >
+    <div class="fam-h">
+      <b>{zh ? "稳定子码" : "Stabilizer codes"}</b>
+      <span>{zh ? "校验是关于翻转模式的奇偶性问题，且彼此对易" : "checks are commuting parity questions about flip patterns"}</span>
+    </div>
+    <div class="fam-in">
+      <div class="fam-css">
+        <div class="fam-h">
+          <b>{zh ? "CSS 码" : "CSS codes"}</b>
+          <span>
+            {zh ? (
+              <>
+                每个校验只问比特奇偶或只问相位奇偶，且 <Tex tex={String.raw`H_X H_Z^{\T} = 0`} />
+              </>
+            ) : (
+              <>
+                pure bit-parity and pure phase-parity checks with <Tex tex={String.raw`H_X H_Z^{\T} = 0`} />
+              </>
+            )}
+          </span>
+        </div>
+        <div class="fam-cols">
+          <div class="fam-col">
+            <h4>{zh ? "一个自正交码" : "One self-orthogonal code"}</h4>
+            <p>
+              {zh ? (
+                <>
+                  <Tex tex="H_X = H_Z = H" />，且 <Tex tex={String.raw`HH^{\T} = 0`} />
+                </>
+              ) : (
+                <>
+                  <Tex tex="H_X = H_Z = H" />, with <Tex tex={String.raw`HH^{\T} = 0`} />
+                </>
+              )}
+            </p>
+            <ul>
+              <li>
+                <Tex tex="[[4, 2, 2]]" />
+                {zh && " 码"}
+              </li>
+              <li>
+                {zh ? "Steane 码 " : "Steane "}
+                <Tex tex="[[7, 1, 3]]" />
+              </li>
+            </ul>
+          </div>
+          <div class="fam-col">
+            <h4>{zh ? "几何" : "Geometry"}</h4>
+            <p>{zh ? "校验位于网格的顶点和面上" : "checks on the vertices and faces of a grid"}</p>
+            <ul>
+              <li class="dual">
+                {zh ? "环面码" : "Toric code"}
+                <em>{zh ? "也是乘积" : "also a product"}</em>
+              </li>
+            </ul>
+          </div>
+          <div class="fam-col">
+            <h4>{zh ? "经典码的乘积" : "Products of classical codes"}</h4>
+            <p>
+              {zh ? (
+                <>
+                  <Tex tex={String.raw`H_X H_Z^{\T}`} /> 的两项模 2 相消
+                </>
+              ) : (
+                <>
+                  the two terms of <Tex tex={String.raw`H_X H_Z^{\T}`} /> cancel mod 2
+                </>
+              )}
+            </p>
+            <ul>
+              <li class="dual">
+                {zh ? "环面码" : "Toric code"}
+                <em>{zh ? "也属几何" : "also geometry"}</em>
+              </li>
+              <li>{zh ? "平面表面码" : "Planar surface code"}</li>
+              <li>{zh ? "任意两个码的超图乘积" : "Hypergraph product of any two codes"}</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fam-other">
+          {zh ? (
+            <>
+              同属 CSS、但用的是另一种构造：Shor 码 <Tex tex="[[9, 1, 3]]" />，由两个重复码嵌套而成。
+            </>
+          ) : (
+            <>
+              Also CSS, from another construction: the Shor code <Tex tex="[[9, 1, 3]]" />, two repetition codes nested.
+            </>
+          )}
+        </p>
+      </div>
+      <div class="fam-not">
+        <b>{zh ? "非 CSS" : "Not CSS"}</b>
+        <ul>
+          <li>
+            {zh ? (
+              <>
+                <Tex tex="[[5, 1, 3]]" /> 码，校验如 <Tex tex={String.raw`\underline{IXZZX}`} />
+              </>
+            ) : (
+              <>
+                <Tex tex="[[5, 1, 3]]" />, with checks such as <Tex tex={String.raw`\underline{IXZZX}`} />
+              </>
+            )}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    {zh ? (
+      <>
+        稳定子码包含 CSS 码。在 CSS 内部，码族按产生 <Tex tex="H_X" /> 和 <Tex tex="H_Z" />{" "}
+        的配方来命名；标有菱形的码，可由两种配方得到。
+      </>
+    ) : (
+      <>
+        Stabilizer codes contain CSS codes. Inside CSS, a family is named by the recipe that produced{" "}
+        <Tex tex="H_X" /> and <Tex tex="H_Z" />, and codes marked with a diamond are reached by two recipes.
+      </>
+    )}
+  </figcaption>
+</figure>

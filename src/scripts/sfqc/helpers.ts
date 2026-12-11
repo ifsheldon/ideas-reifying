@@ -1,6 +1,8 @@
 import type katexType from "katex";
-import MACROS from "@/data/sfqc/macros.json";
-import type { Lang } from "@/lib/sfqc/i18n";
+import type { Locale } from "@/i18n/ui";
+import { KATEX_MACROS } from "@/lib/math/katex-macros";
+
+type Lang = Locale;
 
 export type Katex = typeof katexType;
 export type Gate = { t: "H" | "Z" | "C" | "c" | "x" | "m" | "B"; w: number; hl?: boolean; to?: number; lab?: string };
@@ -93,7 +95,11 @@ export function createSfqcHelpers(lang: Lang, doc: HTMLElement, katex: Katex, en
     if (h === undefined) {
       const long = !d && vlen(s) > 16;
       try {
-        h = katex.renderToString(long ? nbk(s) : s, { displayMode: !!d, throwOnError: false, macros: { ...MACROS } });
+        h = katex.renderToString(long ? nbk(s) : s, {
+          displayMode: !!d,
+          throwOnError: false,
+          macros: { ...KATEX_MACROS },
+        });
       } catch {
         h = fb(s);
       }

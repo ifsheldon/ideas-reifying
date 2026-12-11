@@ -1,0 +1,93 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz sfqc-viz" id="fig-parity" data-locale={locale}>
+  <div class="cols">
+    <div>
+      <div class="circ"></div>
+      <p class="lab">
+        {zh ? (
+          <>数据态 <Tex tex={String.raw`\psi`} />（已缩放至长度 1）</>
+        ) : (
+          <>Data state <Tex tex={String.raw`\psi`} /> (rescaled to length 1)</>
+        )}
+      </p>
+      <div class="ctl presets">
+        <button type="button" data-p="0.6,0,0,0.8"><Tex tex={String.raw`0.6\ket{00} + 0.8\ket{11}`} /></button>
+        <button type="button" data-p="0,1,0,0"><Tex tex={String.raw`\ket{01}`} /></button>
+        <button type="button" data-p="0.6,0.8,0,0"><Tex tex={String.raw`0.6\ket{00} + 0.8\ket{01}`} /></button>
+        <button type="button" data-p="0.5,0.5,0.5,0.5">{zh ? "四项相等" : "all four equal"}</button>
+      </div>
+      <div class="sl4">
+        <label>
+          <span><Tex tex={String.raw`\alpha_{00}`} /></span>
+          <input
+            type="range"
+            min="-1"
+            max="1"
+            step="0.01"
+            value="0.6"
+            aria-label={zh ? "|00⟩ 的振幅" : "amplitude of |00⟩"}
+          />
+          <output class="av">0.60</output>
+        </label>
+        <label>
+          <span><Tex tex={String.raw`\alpha_{01}`} /></span>
+          <input
+            type="range"
+            min="-1"
+            max="1"
+            step="0.01"
+            value="0"
+            aria-label={zh ? "|01⟩ 的振幅" : "amplitude of |01⟩"}
+          />
+          <output class="av">0.00</output>
+        </label>
+        <label>
+          <span><Tex tex={String.raw`\alpha_{10}`} /></span>
+          <input
+            type="range"
+            min="-1"
+            max="1"
+            step="0.01"
+            value="0"
+            aria-label={zh ? "|10⟩ 的振幅" : "amplitude of |10⟩"}
+          />
+          <output class="av">0.00</output>
+        </label>
+        <label>
+          <span><Tex tex={String.raw`\alpha_{11}`} /></span>
+          <input
+            type="range"
+            min="-1"
+            max="1"
+            step="0.01"
+            value="0.8"
+            aria-label={zh ? "|11⟩ 的振幅" : "amplitude of |11⟩"}
+          />
+          <output class="av">0.80</output>
+        </label>
+      </div>
+    </div>
+    <div>
+      <div class="out" aria-live="polite"></div>
+      <div class="ctl"><button type="button" data-act="read">{zh ? "读取暂存量子比特" : "Read the scratch qubit"}</button></div>
+      <p class="res" aria-live="polite"></p>
+    </div>
+  </div>
+  <figcaption>
+    {zh
+      ? "动手试试。用预设或滑块设定数据态。经过两个 CNOT 之后，数据的每个分支都在暂存量子比特里带上了自己的奇偶性；读取暂存位，只留下标记相符的那些分支。只由偶分支组成的态，比如第一个预设，每次都读出 0，从不受扰动。"
+      : "Try it. Set the data state with a preset or the sliders. After the two CNOTs every branch of the data carries its own parity in the scratch qubit, and reading the scratch keeps only the branches whose tag matches. A state made only of even branches, like the first preset, reads 0 every time and is never disturbed."}
+  </figcaption>
+</figure>

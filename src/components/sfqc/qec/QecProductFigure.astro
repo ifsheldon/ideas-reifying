@@ -1,0 +1,78 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-product" data-locale={locale}>
+  <div class="ctl">
+    <span class="seg" role="group" aria-label={zh ? "链长" : "Chain length"}>
+      <button type="button" data-d="2" aria-pressed="false"><Tex tex="d = 2" /></button>
+      <button type="button" data-d="3" aria-pressed="true"><Tex tex="3" /></button>
+      <button type="button" data-d="4" aria-pressed="false"><Tex tex="4" /></button>
+      <button type="button" data-d="5" aria-pressed="false"><Tex tex="5" /></button>
+    </span>
+    <span class="seg" role="group" aria-label={zh ? "链的类型" : "Chain type"}>
+      <button type="button" data-cyc="0" aria-pressed="true">{zh ? "开放链" : "Open chains"}</button>
+      <button type="button" data-cyc="1" aria-pressed="false">{zh ? "循环链" : "Cyclic chains"}</button>
+    </span>
+  </div>
+  <div class="ctl">
+    <span class="seg" role="group" aria-label={zh ? "翻转的种类" : "Kind of flip"}>
+      <button type="button" data-mode="x" aria-pressed="true">
+        {zh ? (
+          <>翻转比特（<Tex tex="X" />）</>
+        ) : (
+          <>Flip bits (<Tex tex="X" />)</>
+        )}
+      </button>
+      <button type="button" data-mode="z" aria-pressed="false">
+        {zh ? (
+          <>翻转符号（<Tex tex="Z" />）</>
+        ) : (
+          <>Flip signs (<Tex tex="Z" />)</>
+        )}
+      </button>
+    </span>
+    <button type="button" data-act="lx">{zh ? "逻辑比特翻转" : "Logical bit flip"}</button>
+    <button type="button" data-act="lz">{zh ? "逻辑符号翻转" : "Logical sign flip"}</button>
+    <button type="button" data-act="clear">{zh ? "清除" : "Clear"}</button>
+  </div>
+  <svg
+    class="lat prod"
+    role="img"
+    aria-label={zh ? "由两条重复码链的乘积构成的表面码" : "Surface code built as the product of two repetition-code chains"}
+  >
+  </svg>
+  <p class="info" aria-live="polite">
+    {zh ? "指向任意一个量子比特或校验，可以看到它来自哪一对。" : "Point at any qubit or check to see the pair it comes from."}
+  </p>
+  <p class="status" aria-live="polite"></p>
+  <figcaption>
+    {zh ? (
+      <>
+        表面码是两个重复码的乘积：链 1 沿顶部横排，链 2 沿左侧竖排，圆点表示比特，小方块表示校验。比特{" "}
+        <Tex tex={String.raw`\times`} /> 比特与校验 <Tex tex={String.raw`\times`} /> 校验给出量子比特，比特 <Tex tex={String.raw`\times`} />{" "}
+        校验给出比特奇偶校验（红色），校验 <Tex tex={String.raw`\times`} /> 比特给出相位奇偶校验（蓝色）。选{" "}
+        <Tex tex="d = 2" />，就是上面那个 5 个量子比特的例子；再试更大的 <Tex tex="d" />
+        。改用循环链，这块区域就闭合成一个环面，乘积就是环面码。
+      </>
+    ) : (
+      <>
+        The surface code as the product of two repetition codes: chain 1 runs along the top and chain 2 down the left,
+        with dots for bits and small squares for checks. Bit <Tex tex={String.raw`\times`} /> bit and check{" "}
+        <Tex tex={String.raw`\times`} /> check give qubits, bit <Tex tex={String.raw`\times`} /> check gives a bit-parity check (red), and
+        check <Tex tex={String.raw`\times`} /> bit gives a phase-parity check (blue). Choose <Tex tex="d = 2" /> for the 5-qubit
+        example above, then larger <Tex tex="d" />. With cyclic chains the patch closes into a torus, and the product
+        is the toric code.
+      </>
+    )}
+  </figcaption>
+</figure>

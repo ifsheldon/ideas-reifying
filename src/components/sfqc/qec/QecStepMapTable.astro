@@ -1,0 +1,252 @@
+---
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+
+const cols = zh ? ["步骤", "问题", "收获"] : ["Step", "The problem", "What you get"];
+
+interface GroupDef {
+  id: string;
+  icon: "tent" | "flag";
+  linkLabel: string;
+  suffix: string;
+}
+
+interface RowDef {
+  step: number;
+  group?: GroupDef;
+  problemZh: string;
+  problemEn: string;
+  outcomeZh?: string;
+  outcomeEn?: string;
+}
+
+const ROWS: RowDef[] = [
+  {
+    step: 1,
+    group: zh
+      ? { id: "part-1", icon: "tent", linkLabel: "第一部分", suffix: "只用电路" }
+      : { id: "part-1", icon: "tent", linkLabel: "Part 1", suffix: " uses only circuits" },
+    problemZh: "在有噪声的硬件上可靠地存一个量子比特",
+    problemEn: "Store a qubit reliably on noisy hardware",
+    outcomeZh: "三大障碍：不能查看；错误包括符号翻转；错误是连续的",
+    outcomeEn: "Three obstacles: we cannot look, errors include sign flips, errors are continuous",
+  },
+  {
+    step: 2,
+    problemZh: "错误会对量子比特做什么？",
+    problemEn: "What can an error do to qubits?",
+    outcomeZh: "任何错误都是比特翻转和符号翻转的组合",
+    outcomeEn: "Every error is a combination of bit flips and sign flips",
+  },
+  {
+    step: 3,
+    problemZh: "不读比特，也能知道奇偶性",
+    problemEn: "Learn a parity without reading the bits",
+    outcomeZh: "用暂存量子比特做奇偶校验的电路",
+    outcomeEn: "The scratch-qubit parity circuit",
+  },
+  {
+    step: 4,
+    problemZh: "找出并撤销一次比特翻转",
+    problemEn: "Find and undo a bit flip",
+    outcomeZh: "重复码和它的校正子表",
+    outcomeEn: "The repetition code and its syndrome table",
+  },
+  {
+    step: 5,
+    problemZh: "真实的错误是连续的",
+    problemEn: "Real errors are continuous",
+    outcomeZh: "读出校正子，错误就变成干净的翻转",
+    outcomeEn: "Reading the syndrome turns them into clean flips",
+  },
+  {
+    step: 6,
+    problemZh: "比特奇偶校验看不见符号翻转",
+    problemEn: "Sign flips are invisible to bit parities",
+    outcomeZh: "换一组基，得到相位奇偶校验",
+    outcomeEn: "Phase-parity checks, by a change of basis",
+  },
+  {
+    step: 7,
+    group: zh
+      ? { id: "part-2", icon: "tent", linkLabel: "第二部分", suffix: "引入矩阵" }
+      : { id: "part-2", icon: "tent", linkLabel: "Part 2", suffix: " adds matrices" },
+    problemZh: "把每个校验和每个错误逐对模拟，规模一大就行不通",
+    problemEn: "Simulating every check against every error does not scale",
+  },
+  {
+    step: 8,
+    problemZh: "用方程写出“确定的答案”",
+    problemEn: 'Write "definite answer" as an equation',
+    outcomeZh: "确定的答案 = 特征向量",
+    outcomeEn: "Definite answer = eigenvector",
+  },
+  {
+    step: 9,
+    problemZh: "校验什么时候能探测到错误？",
+    problemEn: "When does a check notice an error?",
+    outcomeZh: "交换校验和错误的次序时，多出一个负号",
+    outcomeEn: "When swapping the check and the error leaves a minus sign",
+  },
+  {
+    step: 10,
+    problemZh: "哪些校验能在同一个态上都有确定的答案？",
+    problemEn: "Which checks can all be definite on one state?",
+    outcomeZh: "校验必须对易：两两重叠为偶数",
+    outcomeEn: "Checks must commute: they overlap evenly",
+  },
+  {
+    step: 11,
+    group: zh
+      ? { id: "part-3", icon: "tent", linkLabel: "第三部分", suffix: "把一切化为比特" }
+      : { id: "part-3", icon: "tent", linkLabel: "Part 3", suffix: " turns everything into bits" },
+    problemZh: "只靠计数完成这一切",
+    problemEn: "Do all of this by counting",
+  },
+  {
+    step: 12,
+    problemZh: "借用经典码，同时捕获两种翻转",
+    problemEn: "Catch both kinds of flip using classical codes",
+  },
+  {
+    step: 13,
+    group: zh
+      ? { id: "part-4", icon: "flag", linkLabel: "第四部分", suffix: "构造 CSS 码，并把它们分成码族" }
+      : { id: "part-4", icon: "flag", linkLabel: "Part 4", suffix: " builds CSS codes and sorts them into families" },
+    problemZh: "好的 $H_X$ 和 $H_Z$ 从哪里来？",
+    problemEn: "Where do good $H_X$ and $H_Z$ come from?",
+    outcomeZh: "三种配方，由简到繁：一个码用两次、把校验画在网格上、两个码相乘",
+    outcomeEn: "Three recipes, simplest first: one code used twice, checks on a grid, a product of two codes",
+  },
+  {
+    step: 14,
+    problemZh: "书里的各种码怎样归到一起？",
+    problemEn: "How do the codes in books fit together?",
+    outcomeZh: "两层限制加上配方，把它们分成码族",
+    outcomeEn: "Two restrictions and the recipes sort them into families",
+  },
+];
+---
+
+<div class="prose-table-wrap" tabindex="0" role="region" aria-label={zh ? "步骤一览" : "The map of steps"}>
+  <table class="stack">
+    <thead>
+      <tr>
+        <th>{cols[0]}</th>
+        <th>{cols[1]}</th>
+        <th>{cols[2]}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        ROWS.map((row) => (
+          <>
+            {row.group && (
+              <tr class="grp">
+                <th colspan="3" scope="colgroup">
+                  <span class="eb">
+                    {row.group.icon === "flag" ? (
+                      <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+                        <path
+                          d="M1 15 L8 6 L11 9 L14 5 L19 15 Z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M14 5 V0.5 L19 2 L14 3.5"
+                          fill="currentColor"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+                        <path
+                          d="M1 15 L10 2 L19 15 Z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linejoin="round"
+                        />
+                        <path d="M10 2 L8 15 M10 2 L12 15" stroke="currentColor" stroke-width="1.4" />
+                      </svg>
+                    )}
+                  </span>
+                  <a href={`#${row.group.id}`}>{row.group.linkLabel}</a>
+                  {row.group.suffix}
+                </th>
+              </tr>
+            )}
+            <tr>
+              <td data-l={cols[0]}>
+                <a href={`#step-${row.step}`}>{row.step}</a>
+              </td>
+              <td data-l={cols[1]}>
+                {row.step === 13 ? (
+                  zh ? (
+                    <>
+                      好的 <Tex tex="H_X" /> 和 <Tex tex="H_Z" /> 从哪里来？
+                    </>
+                  ) : (
+                    <>
+                      Where do good <Tex tex="H_X" /> and <Tex tex="H_Z" /> come from?
+                    </>
+                  )
+                ) : zh ? (
+                  row.problemZh
+                ) : (
+                  row.problemEn
+                )}
+              </td>
+              <td data-l={cols[2]}>
+                {row.step === 7 && (
+                  <>
+                    {zh ? (
+                      <>
+                        写成矩阵的校验：电路执行的门 <Tex tex="C = P_+ - P_-" />
+                      </>
+                    ) : (
+                      <>
+                        A check written as a matrix: the gate <Tex tex="C = P_+ - P_-" /> that the circuit runs
+                      </>
+                    )}
+                  </>
+                )}
+                {row.step === 11 && (
+                  <>
+                    {zh ? "比特向量、校验矩阵、" : "Bit vectors, check matrices, "}
+                    <Tex tex={String.raw`s = He \bmod 2`} />
+                  </>
+                )}
+                {row.step === 12 && (
+                  <>
+                    {zh ? (
+                      <>
+                        CSS 码：满足 <Tex tex={String.raw`H_X H_Z^{\T} = 0`} /> 的 <Tex tex="H_X" /> 和 <Tex tex="H_Z" />
+                      </>
+                    ) : (
+                      <>
+                        CSS codes: <Tex tex="H_X" /> and <Tex tex="H_Z" /> with <Tex tex={String.raw`H_X H_Z^{\T} = 0`} />
+                      </>
+                    )}
+                  </>
+                )}
+                {row.step !== 7 && row.step !== 11 && row.step !== 12 && (zh ? row.outcomeZh : row.outcomeEn)}
+              </td>
+            </tr>
+          </>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

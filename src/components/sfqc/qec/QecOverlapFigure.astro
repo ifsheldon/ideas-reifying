@@ -1,0 +1,54 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const conj = zh ? " 与 " : " and ";
+---
+
+<figure class="viz sfqc-viz" id="fig-overlap" data-locale={locale}>
+  <div class="ctl presets">
+    <button type="button" data-a="ZZIII" data-b="XIIII">
+      <Tex tex="Z_0Z_1" />{conj}<Tex tex="X_0" />
+    </button>
+    <button type="button" data-a="ZZIII" data-b="XXIII">
+      <Tex tex="Z_0Z_1" />{conj}<Tex tex="X_0X_1" />
+    </button>
+    <button type="button" data-a="ZZIII" data-b="ZIIII">
+      <Tex tex="Z_0Z_1" />{conj}<Tex tex="Z_0" />
+    </button>
+    <button type="button" data-a="ZIIII" data-b="XIIII">
+      <Tex tex="Z_0" />{conj}<Tex tex="X_0" />
+    </button>
+    <button type="button" data-a="IXZZX" data-b="ZIIII">
+      <Tex tex={String.raw`\underline{IXZZX}`} />{conj}<Tex tex="Z_0" />
+    </button>
+  </div>
+  <div class="ov"></div>
+  <p class="verdict" aria-live="polite"></p>
+  <figcaption>
+    {zh ? (
+      <>
+        字母按串的顺序排列，量子比特 0 在最左边。点击一个字母，可让它在 <Tex tex="I" />、<Tex tex="X" />、
+        <Tex tex="Z" />、<Tex tex="Y" />{" "}
+        之间轮换。校验按它能捕获的翻转着色，错误按它造成的翻转着色，所以校验行里的 <Tex tex="Z" /> 与错误行里的{" "}
+        <Tex tex="X" /> 同为红色。如果某个量子比特上恰好只有一种颜色对得上，也就是两个字母都不是{" "}
+        <Tex tex="I" />、而且彼此不同，那里就会出现一个负号。
+      </>
+    ) : (
+      <>
+        The letters are in string order, qubit 0 on the left. Click a letter to cycle it through{" "}
+        <Tex tex="I" />, <Tex tex="X" />, <Tex tex="Z" /> and <Tex tex="Y" />. A check is coloured by the flips it
+        catches and an error by the flips it makes, so a <Tex tex="Z" /> in the check row is red like an{" "}
+        <Tex tex="X" /> in the error row. A minus sign appears on each qubit where exactly one colour matches, which is
+        where both letters are present and differ.
+      </>
+    )}
+  </figcaption>
+</figure>

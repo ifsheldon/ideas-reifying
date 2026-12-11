@@ -1,77 +1,8 @@
 /* ==========================================================================
-   South Face of Quantum Error Correction — Scoped Prose & Three-Zone Layout
-   100% scoped under .sfqc-guide; aligned to the blog's fluid center axis.
+   South Face of Quantum Computing — Scoped Monograph Chrome & Body Prose
+   Semantic palette tokens, side notes, numbered equations, collapsible notes,
+   stacked tables, and IEEE references are shared from editorial.css.
    ========================================================================== */
-
-.sfqc-guide {
-  --bg: var(--bg-canvas);
-  --fig: var(--bg-surface);
-  --ink: var(--ink-primary);
-  --mute: var(--ink-secondary);
-  --line: var(--hairline);
-  --bit: #c41656;
-  --sign: #1b5fd0;
-  --bit2: #fbe4ed;
-  --sign2: #e3edff;
-  --hi: #f9ecc2;
-  --def: #1f4f8a;
-  --sun: #b45309;
-  --warn: #a14d00;
-  --onc: var(--bg-canvas);
-  --sans: var(--font-sans), "KaTeX_Main", sans-serif;
-  --disp: var(--font-sans), "KaTeX_Main", sans-serif;
-  --mono: var(--font-mono), "KaTeX_Main", monospace;
-  --math: KaTeX_Main, "Times New Roman", serif;
-  --mathi: KaTeX_Math, "Times New Roman", serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  .sfqc-guide {
-    --bit: #ff6b9f;
-    --sign: #74acff;
-    --bit2: #3d1428;
-    --sign2: #142952;
-    --hi: #3a3219;
-    --def: #8ab8ff;
-    --sun: #f5a962;
-    --warn: #ffb26b;
-  }
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .sfqc-guide {
-  --bit: #ff6b9f;
-  --sign: #74acff;
-  --bit2: #3d1428;
-  --sign2: #142952;
-  --hi: #3a3219;
-  --def: #8ab8ff;
-  --sun: #f5a962;
-  --warn: #ffb26b;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="light"]) .sfqc-guide {
-  --bit: #c41656;
-  --sign: #1b5fd0;
-  --bit2: #fbe4ed;
-  --sign2: #e3edff;
-  --hi: #f9ecc2;
-  --def: #1f4f8a;
-  --sun: #b45309;
-  --warn: #a14d00;
-}
-
-@supports (color: light-dark(white, black)) {
-  .sfqc-guide {
-    --bit: light-dark(#c41656, #ff6b9f);
-    --sign: light-dark(#1b5fd0, #74acff);
-    --bit2: light-dark(#fbe4ed, #3d1428);
-    --sign2: light-dark(#e3edff, #142952);
-    --hi: light-dark(#f9ecc2, #3a3219);
-    --def: light-dark(#1f4f8a, #8ab8ff);
-    --sun: light-dark(#b45309, #f5a962);
-    --warn: light-dark(#a14d00, #ffb26b);
-  }
-}
 
 .sfqc-guide [hidden] {
   /* biome-ignore lint/complexity/noImportantStyles: ensures HTML hidden attribute beats figure display rules */
@@ -251,7 +182,7 @@
 }
 
 /* ==========================================================================
-   Sticky Top Section Bar (< 1240px) & Left Floating TOC (>= 1240px)
+   Sticky Top Section Bar (< 1240px) & Left Floating TOC Workspace
    ========================================================================== */
 
 .sfqc-top-toc {
@@ -311,7 +242,7 @@
 }
 
 /* ==========================================================================
-   Monograph Body Prose, Equations, Tables, Side Notes, & References
+   Monograph Body Prose, Headings, KaTeX Sizing & Tables
    ========================================================================== */
 
 .sfqc-guide .doc {
@@ -387,7 +318,7 @@
 }
 
 .sfqc-guide .doc ul,
-.sfqc-guide .doc ol {
+.sfqc-guide .doc ol:not(.refs) {
   padding-left: 1.35em;
 }
 
@@ -433,132 +364,23 @@
   height: 0;
 }
 
-.sfqc-guide dfn {
-  font-style: normal;
-  font-weight: 500;
-  color: var(--def);
-}
-
-.sfqc-guide mark {
-  background: var(--hi);
-  color: inherit;
-  padding: 0 0.2em;
-  border-radius: 3px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.sfqc-guide .try {
-  font-size: 0.94rem;
-  color: var(--mute);
-  border-left: 2px solid var(--hairline-strong);
-  padding-left: 0.85rem;
-}
-
-@keyframes sfqc-gflash {
-  from {
-    background: var(--hi);
-  }
-  to {
-    background: transparent;
-  }
-}
-
-.sfqc-guide .gt:is(:target, .is-target-flash) {
-  animation: sfqc-gflash 2.4s ease-out;
-}
-
-.sfqc-guide .doc aside.note,
-.sfqc-guide .doc details.more {
-  scroll-margin-top: 96px;
-}
-
-.sfqc-guide .doc :is(aside.note, details.more):is(:target, .is-target-flash) {
-  animation: sfqc-gflash 2.4s ease-out;
-}
-
-/* KaTeX & Equations */
 .sfqc-guide .katex {
   font-size: 1.08em;
-}
-
-.sfqc-guide .knb,
-.sfqc-guide .nobr {
-  white-space: nowrap;
-}
-
-.sfqc-guide .nobr.long .katex-html {
-  white-space: normal;
-}
-
-.sfqc-guide .knb .katex-html {
-  white-space: nowrap;
-}
-
-.sfqc-guide .eq {
-  display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr) 2.6em;
-  align-items: center;
-  margin: 1.4rem auto;
-}
-
-.sfqc-guide .eq .eqf {
-  grid-column: 2;
-  text-align: center;
-  padding: 2px 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.sfqc-guide .eq .eqno {
-  grid-column: 3;
-  justify-self: end;
-  color: var(--mute);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.sfqc-guide .eq .katex-display {
-  margin: 0;
-}
-
-.sfqc-guide .eq .katex {
-  font-size: 1.2em;
-}
-
-.sfqc-guide .eq.big .katex {
-  font-size: 1.52em;
-}
-
-@media (max-width: 700px) {
-  .sfqc-guide .eq {
-    grid-template-columns: 0 minmax(0, 1fr) auto;
-    column-gap: 6px;
-  }
-}
-
-@media (max-width: 420px) {
-  .sfqc-guide .eq .katex {
-    font-size: 1em;
-  }
 }
 
 .sfqc-guide .katex-display > .katex {
   max-width: 100%;
 }
 
-/* Prose Tables */
-.sfqc-guide .tbl {
-  overflow-x: auto;
-  margin-bottom: 1.25rem;
-}
-
+.sfqc-guide .prose-table-wrap,
+.sfqc-guide .tbl,
 .sfqc-guide .scroll {
   overflow-x: auto;
 }
 
-.sfqc-guide .nw {
-  white-space: nowrap;
+.sfqc-guide .prose-table-wrap,
+.sfqc-guide .tbl {
+  margin: 0 0 1.25rem;
 }
 
 .sfqc-guide table {
@@ -578,379 +400,13 @@
 .sfqc-guide thead th {
   font-weight: 580;
   border-bottom: 2px solid var(--ink);
-}
-
-.sfqc-guide .stack tr.grp th {
-  padding: 1.1rem 0.6rem 0.4rem;
-  font: 500 0.94rem / 1.4 var(--sans);
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-
-.sfqc-guide .doc .stack tr.grp a {
-  font-weight: 580;
-  color: var(--ink);
-  border-bottom: 0;
-}
-
-.sfqc-guide .stack tr.grp a:hover {
-  text-decoration: underline;
-}
-
-.sfqc-guide .stack tr.grp .eb {
-  color: var(--sun);
-  margin-right: 0.5rem;
-}
-
-.sfqc-guide .stack tr.grp .eb svg {
-  width: 20px;
-  height: 16px;
-  vertical-align: -2px;
-}
-
-.sfqc-guide tr.hl td {
-  background: var(--hi);
-}
-
-.sfqc-guide #rep-table tr {
-  transition: background 0.2s;
+  word-break: keep-all;
 }
 
 @media (max-width: 600px) {
   .sfqc-guide table {
     font-size: 0.84rem;
   }
-
-  .sfqc-guide .stack thead {
-    display: none;
-  }
-
-  .sfqc-guide .stack tr {
-    display: grid;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .sfqc-guide .stack td {
-    display: flow-root;
-    border: 0;
-    padding: 3px 0;
-    padding-inline-start: 8em;
-    text-align: start;
-  }
-
-  .sfqc-guide .stack td::before {
-    content: attr(data-l);
-    float: inline-start;
-    width: 7.5em;
-    margin-inline-start: -8em;
-    white-space: normal;
-    color: var(--mute);
-  }
-
-  .sfqc-guide .stack td:empty {
-    display: none;
-  }
-
-  .sfqc-guide .stack tr.grp {
-    display: block;
-    padding-block: 0;
-  }
-
-  .sfqc-guide .stack tr.grp th {
-    display: block;
-    padding: 16px 0 4px;
-  }
-}
-
-/* Side Notes: Inline Card Below 1400px, Floating Right Outer Margin From 1400px */
-.sfqc-guide .doc > aside.note {
-  margin: 1.5rem 0 1.75rem;
-  padding: 0.9rem 1.2rem 0.25rem;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--hairline-strong);
-  border-radius: 6px;
-  background: var(--fig);
-  font-size: 0.92rem;
-  line-height: 1.58;
-}
-
-.sfqc-guide .note .nl {
-  margin: 0 0 0.6rem;
-  font: 600 1.02rem / 1.3 var(--disp);
-  color: var(--ink-primary);
-}
-
-.sfqc-guide .note .nl > span:first-child {
-  display: block;
-  font: 600 0.7rem / 1.2 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 0.25rem;
-}
-
-.sfqc-guide .doc .note p {
-  margin: 0 0 0.75rem;
-}
-
-.sfqc-guide .note .enc,
-.sfqc-guide .note .htest {
-  max-width: 340px;
-  margin: 2px 0 6px;
-}
-
-.sfqc-guide .cube-row {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  margin-bottom: 4px;
-}
-
-.sfqc-guide .cube-fig {
-  flex: 0 0 220px;
-  margin: 0 0 10px;
-}
-
-.sfqc-guide .cube {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.sfqc-guide .cube .e {
-  stroke: var(--mute);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 4;
-  fill: none;
-}
-
-.sfqc-guide .cube .e.k {
-  stroke: var(--bit);
-  stroke-width: 2.6;
-  stroke-dasharray: none;
-}
-
-.sfqc-guide .cube .v {
-  fill: var(--bg);
-  stroke: var(--mute);
-  stroke-width: 1.5;
-}
-
-.sfqc-guide .cube .v.k {
-  fill: var(--bit);
-  stroke: var(--bit);
-}
-
-.sfqc-guide .cube text {
-  font: 13px var(--mono);
-  fill: var(--mute);
-}
-
-.sfqc-guide .cube text.k {
-  font-weight: 700;
-  fill: var(--ink);
-}
-
-.sfqc-guide .cube-cap {
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: var(--mute);
-  margin-top: 6px;
-}
-
-@media (max-width: 600px) {
-  .sfqc-guide .cube-row {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .sfqc-guide .cube-fig {
-    flex: none;
-    width: 100%;
-    margin: 0 0 8px;
-  }
-
-  .sfqc-guide .cube-fig .cube {
-    max-width: 260px;
-    margin: 0 auto;
-  }
-}
-
-.sfqc-guide .note .xform {
-  margin: 4px 0 14px;
-}
-
-.sfqc-guide .note .xform .csvg {
-  margin-bottom: 6px;
-}
-
-.sfqc-guide .note .xcaps {
-  display: grid;
-  margin-bottom: 8px;
-}
-
-.sfqc-guide .note .xcaps p {
-  grid-area: 1 / 1;
-  margin: 0;
-  font-size: 0.94em;
-}
-
-.sfqc-guide .note .xcaps p[hidden] {
-  display: block;
-  visibility: hidden;
-}
-
-.sfqc-guide .note .xform .ctl {
-  margin: 0;
-}
-
-.sfqc-guide .note .xform button {
-  min-height: 36px;
-  padding: 4px 12px;
-  font-size: 0.85rem;
-}
-
-.sfqc-guide .note .neq {
-  text-align: center;
-}
-
-/* Collapsed reasoning block in the main column */
-.sfqc-guide .doc > details.more {
-  margin: 1.15rem 0 1.4rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--fig);
-  font-size: 0.94rem;
-  line-height: 1.6;
-}
-
-.sfqc-guide .more > summary {
-  cursor: pointer;
-  padding: 0.7rem 1.05rem;
-  font-weight: 560;
-  color: var(--ink);
-}
-
-.sfqc-guide .more[open] > summary {
-  border-bottom: 1px solid var(--line);
-}
-
-.sfqc-guide .doc .more > p {
-  margin: 0.75rem 1.05rem;
-}
-
-.sfqc-guide .more .neq {
-  text-align: center;
-  overflow-x: auto;
-}
-
-@media (min-width: 1400px) {
-  .sfqc-guide .doc.margins {
-    position: relative;
-    --note-gap: clamp(2rem, 2vw, 3rem);
-    --note-outer-pad: clamp(1.75rem, 2.2vw, 3.25rem);
-  }
-
-  .sfqc-guide .doc.margins > aside.note {
-    position: absolute;
-    left: calc(100% + var(--note-gap));
-    width: clamp(260px, calc((100vw - var(--container-max)) / 2 - var(--note-gap) - var(--note-outer-pad)), 480px);
-    max-width: none;
-    margin: 0;
-    padding: clamp(0.8rem, 0.9vw, 1.05rem) clamp(1rem, 1.15vw, 1.35rem) 0.25rem;
-    font-size: clamp(0.86rem, calc(0.3vw + 0.6rem), 0.96rem);
-    line-height: 1.56;
-  }
-
-  .sfqc-guide .doc.margins .note .nl {
-    font-size: clamp(0.95rem, calc(0.32vw + 0.67rem), 1.05rem);
-  }
-
-  .sfqc-guide .doc.margins .note p {
-    margin-bottom: 0.62rem;
-  }
-
-  .sfqc-guide .doc.margins .cube-row {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .sfqc-guide .doc.margins .cube-fig {
-    flex: none;
-    width: 100%;
-    margin: 0 0 6px;
-  }
-
-  .sfqc-guide .doc.margins .cube-fig .cube {
-    max-width: min(100%, 280px);
-    margin: 0 auto;
-  }
-
-  .sfqc-guide .doc.margins .note .enc,
-  .sfqc-guide .doc.margins .note .htest {
-    max-width: min(100%, 360px);
-  }
-
-  @supports (width: 1dvw) {
-    .sfqc-guide .doc.margins {
-      --note-gap: clamp(2rem, 2dvw, 3rem);
-      --note-outer-pad: clamp(1.75rem, 2.2dvw, 3.25rem);
-    }
-
-    .sfqc-guide .doc.margins > aside.note {
-      width: clamp(260px, calc((100dvw - var(--container-max)) / 2 - var(--note-gap) - var(--note-outer-pad)), 480px);
-      padding: clamp(0.8rem, 0.9dvw, 1.05rem) clamp(1rem, 1.15dvw, 1.35rem) 0.25rem;
-      font-size: clamp(0.86rem, calc(0.3dvw + 0.6rem), 0.96rem);
-    }
-
-    .sfqc-guide .doc.margins .note .nl {
-      font-size: clamp(0.95rem, calc(0.32dvw + 0.67rem), 1.05rem);
-    }
-  }
-}
-
-/* IEEE References & Monograph Colophon */
-.sfqc-guide .doc .cite {
-  border-bottom: 0;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-.sfqc-guide .doc .cite:hover {
-  color: var(--ink-primary);
-  text-decoration: underline;
-}
-
-.sfqc-guide .refs {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 14px;
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.sfqc-guide .refs li {
-  display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr);
-  gap: 4px;
-  margin-bottom: 10px;
-}
-
-.sfqc-guide .refs .rn {
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.84em;
-  font-variant-numeric: tabular-nums;
-}
-
-.sfqc-guide .refs a {
-  overflow-wrap: anywhere;
-}
-
-.sfqc-guide .refs li:target {
-  background: var(--hi);
-  border-radius: 4px;
 }
 
 .sfqc-colophon {

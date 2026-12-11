@@ -1,9 +1,9 @@
 /* ==========================================================================
    South Face of Quantum Error Correction — Scoped Interactive Figures
-   All rules scoped under .sfqc-guide so global site buttons are untouched.
+   All rules scoped under :is(.sfqc-guide, .sfqc-viz) so global site buttons are untouched.
    ========================================================================== */
 
-.sfqc-guide :where(button) {
+:is(.sfqc-guide, .sfqc-viz) :where(button) {
   font: 500 0.9rem / 1.2 var(--sans);
   min-height: 40px;
   padding: 6px 13px;
@@ -17,24 +17,24 @@
     background-color 130ms ease;
 }
 
-.sfqc-guide :where(button):hover {
+:is(.sfqc-guide, .sfqc-viz) :where(button):hover {
   border-color: var(--mute);
 }
 
-.sfqc-guide :where(button)[aria-pressed="true"] {
+:is(.sfqc-guide, .sfqc-viz) :where(button)[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
 }
 
-.sfqc-guide input[type="range"] {
+:is(.sfqc-guide, .sfqc-viz) input[type="range"] {
   accent-color: var(--ink);
   width: 100%;
   height: 28px;
   margin: 0;
 }
 
-.sfqc-guide .viz {
+:is(:is(.sfqc-guide, .sfqc-viz) .viz, .viz.sfqc-viz) {
   background: var(--fig);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -42,19 +42,19 @@
   container-type: inline-size;
 }
 
-.sfqc-guide .viz figcaption {
+:is(:is(.sfqc-guide, .sfqc-viz) .viz, .viz.sfqc-viz) figcaption {
   color: var(--mute);
   font-size: 0.9rem;
   line-height: 1.6;
   margin-top: 14px;
 }
 
-.sfqc-guide .viz figcaption.top {
+:is(:is(.sfqc-guide, .sfqc-viz) .viz, .viz.sfqc-viz) figcaption.top {
   color: var(--ink);
   margin: 0 0 14px;
 }
 
-.sfqc-guide .ctl {
+:is(.sfqc-guide, .sfqc-viz) .ctl {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -62,76 +62,76 @@
   margin: 0 0 12px;
 }
 
-.sfqc-guide .seg {
+:is(.sfqc-guide, .sfqc-viz) .seg {
   display: inline-flex;
   flex-wrap: nowrap;
 }
 
-.sfqc-guide .seg button {
+:is(.sfqc-guide, .sfqc-viz) .seg button {
   border-radius: 0;
 }
 
-.sfqc-guide .seg button:first-child {
+:is(.sfqc-guide, .sfqc-viz) .seg button:first-child {
   border-radius: 6px 0 0 6px;
 }
 
-.sfqc-guide .seg button:last-child {
+:is(.sfqc-guide, .sfqc-viz) .seg button:last-child {
   border-radius: 0 6px 6px 0;
 }
 
-.sfqc-guide .seg button + button {
+:is(.sfqc-guide, .sfqc-viz) .seg button + button {
   margin-left: -1px;
 }
 
-.sfqc-guide .presets button {
+:is(.sfqc-guide, .sfqc-viz) .presets button {
   font-size: 0.85rem;
 }
 
-.sfqc-guide .lab {
+:is(.sfqc-guide, .sfqc-viz) .lab {
   font-size: 0.86rem;
   color: var(--mute);
   margin: 10px 0 6px;
 }
 
-.sfqc-guide .cols {
+:is(.sfqc-guide, .sfqc-viz) .cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 22px;
 }
 
-.sfqc-guide .status,
-.sfqc-guide .res,
-.sfqc-guide .info {
+:is(.sfqc-guide, .sfqc-viz) .status,
+:is(.sfqc-guide, .sfqc-viz) .res,
+:is(.sfqc-guide, .sfqc-viz) .info {
   font-size: 0.92rem;
   min-height: 1.6em;
   margin: 8px 0 0;
 }
 
-.sfqc-guide .verdict {
+:is(.sfqc-guide, .sfqc-viz) .verdict {
   font-size: 0.94rem;
   margin: 10px 0 0;
 }
 
-.sfqc-guide .verdict.bad b,
-.sfqc-guide .bad b {
+:is(.sfqc-guide, .sfqc-viz) .verdict.bad b,
+:is(.sfqc-guide, .sfqc-viz) .bad b {
   color: var(--warn);
 }
 
-.sfqc-guide .small {
+:is(.sfqc-guide, .sfqc-viz) .small {
   font-size: 0.86rem;
   color: var(--mute);
 }
 
-.sfqc-guide .mathline {
+:is(.sfqc-guide, .sfqc-viz) .mathline {
   font: 0.98rem / 1.6 var(--sans);
   margin: 0 0 10px;
 }
 
-.sfqc-guide .bars {
+:is(.sfqc-guide, .sfqc-viz) .bars {
   margin: 8px 0;
 }
 
-.sfqc-guide .bar {
+:is(.sfqc-guide, .sfqc-viz) .bar {
   display: grid;
   grid-template-columns: minmax(0, 10.5em) minmax(0, 1fr) 3.2em;
   gap: 10px;
@@ -140,27 +140,27 @@
   font-size: 0.9rem;
 }
 
-.sfqc-guide .bar .t {
+:is(.sfqc-guide, .sfqc-viz) .bar .t {
   height: 14px;
   background: var(--line);
   border-radius: 4px;
   overflow: hidden;
 }
 
-.sfqc-guide .bar .t i {
+:is(.sfqc-guide, .sfqc-viz) .bar .t i {
   display: block;
   height: 100%;
   background: var(--ink);
   transition: width 0.25s;
 }
 
-.sfqc-guide .bar .v {
+:is(.sfqc-guide, .sfqc-viz) .bar .v {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.sfqc-guide .sl4 label,
-.sfqc-guide .sl1 {
+:is(.sfqc-guide, .sfqc-viz) .sl4 label,
+:is(.sfqc-guide, .sfqc-viz) .sl1 {
   display: grid;
   grid-template-columns: 3.2em minmax(0, 1fr) 3.4em;
   gap: 10px;
@@ -169,26 +169,25 @@
   margin: 2px 0;
 }
 
-.sfqc-guide .sl1 {
+:is(.sfqc-guide, .sfqc-viz) .sl1 {
   grid-template-columns: auto minmax(0, 1fr) 3em;
   margin-bottom: 12px;
 }
 
-.sfqc-guide .sl4 output,
-.sfqc-guide .sl1 output {
+:is(.sfqc-guide, .sfqc-viz) .sl4 output,
+:is(.sfqc-guide, .sfqc-viz) .sl1 output {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sfqc-guide .bar .t i,
-  .sfqc-guide #rep-table tr {
+  :is(.sfqc-guide, .sfqc-viz) .bar .t i {
     transition: none;
   }
 }
 
 /* ---------- Circuits ---------- */
-.sfqc-guide .csvg {
+:is(.sfqc-guide, .sfqc-viz) .csvg {
   display: block;
   width: 100%;
   height: auto;
@@ -196,115 +195,115 @@
   color: var(--ink);
 }
 
-.sfqc-guide .cw {
+:is(.sfqc-guide, .sfqc-viz) .cw {
   stroke: currentColor;
   stroke-width: 1.6;
   fill: none;
 }
 
-.sfqc-guide .cg {
+:is(.sfqc-guide, .sfqc-viz) .cg {
   fill: var(--bg);
   stroke: currentColor;
   stroke-width: 1.6;
 }
 
-.sfqc-guide .cg.hl {
+:is(.sfqc-guide, .sfqc-viz) .cg.hl {
   fill: var(--hi);
 }
 
-.sfqc-guide .ct {
+:is(.sfqc-guide, .sfqc-viz) .ct {
   font: italic 400 19px var(--mathi);
   fill: currentColor;
 }
 
-.sfqc-guide .ct .cop {
+:is(.sfqc-guide, .sfqc-viz) .ct .cop {
   font:
     400 14px "Noto Sans Math",
     var(--sans);
 }
 
-.sfqc-guide .cd {
+:is(.sfqc-guide, .sfqc-viz) .cd {
   fill: currentColor;
 }
 
-.sfqc-guide .co {
+:is(.sfqc-guide, .sfqc-viz) .co {
   fill: var(--bg);
   stroke: currentColor;
   stroke-width: 1.6;
 }
 
-.sfqc-guide .cn {
+:is(.sfqc-guide, .sfqc-viz) .cn {
   font: 13px var(--sans);
   fill: var(--mute);
 }
 
-.sfqc-guide .cn .km {
+:is(.sfqc-guide, .sfqc-viz) .cn .km {
   font: 15px var(--math);
 }
 
-.sfqc-guide .cn.cq {
+:is(.sfqc-guide, .sfqc-viz) .cn.cq {
   font: 15px var(--math);
   fill: var(--ink);
 }
 
-.sfqc-guide .cq .kmi {
+:is(.sfqc-guide, .sfqc-viz) .cq .kmi {
   font: italic 400 16px var(--mathi);
 }
 
-.sfqc-guide .cq .ksub {
+:is(.sfqc-guide, .sfqc-viz) .cq .ksub {
   font-size: 11px;
 }
 
-.sfqc-guide .cbox {
+:is(.sfqc-guide, .sfqc-viz) .cbox {
   fill: none;
   stroke: var(--warn);
   stroke-width: 1.6;
   stroke-dasharray: 5 4;
 }
 
-.sfqc-guide .cbl {
+:is(.sfqc-guide, .sfqc-viz) .cbl {
   font: 700 13px var(--sans);
   fill: var(--warn);
 }
 
-.sfqc-guide .cbl.sm {
+:is(.sfqc-guide, .sfqc-viz) .cbl.sm {
   font-size: 11.5px;
 }
 
-.sfqc-guide .caps {
+:is(.sfqc-guide, .sfqc-viz) .caps {
   display: grid;
   margin-bottom: 10px;
 }
 
-.sfqc-guide .caps p {
+:is(.sfqc-guide, .sfqc-viz) .caps p {
   grid-area: 1 / 1;
   margin: 0;
 }
 
-.sfqc-guide .caps p[hidden] {
+:is(.sfqc-guide, .sfqc-viz) .caps p[hidden] {
   display: block;
   visibility: hidden;
 }
 
-.sfqc-guide .dots {
+:is(.sfqc-guide, .sfqc-viz) .dots {
   display: inline-flex;
   gap: 6px;
   margin-left: 6px;
 }
 
-.sfqc-guide .dots i {
+:is(.sfqc-guide, .sfqc-viz) .dots i {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--hairline-strong);
 }
 
-.sfqc-guide .dots i.on {
+:is(.sfqc-guide, .sfqc-viz) .dots i.on {
   background: var(--ink);
 }
 
 /* ---------- Lattices ---------- */
-.sfqc-guide .lat {
+:is(.sfqc-guide, .sfqc-viz) .lat {
   display: block;
   width: 100%;
   height: auto;
@@ -312,77 +311,77 @@
   margin: auto;
 }
 
-.sfqc-guide .lat .q {
+:is(.sfqc-guide, .sfqc-viz) .lat .q {
   cursor: pointer;
   outline: none;
 }
 
-.sfqc-guide .lat .hit {
+:is(.sfqc-guide, .sfqc-viz) .lat .hit {
   fill: transparent;
 }
 
-.sfqc-guide .lat .qc {
+:is(.sfqc-guide, .sfqc-viz) .lat .qc {
   fill: var(--qf, var(--bg));
   stroke: var(--qs, var(--ink));
   stroke-width: 1.6;
 }
 
-.sfqc-guide .lat .qc.x {
+:is(.sfqc-guide, .sfqc-viz) .lat .qc.x {
   fill: var(--bit);
   stroke: var(--bit);
 }
 
-.sfqc-guide .lat .qc.z {
+:is(.sfqc-guide, .sfqc-viz) .lat .qc.z {
   fill: var(--sign);
   stroke: var(--sign);
 }
 
-.sfqc-guide .lat .qc.y {
+:is(.sfqc-guide, .sfqc-viz) .lat .qc.y {
   fill: var(--bit);
   stroke: var(--sign);
   stroke-width: 4.5;
 }
 
-.sfqc-guide .lat .q:hover .qc,
-.sfqc-guide .lat .q:focus-visible .qc {
+:is(.sfqc-guide, .sfqc-viz) .lat .q:hover .qc,
+:is(.sfqc-guide, .sfqc-viz) .lat .q:focus-visible .qc {
   stroke-width: 3.2;
 }
 
-.sfqc-guide .lat .q:focus-visible .hit {
+:is(.sfqc-guide, .sfqc-viz) .lat .q:focus-visible .hit {
   stroke: var(--sign);
   stroke-width: 2;
   stroke-dasharray: 3 3;
 }
 
-.sfqc-guide .lat .ql {
+:is(.sfqc-guide, .sfqc-viz) .lat .ql {
   fill: var(--onc);
   font: italic 400 17px var(--mathi);
   text-anchor: middle;
   pointer-events: none;
 }
 
-.sfqc-guide .lat .ck {
+:is(.sfqc-guide, .sfqc-viz) .lat .ck {
   stroke-width: 1.6;
   fill: var(--qf, var(--bg));
 }
 
-.sfqc-guide .lat .ck.zc {
+:is(.sfqc-guide, .sfqc-viz) .lat .ck.zc {
   stroke: var(--bit);
 }
 
-.sfqc-guide .lat .ck.xc {
+:is(.sfqc-guide, .sfqc-viz) .lat .ck.xc {
   stroke: var(--sign);
 }
 
-.sfqc-guide .lat .ck.zc.on {
+:is(.sfqc-guide, .sfqc-viz) .lat .ck.zc.on {
   fill: var(--bit);
 }
 
-.sfqc-guide .lat .ck.xc.on {
+:is(.sfqc-guide, .sfqc-viz) .lat .ck.xc.on {
   fill: var(--sign);
 }
 
-.sfqc-guide .lat .ck.new {
+:is(.sfqc-guide, .sfqc-viz) .lat .ck.new {
   animation: sfqc-pop 0.5s ease-out;
   transform-box: fill-box;
   transform-origin: center;
@@ -397,71 +396,71 @@
   }
 }
 
-.sfqc-guide .lat .ed {
+:is(.sfqc-guide, .sfqc-viz) .lat .ed {
   stroke-width: 1.3;
   opacity: 0.38;
 }
 
-.sfqc-guide .lat .ed.zc {
+:is(.sfqc-guide, .sfqc-viz) .lat .ed.zc {
   stroke: var(--bit);
 }
 
-.sfqc-guide .lat .ed.xc {
+:is(.sfqc-guide, .sfqc-viz) .lat .ed.xc {
   stroke: var(--sign);
 }
 
-.sfqc-guide .lat .ed.on {
+:is(.sfqc-guide, .sfqc-viz) .lat .ed.on {
   opacity: 0.95;
   stroke-width: 2.6;
 }
 
-.sfqc-guide .lat .ed.wr {
+:is(.sfqc-guide, .sfqc-viz) .lat .ed.wr {
   stroke-dasharray: 3 3;
 }
 
-.sfqc-guide .lat .bb,
-.sfqc-guide .lat .bs {
+:is(.sfqc-guide, .sfqc-viz) .lat .bb,
+:is(.sfqc-guide, .sfqc-viz) .lat .bs {
   stroke-width: 6;
   opacity: 0.4;
   stroke-linecap: round;
 }
 
-.sfqc-guide .lat .bb {
+:is(.sfqc-guide, .sfqc-viz) .lat .bb {
   stroke: var(--bit);
 }
 
-.sfqc-guide .lat .bs {
+:is(.sfqc-guide, .sfqc-viz) .lat .bs {
   stroke: var(--sign);
 }
 
-.sfqc-guide .lat .chl {
+:is(.sfqc-guide, .sfqc-viz) .lat .chl {
   stroke: var(--mute);
   stroke-width: 1.5;
 }
 
-.sfqc-guide .lat .chl.wr {
+:is(.sfqc-guide, .sfqc-viz) .lat .chl.wr {
   stroke-dasharray: 4 4;
 }
 
-.sfqc-guide .lat .cm {
+:is(.sfqc-guide, .sfqc-viz) .lat .cm {
   fill: var(--bg);
   stroke: var(--mute);
   stroke-width: 1.6;
 }
 
-.sfqc-guide .lat .cm.on {
+:is(.sfqc-guide, .sfqc-viz) .lat .cm.on {
   fill: var(--hi);
   stroke: var(--ink);
   stroke-width: 2.6;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sfqc-guide .lat .ck.new {
+  :is(.sfqc-guide, .sfqc-viz) .lat .ck.new {
     animation: none;
   }
 }
 
-.sfqc-guide .key {
+:is(.sfqc-guide, .sfqc-viz) .key {
   display: inline-block;
   width: 18px;
   height: 6px;
@@ -470,16 +469,16 @@
   opacity: 0.6;
 }
 
-.sfqc-guide .key.b {
+:is(.sfqc-guide, .sfqc-viz) .key.b {
   background: var(--bit);
 }
 
-.sfqc-guide .key.s {
+:is(.sfqc-guide, .sfqc-viz) .key.s {
   background: var(--sign);
 }
 
 /* ---------- Repetition Code ---------- */
-.sfqc-guide .rep {
+:is(.sfqc-guide, .sfqc-viz) .rep {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -488,7 +487,7 @@
   flex-wrap: wrap;
 }
 
-.sfqc-guide .qb {
+:is(.sfqc-guide, .sfqc-viz) .qb {
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -498,13 +497,13 @@
   background: var(--bg);
 }
 
-.sfqc-guide .qb[aria-pressed="true"] {
+:is(.sfqc-guide, .sfqc-viz) .qb[aria-pressed="true"] {
   background: var(--bit);
   border-color: var(--bit);
   color: var(--onc);
 }
 
-.sfqc-guide .light {
+:is(.sfqc-guide, .sfqc-viz) .light {
   width: 34px;
   height: 34px;
   border-radius: 6px;
@@ -516,24 +515,24 @@
   background: var(--bg);
 }
 
-.sfqc-guide .light.on {
+:is(.sfqc-guide, .sfqc-viz) .light.on {
   background: var(--bit);
   color: var(--onc);
 }
 
 /* ---------- Basis ---------- */
-.sfqc-guide .two {
+:is(.sfqc-guide, .sfqc-viz) .two {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 22px;
 }
 
-.sfqc-guide .two h4 {
+:is(.sfqc-guide, .sfqc-viz) .two h4 {
   font: 700 1rem var(--disp);
   margin: 0 0 8px;
 }
 
-.sfqc-guide .sbr {
+:is(.sfqc-guide, .sfqc-viz) .sbr {
   display: grid;
   grid-template-columns: 2.6em minmax(0, 1fr) 3.6em;
   gap: 10px;
@@ -542,14 +541,14 @@
   font-size: 0.92rem;
 }
 
-.sfqc-guide .sb {
+:is(.sfqc-guide, .sfqc-viz) .sb {
   position: relative;
   height: 16px;
   background: var(--line);
   border-radius: 4px;
 }
 
-.sfqc-guide .sb::after {
+:is(.sfqc-guide, .sfqc-viz) .sb::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -560,7 +559,7 @@
   background: var(--ink);
 }
 
-.sfqc-guide .sb i {
+:is(.sfqc-guide, .sfqc-viz) .sb i {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -571,68 +570,68 @@
     width 0.25s;
 }
 
-.sfqc-guide .sbr .v {
+:is(.sfqc-guide, .sfqc-viz) .sbr .v {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sfqc-guide .sb i {
+  :is(.sfqc-guide, .sfqc-viz) .sb i {
     transition: none;
   }
 }
 
 /* ---------- Overlap Counter ---------- */
-.sfqc-guide .ov {
+:is(.sfqc-guide, .sfqc-viz) .ov {
   display: grid;
   gap: 6px;
   margin: 6px 0 4px;
   max-width: 680px;
 }
 
-.sfqc-guide .ovr {
+:is(.sfqc-guide, .sfqc-viz) .ovr {
   display: grid;
   grid-template-columns: 5.2em repeat(5, minmax(0, 1fr));
   gap: 6px;
   align-items: center;
 }
 
-.sfqc-guide .ovr.hd span {
+:is(.sfqc-guide, .sfqc-viz) .ovr.hd span {
   font-size: 13px;
   color: var(--mute);
   text-align: center;
 }
 
-.sfqc-guide .rl {
+:is(.sfqc-guide, .sfqc-viz) .rl {
   font-size: 0.86rem;
   color: var(--mute);
 }
 
-.sfqc-guide .lt {
+:is(.sfqc-guide, .sfqc-viz) .lt {
   font: italic 400 24px var(--mathi);
   height: 48px;
   padding: 0;
   border-width: 2px;
 }
 
-.sfqc-guide .lt.b {
+:is(.sfqc-guide, .sfqc-viz) .lt.b {
   background: var(--bit2);
   border-color: var(--bit);
   color: var(--bit);
 }
 
-.sfqc-guide .lt.s {
+:is(.sfqc-guide, .sfqc-viz) .lt.s {
   background: var(--sign2);
   border-color: var(--sign);
   color: var(--sign);
 }
 
-.sfqc-guide .lt.y {
+:is(.sfqc-guide, .sfqc-viz) .lt.y {
   background: linear-gradient(90deg, var(--bit2) 50%, var(--sign2) 50%);
   border-color: var(--ink);
 }
 
-.sfqc-guide .mk {
+:is(.sfqc-guide, .sfqc-viz) .mk {
   text-align: center;
   font: 700 16px var(--mono);
   color: var(--warn);
@@ -640,14 +639,14 @@
 }
 
 /* ---------- Parity Check Matrices ---------- */
-.sfqc-guide .mat {
+:is(.sfqc-guide, .sfqc-viz) .mat {
   border-collapse: separate;
   border-spacing: 3px;
   width: auto;
   font: 14px var(--mono);
 }
 
-.sfqc-guide .mat th {
+:is(.sfqc-guide, .sfqc-viz) .mat th {
   font: 500 13px var(--sans);
   color: var(--mute);
   text-align: right;
@@ -656,30 +655,30 @@
   white-space: nowrap;
 }
 
-.sfqc-guide .mat thead th {
+:is(.sfqc-guide, .sfqc-viz) .mat thead th {
   text-align: center;
   padding: 0;
   font-size: 12px;
 }
 
-.sfqc-guide .mat th.synh {
+:is(.sfqc-guide, .sfqc-viz) .mat th.synh {
   white-space: normal;
   hyphens: manual;
   padding-left: 14px;
 }
 
-.sfqc-guide .mat td {
+:is(.sfqc-guide, .sfqc-viz) .mat td {
   padding: 0;
   border: 0;
   text-align: center;
 }
 
-.sfqc-guide .mat td.sy {
+:is(.sfqc-guide, .sfqc-viz) .mat td.sy {
   padding-left: 14px;
   border-left: 2px solid var(--line);
 }
 
-.sfqc-guide .mat td button {
+:is(.sfqc-guide, .sfqc-viz) .mat td button {
   min-height: 0;
   width: 28px;
   height: 28px;
@@ -689,7 +688,7 @@
   color: var(--mute);
 }
 
-.sfqc-guide .mat td .cel {
+:is(.sfqc-guide, .sfqc-viz) .mat td .cel {
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
@@ -702,28 +701,28 @@
   color: var(--mute);
 }
 
-.sfqc-guide .mat td button.b1,
-.sfqc-guide .mat td .cel.b1 {
+:is(.sfqc-guide, .sfqc-viz) .mat td button.b1,
+:is(.sfqc-guide, .sfqc-viz) .mat td .cel.b1 {
   background: var(--bit);
   border-color: var(--bit);
   color: var(--onc);
 }
 
-.sfqc-guide .mat td button.s1,
-.sfqc-guide .mat td .cel.s1 {
+:is(.sfqc-guide, .sfqc-viz) .mat td button.s1,
+:is(.sfqc-guide, .sfqc-viz) .mat td .cel.s1 {
   background: var(--sign);
   border-color: var(--sign);
   color: var(--onc);
 }
 
-.sfqc-guide .mat .sec th {
+:is(.sfqc-guide, .sfqc-viz) .mat .sec th {
   text-align: left;
   padding: 10px 0 2px;
   color: var(--ink);
   font-weight: 700;
 }
 
-.sfqc-guide .mat .syn {
+:is(.sfqc-guide, .sfqc-viz) .mat .syn {
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
@@ -736,27 +735,27 @@
   background: transparent;
 }
 
-.sfqc-guide .mat .syn.b {
+:is(.sfqc-guide, .sfqc-viz) .mat .syn.b {
   border-style: solid;
   background: var(--bit);
   color: var(--onc);
   border-color: var(--bit);
 }
 
-.sfqc-guide .mat .syn.s {
+:is(.sfqc-guide, .sfqc-viz) .mat .syn.s {
   border-style: solid;
   background: var(--sign);
   color: var(--onc);
   border-color: var(--sign);
 }
 
-.sfqc-guide .mat .none {
+:is(.sfqc-guide, .sfqc-viz) .mat .none {
   color: var(--mute);
   font: 14px var(--sans);
   text-align: left;
 }
 
-.sfqc-guide .mat.ro td {
+:is(.sfqc-guide, .sfqc-viz) .mat.ro td {
   width: 30px;
   height: 30px;
   border: 1px solid var(--line);
@@ -764,41 +763,41 @@
   background: var(--bg);
 }
 
-.sfqc-guide .mat.ro td.one {
+:is(.sfqc-guide, .sfqc-viz) .mat.ro td.one {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
 }
 
-.sfqc-guide .cssg {
+:is(.sfqc-guide, .sfqc-viz) .cssg {
   margin-top: 12px;
 }
 
-.sfqc-guide .cssg .mat.ed {
+:is(.sfqc-guide, .sfqc-viz) .cssg .mat.ed {
   margin: 0 auto;
 }
 
-.sfqc-guide .cssg .out {
+:is(.sfqc-guide, .sfqc-viz) .cssg .out {
   display: grid;
   gap: 12px;
   max-width: 760px;
   margin: 16px auto 0;
 }
 
-.sfqc-guide .cssg .card {
+:is(.sfqc-guide, .sfqc-viz) .cssg .card {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
   padding: 12px 16px;
 }
 
-.sfqc-guide .cssg .card h4 {
+:is(.sfqc-guide, .sfqc-viz) .cssg .card h4 {
   margin: 0 0 8px;
   font: 700 15px var(--sans);
   color: var(--ink);
 }
 
-.sfqc-guide .cssg dl {
+:is(.sfqc-guide, .sfqc-viz) .cssg dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 6px 14px;
@@ -806,104 +805,104 @@
   font-size: 15px;
 }
 
-.sfqc-guide .cssg dt {
+:is(.sfqc-guide, .sfqc-viz) .cssg dt {
   font-weight: 600;
   color: var(--mute);
 }
 
-.sfqc-guide .cssg dd {
+:is(.sfqc-guide, .sfqc-viz) .cssg dd {
   margin: 0;
 }
 
-.sfqc-guide .cssg dd .katex {
+:is(.sfqc-guide, .sfqc-viz) .cssg dd .katex {
   white-space: nowrap;
 }
 
 @media (max-width: 600px) {
-  .sfqc-guide .cssg dl {
+  :is(.sfqc-guide, .sfqc-viz) .cssg dl {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
 
-  .sfqc-guide .cssg dd {
+  :is(.sfqc-guide, .sfqc-viz) .cssg dd {
     margin-bottom: 8px;
   }
 
-  .sfqc-guide .cssg dd .katex {
+  :is(.sfqc-guide, .sfqc-viz) .cssg dd .katex {
     white-space: normal;
   }
 }
 
-.sfqc-guide .cssg .verdict {
+:is(.sfqc-guide, .sfqc-viz) .cssg .verdict {
   font-weight: 700;
 }
 
-.sfqc-guide .cssg .verdict.bad {
+:is(.sfqc-guide, .sfqc-viz) .cssg .verdict.bad {
   color: var(--warn);
 }
 
-.sfqc-guide .cssg .card p.small {
+:is(.sfqc-guide, .sfqc-viz) .cssg .card p.small {
   margin: 0;
 }
 
 /* Step 13: grid face and vertex checks */
-.sfqc-guide .geom {
+:is(.sfqc-guide, .sfqc-viz) .geom {
   display: block;
   width: 100%;
   max-width: 340px;
   margin: 0 auto;
 }
 
-.sfqc-guide .geom .gg {
+:is(.sfqc-guide, .sfqc-viz) .geom .gg {
   stroke: var(--line);
   stroke-width: 2;
 }
 
-.sfqc-guide .geom .gk {
+:is(.sfqc-guide, .sfqc-viz) .geom .gk {
   stroke-width: 2.5;
 }
 
-.sfqc-guide .geom .gk.b,
-.sfqc-guide .geom .gc.b {
+:is(.sfqc-guide, .sfqc-viz) .geom .gk.b,
+:is(.sfqc-guide, .sfqc-viz) .geom .gc.b {
   stroke: var(--bit);
 }
 
-.sfqc-guide .geom .gk.s,
-.sfqc-guide .geom .gc.s {
+:is(.sfqc-guide, .sfqc-viz) .geom .gk.s,
+:is(.sfqc-guide, .sfqc-viz) .geom .gc.s {
   stroke: var(--sign);
 }
 
-.sfqc-guide .geom .gq {
+:is(.sfqc-guide, .sfqc-viz) .geom .gq {
   fill: var(--bg);
   stroke: var(--ink);
   stroke-width: 1.6;
 }
 
-.sfqc-guide .geom .gq.dim {
+:is(.sfqc-guide, .sfqc-viz) .geom .gq.dim {
   opacity: 0.35;
 }
 
-.sfqc-guide .geom .gc {
+:is(.sfqc-guide, .sfqc-viz) .geom .gc {
   fill: var(--bg);
   stroke-width: 2.4;
 }
 
-.sfqc-guide .geom .gl {
+:is(.sfqc-guide, .sfqc-viz) .geom .gl {
   font: italic 17px var(--math);
   fill: var(--ink);
 }
 
-.sfqc-guide .out p {
+:is(.sfqc-guide, .sfqc-viz) .out p {
   margin: 0 0 6px;
   font-size: 0.92rem;
 }
 
 /* ---------- Code Family Map ---------- */
-.sfqc-guide .fam {
+:is(.sfqc-guide, .sfqc-viz) .fam {
   font-size: 0.9rem;
 }
 
-.sfqc-guide .fam-h {
+:is(.sfqc-guide, .sfqc-viz) .fam-h {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
@@ -911,15 +910,15 @@
   margin-bottom: 10px;
 }
 
-.sfqc-guide .fam-h b {
+:is(.sfqc-guide, .sfqc-viz) .fam-h b {
   font: 700 1.08rem var(--disp);
 }
 
-.sfqc-guide .fam-h span {
+:is(.sfqc-guide, .sfqc-viz) .fam-h span {
   color: var(--mute);
 }
 
-.sfqc-guide .fam-in {
+:is(.sfqc-guide, .sfqc-viz) .fam-in {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 13em);
   gap: 14px;
@@ -928,57 +927,57 @@
   padding: 14px;
 }
 
-.sfqc-guide .fam > .fam-h {
+:is(.sfqc-guide, .sfqc-viz) .fam > .fam-h {
   margin-left: 4px;
 }
 
-.sfqc-guide .fam-css {
+:is(.sfqc-guide, .sfqc-viz) .fam-css {
   border: 2px solid var(--ink);
   border-radius: 6px;
   padding: 14px;
   background: var(--bg);
 }
 
-.sfqc-guide .fam-cols {
+:is(.sfqc-guide, .sfqc-viz) .fam-cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
-.sfqc-guide .fam-col {
+:is(.sfqc-guide, .sfqc-viz) .fam-col {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 10px 12px;
 }
 
-.sfqc-guide .fam-col h4 {
+:is(.sfqc-guide, .sfqc-viz) .fam-col h4 {
   font: 700 0.96rem var(--disp);
   margin: 0 0 4px;
 }
 
-.sfqc-guide .fam-col p {
+:is(.sfqc-guide, .sfqc-viz) .fam-col p {
   color: var(--mute);
   font-size: 0.85rem;
   margin: 0 0 8px;
 }
 
-.sfqc-guide .fam ul {
+:is(.sfqc-guide, .sfqc-viz) .fam ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sfqc-guide .fam li {
+:is(.sfqc-guide, .sfqc-viz) .fam li {
   padding: 5px 0;
   border-top: 1px solid var(--line);
 }
 
-.sfqc-guide .fam li.dual::before {
+:is(.sfqc-guide, .sfqc-viz) .fam li.dual::before {
   content: "◆ ";
   color: var(--warn);
 }
 
-.sfqc-guide .fam li em {
+:is(.sfqc-guide, .sfqc-viz) .fam li em {
   display: block;
   font-style: normal;
   font-size: 0.8rem;
@@ -986,80 +985,227 @@
   margin-left: 1.1em;
 }
 
-.sfqc-guide .fam-other {
+:is(.sfqc-guide, .sfqc-viz) .fam-other {
   color: var(--mute);
   font-size: 0.85rem;
   margin: 10px 0 0;
 }
 
-.sfqc-guide .fam-not {
+:is(.sfqc-guide, .sfqc-viz) .fam-not {
   border: 1px dashed var(--mute);
   border-radius: 6px;
   padding: 12px;
   align-self: start;
 }
 
-.sfqc-guide .fam-not b {
+:is(.sfqc-guide, .sfqc-viz) .fam-not b {
   font: 700 1rem var(--disp);
 }
 
 @container (max-width: 760px) {
-  .sfqc-guide .fam-in {
+  :is(.sfqc-guide, .sfqc-viz) .fam-in {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 820px) {
-  .sfqc-guide .cols,
-  .sfqc-guide .fam-in {
+  :is(.sfqc-guide, .sfqc-viz) .cols,
+  :is(.sfqc-guide, .sfqc-viz) .fam-in {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-  .sfqc-guide .mat td button,
-  .sfqc-guide .mat td .cel,
-  .sfqc-guide .mat .syn {
+  :is(.sfqc-guide, .sfqc-viz) .mat td button,
+  :is(.sfqc-guide, .sfqc-viz) .mat td .cel,
+  :is(.sfqc-guide, .sfqc-viz) .mat .syn {
     width: 25px;
     height: 25px;
   }
 
-  .sfqc-guide .mat {
+  :is(.sfqc-guide, .sfqc-viz) .mat {
     border-spacing: 2px;
   }
 
-  .sfqc-guide .mat tbody th {
+  :is(.sfqc-guide, .sfqc-viz) .mat tbody th {
     white-space: normal;
     max-width: 5.5em;
     font-size: 12px;
   }
 
-  .sfqc-guide .fam-cols,
-  .sfqc-guide .two {
+  :is(.sfqc-guide, .sfqc-viz) .fam-cols,
+  :is(.sfqc-guide, .sfqc-viz) .two {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .sfqc-guide .bar {
+  :is(.sfqc-guide, .sfqc-viz) .bar {
     grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 3em;
   }
 
-  .sfqc-guide .ovr {
+  :is(.sfqc-guide, .sfqc-viz) .ovr {
     grid-template-columns: 4.2em repeat(5, minmax(0, 1fr));
   }
 
-  .sfqc-guide .lt {
+  :is(.sfqc-guide, .sfqc-viz) .lt {
     font-size: 21px;
   }
 }
 
-.sfqc-guide button .katex {
+:is(.sfqc-guide, .sfqc-viz) button .katex {
   font-size: 1.08em;
 }
 
-.sfqc-guide .light .katex {
+:is(.sfqc-guide, .sfqc-viz) .light .katex {
   font-size: 1.1em;
 }
 
-.sfqc-guide .mat th .katex {
+:is(.sfqc-guide, .sfqc-viz) .mat th .katex {
   font-size: 1.12em;
+}
+
+/* ---------- Side-Note Circuits & 3-Bit Cube ---------- */
+:is(
+  .sfqc-guide .note .enc,
+  .sfqc-guide .note .htest,
+  .prose .note .enc,
+  .prose .note .htest,
+  .enc.sfqc-viz,
+  .htest.sfqc-viz
+) {
+  max-width: 340px;
+  margin: 2px 0 6px;
+}
+
+:is(.sfqc-guide .cube-row, .prose .cube-row, .cube-row.sfqc-viz) {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube-fig {
+  flex: 0 0 220px;
+  margin: 0 0 10px;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube .e {
+  stroke: var(--mute);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube .e.k {
+  stroke: var(--bit);
+  stroke-width: 2.6;
+  stroke-dasharray: none;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube .v {
+  fill: var(--bg);
+  stroke: var(--mute);
+  stroke-width: 1.5;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube .v.k {
+  fill: var(--bit);
+  stroke: var(--bit);
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube text {
+  font: 13px var(--mono);
+  fill: var(--mute);
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube text.k {
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cube-cap {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--mute);
+  margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+  :is(.sfqc-guide .cube-row, .prose .cube-row, .cube-row.sfqc-viz) {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  :is(.sfqc-guide, .sfqc-viz) .cube-fig {
+    flex: none;
+    width: 100%;
+    margin: 0 0 8px;
+  }
+
+  :is(.sfqc-guide, .sfqc-viz) .cube-fig .cube {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
+:is(.sfqc-guide .xform, .prose .xform, .xform.sfqc-viz) {
+  margin: 4px 0 14px;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .xform .csvg {
+  margin-bottom: 6px;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .xcaps {
+  display: grid;
+  margin-bottom: 8px;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .xcaps p {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 0.94em;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .xcaps p[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+:is(.sfqc-guide .xform .ctl, .xform.sfqc-viz .ctl) {
+  margin: 0;
+}
+
+:is(.sfqc-guide .xform, .xform.sfqc-viz) button {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 1400px) {
+  .margins .cube-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .margins .cube-fig {
+    flex: none;
+    width: 100%;
+    margin: 0 0 6px;
+  }
+
+  .margins .cube-fig .cube {
+    max-width: min(100%, 280px);
+    margin: 0 auto;
+  }
+
+  .margins .note .enc,
+  .margins .note .htest {
+    max-width: min(100%, 360px);
+  }
 }

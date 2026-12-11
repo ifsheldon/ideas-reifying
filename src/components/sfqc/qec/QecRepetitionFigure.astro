@@ -1,0 +1,44 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz sfqc-viz" id="fig-rep" data-locale={locale}>
+  <div class="rep" role="group" aria-label={zh ? "三个量子比特和两个校验" : "Three qubits and two checks"}>
+    <button type="button" class="qb" data-i="0" aria-pressed="false" aria-label={zh ? "翻转量子比特 0" : "Flip qubit 0"}>
+      0
+    </button>
+    <span class="light" data-c="0" aria-hidden="true"><Tex tex="c_0" /></span>
+    <button type="button" class="qb" data-i="1" aria-pressed="false" aria-label={zh ? "翻转量子比特 1" : "Flip qubit 1"}>
+      1
+    </button>
+    <span class="light" data-c="1" aria-hidden="true"><Tex tex="c_1" /></span>
+    <button type="button" class="qb" data-i="2" aria-pressed="false" aria-label={zh ? "翻转量子比特 2" : "Flip qubit 2"}>
+      2
+    </button>
+  </div>
+  <div class="out" aria-live="polite"></div>
+  <figcaption>
+    {zh ? (
+      <>
+        点击量子比特，翻转它的比特值。它们按 ket 的顺序排列，所以量子比特 0 在最左边。校验 <Tex tex="c_0" /> 比较量子比特
+        0 和 1，校验 <Tex tex="c_1" /> 比较量子比特 1 和
+        2，下表中对应的一行会亮起，并给出纠正方法。翻转两个量子比特，看看译码器怎样猜错。
+      </>
+    ) : (
+      <>
+        Click qubits to flip their bits. They are laid out in ket order, so qubit 0 is on the left. Check{" "}
+        <Tex tex="c_0" /> compares qubits 0 and 1, check <Tex tex="c_1" /> compares qubits 1 and 2, and the matching row
+        of the table below lights up with the correction. Flip two qubits to watch the decoder guess wrong.
+      </>
+    )}
+  </figcaption>
+</figure>

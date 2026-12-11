@@ -1,0 +1,70 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<div class="xform sfqc-viz" data-locale={locale}>
+  <div class="circ"></div>
+  <div class="xcaps" aria-live="polite">
+    {
+      zh ? (
+        <>
+          <p data-f="0">
+            <b>1/4 · 本步的配方：</b>在量子比特 0 和 1 上加 <Tex tex="H" />，从每个量子比特各接一个 CNOT 到初始为{" "}
+            <Tex tex={String.raw`\ket{0}`} /> 的暂存量子比特 2，再在量子比特 0 和 1 上加 <Tex tex="H" />。
+          </p>
+          <p data-f="1" hidden>
+            <b>2/4 · 重新分组：</b>量子比特 0 上的 <Tex tex="H" /> 不碰量子比特 1，也不碰它的 CNOT，所以这些门可以互换次序。现在每个
+            CNOT 都夹在它自己那个数据量子比特上的两个 <Tex tex="H" /> 之间（方框内）。
+          </p>
+          <p data-f="2" hidden>
+            <b>3/4 · 改写每个方框：</b>控制位两侧各夹一个 <Tex tex="H" /> 的 CNOT，等于方向反过来、在另一个量子比特两侧各夹一个{" "}
+            <Tex tex="H" /> 的 CNOT（原因见下文）。于是每个方框都变成一个从暂存位指向数据量子比特的 CNOT，夹在暂存位上的两个{" "}
+            <Tex tex="H" /> 之间。中间高亮的两个 <Tex tex="H" /> 门紧挨在一起。
+          </p>
+          <p data-f="3" hidden>
+            <b>4/4 · 因为 <Tex tex="HH = I" />，它们相互抵消：</b>剩下的电路里，<Tex tex="H" /> 把暂存位的{" "}
+            <Tex tex={String.raw`\ket{0}`} /> 变成 <Tex tex={String.raw`\ket{+}`} />，两个 CNOT 从暂存位指向量子比特 0 和 1，最后一个{" "}
+            <Tex tex="H" /> 把暂存位的 <Tex tex={String.raw`\pm`} /> 值变成一个可以读取的比特。
+          </p>
+        </>
+      ) : (
+        <>
+          <p data-f="0">
+            <b>1 of 4. The recipe from this step.</b> <Tex tex="H" /> on qubits 0 and 1, a CNOT from each into the
+            scratch qubit 2, which starts in <Tex tex={String.raw`\ket{0}`} />, then <Tex tex="H" /> on qubits 0 and 1 again.
+          </p>
+          <p data-f="1" hidden>
+            <b>2 of 4. Regroup.</b> <Tex tex="H" /> on qubit 0 does not touch qubit 1 or its CNOT, so the gates can
+            slide past each other. Each CNOT now sits between the two <Tex tex="H" /> gates on its own data qubit
+            (boxed).
+          </p>
+          <p data-f="2" hidden>
+            <b>3 of 4. Rewrite each box.</b> A CNOT with <Tex tex="H" /> on both ends of its control equals the reversed
+            CNOT with <Tex tex="H" /> on both ends of the other qubit (why: below). So each box is now a CNOT from the
+            scratch onto a data qubit, between two <Tex tex="H" /> gates on the scratch. The two highlighted{" "}
+            <Tex tex="H" /> gates in the middle are next to each other.
+          </p>
+          <p data-f="3" hidden>
+            <b>4 of 4. They cancel, since <Tex tex="HH = I" />.</b> What is left: <Tex tex="H" /> turns the scratch’s{" "}
+            <Tex tex={String.raw`\ket{0}`} /> into <Tex tex={String.raw`\ket{+}`} />, two CNOTs point from the scratch onto qubits 0 and 1, and a
+            last <Tex tex="H" /> turns the scratch’s <Tex tex={String.raw`\pm`} /> value into a bit to read.
+          </p>
+        </>
+      )
+    }
+  </div>
+  <div class="ctl">
+    <button type="button" data-act="prev">{zh ? "上一步" : "Previous"}</button>
+    <button type="button" data-act="next">{zh ? "下一步" : "Next"}</button>
+    <span class="dots" aria-hidden="true"></span>
+  </div>
+</div>

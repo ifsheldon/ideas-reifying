@@ -1,0 +1,54 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz sfqc-viz" id="fig-disc" data-locale={locale}>
+  <label class="sl1">
+    <span>
+      {zh ? (
+        <>量子比特 0 上的旋转 <Tex tex={String.raw`\theta`} /></>
+      ) : (
+        <>Rotation <Tex tex={String.raw`\theta`} /> on qubit 0</>
+      )}
+    </span>
+    <input
+      type="range"
+      min="0"
+      max="90"
+      step="1"
+      value="20"
+      aria-label={zh ? "旋转角 theta，单位为度" : "rotation angle theta in degrees"}
+    />
+    <output class="thv">20°</output>
+  </label>
+  <div class="out" aria-live="polite"></div>
+  <div class="ctl">
+    <button type="button" data-act="one">{zh ? "读出校正子" : "Read the syndrome"}</button>
+    <button type="button" data-act="many">{zh ? "读 1,000 个全新副本" : "Read 1,000 fresh copies"}</button>
+  </div>
+  <p class="res" aria-live="polite"></p>
+  <figcaption>
+    {zh ? (
+      <>
+        拖动 <Tex tex={String.raw`\theta`} />，设定旋转的大小。无论 <Tex tex={String.raw`\theta`} />{" "}
+        取何值，一次读出都只有两种结果，每种结果都留下一个确切的态：要么没有错误，要么是量子比特 0
+        上一次干净的比特翻转。随 <Tex tex={String.raw`\theta`} /> 变化的，只有这两种结果各自的概率。
+      </>
+    ) : (
+      <>
+        Drag <Tex tex={String.raw`\theta`} /> to set the size of the rotation. Whatever <Tex tex={String.raw`\theta`} /> is, a reading has only
+        two outcomes, and each leaves an exact state: no error, or one clean bit flip on qubit 0. Only the probabilities
+        depend on <Tex tex={String.raw`\theta`} />.
+      </>
+    )}
+  </figcaption>
+</figure>

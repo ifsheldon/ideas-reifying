@@ -1,0 +1,91 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-two" data-locale={locale}>
+  <div class="circ"></div>
+  <div class="caps">
+    {
+      zh ? (
+        <>
+          <p data-f="0">
+            <b>1/6 · <Tex tex={String.raw`C = Z\otimes Z`} /> 的 Hadamard 测试：</b><Tex tex="H" /> 把暂存量子比特置于{" "}
+            <Tex tex={String.raw`(\ket{0} + \ket{1})/\sqrt{2}`} />；受控 <Tex tex="C" /> 是暂存位上的一个控制点，连着两量子比特门{" "}
+            <Tex tex={String.raw`Z\otimes Z`} />，它只在暂存位为 1 的分支里对数据施加 <Tex tex={String.raw`Z\otimes Z`} />；第二个{" "}
+            <Tex tex="H" /> 把两个分支相加或相减。
+          </p>
+          <p data-f="1" hidden>
+            <b>2/6 · 把 <Tex tex={String.raw`Z\otimes Z`} /> 拆成每个量子比特一个 <Tex tex="Z" />：</b><Tex tex={String.raw`Z\otimes Z`} />{" "}
+            就是在数据量子比特 0 和 1 上各做一个 <Tex tex="Z" />。只在暂存位为 1 时把两个都做，就等于两个受控{" "}
+            <Tex tex="Z" /> 门，分别连到两个数据量子比特。
+          </p>
+          <p data-f="2" hidden>
+            <b>3/6 · 受控 <Tex tex="Z" /> 对它的两个量子比特一视同仁：</b>它只把 <Tex tex={String.raw`\ket{11}`} /> 乘以{" "}
+            <Tex tex="-1" />，所以哪个量子比特都可以叫作控制位。把两端都画成圆点。
+          </p>
+          <p data-f="3" hidden>
+            <b>4/6 · 插入 <Tex tex="HH = I" />：</b>位置在暂存线上两个受控 <Tex tex="Z" /> 门之间（高亮处）。电路没有任何改变。
+          </p>
+          <p data-f="4" hidden>
+            <b>5/6 · 把每个受控 <Tex tex="Z" /> 与两旁的 Hadamard 门归为一组：</b>在暂存量子比特上{" "}
+            <Tex tex="HZH = X" />，所以每一组都是一个从数据量子比特指向暂存位的 CNOT。
+          </p>
+          <p data-f="5" hidden>
+            <b>6/6 · 第 3 步的电路：</b>两个 CNOT 把数据比特 XOR 进暂存位，且只读取暂存位。同一个电路，两种读法。
+          </p>
+        </>
+      ) : (
+        <>
+          <p data-f="0">
+            <b>1 of 6. The Hadamard test for <Tex tex={String.raw`C = Z\otimes Z`} />.</b> <Tex tex="H" /> puts the scratch qubit
+            in <Tex tex={String.raw`(\ket{0} + \ket{1})/\sqrt{2}`} />, the controlled-<Tex tex="C" />, one dot on the scratch
+            joined to the two-qubit gate <Tex tex={String.raw`Z\otimes Z`} />, applies <Tex tex={String.raw`Z\otimes Z`} /> to the data only
+            in the branch where the scratch is 1, and the second <Tex tex="H" /> adds or subtracts the two branches.
+          </p>
+          <p data-f="1" hidden>
+            <b>2 of 6. Split <Tex tex={String.raw`Z\otimes Z`} /> into one <Tex tex="Z" /> per qubit.</b>{" "}
+            <Tex tex={String.raw`Z\otimes Z`} /> is a <Tex tex="Z" /> on data qubit 0 and a <Tex tex="Z" /> on data qubit 1. Doing
+            both only when the scratch is 1 is the same as two controlled-<Tex tex="Z" /> gates, one onto each data
+            qubit.
+          </p>
+          <p data-f="2" hidden>
+            <b>3 of 6. A controlled-<Tex tex="Z" /> treats its two qubits alike.</b> It only multiplies{" "}
+            <Tex tex={String.raw`\ket{11}`} /> by <Tex tex="-1" />, so either qubit can be called the control. Draw both ends as
+            dots.
+          </p>
+          <p data-f="3" hidden>
+            <b>4 of 6. Insert <Tex tex="HH = I" /></b> on the scratch wire between the two controlled-
+            <Tex tex="Z" /> gates (highlighted). This changes nothing.
+          </p>
+          <p data-f="4" hidden>
+            <b>5 of 6. Group each controlled-<Tex tex="Z" /> with the Hadamards beside it.</b> On the scratch qubit{" "}
+            <Tex tex="HZH = X" />, so each group is a CNOT from a data qubit onto the scratch.
+          </p>
+          <p data-f="5" hidden>
+            <b>6 of 6. Step 3’s circuit.</b> Two CNOTs XOR the data bits into the scratch, and only the scratch is read.
+            One circuit, two readings.
+          </p>
+        </>
+      )
+    }
+  </div>
+  <div class="ctl">
+    <button type="button" data-act="prev">{zh ? "上一步" : "Previous"}</button>
+    <button type="button" data-act="next">{zh ? "下一步" : "Next"}</button>
+    <span class="dots" aria-hidden="true"></span>
+  </div>
+  <figcaption>
+    {zh
+      ? "逐步查看从 Hadamard 测试到双 CNOT 电路的改写。"
+      : "Step through the rewrite from the Hadamard test to the two-CNOT circuit."}
+  </figcaption>
+</figure>

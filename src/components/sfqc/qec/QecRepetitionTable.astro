@@ -1,0 +1,81 @@
+---
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+
+const labels = zh
+  ? {
+      err: "错误",
+      state: "出错后的态",
+      syn: "校正子 (c₀, c₁)",
+      corr: "纠正",
+    }
+  : {
+      err: "Error",
+      state: "State after the error",
+      syn: "Syndrome (c₀, c₁)",
+      corr: "Correction",
+    };
+
+const rows = zh
+  ? [
+      { s: "00", err: "无", state: "a\\ket{000} + b\\ket{111}", syn: "(0, 0)", corrText: "什么都不做", qubit: -1 },
+      { s: "10", err: "量子比特 0 上的比特翻转", state: "a\\ket{100} + b\\ket{011}", syn: "(1, 0)", qubit: 0 },
+      { s: "11", err: "量子比特 1 上的比特翻转", state: "a\\ket{010} + b\\ket{101}", syn: "(1, 1)", qubit: 1 },
+      { s: "01", err: "量子比特 2 上的比特翻转", state: "a\\ket{001} + b\\ket{110}", syn: "(0, 1)", qubit: 2 },
+    ]
+  : [
+      { s: "00", err: "None", state: "a\\ket{000} + b\\ket{111}", syn: "(0, 0)", corrText: "Nothing", qubit: -1 },
+      { s: "10", err: "Bit flip on qubit 0", state: "a\\ket{100} + b\\ket{011}", syn: "(1, 0)", qubit: 0 },
+      { s: "11", err: "Bit flip on qubit 1", state: "a\\ket{010} + b\\ket{101}", syn: "(1, 1)", qubit: 1 },
+      { s: "01", err: "Bit flip on qubit 2", state: "a\\ket{001} + b\\ket{110}", syn: "(0, 1)", qubit: 2 },
+    ];
+---
+
+<div class="prose-table-wrap" tabindex="0" role="region" aria-label={zh ? "重复码校正子表" : "Repetition code syndrome table"}>
+  <table class="stack" id="rep-table">
+    <thead>
+      <tr>
+        <th>{labels.err}</th>
+        <th>{labels.state}</th>
+        <th>
+          {zh ? "校正子 " : "Syndrome "}
+          <Tex tex="(c_0, c_1)" />
+        </th>
+        <th>{labels.corr}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr data-s={row.s}>
+            <td data-l={labels.err}>{row.err}</td>
+            <td data-l={labels.state}>
+              <Tex tex={row.state} />
+            </td>
+            <td data-l={labels.syn}>{row.syn}</td>
+            <td data-l={labels.corr}>
+              {row.corrText ? (
+                row.corrText
+              ) : zh ? (
+                <>
+                  对量子比特 {row.qubit} 做 <Tex tex="X" />
+                </>
+              ) : (
+                <>
+                  <Tex tex="X" /> on qubit {row.qubit}
+                </>
+              )}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
