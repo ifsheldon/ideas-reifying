@@ -1,16 +1,16 @@
 ---
-import { SFQC_FIRST_PART, SFQC_SERIES } from "@/data/series";
-import { sfqcQecUrl } from "@/i18n/ui";
+import { SFQC_SERIES } from "@/data/series";
+import { getAllSfqcPosts } from "@/data/sfqc";
+import { sfqcPostUrl } from "@/i18n/ui";
 import SeriesIndexPage from "@/views/SeriesIndexPage.astro";
 
 const locale = "zh";
-const items = [
-  {
-    href: sfqcQecUrl(locale),
-    title: SFQC_FIRST_PART.title[locale],
-    summary: SFQC_FIRST_PART.summary[locale],
-  },
-];
+const posts = await getAllSfqcPosts();
+const items = posts.map((post) => ({
+  href: sfqcPostUrl(locale, post.slug),
+  title: post.title[locale],
+  summary: post.description[locale],
+}));
 ---
 
 <SeriesIndexPage locale={locale} series={SFQC_SERIES} items={items} />

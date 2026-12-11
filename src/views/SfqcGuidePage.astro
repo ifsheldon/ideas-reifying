@@ -2,81 +2,102 @@
 import "katex/dist/katex.min.css";
 import "@/styles/sfqc-prose.css";
 import "@/styles/sfqc-figures.css";
+import { render } from "astro:content";
 import BackLink from "@/components/BackLink.astro";
+import QecHeroMountain from "@/components/sfqc/qec/QecHeroMountain.astro";
 import TocRail from "@/components/TocRail.astro";
 import { SFQC_SERIES } from "@/data/series";
-import { type Locale, sfqcQecUrl, sfqcUrl, UI_COPY } from "@/i18n/ui";
+import type { SfqcEntry } from "@/data/sfqc";
+import { type Locale, sfqcPostUrl, sfqcUrl, UI_COPY } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getSfqcGuide } from "@/lib/sfqc/build";
-import { type PartId, T } from "@/lib/sfqc/i18n";
 
 interface Props {
   locale: Locale;
+  post: SfqcEntry;
 }
 
-const { locale } = Astro.props;
+const { locale, post } = Astro.props;
 const siteText = UI_COPY[locale];
 const otherLocale: Locale = locale === "zh" ? "en" : "zh";
-const g = getSfqcGuide(locale);
-const t = T[locale];
+const contentLocale: Locale = post.locales.includes(locale) ? locale : (post.locales[0] ?? "en");
 
-const topLinks: [string, string][] = (
-  ["intro", "start", "part-1", "part-2", "part-3", "part-4", "glossary", "references"] as const
-).map((id) => {
-  if (id === "intro") return [id, t.intro];
-  if (id === "start") return [id, t.start];
-  if (id === "glossary") return [id, t.glossary];
-  if (id === "references") return [id, t.references];
-  const num = id.slice(5);
-  return [id, `${num} ${t.parts[id as PartId]}`];
-});
+const entry = post.entries[contentLocale];
+if (!entry) {
+  throw new Error(`Missing sfqc entry for ${post.slug} (${contentLocale})`);
+}
+
+const { Content, headings } = await render(entry);
+const { data } = entry;
+
+const canonicalPath = sfqcPostUrl(contentLocale, post.slug);
+const zhAlternatePath = post.locales.includes("zh") ? sfqcPostUrl("zh", post.slug) : undefined;
+const enAlternatePath = post.locales.includes("en") ? sfqcPostUrl("en", post.slug) : undefined;
+const langSwitchHref = sfqcPostUrl(otherLocale, post.slug);
+
+const fullTitle = post.title[contentLocale];
+const topLinks = data.topSections ?? [];
+const tocItems = data.toc
+  ? data.toc.map((it, idx) => ({
+      id: it.id,
+      label: it.label,
+      number: it.kind === "part" ? undefined : (it.number ?? ""),
+      kind: it.kind,
+      isFirst: idx === 0,
+      group: it.group,
+    }))
+  : headings
+      .filter((h) => h.depth >= 2 && h.depth <= 3)
+      .map((h) => ({ id: h.slug, label: h.text, depth: h.depth as 2 | 3 }));
 ---
 
 <BaseLayout
-  title={`${g.title} | ${siteText.siteTitle}`}
-  description={g.description}
+  title={`${fullTitle} | ${siteText.siteTitle}`}
+  description={data.description}
   locale={locale}
-  canonicalPath={sfqcQecUrl(locale)}
-  zhAlternatePath="/south-face-of-qc/qec/"
-  enAlternatePath="/en/south-face-of-qc/qec/"
+  canonicalPath={canonicalPath}
+  zhAlternatePath={zhAlternatePath}
+  enAlternatePath={enAlternatePath}
   activeNav="sfqc"
   surfaceKind="sfqc"
-  langSwitchHref={sfqcQecUrl(otherLocale)}
+  langSwitchHref={langSwitchHref}
 >
-  <article class="sfqc-guide" data-sfqc-lang={locale}>
+  <article class="sfqc-guide" data-sfqc-lang={contentLocale}>
     <header class="shell sfqc-header">
       <BackLink href={sfqcUrl(locale)} label={SFQC_SERIES.title[locale]} placement="mobile-header" />
-      <h1 class="sfqc-title"><Fragment set:html={g.h1} /></h1>
-      <p class="sfqc-lead"><Fragment set:html={g.lead} /></p>
-      <figure class="sfqc-hero-mtn"><Fragment set:html={g.heroFigure} /></figure>
+      <h1 class="sfqc-title">
+        {data.title}
+        {data.subtitle && <span class="h1-sub">{data.subtitle}</span>}
+      </h1>
+      {data.lead && <p class="sfqc-lead">{data.lead}</p>}
+      {data.hero === "qec-mountain" && <QecHeroMountain locale={contentLocale} />}
     </header>
 
-    <nav class="sfqc-top-toc" aria-label={t.sections}>
-      <div class="shell sfqc-top-toc-inner">
-        {topLinks.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-      </div>
-    </nav>
+    {
+      topLinks.length > 0 && (
+        <nav class="sfqc-top-toc" aria-label={locale === "zh" ? "章节" : "Sections"}>
+          <div class="shell sfqc-top-toc-inner">
+            {topLinks.map((section) => (
+              <a href={`#${section.id}`}>{section.label}</a>
+            ))}
+          </div>
+        </nav>
+      )
+    }
 
     <div class="shell">
       <div class="sfqc-workspace left-rail-stage">
         <TocRail
-          title={t.contents}
-          ariaLabel={t.contents}
-          ordered
-          items={g.toc.map((it, idx) => ({
-            id: it.id,
-            label: it.label,
-            number: it.kind === "pt" ? undefined : (it.n ?? ""),
-            kind: it.kind === "pt" ? "part" : it.kind === "sub" ? "sub" : "item",
-            isFirst: idx === 0,
-          }))}
+          title={siteText.tocTitle}
+          ariaLabel={siteText.tocTitle}
+          ordered={Boolean(data.toc)}
+          items={tocItems}
           backHref={sfqcUrl(locale)}
           backLabel={SFQC_SERIES.title[locale]}
         />
 
-        <div class="doc">
-          <Fragment set:html={g.body} />
-          <p class="sfqc-colophon">{t.foot}</p>
+        <div class="doc" lang={contentLocale !== locale ? contentLocale : undefined}>
+          <Content />
+          {data.colophon && <p class="sfqc-colophon">{data.colophon}</p>}
         </div>
       </div>
     </div>

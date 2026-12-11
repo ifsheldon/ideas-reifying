@@ -52,17 +52,6 @@ export const SFQC_SERIES: SeriesMeta = {
   },
 };
 
-export const SFQC_FIRST_PART: Record<"title" | "summary", Record<Locale, string>> = {
-  title: {
-    zh: "量子纠错的南坡：写给计算机背景学习者的量子纠错入门",
-    en: "South Face of Quantum Error Correction: An introduction to QEC for CS learners",
-  },
-  summary: {
-    zh: "本指南是一条通往 CSS 码及其各大码族的登山路线，写给懂线性代数和量子计算基础、却没学过物理和经典编码理论的读者。每一步都从一个问题出发，公式、术语和物理概念都只作为答案出场；每个术语也都用它所做的计算来定义。",
-    en: "This guide is a route up to CSS codes, and the code families built from them, for learners who know linear algebra and basic quantum computing but no physics or classical coding theory. Every step starts from a problem. Each formula, term or piece of physics enters only as the answer to that problem, and every term is defined by what it computes.",
-  },
-};
-
 export const RUSTWHY_SERIES: SeriesMeta = {
   id: "rustwhy",
   navKey: "rustwhy",

@@ -20,8 +20,8 @@ export function sfqcUrl(locale: Locale): string {
   return locale === "zh" ? "/south-face-of-qc/" : "/en/south-face-of-qc/";
 }
 
-export function sfqcQecUrl(locale: Locale): string {
-  return locale === "zh" ? "/south-face-of-qc/qec/" : "/en/south-face-of-qc/qec/";
+export function sfqcPostUrl(locale: Locale, slug: string): string {
+  return locale === "zh" ? `/south-face-of-qc/${slug}/` : `/en/south-face-of-qc/${slug}/`;
 }
 
 export function rustwhyUrl(locale: Locale): string {

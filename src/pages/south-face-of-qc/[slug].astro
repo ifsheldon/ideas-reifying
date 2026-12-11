@@ -1,0 +1,20 @@
+---
+import { getAllSfqcPosts, type SfqcEntry } from "@/data/sfqc";
+import SfqcGuidePage from "@/views/SfqcGuidePage.astro";
+
+export async function getStaticPaths() {
+  const posts = await getAllSfqcPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: SfqcEntry;
+}
+
+const { post } = Astro.props;
+---
+
+<SfqcGuidePage locale="zh" post={post} />
