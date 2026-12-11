@@ -241,7 +241,7 @@ button {
   background-color: var(--bg-canvas);
 }
 
-.page-main:focus:not(:focus-visible) {
+.page-main:focus {
   outline: none;
 }
 
