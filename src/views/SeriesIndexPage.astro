@@ -1,5 +1,6 @@
 ---
 import PageHeader from "@/components/PageHeader.astro";
+import SfqcMountainBackdrop from "@/components/SfqcMountainBackdrop.astro";
 import type { SeriesMeta, SeriesPartItem } from "@/data/series";
 import { type Locale, UI_COPY } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -13,6 +14,7 @@ interface Props {
 const { locale, series, items } = Astro.props;
 const t = UI_COPY[locale];
 const isZh = locale === "zh";
+const isSfqc = series.id === "sfqc";
 const canonicalPath = isZh ? series.zhPath : series.enPath;
 const langSwitchHref = isZh ? series.enPath : series.zhPath;
 ---
@@ -29,20 +31,45 @@ const langSwitchHref = isZh ? series.enPath : series.zhPath;
   autoEnRedirectPath={isZh ? series.enPath : undefined}
   langSwitchHref={langSwitchHref}
 >
-  <section class="shell series-index-shell page-shell">
-    <PageHeader title={series.title[locale]} lead={series.intro[locale]} divider />
+  {
+    isSfqc ? (
+      <div class="sfqc-index-page">
+        <div class="sfqc-mtn-layer" aria-hidden="true">
+          <div class="sfqc-mtn-sticky">
+            <SfqcMountainBackdrop />
+          </div>
+        </div>
 
-    <ul class="series-part-list">
-      {
-        items.map((item) => (
-          <li class="series-part-item">
-            <a class="series-part-item-link" href={item.href}>
-              <h2 class="series-part-title">{item.title}</h2>
-              <p class="series-part-summary">{item.summary}</p>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+        <section class="shell series-index-shell page-shell sfqc-index-content">
+          <PageHeader title={series.title[locale]} lead={series.intro[locale]} divider />
+
+          <ul class="series-part-list">
+            {items.map((item) => (
+              <li class="series-part-item">
+                <a class="series-part-item-link" href={item.href}>
+                  <h2 class="series-part-title">{item.title}</h2>
+                  <p class="series-part-summary">{item.summary}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    ) : (
+      <section class="shell series-index-shell page-shell">
+        <PageHeader title={series.title[locale]} lead={series.intro[locale]} divider />
+
+        <ul class="series-part-list">
+          {items.map((item) => (
+            <li class="series-part-item">
+              <a class="series-part-item-link" href={item.href}>
+                <h2 class="series-part-title">{item.title}</h2>
+                <p class="series-part-summary">{item.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </BaseLayout>

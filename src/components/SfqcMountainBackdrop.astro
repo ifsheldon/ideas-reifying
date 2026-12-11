@@ -1,0 +1,121 @@
+---
+// Purely decorative bottom-right anchored SVG mountain backdrop for the South Face of Quantum Computing column page.
+---
+
+<svg
+  class="sfqc-mtn-backdrop"
+  viewBox="0 0 1160 760"
+  preserveAspectRatio="xMaxYMax meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="sfqc-mtn-north" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="var(--mtn-north-top)" />
+      <stop offset="1" stop-color="var(--mtn-north-bottom)" />
+    </linearGradient>
+
+    <linearGradient id="sfqc-mtn-south" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="var(--mtn-south-top)" />
+      <stop offset="1" stop-color="var(--mtn-south-bottom)" />
+    </linearGradient>
+
+    <linearGradient id="sfqc-mtn-far-left" x1="0" y1="0.3" x2="0.85" y2="0.7">
+      <stop offset="0" stop-color="var(--mtn-far-left)" stop-opacity="0" />
+      <stop offset="0.45" stop-color="var(--mtn-far-left)" />
+      <stop offset="1" stop-color="var(--mtn-far-left)" stop-opacity="0.18" />
+    </linearGradient>
+
+    <linearGradient id="sfqc-mtn-far-right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--mtn-far-right)" />
+      <stop offset="1" stop-color="var(--mtn-far-right)" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="sfqc-mtn-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--bg-canvas)" stop-opacity="0" />
+      <stop offset="1" stop-color="var(--bg-canvas)" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+
+  {/* Far distant background ridges fading seamlessly at left and bottom */}
+  <path
+    d="M 0 760 L 40 690 L 145 592 L 240 622 L 355 524 L 470 578 L 560 760 Z"
+    fill="url(#sfqc-mtn-far-left)"
+  />
+  <path
+    d="M 740 760 L 892 430 L 1004 378 L 1094 418 L 1160 390 L 1160 760 Z"
+    fill="url(#sfqc-mtn-far-right)"
+  />
+
+  {/* Main mountain: Sunlit gentle South Face (right) */}
+  <path
+    d="M 688 92 L 772 178 L 868 264 L 972 346 L 1076 418 L 1160 468 L 1160 760 L 584 760 L 608 588 L 638 410 L 668 232 Z"
+    fill="url(#sfqc-mtn-south)"
+  />
+
+  {/* Main mountain: Steep shaded North Face (left) + faceted shadow plane */}
+  <path
+    d="M 196 760 L 284 636 L 328 598 L 398 486 L 454 434 L 526 318 L 590 250 L 688 92 L 668 232 L 638 410 L 608 588 L 584 760 Z"
+    fill="url(#sfqc-mtn-north)"
+  />
+  <path
+    d="M 454 434 L 526 318 L 590 250 L 688 92 L 646 270 L 584 410 L 526 558 L 478 686 L 358 662 Z"
+    fill="var(--mtn-north-facet)"
+  />
+
+  {/* Architectural crestline & summit divide */}
+  <path
+    d="M 196 760 L 284 636 L 328 598 L 398 486 L 454 434 L 526 318 L 590 250 L 688 92 L 772 178 L 868 264 L 972 346 L 1076 418 L 1160 468"
+    fill="none"
+    stroke="var(--mtn-ridge-stroke)"
+    stroke-width="1.2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 688 92 L 668 232 L 638 410 L 608 588 L 584 760"
+    fill="none"
+    stroke="var(--mtn-divide-stroke)"
+    stroke-width="1.05"
+    stroke-linejoin="round"
+  />
+
+  {/* Subtle crevasse / rock hatch contours on the steep North Face */}
+  <g fill="none" stroke="var(--mtn-cool-line)" stroke-width="0.9" stroke-linecap="round">
+    <path d="M 590 250 L 560 322" />
+    <path d="M 526 318 L 588 370" />
+    <path d="M 454 434 L 542 478" />
+    <path d="M 398 486 L 486 556" />
+    <path d="M 328 598 L 430 656" />
+    <path d="M 284 636 L 366 704" />
+  </g>
+
+  {/* Topographic elevation contour curves across the gentle South Face */}
+  <g fill="none" stroke="var(--mtn-warm-line)" stroke-width="0.9" stroke-linecap="round">
+    <path d="M 668 232 Q 764 268 868 264" />
+    <path d="M 652 320 Q 814 364 972 346" />
+    <path d="M 634 422 Q 852 464 1076 418" />
+    <path d="M 616 520 Q 884 558 1160 468" />
+    <path d="M 600 618 Q 894 646 1138 586" />
+    <path d="M 590 698 Q 896 718 1146 668" />
+  </g>
+
+  {/* Dotted switchback trail ascending the South Face to the summit */}
+  <path
+    d="M 1116 672 L 906 610 L 1014 536 L 824 468 L 914 396 L 764 326 L 826 266 L 724 186 L 688 92"
+    fill="none"
+    stroke="var(--mtn-trail)"
+    stroke-width="1.35"
+    stroke-dasharray="3.5 5.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <g fill="var(--bg-canvas)" stroke="var(--mtn-trail)" stroke-width="1.25">
+    <circle cx="906" cy="610" r="2.6" />
+    <circle cx="824" cy="468" r="2.6" />
+    <circle cx="764" cy="326" r="2.6" />
+    <circle cx="688" cy="92" r="2.9" />
+  </g>
+
+  {/* Bottom mist dissolve into page canvas */}
+  <rect y="630" width="1160" height="130" fill="url(#sfqc-mtn-mist)" />
+</svg>

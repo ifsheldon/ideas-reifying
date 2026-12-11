@@ -68,6 +68,140 @@
   --shell-max: calc(var(--container-max) * 1.4);
 }
 
+.page-main:has(> .sfqc-index-page) {
+  display: flex;
+  flex-direction: column;
+}
+
+.sfqc-index-page {
+  position: relative;
+  flex: 1;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+
+  --mtn-sun: rgba(212, 174, 118, 0.2);
+  --mtn-north-top: rgba(31, 59, 82, 0.14);
+  --mtn-north-bottom: rgba(31, 59, 82, 0.025);
+  --mtn-north-facet: rgba(31, 59, 82, 0.065);
+  --mtn-south-top: rgba(204, 178, 138, 0.24);
+  --mtn-south-bottom: rgba(232, 222, 204, 0.05);
+  --mtn-far-left: rgba(31, 59, 82, 0.05);
+  --mtn-far-right: rgba(196, 170, 132, 0.11);
+  --mtn-ridge-stroke: rgba(31, 59, 82, 0.2);
+  --mtn-divide-stroke: rgba(31, 59, 82, 0.14);
+  --mtn-cool-line: rgba(31, 59, 82, 0.13);
+  --mtn-warm-line: rgba(164, 132, 88, 0.21);
+  --mtn-trail: rgba(168, 114, 52, 0.46);
+}
+
+@media (prefers-color-scheme: dark) {
+  .sfqc-index-page {
+    --mtn-sun: rgba(218, 176, 118, 0.09);
+    --mtn-north-top: rgba(151, 186, 216, 0.13);
+    --mtn-north-bottom: rgba(151, 186, 216, 0.02);
+    --mtn-north-facet: rgba(151, 186, 216, 0.06);
+    --mtn-south-top: rgba(188, 158, 118, 0.12);
+    --mtn-south-bottom: rgba(188, 158, 118, 0.02);
+    --mtn-far-left: rgba(151, 186, 216, 0.045);
+    --mtn-far-right: rgba(188, 158, 118, 0.07);
+    --mtn-ridge-stroke: rgba(151, 186, 216, 0.21);
+    --mtn-divide-stroke: rgba(151, 186, 216, 0.15);
+    --mtn-cool-line: rgba(151, 186, 216, 0.12);
+    --mtn-warm-line: rgba(206, 174, 130, 0.17);
+    --mtn-trail: rgba(224, 176, 112, 0.42);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sfqc-index-page {
+  --mtn-sun: rgba(218, 176, 118, 0.09);
+  --mtn-north-top: rgba(151, 186, 216, 0.13);
+  --mtn-north-bottom: rgba(151, 186, 216, 0.02);
+  --mtn-north-facet: rgba(151, 186, 216, 0.06);
+  --mtn-south-top: rgba(188, 158, 118, 0.12);
+  --mtn-south-bottom: rgba(188, 158, 118, 0.02);
+  --mtn-far-left: rgba(151, 186, 216, 0.045);
+  --mtn-far-right: rgba(188, 158, 118, 0.07);
+  --mtn-ridge-stroke: rgba(151, 186, 216, 0.21);
+  --mtn-divide-stroke: rgba(151, 186, 216, 0.15);
+  --mtn-cool-line: rgba(151, 186, 216, 0.12);
+  --mtn-warm-line: rgba(206, 174, 130, 0.17);
+  --mtn-trail: rgba(224, 176, 112, 0.42);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .sfqc-index-page {
+  --mtn-sun: rgba(212, 174, 118, 0.2);
+  --mtn-north-top: rgba(31, 59, 82, 0.14);
+  --mtn-north-bottom: rgba(31, 59, 82, 0.025);
+  --mtn-north-facet: rgba(31, 59, 82, 0.065);
+  --mtn-south-top: rgba(204, 178, 138, 0.24);
+  --mtn-south-bottom: rgba(232, 222, 204, 0.05);
+  --mtn-far-left: rgba(31, 59, 82, 0.05);
+  --mtn-far-right: rgba(196, 170, 132, 0.11);
+  --mtn-ridge-stroke: rgba(31, 59, 82, 0.2);
+  --mtn-divide-stroke: rgba(31, 59, 82, 0.14);
+  --mtn-cool-line: rgba(31, 59, 82, 0.13);
+  --mtn-warm-line: rgba(164, 132, 88, 0.21);
+  --mtn-trail: rgba(168, 114, 52, 0.46);
+}
+
+@supports (color: light-dark(white, black)) {
+  .sfqc-index-page {
+    --mtn-sun: light-dark(rgba(212, 174, 118, 0.2), rgba(218, 176, 118, 0.09));
+    --mtn-north-top: light-dark(rgba(31, 59, 82, 0.14), rgba(151, 186, 216, 0.13));
+    --mtn-north-bottom: light-dark(rgba(31, 59, 82, 0.025), rgba(151, 186, 216, 0.02));
+    --mtn-north-facet: light-dark(rgba(31, 59, 82, 0.065), rgba(151, 186, 216, 0.06));
+    --mtn-south-top: light-dark(rgba(204, 178, 138, 0.24), rgba(188, 158, 118, 0.12));
+    --mtn-south-bottom: light-dark(rgba(232, 222, 204, 0.05), rgba(188, 158, 118, 0.02));
+    --mtn-far-left: light-dark(rgba(31, 59, 82, 0.05), rgba(151, 186, 216, 0.045));
+    --mtn-far-right: light-dark(rgba(196, 170, 132, 0.11), rgba(188, 158, 118, 0.07));
+    --mtn-ridge-stroke: light-dark(rgba(31, 59, 82, 0.2), rgba(151, 186, 216, 0.21));
+    --mtn-divide-stroke: light-dark(rgba(31, 59, 82, 0.14), rgba(151, 186, 216, 0.15));
+    --mtn-cool-line: light-dark(rgba(31, 59, 82, 0.13), rgba(151, 186, 216, 0.12));
+    --mtn-warm-line: light-dark(rgba(164, 132, 88, 0.21), rgba(206, 174, 130, 0.17));
+    --mtn-trail: light-dark(rgba(168, 114, 52, 0.46), rgba(224, 176, 112, 0.42));
+  }
+}
+
+.sfqc-mtn-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 56% 52% at 84% 12%, var(--mtn-sun) 0%, transparent 72%);
+}
+
+.sfqc-mtn-sticky {
+  position: sticky;
+  top: 3.75rem;
+  height: calc(100dvh - 3.75rem);
+  max-height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sfqc-mtn-backdrop {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 740px) {
+  .sfqc-mtn-sticky {
+    top: 5.75rem;
+    height: calc(100dvh - 5.75rem);
+  }
+
+  .sfqc-mtn-backdrop {
+    opacity: 0.8;
+  }
+}
+
+.sfqc-index-content {
+  position: relative;
+  z-index: 1;
+}
+
 .series-part-list {
   list-style: none;
   margin: 0;
