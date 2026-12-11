@@ -165,7 +165,7 @@ export function mountCircuitFigures(h: SfqcHelpers): void {
       const ev = lin([v[0], 0, 0, v[3]], KETS);
       const od = lin([0, v[1], v[2], 0], KETS);
       const st = tx(
-        [ev !== "0" ? `\\ket{0}(${ev})` : "", od !== "0" ? `\\ket{1}(${od})` : ""].filter(Boolean).join(" + "),
+        [ev !== "0" ? `(${ev})\\ket{0}` : "", od !== "0" ? `(${od})\\ket{1}` : ""].filter(Boolean).join(" + "),
       );
       const leaves = L(", and reading the scratch leaves the data alone.", "，读取暂存位不会扰动数据。");
       const verdict1 =
@@ -174,14 +174,14 @@ export function mountCircuitFigures(h: SfqcHelpers): void {
               "<b>Definite answer 0.</b> Every branch has even parity, so the state after the CNOTs is ",
               "<b>确定的答案 0：</b>每个分支的奇偶性都为偶，所以经过 CNOT 之后的态是 ",
             ) +
-            tx(`\\ket{0}\\otimes(${data})`) +
+            tx(`(${data})\\otimes\\ket{0}`) +
             leaves
           : p0 < 1e-6
             ? L(
                 "<b>Definite answer 1.</b> Every branch has odd parity, so the state after the CNOTs is ",
                 "<b>确定的答案 1：</b>每个分支的奇偶性都为奇，所以经过 CNOT 之后的态是 ",
               ) +
-              tx(`\\ket{1}\\otimes(${data})`) +
+              tx(`(${data})\\otimes\\ket{1}`) +
               leaves
             : L(
                 "<b>No definite answer.</b> Even and odd branches are both present, so the state after the CNOTs is entangled, and reading the scratch keeps only the branches that match.",
@@ -234,7 +234,7 @@ export function mountCircuitFigures(h: SfqcHelpers): void {
     const li = $$(".light", root);
     const out = $(".out", root);
     const tbl = $("#rep-table");
-    const ket = (v: number[]) => v.slice().reverse().join("");
+    const ket = (v: number[]) => v.join("");
     const render = () => {
       for (const b of qb) {
         const i = +(b.dataset.i ?? 0);
@@ -314,7 +314,7 @@ export function mountCircuitFigures(h: SfqcHelpers): void {
       const s = Math.sin(t);
       tv.textContent = `${th.value}°`;
       out.innerHTML =
-        `<p class="mathline">${L("After the error: ", "出错之后：")}${tx(`${f2t(c)}\\,(a\\ket{000} + b\\ket{111}) + ${f2t(s)}\\,i\\,(a\\ket{001} + b\\ket{110})`)}</p>` +
+        `<p class="mathline">${L("After the error: ", "出错之后：")}${tx(`${f2t(c)}\\,(a\\ket{000} + b\\ket{111}) + ${f2t(s)}\\,i\\,(a\\ket{100} + b\\ket{011})`)}</p>` +
         bars([
           [L("Syndrome (0, 0)", "校正子 (0, 0)"), c * c],
           [L("Syndrome (1, 0)", "校正子 (1, 0)"), s * s],
@@ -344,7 +344,7 @@ export function mountCircuitFigures(h: SfqcHelpers): void {
       const r = read();
       last = r
         ? L("Read (1, 0). The data is now exactly ", "读出 (1, 0)。数据现在恰好是 ") +
-          tx("a\\ket{001} + b\\ket{110}") +
+          tx("a\\ket{100} + b\\ket{011}") +
           L(", with the factor ", "，整个态带有因子 ") +
           tx("i") +
           L(

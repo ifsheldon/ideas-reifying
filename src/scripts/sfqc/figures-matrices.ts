@@ -2,7 +2,7 @@ import type { Box, Gate, SfqcHelpers } from "./helpers";
 
 /** Mounts Part 2 interactive matrix and overlap figures. */
 export function mountMatrixFigures(h: SfqcHelpers): void {
-  const { L, LW, KETS, on, observe, $, $$, tx, plain, f2t, f2, press, circuit } = h;
+  const { L, LW, on, observe, $, $$, tx, plain, circuit } = h;
 
   /* ---------- Step 7: one circuit, two readings ---------- */
   (() => {
@@ -15,7 +15,12 @@ export function mountMatrixFigures(h: SfqcHelpers): void {
     ];
     const hx = (hl?: boolean): Gate[] => [{ t: "H", w: S, hl }];
     const m: Gate[] = [{ t: "m", w: S }];
+    const czz: Gate[] = [
+      { t: "c", w: S },
+      { t: "B", w: 0, to: 1, lab: "Z⊗Z" },
+    ];
     const F: { cols: Gate[][]; box?: Box[] }[] = [
+      { cols: [hx(), czz, hx(), m] },
       { cols: [hx(), cz(0), cz(1), hx(), m] },
       { cols: [hx(), cz(0, true), cz(1, true), hx(), m] },
       { cols: [hx(), cz(0, true), hx(true), hx(true), cz(1, true), hx(), m] },
@@ -71,7 +76,7 @@ export function mountMatrixFigures(h: SfqcHelpers): void {
     });
     on(root, "keydown", (e: KeyboardEvent) => {
       const tg = e.target as Element;
-      if (tg.closest(".circ, .ctl") && !tg.closest(".split")) {
+      if (tg.closest(".circ, .ctl")) {
         if (e.key === "ArrowRight" && k < F.length - 1) {
           k++;
           show();
@@ -95,66 +100,6 @@ export function mountMatrixFigures(h: SfqcHelpers): void {
         });
       }),
     ).observe(circ);
-    const out = $(".out", root);
-    const cs = $$("[data-c]", root);
-    let C = "zz";
-    let psi = [0.6, 0, 0, 0.8];
-    const apply = (v: number[]) => (C === "zz" ? [v[0], -v[1], -v[2], v[3]] : [v[3], v[2], v[1], v[0]]);
-    const render = () => {
-      const n = Math.hypot(...psi);
-      const v = psi.map((x) => x / n);
-      const cv = apply(v);
-      const pp = v.map((x, i) => (x + cv[i]) / 2);
-      const pm = v.map((x, i) => (x - cv[i]) / 2);
-      const p0 = pp.reduce((s, x) => s + x * x, 0);
-      const p1 = pm.reduce((s, x) => s + x * x, 0);
-      const h = [
-        (v[0] + v[1] + v[2] + v[3]) / 2,
-        (v[0] - v[1] + v[2] - v[3]) / 2,
-        (v[0] + v[1] - v[2] - v[3]) / 2,
-        (v[0] - v[1] - v[2] + v[3]) / 2,
-      ];
-      const even = C === "zz" ? v[0] ** 2 + v[3] ** 2 : h[0] ** 2 + h[3] ** 2;
-      const name = C === "zz" ? "Z\\otimes Z" : "X\\otimes X";
-      const rows = KETS.map(
-        (kt, i) =>
-          `<tr><td>${tx(kt)}</td><td>${f2(v[i])}</td><td class="${Math.abs(cv[i] - v[i]) > 1e-9 ? "chg" : ""}">${f2(cv[i])}</td><td>${f2(pp[i])}</td><td>${f2(pm[i])}</td></tr>`,
-      ).join("");
-      const verdict1 =
-        p1 < 1e-6
-          ? L(
-              `<b>${tx("C\\psi = \\psi")}:</b> ${tx("\\psi")} has no part that ${tx(name)} negates, so the scratch reads 0 every time.`,
-              `<b>${tx("C\\psi = \\psi")}：</b>${tx("\\psi")} 中没有会被 ${tx(name)} 取负的部分，所以暂存位每次都读出 0。`,
-            )
-          : p0 < 1e-6
-            ? L(
-                `<b>${tx("C\\psi = -\\psi")}:</b> ${tx("\\psi")} has no part that ${tx(name)} keeps, so the scratch reads 1 every time.`,
-                `<b>${tx("C\\psi = -\\psi")}：</b>${tx("\\psi")} 中没有会被 ${tx(name)} 保留的部分，所以暂存位每次都读出 1。`,
-              )
-            : L(
-                `<b>${tx("C\\psi")} is neither ${tx("\\psi")} nor ${tx("-\\psi")},</b> so the scratch reads 0 with probability ${tx(`\\norm{P_+\\psi}^2 = ${f2t(p0)}`)} and 1 otherwise.`,
-                `<b>${tx("C\\psi")} 既不是 ${tx("\\psi")}，也不是 ${tx("-\\psi")}，</b>所以暂存位以概率 ${tx(`\\norm{P_+\\psi}^2 = ${f2t(p0)}`)} 读出 0，否则读出 1。`,
-              );
-      const circuitReading = L(
-        `<p class="small">Circuit reading: the branches with even ${C === "zz" ? "bit" : tx("\\pm")} parity carry probability ${f2(even)}${C === "xx" ? ` (computed after the Hadamards that turn ${tx("\\pm")} values into bits)` : ""}. Same number as ${tx("\\norm{P_+\\psi}^2")}.</p>`,
-        `<p class="small">电路的读法：${C === "zz" ? "比特奇偶性" : `${tx("\\pm")} 奇偶性`}为偶的分支，概率合计为 ${f2(even)}${C === "xx" ? `（在把 ${tx("\\pm")} 值变成比特的 Hadamard 门之后计算）` : ""}，与 ${tx("\\norm{P_+\\psi}^2")} 相同。</p>`,
-      );
-      out.innerHTML =
-        `<div class="scroll"><table class="stt"><thead><tr><th>${L("basis state", "基矢")}</th><th>${tx("\\psi")}</th><th>${tx("C\\psi")}</th><th>${tx("P_+\\psi")}</th><th>${tx("P_-\\psi")}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>${L("squared length", "长度的平方")}</td><td></td><td></td><td>${f2(p0)}</td><td>${f2(p1)}</td></tr></tfoot></table></div>` +
-        `<p class="verdict">${verdict1}</p>${circuitReading}`;
-    };
-    for (const b of cs)
-      on(b, "click", () => {
-        C = b.dataset.c ?? "zz";
-        press(cs, b);
-        render();
-      });
-    for (const b of $$("[data-s]", root))
-      on(b, "click", () => {
-        psi = (b.dataset.s ?? "").split(",").map(Number);
-        render();
-      });
-    render();
   })();
 
   /* ---------- Step 9: overlap counter ---------- */
@@ -164,9 +109,9 @@ export function mountMatrixFigures(h: SfqcHelpers): void {
     const ov = $(".ov", root);
     const vd = $(".verdict", root);
     const NEXT: Record<string, string> = { I: "X", X: "Z", Z: "Y", Y: "I" };
-    const rd = (s: string) => [...s].reverse();
-    let A = rd("IIIZZ");
-    let B = rd("IIIIX");
+    const rd = (s: string) => [...s];
+    let A = rd("ZZIII");
+    let B = rd("XIIII");
     const chk: Record<string, string> = { X: "s", Z: "b", Y: "y", I: "" };
     const err: Record<string, string> = { X: "b", Z: "s", Y: "y", I: "" };
     const render = (focus?: [string, number]) => {
@@ -181,7 +126,7 @@ export function mountMatrixFigures(h: SfqcHelpers): void {
           `${row === "A" ? "check" : "error"} letter on qubit ${i}: ${l}`,
           `量子比特 ${i} 上的${row === "A" ? "校验" : "错误"}字母：${l}`,
         )}">${l}</button>`;
-      const ord = A.map((_, i) => A.length - 1 - i);
+      const ord = A.map((_, i) => i);
       const each = (f: (i: number) => string) => ord.map(f).join("");
       ov.innerHTML =
         `<div class="ovr hd"><span></span>${each((i) => `<span>${L("qubit", "量子比特")} ${i}</span>`)}</div>` +

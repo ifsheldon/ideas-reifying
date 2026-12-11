@@ -56,6 +56,9 @@ function findAnchorTarget(hash: string): HTMLElement | null {
 }
 
 function scrollToAnchorTarget(anchorEl: HTMLElement): void {
+  if (anchorEl instanceof HTMLDetailsElement) {
+    anchorEl.open = true;
+  }
   if (!anchorEl.hasAttribute("tabindex") && !anchorEl.matches("a, button, input, select, textarea")) {
     anchorEl.setAttribute("tabindex", "-1");
   }
@@ -64,7 +67,7 @@ function scrollToAnchorTarget(anchorEl: HTMLElement): void {
     behavior: reducedMotion.matches ? "auto" : "smooth",
     block: "start",
   });
-  if (anchorEl.classList.contains("gt")) {
+  if (anchorEl.matches(".gt, aside.note, details.more")) {
     anchorEl.classList.remove("is-target-flash");
     void anchorEl.offsetWidth;
     anchorEl.classList.add("is-target-flash");

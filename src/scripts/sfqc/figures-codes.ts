@@ -9,7 +9,6 @@ export function mountCodeFigures(h: SfqcHelpers): void {
     const root = $("#fig-css");
     if (!root) return;
     const tbl = $(".mat", root);
-    const ovg = $(".ovg", root);
     const out = $(".out", root);
     const keys = $$("[data-k]", root);
     const rows = (a: string[]) => a.map((r) => [...r].map(Number));
@@ -80,6 +79,8 @@ export function mountCodeFigures(h: SfqcHelpers): void {
       const sZ = HZ.map((r) => dot(r, ex) & 1);
       const sX = HX.map((r) => dot(r, ez) & 1);
       const cols = n + 2;
+      const fixed = (r: number[], cls: string) =>
+        r.map((v) => `<td><span class="cel ${v ? cls : ""}">${v}</span></td>`).join("");
       const cells = (r: number[], key: string, cls: string, lab: string) =>
         r
           .map(
@@ -94,86 +95,108 @@ export function mountCodeFigures(h: SfqcHelpers): void {
       h += HZ.length
         ? HZ.map(
             (r, i) =>
-              `<tr><th scope="row">${rowName(i)}</th>${cells(r, `z${i}`, "b1", L(`bit-parity row ${i}`, `比特奇偶校验第 ${i} 行`))}<td><span class="syn${sZ[i] ? " b" : ""}">${sZ[i]}</span></td></tr>`,
+              `<tr><th scope="row">${rowName(i)}</th>${fixed(r, "b1")}<td class="sy"><span class="syn${sZ[i] ? " b" : ""}">${sZ[i]}</span></td></tr>`,
           ).join("")
         : `<tr><td colspan="${cols}" class="none">${L("none", "无")}</td></tr>`;
       h += `<tr class="sec"><th colspan="${cols}">${L(`${tx("H_X")}: phase-parity checks, which read ${tx("e_z")}`, `${tx("H_X")}：相位奇偶校验，读取 ${tx("e_z")}`)}</th></tr>`;
       h += HX.length
         ? HX.map(
             (r, i) =>
-              `<tr><th scope="row">${rowName(i)}</th>${cells(r, `x${i}`, "s1", L(`phase-parity row ${i}`, `相位奇偶校验第 ${i} 行`))}<td><span class="syn${sX[i] ? " s" : ""}">${sX[i]}</span></td></tr>`,
+              `<tr><th scope="row">${rowName(i)}</th>${fixed(r, "s1")}<td class="sy"><span class="syn${sX[i] ? " s" : ""}">${sX[i]}</span></td></tr>`,
           ).join("")
         : `<tr><td colspan="${cols}" class="none">${L("none", "无")}</td></tr>`;
       tbl.innerHTML = `${h}</tbody>`;
-      let bad = 0;
-      if (HX.length && HZ.length) {
-        let g = `<table class="mat og"><thead><tr><th></th><th colspan="${HZ.length}" class="axl">${L(`row of ${tx("H_Z")}`, `${tx("H_Z")} 的行`)}</th></tr><tr><th class="axl">${L(`row of ${tx("H_X")}`, `${tx("H_X")} 的行`)}</th>${HZ.map((_, j) => `<th scope="col">${j}</th>`).join("")}</tr></thead><tbody>`;
-        HX.forEach((r, i) => {
-          g += `<tr><th scope="row">${i}</th>${HZ.map((z) => {
-            const c = dot(r, z);
-            if (c & 1) bad++;
-            return `<td class="${c & 1 ? "odd" : c ? "ev" : ""}">${c}</td>`;
-          }).join("")}</tr>`;
+      const odd: [number, number, number][] = [];
+      HX.forEach((r, i) => {
+        HZ.forEach((z, j) => {
+          const c = dot(r, z);
+          if (c & 1) odd.push([i, j, c]);
         });
-        ovg.innerHTML = `${g}</tbody></table>`;
-      } else
-        ovg.innerHTML = `<p class="small">${L("Nothing to compare: one of the two matrices has no rows.", "无可比较：两个矩阵中有一个没有行。")}</p>`;
+      });
+      const bad = odd.length;
       const rX = basisOf(HX).length;
       const rZ = basisOf(HZ).length;
       const k = n - rX - rZ;
-      let s = "";
+      const row = (label: string, body: string) => `<dt>${label}</dt><dd>${body}</dd>`;
+      let code = "";
       if (bad)
-        s += L(
-          `<p class="verdict bad"><b>Not a CSS code.</b> ${bad} ${bad === 1 ? "pair shares" : "pairs share"} an odd number of qubits (orange). Such checks anticommute, so no state gives them all definite answers, and ${tx("k")} and ${tx("d")} are undefined.</p>`,
-          `<p class="verdict bad"><b>不是 CSS 码：</b>有 ${bad} 对校验共享奇数个量子比特（橙色）。这样的校验反对易，所以没有哪个态能让它们都有确定的答案，${tx("k")} 和 ${tx("d")} 也就无从谈起。</p>`,
+        code += row(
+          L("Valid?", "是否合格"),
+          L(
+            `<span class="verdict bad">No.</span> ${odd
+              .slice(0, 3)
+              .map(
+                ([i, j, c]) =>
+                  `Phase-parity row ${i} and bit-parity row ${j} share ${c} ${c === 1 ? "qubit" : "qubits"}`,
+              )
+              .join(
+                "; ",
+              )}${bad > 3 ? `; and ${bad - 3} more ${bad === 4 ? "pair" : "pairs"}` : ""}, an odd number. Such checks anticommute, so no state gives them all definite answers, and ${tx("k")} and ${tx("d")} are undefined.`,
+            `<span class="verdict bad">不合格。</span>${odd
+              .slice(0, 3)
+              .map(([i, j, c]) => `相位奇偶校验第 ${i} 行与比特奇偶校验第 ${j} 行共享 ${c} 个量子比特`)
+              .join(
+                "；",
+              )}${bad > 3 ? `；另外还有 ${bad - 3} 对` : ""}，是奇数。这样的校验反对易，所以没有哪个态能让它们都有确定的答案，${tx("k")} 和 ${tx("d")} 也就无从谈起。`,
+          ),
         );
       else {
-        s += L(
-          `<p class="verdict"><b>Valid CSS code.</b> Every phase-parity row shares an even number of qubits with every bit-parity row.</p><p>Stored qubits: ${tx(`k = n - \\rank H_X - \\rank H_Z = ${n} - ${rX} - ${rZ} = ${k}`)}.</p>`,
-          `<p class="verdict"><b>合格的 CSS 码：</b>每个相位奇偶校验行与每个比特奇偶校验行都共享偶数个量子比特。</p><p>存储的量子比特数：${tx(`k = n - \\rank H_X - \\rank H_Z = ${n} - ${rX} - ${rZ} = ${k}`)}。</p>`,
+        code += row(
+          L("Valid?", "是否合格"),
+          L(
+            '<span class="verdict">Yes.</span> Every phase-parity row shares an even number of qubits with every bit-parity row.',
+            '<span class="verdict">合格。</span>每个相位奇偶校验行与每个比特奇偶校验行都共享偶数个量子比特。',
+          ),
         );
-        if (k > 0) {
-          if (n > 20)
-            s += L(
-              "<p>Distance: too many qubits to search in the browser.</p>",
-              "<p>码距：量子比特太多，无法在浏览器里搜索。</p>",
-            );
-          else {
-            const dx = dist(HZ, HX) ?? 0;
-            const dz = dist(HX, HZ) ?? 0;
-            const code = tx(`[[${n}, ${k}, ${Math.min(dx, dz)}]]`);
-            s += L(
-              `<p>Fewest flips in a logical operator: ${dx} for bit flips and ${dz} for sign flips, so this is a ${code} code.</p>`,
-              `<p>逻辑算符中最少的翻转数：比特翻转为 ${dx}，符号翻转为 ${dz}，所以这是一个 ${code} 码。</p>`,
-            );
-          }
-        } else
-          s += L(
-            "<p>No qubit is stored, so there are no logical operators.</p>",
-            "<p>没有存储任何量子比特，所以也没有逻辑算符。</p>",
+        code += row(
+          L("Stored qubits", "存储的量子比特"),
+          `${tx("k = n - \\rank H_X - \\rank H_Z")} ${tx(`= ${n} - ${rX} - ${rZ} = ${k}`)}`,
+        );
+        if (k <= 0)
+          code += row(
+            L("Distance", "码距"),
+            L("No qubit is stored, so there are no logical operators.", "没有存储任何量子比特，所以也没有逻辑算符。"),
           );
+        else if (n > 20)
+          code += row(
+            L("Distance", "码距"),
+            L("Too many qubits to search in the browser.", "量子比特太多，无法在浏览器里搜索。"),
+          );
+        else {
+          const dx = dist(HZ, HX) ?? 0;
+          const dz = dist(HX, HZ) ?? 0;
+          const nkd = tx(`[[${n}, ${k}, ${Math.min(dx, dz)}]]`);
+          code += row(
+            L("Distance", "码距"),
+            L(
+              `The smallest logical operator has ${dx} bit flips or ${dz} sign flips, so this is a ${nkd} code.`,
+              `最小的逻辑算符含 ${dx} 个比特翻转或 ${dz} 个符号翻转，所以这是一个 ${nkd} 码。`,
+            ),
+          );
+        }
       }
+      let flips = "";
       if (ex.includes(1) || ez.includes(1)) {
-        const det = sZ.includes(1) || sX.includes(1);
-        if (det) {
-          const v = (x: number[]) => (x.length ? `(${x.join(", ")})` : L("\\text{none}", "\\text{无}"));
-          s += L(
-            `<p>Syndrome: ${tx(`s_Z = ${v(sZ)}`)}, ${tx(`s_X = ${v(sX)}`)}. The flips are detected.</p>`,
-            `<p>校正子：${tx(`s_Z = ${v(sZ)}`)}，${tx(`s_X = ${v(sX)}`)}。校验探测到了这些翻转。</p>`,
-          );
-        } else if (!bad) {
+        const v = (x: number[]) => (x.length ? `(${x.join(", ")})` : L("\\text{none}", "\\text{无}"));
+        flips += row(L("Syndrome", "校正子"), `${tx(`s_Z = ${v(sZ)}`)}${L(", ", "，")}${tx(`s_X = ${v(sX)}`)}`);
+        if (sZ.includes(1) || sX.includes(1))
+          flips += row(L("Result", "结果"), L("The flips are detected.", "校验探测到了这些翻转。"));
+        else if (!bad) {
           const lx = !inSpan(basisOf(HX), ex);
           const lz = !inSpan(basisOf(HZ), ez);
-          s += L(
-            `<p>No check fires. ${lx || lz ? `These flips are a logical ${lx && lz ? "bit flip and sign flip" : lx ? "bit flip" : "sign flip"}: the stored data changed unnoticed.` : "These flips equal a product of checks, so the data is unchanged."}</p>`,
-            `<p>没有校验报警。${lx || lz ? `这些翻转构成一次${lx && lz ? "逻辑比特翻转，外加一次逻辑符号翻转" : lx ? "逻辑比特翻转" : "逻辑符号翻转"}：存储的数据在不知不觉中变了。` : "这些翻转等于若干校验的乘积，所以数据没有改变。"}</p>`,
+          flips += row(
+            L("Result", "结果"),
+            L(
+              `No check fires. ${lx || lz ? `These flips are a logical ${lx && lz ? "bit flip and sign flip" : lx ? "bit flip" : "sign flip"}: the stored data changed unnoticed.` : "These flips equal a product of checks, so the data is unchanged."}`,
+              `没有校验报警。${lx || lz ? `这些翻转构成一次${lx && lz ? "逻辑比特翻转，外加一次逻辑符号翻转" : lx ? "逻辑比特翻转" : "逻辑符号翻转"}：存储的数据在不知不觉中变了。` : "这些翻转等于若干校验的乘积，所以数据没有改变。"}`,
+            ),
           );
         }
       } else
-        s += L(
-          '<p class="small">Click cells in the two top rows to place bit flips and sign flips.</p>',
-          '<p class="small">点击最上面两行的单元格，放置比特翻转和符号翻转。</p>',
-        );
+        flips = `<p class="small">${L("No flips yet. Click cells in the two flip rows.", "还没有翻转。点击两行翻转里的单元格。")}</p>`;
+      const card = (h: string, body: string) =>
+        `<section class="card"><h4>${h}</h4>${body.startsWith("<dt>") ? `<dl>${body}</dl>` : body}</section>`;
+      const s = card(L("Your flips", "你放的翻转"), flips) + card(L("This code", "这个码"), code);
       out.innerHTML = s;
       if (focus) {
         const b = tbl.querySelector<HTMLElement>(`[data-r="${focus[0]}"][data-c="${focus[1]}"]`);
@@ -190,33 +213,16 @@ export function mountCodeFigures(h: SfqcHelpers): void {
       } else if (b.dataset.r) {
         const r = b.dataset.r;
         const j = +(b.dataset.c ?? 0);
-        const v = r === "ex" ? ex : r === "ez" ? ez : r[0] === "z" ? HZ[+r.slice(1)] : HX[+r.slice(1)];
+        const v = r === "ex" ? ex : ez;
         v[j] ^= 1;
         render([r, j]);
-      } else if (b.dataset.e) {
-        const a = b.dataset.e;
-        const z = () => new Array(n).fill(0);
-        if (a === "z+") HZ.push(z());
-        if (a === "x+") HX.push(z());
-        if (a === "z-") HZ.pop();
-        if (a === "x-") HX.pop();
-        if (a === "n+" && n < 20) {
-          n++;
-          for (const r of [ex, ez, ...HX, ...HZ]) r.push(0);
-        }
-        if (a === "n-" && n > 1) {
-          n--;
-          for (const r of [ex, ez, ...HX, ...HZ]) r.pop();
-        }
-        press(keys, null);
-        render();
       }
     });
     load("steane");
     render();
   })();
 
-  /* ---------- Step 14: product of two chains ---------- */
+  /* ---------- Step 13: product of two chains ---------- */
   (() => {
     const root = $("#fig-product");
     if (!root) return;

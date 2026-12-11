@@ -468,6 +468,15 @@
   animation: sfqc-gflash 2.4s ease-out;
 }
 
+.sfqc-guide .doc aside.note,
+.sfqc-guide .doc details.more {
+  scroll-margin-top: 96px;
+}
+
+.sfqc-guide .doc :is(aside.note, details.more):is(:target, .is-target-flash) {
+  animation: sfqc-gflash 2.4s ease-out;
+}
+
 /* KaTeX & Equations */
 .sfqc-guide .katex {
   font-size: 1.08em;
@@ -487,11 +496,26 @@
 }
 
 .sfqc-guide .eq {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) 2.6em;
+  align-items: center;
   margin: 1.4rem auto;
+}
+
+.sfqc-guide .eq .eqf {
+  grid-column: 2;
+  text-align: center;
   padding: 2px 0;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+.sfqc-guide .eq .eqno {
+  grid-column: 3;
+  justify-self: end;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .sfqc-guide .eq .katex-display {
@@ -504,6 +528,13 @@
 
 .sfqc-guide .eq.big .katex {
   font-size: 1.52em;
+}
+
+@media (max-width: 700px) {
+  .sfqc-guide .eq {
+    grid-template-columns: 0 minmax(0, 1fr) auto;
+    column-gap: 6px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -782,6 +813,36 @@
 
 .sfqc-guide .note .neq {
   text-align: center;
+}
+
+/* Collapsed reasoning block in the main column */
+.sfqc-guide .doc > details.more {
+  margin: 1.15rem 0 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--fig);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.sfqc-guide .more > summary {
+  cursor: pointer;
+  padding: 0.7rem 1.05rem;
+  font-weight: 560;
+  color: var(--ink);
+}
+
+.sfqc-guide .more[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.sfqc-guide .doc .more > p {
+  margin: 0.75rem 1.05rem;
+}
+
+.sfqc-guide .more .neq {
+  text-align: center;
+  overflow-x: auto;
 }
 
 @media (min-width: 1400px) {
