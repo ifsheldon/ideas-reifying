@@ -18,6 +18,11 @@ export const QEC_CITE_ORDER = [
   "pesah",
   "kitaev03",
   "tz14",
+  "tanner81",
+  "wiki-edge",
+  "diestel",
+  "tremblay22",
+  "fowler12",
 ] as const;
 
 export const qecBib = createBibliography(refsBib, ieeeCsl, QEC_CITE_ORDER);

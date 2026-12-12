@@ -1,10 +1,10 @@
 ---
 title: "South Face of Quantum Error Correction"
 subtitle: "An introduction to QEC for CS learners"
-description: "This guide is a route up to CSS codes, and the code families built from them, for learners who know linear algebra and basic quantum computing but no physics or classical coding theory. Every step starts from a problem. Each formula, term or piece of physics enters only as the answer to that problem, and every term is defined by what it computes."
-lead: "This guide is a route up to CSS codes, and the code families built from them, for learners who know linear algebra and basic quantum computing but no physics or classical coding theory. Every step starts from a problem. Each formula, term or piece of physics enters only as the answer to that problem, and every term is defined by what it computes."
+description: "This guide is a route up to CSS codes and the code families built from them, and back down to the circuits that run their checks, for learners who know linear algebra and basic quantum computing but no physics or classical coding theory. Every step starts from a problem. Each formula, term or piece of physics enters only as the answer to that problem, and every term is defined by what it computes."
+lead: "This guide is a route up to CSS codes and the code families built from them, and back down to the circuits that run their checks, for learners who know linear algebra and basic quantum computing but no physics or classical coding theory. Every step starts from a problem. Each formula, term or piece of physics enters only as the answer to that problem, and every term is defined by what it computes."
 lang: en
-pubDate: "2026-12-06"
+pubDate: "2026-12-12"
 order: 1
 hero: "qec-mountain"
 numberEquations: true
@@ -33,6 +33,9 @@ toc:
   - { id: "part-4", label: "Part 4: Code families", kind: "part" }
   - { id: "step-13", label: "Three recipes", kind: "item", number: 13, group: "part-4" }
   - { id: "step-14", label: "Sorting the families", kind: "item", number: 14, group: "part-4" }
+  - { id: "part-5", label: "Part 5: Back to circuits", kind: "part" }
+  - { id: "step-15", label: "A check's circuit", kind: "item", number: 15, group: "part-5" }
+  - { id: "step-16", label: "Scheduling by colouring", kind: "item", number: 16, group: "part-5" }
   - { id: "self-check", label: "Check yourself", kind: "part" }
   - { id: "glossary", label: "Glossary", kind: "part" }
   - { id: "references", label: "References", kind: "part" }
@@ -45,6 +48,7 @@ topSections:
   - { id: "part-2", label: "2 Matrices" }
   - { id: "part-3", label: "3 Bits" }
   - { id: "part-4", label: "4 Code families" }
+  - { id: "part-5", label: "5 Back to circuits" }
   - { id: "self-check", label: "Check yourself" }
   - { id: "glossary", label: "Glossary" }
   - { id: "references", label: "References" }
@@ -59,11 +63,15 @@ import Term from "@/components/editorial/Term.astro";
 import CampHeading from "@/components/sfqc/CampHeading.astro";
 import QecBasisFigure from "@/components/sfqc/qec/QecBasisFigure.astro";
 import QecCodeFamiliesMap from "@/components/sfqc/qec/QecCodeFamiliesMap.astro";
+import QecCssCheckFigure from "@/components/sfqc/qec/QecCssCheckFigure.astro";
 import QecCssFigure from "@/components/sfqc/qec/QecCssFigure.astro";
 import QecDiscretizationFigure from "@/components/sfqc/qec/QecDiscretizationFigure.astro";
 import QecEncodeCircuit from "@/components/sfqc/qec/QecEncodeCircuit.astro";
 import QecGridGeomFigure from "@/components/sfqc/qec/QecGridGeomFigure.astro";
 import QecHadamardTestCircuit from "@/components/sfqc/qec/QecHadamardTestCircuit.astro";
+import QecMergeFigure from "@/components/sfqc/qec/QecMergeFigure.astro";
+import QecMorphFigure from "@/components/sfqc/qec/QecMorphFigure.astro";
+import QecOneCheckFigure from "@/components/sfqc/qec/QecOneCheckFigure.astro";
 import QecOverlapFigure from "@/components/sfqc/qec/QecOverlapFigure.astro";
 import QecParityFigure from "@/components/sfqc/qec/QecParityFigure.astro";
 import QecPhaseTwoWaysFigure from "@/components/sfqc/qec/QecPhaseTwoWaysFigure.astro";
@@ -71,6 +79,7 @@ import QecProductFigure from "@/components/sfqc/qec/QecProductFigure.astro";
 import QecRepetitionFigure from "@/components/sfqc/qec/QecRepetitionFigure.astro";
 import QecRepetitionTable from "@/components/sfqc/qec/QecRepetitionTable.astro";
 import QecRepValidCube from "@/components/sfqc/qec/QecRepValidCube.astro";
+import QecScheduleFigure from "@/components/sfqc/qec/QecScheduleFigure.astro";
 import QecStepMapTable from "@/components/sfqc/qec/QecStepMapTable.astro";
 import QecTwoReadingsFigure from "@/components/sfqc/qec/QecTwoReadingsFigure.astro";
 import { qecBib } from "./refs";
@@ -81,11 +90,11 @@ export const gback = "Where this term is introduced";
 
 **Two faces of one mountain.** Learning quantum error correction is like climbing a mountain with two faces. Physicists usually take the north face, and most introductions follow them up it. It is steep and scenic. It opens with the formalism, such as observables, the Pauli group, stabilizers and anticommutation, before the reader has seen the problem each piece solves. Many guides also walk through codes in the order they were found, from the repetition code and Shor's code to the surface code and bivariate bicycle codes, without a map of how the codes relate. For a CS learner, this face is full of crevasses that cannot be seen from below. Physics shorthand such as "measure $Z_0Z_1$" or "syndrome" looks like solid ground, yet each phrase hides a computation that a CS learner already knows: compute a parity into a scratch bit, then read that bit.
 
-**The south face.** This guide climbs the south face, which physicists rarely use. It is longer and gentler. It starts from what we want, which is to protect a qubit that we cannot look at, and builds CSS codes as the answers to the problems that come up on the way. Each of the first three parts climbs to a camp. Part 1 uses circuits, because a CS learner already reads them. Part 2 switches to matrices, at the point where tracing circuits gets too slow. Part 3 turns everything into bits and classical codes. Part 4 is the summit, where all the code families fit on one map. The closest earlier route we know of is chapter 5 of Mermin's textbook for computer scientists<Cite bib={qecBib} keys={["mermin"]} />, which also starts from the parity circuit and uses it to define what "measuring" an operator means.
+**The south face.** This guide climbs the south face, which physicists rarely use. It is longer and gentler. It starts from what we want, which is to protect a qubit that we cannot look at, and builds CSS codes as the answers to the problems that come up on the way. Each of the first three parts climbs to a camp. Part 1 uses circuits, because a CS learner already reads them. Part 2 switches to matrices, at the point where tracing circuits gets too slow. Part 3 turns everything into bits and classical codes. Part 4 is the summit, where all the code families fit on one map. Part 5 walks back down to circuits and turns the check matrices into the circuit that the hardware runs. The closest earlier route we know of is chapter 5 of Mermin's textbook for computer scientists<Cite bib={qecBib} keys={["mermin"]} />, which also starts from the parity circuit and uses it to define what "measuring" an operator means.
 
 **The AI guide.** An AI assistant is like a guide standing on the summit. It has climbed both faces and knows every route, but it learned mostly from physics texts, so it often points down the north face without seeing the crevasses a CS learner will fall into. This guide was written on the way up, by a CS learner and an AI guide. Each time the guide pointed north and the learner fell in, we marked the crevasse and looked for a path around it.
 
-**What the south face misses.** The gentler route has a price. Some views can only be seen from the north face, and this guide walks past them or sees them only from a distance. Among them are measurements more general than the projections of [Step 7](#step-7), the Pauli group and the full stabilizer formalism, codes that are not CSS ([Step 14](#step-14) points at them and moves on), and fault tolerance, which asks what happens when the checks themselves go wrong. Nothing on this route needs them, but they are worth the climb. Curious learners can always take on the north face, for example with a textbook<Cite bib={qecBib} keys={["nc"]} /> or with the guides of Gottesman<Cite bib={qecBib} keys={["gottesman"]} /> and Roffe<Cite bib={qecBib} keys={["roffe"]} />. From the summit it is less dangerous: you will know what lies at the bottom of each crevasse, and the Glossary gives the physics name for every idea on this route.
+**What the south face misses.** The gentler route has a price. Some views can only be seen from the north face, and this guide walks past them or sees them only from a distance. Among them are measurements more general than the projections of [Step 7](#step-7), the Pauli group and the full stabilizer formalism, codes that are not CSS ([Step 14](#step-14) points at them and moves on), and fault tolerance, which asks what happens when the checks themselves go wrong (Part 5 builds the check circuits but assumes that their gates work). Nothing on this route needs them, but they are worth the climb. Curious learners can always take on the north face, for example with a textbook<Cite bib={qecBib} keys={["nc"]} /> or with the guides of Gottesman<Cite bib={qecBib} keys={["gottesman"]} /> and Roffe<Cite bib={qecBib} keys={["roffe"]} />. From the summit it is less dangerous: you will know what lies at the bottom of each crevasse, and the Glossary gives the physics name for every idea on this route.
 
 Three ground rules keep us on the south face:
 
@@ -790,6 +799,121 @@ Each of the four pairs of rows shares exactly two qubits; for example, row 0 of 
 
 <QecCodeFamiliesMap locale="en" />
 
+<CampHeading id="part-5" icon="descent" stageTitle="The way down">Part 5: Back to circuits</CampHeading>
+
+### Step 15: Reading a check's circuit off its row \{#step-15\}
+
+**Problem.** Parts 3 and 4 describe a code by its check matrices: $H_X$ and $H_Z$ for a CSS code, or one matrix with $2n$ columns for a general stabilizer code ([Step 11](#step-11)). Hardware runs circuits, not matrices, so we need the way back: given a row of a check matrix, which circuit asks that check? [Step 3](#step-3) built a circuit for bit-parity checks and [Step 6](#step-6) one for phase-parity checks. A check such as $\underline{IXZZX}$ from the $[[5, 1, 3]]$ code ([Step 14](#step-14)) mixes letters, and neither recipe covers it: [Step 3](#step-3)'s circuit handles only $Z$ letters, and [Step 6](#step-6)'s only $X$ letters.
+
+**Start from the Hadamard test.** [Step 7](#step-7) gives a circuit for any check $C$: put the scratch qubit in $\ket{+}$, apply controlled-$C$, apply $H$ to the scratch qubit, and read it. Nothing in that derivation assumed that $C$ has only one kind of letter. What remains is to build controlled-$C$ from gates that the hardware has.
+
+**A controlled string is one controlled gate per letter.** A check is a string of letters, one per qubit. Controlled-$C$ applies every letter of $C$ in the branch where the scratch qubit is 1, and nothing in the branch where it is 0. Applying the letters one at a time, each only when the scratch qubit is 1, does the same. So controlled-$C$ splits into one controlled gate per data qubit, all controlled by the same scratch qubit, just as the second frame of the figure in [Step 7](#step-7) split controlled-$(Z\otimes Z)$:
+
+- a letter $I$ needs no gate;
+- a letter $X$ becomes a controlled-$X$, which is a CNOT from the scratch qubit onto that data qubit;
+- a letter $Z$ becomes a controlled-$Z$;
+- a letter $Y$ becomes a controlled-$Y$.
+
+If the hardware offers only CNOTs, a controlled-$Z$ is a CNOT with $H$ on its target before and after, because $HXH = Z$ ([Step 6](#step-6)).
+
+**The order inside one check is free.** In the branch where the scratch qubit is 0, none of the check's gates does anything. In the branch where it is 1, they apply letters to different data qubits, and letters on different qubits can be applied in any order, because $\underline{AI}\,\underline{IB} = \underline{IB}\,\underline{AI} = \underline{AB}$. So when [Step 16](#step-16) packs the gates of many checks into a few time steps, it can put each check's gates in whatever order fits.
+
+**Example: the check $\underline{IXZZX}$.** The data qubits are qubits 0 to 4, and the scratch qubit is qubit 5. Qubit 0 has the letter $I$ and gets no gate. Qubits 1 and 4 have $X$ and each get a CNOT from the scratch qubit. Qubits 2 and 3 have $Z$ and each get a controlled-$Z$. The circuit is $H$ on the scratch qubit, these four gates, $H$ again, and a reading of the scratch qubit. It is [Step 7](#step-7)'s test for $C = \underline{IXZZX}$, so its reading has the probabilities that [Step 7](#step-7) derived. In the figure below, click a letter to change it and see the circuit change.
+
+<QecOneCheckFigure locale="en" />
+
+**The two kinds of CSS check.** In a CSS code every check is all $Z$ or all $X$, and both kinds reduce to CNOTs alone. The figure after the two items draws both, on data qubits 0 and 1.
+
+- **A bit-parity check, a row of $H_Z$.** Every letter is $Z$, so every gate is a controlled-$Z$. The figure in [Step 7](#step-7) rewrote exactly this circuit into [Step 3](#step-3)'s circuit: the $H$ gates disappear, and the CNOTs point into the scratch qubit.
+- **A phase-parity check, a row of $H_X$.** Every letter is $X$, so every gate is already a CNOT, pointing out of the scratch qubit. [Step 6](#step-6) asked the same question with $H$ gates on the data qubits instead. Both circuits ask the same check, so both give the same readings, and this one needs $H$ only on the scratch qubit.
+
+**Reading the circuit off the matrices.** So the circuit of a CSS code can be read straight off $H_X$ and $H_Z$, with one scratch qubit per row:
+
+- a 1 in row $i$, column $j$ of $H_Z$ means a CNOT from data qubit $j$ onto the scratch qubit of bit-parity check $i$;
+- a 1 in row $i$, column $j$ of $H_X$ means a CNOT from the scratch qubit of phase-parity check $i$ onto data qubit $j$.
+
+<QecCssCheckFigure locale="en" />
+
+The row says which qubits, and the matrix it sits in says which way the CNOTs point. The whole circuit, which asks every check and reads every scratch qubit, is the code's check circuit. Physicists call it the <Term id="g-29">syndrome extraction circuit</Term>. For the Steane code of [Step 12](#step-12) it uses $7 + 3 + 3 = 13$ qubits and $12 + 12 = 24$ CNOTs, one for each 1 in the two matrices.
+
+### Step 16: Scheduling the gates by colouring a graph \{#step-16\}
+
+**Problem.** [Step 15](#step-15) gives every check its own gates. Run one after another, the 24 CNOTs of the Steane code take 24 time steps. All that time the data qubits wait, and a waiting qubit can still be hit by errors, so a longer circuit lets in more errors. Hardware can run gates on different qubits at the same time. How few time steps are enough?
+
+**The rule for one time step.** A qubit can take part in only one gate at a time, so the gates of one time step must not share a qubit. Inside one check, that is the only rule, because [Step 15](#step-15) showed that the order of a check's gates is free. Whether gates of different checks can be reordered is a second question, which comes after the first.
+
+**Draw the gates as a graph.** Draw a vertex for each data qubit and a vertex for each check, standing for its scratch qubit. Join check $i$ to data qubit $j$ when the check covers that qubit, that is, when row $i$ of its check matrix has a 1 in column $j$. Each edge is then one CNOT of [Step 15](#step-15). This graph is the <Term id="g-30">Tanner graph</Term> of the code<Cite bib={qecBib} keys={["tanner81"]} />. For a CSS code it has three rows of vertices: phase-parity checks, data qubits and bit-parity checks. Every edge joins a check to a data qubit, and no edge joins two checks or two data qubits. A graph whose vertices fall into two sides, with every edge crossing from one side to the other, is called <dfn>bipartite</dfn>. Here one side is the data qubits and the other side is all the checks.
+
+**A small example.** Take two data qubits with the bit-parity check $Z_0Z_1$ and the phase-parity check $X_0X_1$. They share two qubits, so both can be definite at once ([Step 10](#step-10)). [Step 15](#step-15) gives each check two CNOTs, so the circuit has four. In the figure below, drag the slider or press Play: each wire shrinks to a vertex, a scratch qubit's wire to its check and a data wire to its qubit, while each CNOT stays the line between its two wires and ends up as an edge.
+
+<QecMorphFigure locale="en" />
+
+**The rule on the graph.** In the Tanner graph, each gate is an edge, and the two qubits it acts on are the two ends of that edge. So the rule for one time step becomes: edges that meet at a vertex, whether the vertex is a data qubit or a check's scratch qubit, cannot go into the same time step. In the small example above, data qubit 0 has two edges, one to $Z_0Z_1$ and one to $X_0X_1$, so those two CNOTs need two different time steps. Now give each time step a colour, and paint the edges of its gates with that colour. The rule then reads: at every vertex, the edges all have different colours. Colouring the edges of a graph this way is called <Term id="g-31">edge colouring</Term>, a well-studied problem in graph theory<Cite bib={qecBib} keys={["wiki-edge"]} />. So we can take an edge colouring algorithm and use it as a scheduler: the number of colours it uses is the number of time steps.
+
+**How many colours.** Write $\Delta$ for the largest number of edges at any vertex. A vertex with $\Delta$ edges needs $\Delta$ different colours, since all its edges meet there, so no schedule is shorter than $\Delta$ time steps. For a bipartite graph, $\Delta$ colours are also enough. This is König's theorem<Cite bib={qecBib} keys={["diestel"]} />, and its proof is a short algorithm, shown in the collapsed block below. In the check matrices, $\Delta$ is the largest number of 1s in any row or column. This is why [Step 13](#step-13) wanted few qubits per check.
+
+<CollapsibleNote id="note-edge-colouring">
+<Fragment slot="summary">How to colour the edges with $\Delta$ colours</Fragment>
+
+Colour the edges one at a time, keeping the colouring proper after each edge. Take an uncoloured edge between a check $u$ and a data qubit $v$. Each of them has at most $\Delta - 1$ coloured edges, so some colour $\alpha$ is missing at $u$, and some colour $\beta$ is missing at $v$.
+
+- If $\alpha$ is missing at $v$ too, colour the edge $\alpha$, and you are done.
+- Otherwise, start at $v$ and walk along its $\alpha$ edge, then along the $\beta$ edge of the vertex you reach, then an $\alpha$ edge again, and so on, until the vertex you reach has no edge of the next colour. Swap $\alpha$ and $\beta$ on every edge of this path. Each vertex inside the path still has one $\alpha$ edge and one $\beta$ edge, and the vertex at the far end was missing the colour it now gains, so the colouring stays proper. At $v$, the path's first edge turns from $\alpha$ into $\beta$, which $v$ was missing, so now $\alpha$ is missing at $v$.
+- The path never reaches $u$. It starts on the data side and alternates sides, so it arrives at every check by an $\alpha$ edge, and $u$ has no $\alpha$ edge. So $\alpha$ is still missing at $u$, and the edge can be coloured $\alpha$.
+
+The last point is where the graph being bipartite matters. The figure below runs exactly this algorithm on each part.
+
+</CollapsibleNote>
+
+**The simplest way: colour the two parts separately.** For a CSS code, the simplest schedule colours the edges of the bit-parity checks and the edges of the phase-parity checks on their own. It runs all the time steps of the bit-parity part first, then all those of the phase-parity part. This is safe if the order of gates from different checks does not matter inside each part, which we can check by tracking bits, as in [Step 3](#step-3). Every gate here is a CNOT, which maps each basis state to a basis state, so two orders that do the same to every basis state are the same circuit.
+
+- In the bit-parity part, every gate is a CNOT from a data qubit onto a scratch qubit: it reads a data bit and XORs it into a scratch bit. No gate in this part changes a data bit, so each scratch qubit ends with the XOR of its data bits, whatever the order.
+- In the phase-parity part, every gate is a CNOT from a scratch qubit onto a data qubit: it reads a scratch bit, which no gate in this part changes, and XORs it into a data bit. XORs into the same bit can be done in any order.
+
+So with $\Delta_Z$ for the largest number of edges at a vertex of the bit-parity part and $\Delta_X$ for the phase-parity part, the CNOTs fit in $\Delta_Z + \Delta_X$ time steps, plus the $H$ gates and the readings. In the Steane code every row has four 1s, and qubit 6 is in all three checks of each kind, so $\Delta_Z = \Delta_X = 4$ and the 24 CNOTs fit in 8 time steps instead of 24. Tremblay, Delfosse and Beverland build their circuits this way<Cite bib={qecBib} keys={["tremblay22"]} />. The figure below runs the algorithm on a few codes and steps through the schedule.
+
+<QecScheduleFigure locale="en" />
+
+**Mixing the two parts.** Coloured as one graph, the Steane code has $\Delta = 6$: qubit 6 has three edges of each kind, and each check has four. So one colouring could finish in 6 time steps instead of 8. But now the order between the two parts matters. Take a data qubit $q$ shared by a phase-parity check with scratch qubit $a$ and a bit-parity check with scratch qubit $b$. It meets two gates: the CNOT from $a$ onto $q$ changes $q$, and the CNOT from $q$ onto $b$ reads $q$. In CS terms, this is a read-after-write hazard. Track the bits:
+
+- Bit-parity gate first: $b$ becomes $b \xor q$, then $q$ becomes $q \xor a$.
+- Phase-parity gate first: $q$ becomes $q \xor a$, then $b$ becomes $b \xor q \xor a$.
+
+The two orders differ only by an extra $a$ XORed into $b$. So "phase-parity gate first" is "bit-parity gate first" followed by an extra CNOT from $a$ onto $b$, and that extra CNOT can change the readings.
+
+**The rule.** For each pair of a phase-parity check and a bit-parity check, count the shared qubits on which the phase-parity check's gate comes first. If the count is even for every pair, the extra CNOTs cancel in pairs, and the readings are those of the two parts run one after the other. If the count is odd for some pair, an extra CNOT is left over, and the readings go wrong: in the example below they become random. The collapsed block below derives both claims. Since every such pair shares an even number of qubits ([Step 12](#step-12)), the count with the phase-parity gate first is even exactly when the count with the bit-parity gate first is even.
+
+<CollapsibleNote id="note-hazard-count" summary="Why the count must be even">
+
+Turn the mixed schedule into the one that runs the two parts one after the other, by moving every bit-parity gate in front of every phase-parity gate, one swap of neighbouring gates at a time. Most swaps change nothing. Two gates that share no qubit can swap. So can two CNOTs with the same control, because both only read that bit, and two CNOTs with the same target, because XORs into one bit can be done in any order. The only pair that cannot swap freely is a CNOT from $a$ onto $q$ followed by a CNOT from $q$ onto $b$. Swapping it leaves the extra CNOT from $a$ onto $b$, one for each shared qubit on which the phase-parity gate came first.
+
+Each extra CNOT has a scratch qubit at both ends, so with any other CNOT it shares nothing, only a control, only a target, or both (another CNOT from $a$ onto $b$). In every case the two swap freely, so it can be moved to the end of the CNOTs, just before the last $H$ on $a$ and the readings. Two CNOTs from $a$ onto $b$ cancel, because XORing $a$ into $b$ twice changes nothing. An even count leaves no extra gate, so the circuit is exactly the one that runs the parts one after the other.
+
+An odd count leaves one CNOT from $a$ onto $b$. On a codeword, the scratch qubit $a$ is in $\ket{+}$ at that point (the kickback of [Step 7](#step-7)), and $b$ holds its correct bit $s$. The leftover CNOT and the last $H$ on $a$ then give
+
+<div class="neq">
+
+$$
+\begin{aligned} \ket{+}\ket{s} &\;\to\; \tfrac{1}{\sqrt2}\big(\ket{0}\ket{s} + \ket{1}\ket{s \xor 1}\big) \\ &\;\to\; \tfrac{1}{2}\big(\ket{0} + \ket{1}\big)\ket{s} + \tfrac{1}{2}\big(\ket{0} - \ket{1}\big)\ket{s \xor 1}, \end{aligned}
+$$
+
+</div>
+
+so each of the four pairs of readings has probability $\tfrac14$: neither scratch qubit says anything about the data.
+
+</CollapsibleNote>
+
+**Example: the $[[4, 2, 2]]$ code.** It has one phase-parity check $\underline{XXXX}$ with scratch qubit $a$ and one bit-parity check $\underline{ZZZZ}$ with scratch qubit $b$. Run one part after the other, it takes $4 + 4 = 8$ time steps. Coloured as one graph, each data qubit has two edges and each check four, so $\Delta = 4$. In time step $t$, for $t = 0, 1, 2, 3$, let $a$ act on qubit $t$, and let $b$ read a different qubit. Two choices look equally good.
+
+- **Scheme A:** $b$ reads qubit $t + 1 \bmod 4$. Qubit 0 is changed in step 0 and read in step 3, so the phase-parity gate comes first. Qubits 1, 2 and 3 are read one step before they are changed. The count is 1, which is odd, so this scheme is wrong.
+- **Scheme B:** $b$ reads qubit $t + 2 \bmod 4$. Qubits 0 and 1 are changed in steps 0 and 1 and read in steps 2 and 3, so the phase-parity gate comes first on both. Qubits 2 and 3 are read in steps 0 and 1, before they are changed. The count is 2, which is even, so this scheme is right.
+
+The figure below runs both schemes on a codeword of the $[[4, 2, 2]]$ code and shows the readings.
+
+<QecMergeFigure locale="en" />
+
+**Where this stops.** Finding a merged colouring that is short and keeps every count even is a harder problem, and this guide stops here. For the surface code a 4-step order that does it is known, with both kinds of check running at the same time<Cite bib={qecBib} keys={["fowler12"]} />. Which order is best when a gate of the circuit itself fails is a question of fault tolerance, which this guide does not cover.
+
 ## Check yourself \{#self-check\}
 
 Each question below should now have a short answer, and the step in brackets holds it.
@@ -802,6 +926,8 @@ Each question below should now have a short answer, and the step in brackets hol
 6. Why do check matrices contain only 0s and 1s? ([Step 11](#step-11))
 7. Where do the check matrices of a given CSS code come from? ([Steps 12](#step-12) and [13](#step-13))
 8. In what sense is the surface code a product of two repetition codes? ([Step 13](#step-13))
+9. Which circuit asks a check that mixes letters, such as $\underline{IXZZX}$? ([Step 15](#step-15))
+10. Why can the checks of a CSS code run in $\Delta_Z + \Delta_X$ time steps, and what goes wrong when the two kinds of gate are mixed carelessly? ([Step 16](#step-16))
 
 ## Glossary \{#glossary\}
 
@@ -836,6 +962,9 @@ Each question below should now have a short answer, and the step in brackets hol
 | <a class="gback" href="#g-26" title={gback}>$[[n, k, d]]$</a> | Qubits used, qubits stored, distance | Code parameters | [4](#step-4), [12](#step-12) |
 | <a class="gback" href="#g-27" title={gback}>Self-orthogonal code</a> | Classical code whose rows overlap themselves evenly, $HH^{\T} = 0$ | Self-orthogonal code | [13](#step-13) |
 | <a class="gback" href="#g-28" title={gback}>Product of two codes</a> | $H_X$ and $H_Z$ built from two classical check matrices | Hypergraph product | [13](#step-13) |
+| <a class="gback" href="#g-29" title={gback}>Check circuit</a> | The circuit that asks every check: one scratch qubit per check, one controlled gate per letter | Syndrome extraction circuit | [15](#step-15) |
+| <a class="gback" href="#g-30" title={gback}>Tanner graph</a> | A vertex per data qubit and per check, an edge where a check covers a qubit | Tanner graph | [16](#step-16) |
+| <a class="gback" href="#g-31" title={gback}>Time step</a> | Gates that share no qubit and run at once; a schedule splits the CNOTs into them | Edge colouring (one colour per time step) | [16](#step-16) |
 
 ## References \{#references\}
 
@@ -845,10 +974,10 @@ Each question below should now have a short answer, and the step in brackets hol
 
 Version: 0.1.0
 
-Date: 2026-12-06
+Date: 2026-12-12
 
 License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ### Changelog \{#changelog\}
 
-2026.12.06: Initial release v0.1.0
+2026.12.12: Initial release v0.1.0
