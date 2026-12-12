@@ -110,8 +110,28 @@ export async function ensureStylesLoaded(newDoc: Document): Promise<void> {
   }
 }
 
-function syncHeadMetadata(newDoc: Document): void {
-  document.title = newDoc.title;
+export function getDocTitle(doc: Document): string {
+  return doc.head.querySelector("title")?.textContent?.trim() || doc.title;
+}
+
+export function applyDocumentTitle(nextTitle: string): void {
+  if (!nextTitle) return;
+  let titleEl = document.head.querySelector("title");
+  if (!titleEl) {
+    titleEl = document.createElement("title");
+    document.head.appendChild(titleEl);
+  }
+  if (titleEl.textContent !== nextTitle) {
+    titleEl.textContent = nextTitle;
+  }
+  if (document.title !== nextTitle) {
+    document.title = nextTitle;
+  }
+}
+
+function syncHeadMetadata(newDoc: Document, titleOverride?: string): void {
+  const nextTitle = titleOverride ?? getDocTitle(newDoc);
+  applyDocumentTitle(nextTitle);
 
   const metaSelectors = [
     'meta[name="description"]',
@@ -123,7 +143,9 @@ function syncHeadMetadata(newDoc: Document): void {
     const nextMeta = newDoc.head.querySelector<HTMLMetaElement>(sel);
     const currMeta = document.head.querySelector<HTMLMetaElement>(sel);
     if (nextMeta && currMeta) {
-      currMeta.setAttribute("content", nextMeta.getAttribute("content") ?? "");
+      const value =
+        sel === 'meta[property="og:title"]' && titleOverride ? nextTitle : (nextMeta.getAttribute("content") ?? "");
+      currMeta.setAttribute("content", value);
     }
   }
 
@@ -152,9 +174,10 @@ export function applySwappedDoc(
   nextSpace: "canopy" | "content",
   fetchedPathname: string,
   applyScroll?: () => void,
+  titleOverride?: string,
 ): void {
   const root = document.documentElement;
-  syncHeadMetadata(newDoc);
+  syncHeadMetadata(newDoc, titleOverride);
 
   root.lang = newDoc.documentElement.lang || "en";
   root.dataset.surfaceKind = newDoc.documentElement.dataset.surfaceKind || "writing";
