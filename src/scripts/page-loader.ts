@@ -146,13 +146,31 @@ function syncHeadMetadata(newDoc: Document, titleOverride?: string): void {
       const value =
         sel === 'meta[property="og:title"]' && titleOverride ? nextTitle : (nextMeta.getAttribute("content") ?? "");
       currMeta.setAttribute("content", value);
+    } else if (nextMeta && !currMeta) {
+      document.head.appendChild(nextMeta.cloneNode(true));
+    } else if (!nextMeta && currMeta) {
+      currMeta.remove();
     }
+  }
+
+  const nextRobots = newDoc.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  const currRobots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  if (nextRobots && currRobots) {
+    currRobots.setAttribute("content", nextRobots.getAttribute("content") ?? "");
+  } else if (nextRobots && !currRobots) {
+    document.head.appendChild(nextRobots.cloneNode(true));
+  } else if (!nextRobots && currRobots) {
+    currRobots.remove();
   }
 
   const nextCanonical = newDoc.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   const currCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (nextCanonical && currCanonical) {
     currCanonical.setAttribute("href", nextCanonical.getAttribute("href") ?? "");
+  } else if (nextCanonical && !currCanonical) {
+    document.head.appendChild(nextCanonical.cloneNode(true));
+  } else if (!nextCanonical && currCanonical) {
+    currCanonical.remove();
   }
 
   for (const el of document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
@@ -165,7 +183,7 @@ function syncHeadMetadata(newDoc: Document, titleOverride?: string): void {
 
 export function getSurfaceKind(doc: Document = document): SurfaceKind {
   const val = doc.documentElement.dataset.surfaceKind;
-  if (val === "essay" || val === "sfqc" || val === "rustwhy" || val === "about") return val;
+  if (val === "essay" || val === "sfqc" || val === "rustwhy" || val === "about" || val === "not-found") return val;
   return "writing";
 }
 

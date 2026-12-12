@@ -14,7 +14,7 @@ The site follows a **Gallery White & Concrete Monumental** aesthetic modeled aft
 
 ## 2. Brand, Naming, and URL Architecture
 
-The site is consolidated on a single canonical origin, `https://reify.ing`, with `trailingSlash: "always"` enforced in [`astro.config.mjs`](../astro.config.mjs) and permanent `308` redirects configured in [`vercel.json`](../vercel.json) from legacy subdomains (`www`, `ideas`, `blogs`, `thoughts`, `south-face-of-qc`, `rustwhy`, `ar`, `mr`, `xr`) and historical `/blog/*` paths.
+The site is consolidated on a single canonical origin, `https://reify.ing`, with directory-formatted output (`build.format: "directory"` in [`astro.config.mjs`](../astro.config.mjs), `trailingSlash: "ignore"` so slashless unmatched paths still render `404.html` cleanly) and permanent `308` redirects configured in [`vercel.json`](../vercel.json) from legacy subdomains (`www`, `ideas`, `blogs`, `thoughts`, `south-face-of-qc`, `rustwhy`, `ar`, `mr`, `xr`) and historical `/blog/*` paths.
 Keeping every route on one origin ensures `localStorage` preferences (color scheme, locale hints, reading progress) remain synchronized across the entire site.
 
 ### Canonical Names and Navigation Mapping
@@ -37,6 +37,7 @@ All user-facing labels live in [`src/i18n/ui.ts`](../src/i18n/ui.ts) and [`src/d
   - Column index (`SeriesIndexPage.astro`): `<Column Title> | Reifying`
   - Column article (`EssayDetailPage.astro` for RustWhy, `SfqcGuidePage.astro` for SFQC): `<Article Title> · <Column Title> | Reifying`
   - About (`AboutPage.astro`): `<About Label> | Reifying`
+  - 404 (`NotFoundPage.astro` / `src/pages/404.astro`): `404 · 找不到页面 | Reifying` / `404 · Page Not Found | Reifying` (served with `noindex, nofollow` and resolved client-side from `/en/` prefix, stored preference, or browser locale)
 
 ## 3. Color Tokens and Zero-Lag Dual Theme System
 
@@ -134,12 +135,13 @@ All motion follows [`src/styles/transitions.css`](../src/styles/transitions.css)
 Inline diagrams and hero figures (`src/components/diagrams/`, `src/components/sfqc/`) use fine architectural linework (`0.85px` to `1.5px`), clean geometric shapes, subtle hatch or contour lines, and light-dark token palettes rather than cartoon outlines or unstyled clipart.
 Avoid orphan decorative strokes or unnecessary accent underlines beneath SVG headings.
 
-### Column Page Backdrops
+### Column and 404 Page Backdrops
 
-Both column index pages mount a sticky full-viewport SVG layer behind `.series-backdrop-content`:
+Both column index pages and the 404 page mount a sticky full-viewport SVG layer behind `.series-backdrop-content`:
 
 - **South Face of Quantum Computing ([`SfqcMountainBackdrop.astro`](../src/components/SfqcMountainBackdrop.astro))**: Shaded steep North Face (cool slate `--mtn-north-*`) contrasted with a sunlit gentle South Face (warm limestone `--mtn-south-*`) and a dotted switchback trail climbing to the summit.
 - **RustWhy ([`RustWhyJoineryBackdrop.astro`](../src/components/RustWhyJoineryBackdrop.astro))**: Restraint isometric mortise-and-tenon architectural joinery pairing a grounded cool slate beam (`--rw-steel-*`) with an interlocking warm rust cross-beam (`--rw-rust-*`) and vertical registration lines.
+- **404 Not Found ([`NotFoundVoidBackdrop.astro`](../src/components/NotFoundVoidBackdrop.astro))**: Paper-relief isometric stone plinth with an empty carved courtyard recess (`--nf-stone-*`, `--nf-recess`) and an uncast dashed wireframe prism (`--nf-wire-*`) aligned via vertical registration guides above faint isometric datum axes.
 
 Both backdrops follow these invariants in [`explorer.css`](../src/styles/explorer.css):
 

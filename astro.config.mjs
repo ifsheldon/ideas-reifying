@@ -15,10 +15,14 @@ const sitemapLastmodMap = buildSitemapLastmodMap(process.cwd(), SITE_URL);
 
 export default defineConfig({
   site: SITE_URL,
-  trailingSlash: "always",
+  trailingSlash: "ignore",
+  build: {
+    format: "directory",
+  },
   integrations: [
     mdx(),
     sitemap({
+      filter: (page) => !page.endsWith("/404") && !page.endsWith("/404/") && !page.endsWith("/404.html"),
       i18n: {
         defaultLocale: "zh",
         locales: {

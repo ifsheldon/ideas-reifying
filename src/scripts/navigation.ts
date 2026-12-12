@@ -1,4 +1,4 @@
-import type { SurfaceKind } from "@/i18n/ui";
+import { homeUrl, type SurfaceKind } from "@/i18n/ui";
 import { initEssayExplorer } from "@/scripts/essay-explorer";
 import {
   applyDocumentTitle,
@@ -11,7 +11,7 @@ import {
   isStaticAssetPath,
   normalizeDocKey,
 } from "@/scripts/page-loader";
-import { setStoredLanguage, toggleThemeWithFade } from "@/scripts/preferences";
+import { setStoredLanguage, syncLanguageHint, toggleThemeWithFade } from "@/scripts/preferences";
 import { captureReadingSpot, restoreReadingSpot } from "@/scripts/reading-spot";
 import { syncScrollProgress } from "@/scripts/scroll-progress";
 import { ascendToCanopy, descendFromCanopy, getCurrentSpace, setSavedLowerUrl } from "@/scripts/upper-space";
@@ -33,7 +33,14 @@ const SURFACE_RANK: Record<SurfaceKind, number> = {
   sfqc: 1,
   rustwhy: 2,
   about: 3,
+  "not-found": 3.5,
 };
+
+declare global {
+  interface Window {
+    __applyNotFoundLocale?: (locale: "zh" | "en") => void;
+  }
+}
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -172,6 +179,19 @@ document.addEventListener("click", (event) => {
   // Case A: Language switch with smooth fade and preserved scroll progress / space
   if (link.hasAttribute("data-lang-switch")) {
     event.preventDefault();
+    if (getSurfaceKind(document) === "not-found" && typeof window.__applyNotFoundLocale === "function") {
+      const targetLocale = link.dataset.langSwitch === "en" ? "en" : "zh";
+      setStoredLanguage(targetLocale);
+      void runViewTransition("fade", () => {
+        if (getCurrentSpace() === "canopy") {
+          window.history.replaceState(window.history.state, "", homeUrl(targetLocale));
+        }
+        window.__applyNotFoundLocale?.(targetLocale);
+        syncLanguageHint();
+      });
+      return;
+    }
+
     captureWritingListSnapshot();
     saveOutgoingHistoryScroll();
     const nextLang = link.dataset.langSwitch;
@@ -307,6 +327,14 @@ document.addEventListener("click", (event) => {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
     }
+    return;
+  }
+
+  // Open Upper Canopy smoothly from lower-space destinations (e.g. 404 directory)
+  if (link.hasAttribute("data-open-canopy") && getCurrentSpace() !== "canopy") {
+    event.preventDefault();
+    saveOutgoingHistoryScroll();
+    ascendToCanopy();
     return;
   }
 

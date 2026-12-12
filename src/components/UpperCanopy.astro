@@ -21,7 +21,7 @@ const sculptureAlt = isZh
   ? "混凝土中逐渐浮现的面孔，象征想法成型为现实"
   : "A quiet sculpture emerging from cast concrete, symbolizing ideas taking form";
 
-const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
+const descendLabel: Record<Exclude<SurfaceKind, "not-found">, Record<Locale, string>> = {
   writing: { zh: "Ideas Reifying 博客", en: "Blogs - Ideas Reifying" },
   essay: { zh: "回到当前博客", en: "Return to blog" },
   sfqc: { zh: "回到当前专栏", en: "Return to column" },
@@ -59,12 +59,20 @@ const descendLabel: Record<SurfaceKind, Record<Locale, string>> = {
       <p class="home-tagline">{t.tagline}</p>
 
       <div class="home-cover-actions">
-        <button type="button" class="cover-link cover-link-primary" data-close-canopy>
-          <span>{descendLabel[surfaceKind][locale]}</span>
-        </button>
+        {
+          surfaceKind === "not-found" ? (
+            <a class="cover-link cover-link-primary" href={writingUrl(locale)} data-canopy-nav>
+              <span>{t.canopyBlogsLabel}</span>
+            </a>
+          ) : (
+            <button type="button" class="cover-link cover-link-primary" data-close-canopy>
+              <span>{descendLabel[surfaceKind][locale]}</span>
+            </button>
+          )
+        }
 
         {
-          surfaceKind !== "writing" && (
+          surfaceKind !== "writing" && surfaceKind !== "not-found" && (
             <a class="cover-link" href={writingUrl(locale)} data-canopy-nav>
               <span>{t.canopyBlogsLabel}</span>
             </a>

@@ -33,11 +33,12 @@ interface Props {
   canonicalPath: string;
   zhAlternatePath?: string;
   enAlternatePath?: string;
-  activeNav: NavSection;
+  activeNav?: NavSection;
   surfaceKind?: SurfaceKind;
   defaultSpace?: "canopy" | "content";
   autoEnRedirectPath?: string;
   langSwitchHref?: string;
+  noindex?: boolean;
   ogType?: OgType;
   ogImage?: string | OgImageMeta;
   articleMeta?: ArticleMeta;
@@ -56,6 +57,7 @@ const {
   defaultSpace = "content",
   autoEnRedirectPath,
   langSwitchHref,
+  noindex = false,
   ogType = "website",
   ogImage,
   articleMeta,
@@ -266,15 +268,18 @@ const canopyLangSwitchHref =
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonicalUrl} />
-    {zhAlternatePath && <link rel="alternate" hreflang="zh-CN" href={`${siteBase}${zhAlternatePath}`} />}
-    {enAlternatePath && <link rel="alternate" hreflang="en" href={`${siteBase}${enAlternatePath}`} />}
-    {(zhAlternatePath || enAlternatePath) && (
-      <link rel="alternate" hreflang="x-default" href={`${siteBase}${enAlternatePath ?? zhAlternatePath}`} />
-    )}
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && zhAlternatePath && <link rel="alternate" hreflang="zh-CN" href={`${siteBase}${zhAlternatePath}`} />}
+    {!noindex && enAlternatePath && <link rel="alternate" hreflang="en" href={`${siteBase}${enAlternatePath}`} />}
+    {
+      !noindex && (zhAlternatePath || enAlternatePath) && (
+        <link rel="alternate" hreflang="x-default" href={`${siteBase}${enAlternatePath ?? zhAlternatePath}`} />
+      )
+    }
     <link rel="alternate" type="application/rss+xml" title={UI_COPY[locale].rssTitle} href={`${siteBase}${rssUrl(locale)}`} />
     <link
       rel="alternate"
@@ -288,7 +293,7 @@ const canopyLangSwitchHref =
     <meta property="og:locale:alternate" content={ogAlternateLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:image" content={resolvedOgImage.url} />
     {resolvedOgImage.width && <meta property="og:image:width" content={String(resolvedOgImage.width)} />}

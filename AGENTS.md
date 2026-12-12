@@ -9,7 +9,7 @@ This repository builds **Reifying** (`https://reify.ing/`), a bilingual (`zh-CN`
 - **Framework & runtime**: Astro (`^7.5`), MDX (`@astrojs/mdx`), strict TypeScript (`astro/tsconfigs/strict`, `@/*` -> `src/*`), managed with **Bun**.
 - **Math & citations**: Build-time KaTeX (`remark-math`, `remark-cjk-friendly`, `rehype-katex`) and BibTeX/IEEE CSL citations (`@citation-js/*`).
 - **Formatting & linting**: Biome (`2` spaces, `lineWidth: 120`), checking `.ts`, `.astro`, `.css`, `.json`, and `.md`.
-- **Hosting & routing**: Static output in `dist/` deployed to Vercel, with `trailingSlash: "always"` and permanent `308` subdomain redirects in [`vercel.json`](./vercel.json).
+- **Hosting & routing**: Static output in `dist/` deployed to Vercel (`build.format: "directory"`, canonical trailing-slash URLs, `trailingSlash: "ignore"` so slashless unmatched URLs render the custom `404` page in dev/preview), with permanent `308` subdomain redirects in [`vercel.json`](./vercel.json).
 
 ## Required Reading Before Editing
 
@@ -45,7 +45,7 @@ OPPO_SANS_DIR=/path/to/OPPO_Sans_4.0 uv run --with fonttools,brotli python scrip
 - `src/content/{blog,rustwhy,sfqc}/<slug>/{zh,en}.{md,mdx}`: Paired bilingual content collections defined in [`src/content.config.ts`](./src/content.config.ts), with per-post raster media inside `images/` subdirectories and BibTeX sources in `refs.bib` / `refs.ts`.
 - `src/data/`: Collection loaders (`posts.ts`, `rustwhy.ts`, `sfqc.ts`), tag registry (`tags.ts`), and column metadata (`series.ts`).
 - `src/i18n/ui.ts`: Canonical route builders and localized `UI_COPY`.
-- `src/layouts/BaseLayout.astro` & `src/views/`: Shared page templates (`HomePage`, `SeriesIndexPage`, `EssayDetailPage`, `SfqcGuidePage`, `AboutPage`) mounted by thin route files under `src/pages/` and `src/pages/en/`.
+- `src/layouts/BaseLayout.astro` & `src/views/`: Shared page templates (`HomePage`, `SeriesIndexPage`, `EssayDetailPage`, `SfqcGuidePage`, `AboutPage`, `NotFoundPage`) mounted by thin route files under `src/pages/` and `src/pages/en/` (plus `src/pages/404.astro`).
 - `src/components/`: Reusable shell primitives (`SiteHeader`, `SiteFooter`, `PageHeader`, `BackLink`, `TocRail`, `UpperCanopy`), column backdrops, `editorial/` MDX components, `diagrams/` essay figures, and `sfqc/` interactive monograph figures.
 - `src/scripts/` & `src/styles/`: Modular client controllers (canopy transitions, page loader, View Transitions, TOC active tracking, filter diffing, simulators) and CSS token/component sheets.
 - `src/lib/`: Schema.org JSON-LD & RSS builders (`seo/`), remark/rehype prose enhancements, KaTeX macros (`math/`), citation formatter (`citations.ts`), and build integrations (`build/`).

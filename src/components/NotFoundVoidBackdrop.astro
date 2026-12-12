@@ -1,0 +1,180 @@
+---
+// Quiet architectural isometric plinth with an uncast wireframe coordinate for the 404 page.
+
+const COS30 = Math.sqrt(3) / 2;
+const SIN30 = 0.5;
+const OX = 880;
+const OY = 560;
+
+type Pt3 = readonly [number, number, number];
+
+function iso(u: number, v: number, z: number): [number, number] {
+  return [OX + (u - v) * COS30, OY + (u + v) * SIN30 - z];
+}
+
+function ptStr(u: number, v: number, z: number): string {
+  const [x, y] = iso(u, v, z);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+}
+
+function pathLoop(pts: readonly Pt3[]): string {
+  return `${pts
+    .map(
+      ([u, v, z], i) =>
+        `${i === 0 ? "M" : "L"} ${iso(u, v, z)
+          .map((n) => n.toFixed(1))
+          .join(" ")}`,
+    )
+    .join(" ")} Z`;
+}
+
+function quad(a: Pt3, b: Pt3, c: Pt3, d: Pt3): string {
+  return [a, b, c, d].map(([u, v, z]) => ptStr(u, v, z)).join(" ");
+}
+
+function edgeSeg(a: Pt3, b: Pt3) {
+  const [x1, y1] = iso(...a);
+  const [x2, y2] = iso(...b);
+  return { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1) };
+}
+
+// Stone plinth (u in [-165, 165], v in [-125, 125], z in [0, 74])
+// Empty carved recess (u in [-64, 64], v in [-48, 48], floor z = 30)
+const recessFloor = quad([-64, -48, 30], [64, -48, 30], [64, 48, 30], [-64, 48, 30]);
+const innerWallBackLeft = quad([-64, -48, 30], [-64, -48, 74], [-64, 48, 74], [-64, 48, 30]);
+const innerWallBackRight = quad([-64, -48, 30], [64, -48, 30], [64, -48, 74], [-64, -48, 74]);
+
+const topSlabOuter = pathLoop([
+  [-165, -125, 74],
+  [165, -125, 74],
+  [165, 125, 74],
+  [-165, 125, 74],
+]);
+const topSlabInner = pathLoop([
+  [-64, -48, 74],
+  [-64, 48, 74],
+  [64, 48, 74],
+  [64, -48, 74],
+]);
+const topSlabPath = `${topSlabOuter} ${topSlabInner}`;
+
+const outerFrontLeft = quad([-165, 125, 0], [-165, 125, 74], [165, 125, 74], [165, 125, 0]);
+const outerFrontRight = quad([165, -125, 0], [165, -125, 74], [165, 125, 74], [165, 125, 0]);
+
+// Hovering ghosted wireframe volume above the recess (z in [156, 232])
+const ghostTopPlane = quad([-64, -48, 232], [64, -48, 232], [64, 48, 232], [-64, 48, 232]);
+const wireframeEdges = [
+  // Top edges (z = 232)
+  edgeSeg([-64, -48, 232], [64, -48, 232]),
+  edgeSeg([64, -48, 232], [64, 48, 232]),
+  edgeSeg([64, 48, 232], [-64, 48, 232]),
+  edgeSeg([-64, 48, 232], [-64, -48, 232]),
+  // Bottom edges (z = 156)
+  edgeSeg([-64, -48, 156], [64, -48, 156]),
+  edgeSeg([64, -48, 156], [64, 48, 156]),
+  edgeSeg([64, 48, 156], [-64, 48, 156]),
+  edgeSeg([-64, 48, 156], [-64, -48, 156]),
+  // Vertical corners
+  edgeSeg([-64, -48, 156], [-64, -48, 232]),
+  edgeSeg([64, -48, 156], [64, -48, 232]),
+  edgeSeg([64, 48, 156], [64, 48, 232]),
+  edgeSeg([-64, 48, 156], [-64, 48, 232]),
+];
+
+// Vertical registration guides between ghosted volume bottom (z = 156) and recess rim (z = 74)
+const recessCorners: Pt3[] = [
+  [-64, -48, 74],
+  [64, -48, 74],
+  [64, 48, 74],
+  [-64, 48, 74],
+];
+const guideLines = recessCorners.map(([u, v]) => edgeSeg([u, v, 156], [u, v, 74]));
+const rimNodes = recessCorners.slice(1).map(([u, v, z]) => {
+  const [x, y] = iso(u, v, z);
+  return { x: x.toFixed(1), y: y.toFixed(1) };
+});
+
+// Subtle isometric ground datum axes (z = 0)
+const axisU = edgeSeg([-430, 125, 0], [280, 125, 0]);
+const axisV = edgeSeg([165, -240, 0], [165, 290, 0]);
+---
+
+<svg
+  class="series-backdrop-svg"
+  viewBox="0 0 1160 760"
+  preserveAspectRatio="xMaxYMax meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="nf-axis-u-fade" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="var(--nf-line)" stop-opacity="0" />
+      <stop offset="0.35" stop-color="var(--nf-line)" />
+      <stop offset="1" stop-color="var(--nf-line)" stop-opacity="0.2" />
+    </linearGradient>
+
+    <linearGradient id="nf-axis-v-fade" x1="0.8" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="var(--nf-line)" stop-opacity="0.25" />
+      <stop offset="0.55" stop-color="var(--nf-line)" />
+      <stop offset="1" stop-color="var(--nf-line)" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="nf-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--bg-canvas)" stop-opacity="0" />
+      <stop offset="1" stop-color="var(--bg-canvas)" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+
+  {/* Faint isometric ground datum axes */}
+  <line
+    x1={axisU.x1}
+    y1={axisU.y1}
+    x2={axisU.x2}
+    y2={axisU.y2}
+    stroke="url(#nf-axis-u-fade)"
+    stroke-width="0.85"
+    stroke-dasharray="4 7"
+  />
+  <line
+    x1={axisV.x1}
+    y1={axisV.y1}
+    x2={axisV.x2}
+    y2={axisV.y2}
+    stroke="url(#nf-axis-v-fade)"
+    stroke-width="0.85"
+    stroke-dasharray="4 7"
+  />
+
+  {/* Stone plinth with empty carved courtyard recess */}
+  <g stroke="var(--nf-stroke)" stroke-width="0.95" stroke-linejoin="round">
+    <polygon points={recessFloor} fill="var(--nf-recess)" />
+    <polygon points={innerWallBackLeft} fill="var(--nf-stone-right)" />
+    <polygon points={innerWallBackRight} fill="var(--nf-stone-left)" />
+    <path d={topSlabPath} fill="var(--nf-stone-top)" fill-rule="evenodd" />
+    <polygon points={outerFrontLeft} fill="var(--nf-stone-left)" />
+    <polygon points={outerFrontRight} fill="var(--nf-stone-right)" />
+  </g>
+
+  {/* Vertical registration guides from recess rim to hovering wireframe */}
+  <g fill="none" stroke="var(--nf-guide)" stroke-width="0.9" stroke-dasharray="3.5 5.5">
+    {guideLines.map((g) => (
+      <line x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} />
+    ))}
+  </g>
+  <g fill="var(--bg-canvas)" stroke="var(--nf-guide)" stroke-width="1.1">
+    {rimNodes.map((n) => (
+      <circle cx={n.x} cy={n.y} r="2.2" />
+    ))}
+  </g>
+
+  {/* Uncast ghosted wireframe prism */}
+  <polygon points={ghostTopPlane} fill="var(--nf-wire-top)" stroke="none" />
+  <g fill="none" stroke="var(--nf-wire-stroke)" stroke-width="1" stroke-dasharray="4 5.5" stroke-linecap="round">
+    {wireframeEdges.map((e) => (
+      <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />
+    ))}
+  </g>
+
+  {/* Bottom mist dissolve into page canvas */}
+  <rect y="625" width="1160" height="135" fill="url(#nf-mist)" />
+</svg>

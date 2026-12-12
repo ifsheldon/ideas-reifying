@@ -1,6 +1,6 @@
 export type Locale = "zh" | "en";
 
-export type SurfaceKind = "writing" | "essay" | "sfqc" | "rustwhy" | "about";
+export type SurfaceKind = "writing" | "essay" | "sfqc" | "rustwhy" | "about" | "not-found";
 
 export type NavSection = "writing" | "sfqc" | "rustwhy" | "about";
 
@@ -80,6 +80,13 @@ export interface UiStrings {
   footerCopyright: string;
   rssLabel: string;
   rssTitle: string;
+  notFoundDocTitle: string;
+  notFoundKicker: string;
+  notFoundHeading: string;
+  notFoundLead: string;
+  notFoundPathLabel: string;
+  notFoundBlogDesc: string;
+  notFoundHomeTitle: string;
 }
 
 export const UI_COPY: Record<Locale, UiStrings> = {
@@ -119,6 +126,13 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     footerCopyright: "内容遵循 CC BY-SA 4.0 协议",
     rssLabel: "RSS",
     rssTitle: "Reifying 中文订阅源 (RSS)",
+    notFoundDocTitle: "404 · 找不到页面 | Reifying",
+    notFoundKicker: "404 · 未找到页面",
+    notFoundHeading: "找不到这个页面",
+    notFoundLead: "这个地址可能已经移动、拼写有误，或者这里的想法还没有落笔成型。你可以从下面的入口继续浏览。",
+    notFoundPathLabel: "当前路径：",
+    notFoundBlogDesc: "关于人机交互、Rust 系统与科学计算、AI 原生系统与量子纠错的文章与随笔。",
+    notFoundHomeTitle: "首页封面",
   },
   en: {
     siteTitle: "Reifying",
@@ -158,5 +172,14 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     footerCopyright: "Licensed under CC BY-SA 4.0",
     rssLabel: "RSS",
     rssTitle: "Reifying English RSS Feed",
+    notFoundDocTitle: "404 · Page Not Found | Reifying",
+    notFoundKicker: "404 · NOT FOUND",
+    notFoundHeading: "Page not found",
+    notFoundLead:
+      "This address may have moved, contain a typo, or point to an idea that has not taken form yet. Continue from one of the sections below.",
+    notFoundPathLabel: "Requested path: ",
+    notFoundBlogDesc:
+      "Essays on human-computer interaction, Rust and scientific computing, AI-native systems, and quantum error correction.",
+    notFoundHomeTitle: "Home Cover",
   },
 };
