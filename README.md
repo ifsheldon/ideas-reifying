@@ -16,7 +16,7 @@ bun run build
 
 ## Domains
 
-- Primary site: `reify.ing` (`/ideas/` for blogs, `/south-face-of-qc/` for South Face of Quantum Computing, `/about/` for about)
+- Primary site: `reify.ing` (`/ideas/` for blogs, `/south-face-of-qc/` for South Face of Quantum Computing, `/rustwhy/` for RustWhy, and `/about/` for about)
 - Apex alias: `www.reify.ing` redirects (`308`) to `https://reify.ing/`
 - Blog aliases (`ideas.reify.ing`, `blogs.reify.ing`, `thoughts.reify.ing`): redirect (`308`) to `https://reify.ing/ideas/` (preserving essay and column subpaths)
 - South Face of Quantum Computing alias: `south-face-of-qc.reify.ing` redirects (`308`) to `https://reify.ing/south-face-of-qc/`
