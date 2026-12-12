@@ -349,7 +349,8 @@
   border-radius: var(--radius-sm);
 }
 
-.prose pre.astro-code {
+.prose pre.astro-code,
+.sfqc-guide .doc pre.astro-code {
   margin: 1.4rem 0;
   padding: 1rem 1.15rem;
   border: 1px solid var(--hairline);
@@ -363,7 +364,8 @@
   line-height: 1.55;
 }
 
-.prose pre.astro-code code {
+.prose pre.astro-code code,
+.sfqc-guide .doc pre.astro-code code {
   background: transparent;
   padding: 0;
   font-size: inherit;
