@@ -4,13 +4,14 @@ import { defineConfig } from "astro/config";
 import rehypeKatex from "rehype-katex";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkMath from "remark-math";
+import { wellKnownFilesIntegration } from "./src/lib/build/well-known-files";
 import { rehypeProseEnhancements } from "./src/lib/markdown/rehype-prose-enhancements";
 import { KATEX_MACROS } from "./src/lib/math/katex-macros";
 
 export default defineConfig({
   site: "https://reify.ing",
   trailingSlash: "always",
-  integrations: [mdx()],
+  integrations: [mdx(), wellKnownFilesIntegration()],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, remarkCjkFriendly],
