@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
 import io
+import os
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -17,8 +19,6 @@ FONTS_DIR = REPO_ROOT / "public" / "fonts"
 OPPO_OUT_DIR = FONTS_DIR / "oppo-sans-4"
 OPPO_CSS_PATH = SRC_DIR / "styles" / "oppo-sans.css"
 
-OPPO_SRC_TTF = Path("/Users/zhiqiu/Downloads/OPPO_Sans_4.0/OPPO Sans 4.0.ttf")
-OPPO_LICENSE_SRC = Path("/Users/zhiqiu/Downloads/OPPO_Sans_4.0/OPPO Sans 4.0 License Notice.txt")
 OPPO_LICENSE_DEST = FONTS_DIR / "OPPO-Sans-4.0-License-Notice.txt"
 
 CRIMSON_TTFS = (
@@ -103,21 +103,23 @@ def convert_crimson_pro() -> None:
         print(f"Converted {name} ({src_size:.1f} KB) -> {dest_path.name} ({dst_size:.1f} KB)")
 
 
-def build_oppo_sans_chunks() -> None:
+def build_oppo_sans_chunks(oppo_dir: Path) -> None:
     """Slice OPPO Sans 4.0 variable TTF into frequency-tiered unicode-range WOFF2 files and emit CSS."""
-    if not OPPO_SRC_TTF.exists():
-        raise FileNotFoundError(f"Missing source font: {OPPO_SRC_TTF}")
-    if not OPPO_LICENSE_SRC.exists():
-        raise FileNotFoundError(f"Missing license notice: {OPPO_LICENSE_SRC}")
+    oppo_src_ttf = oppo_dir / "OPPO Sans 4.0.ttf"
+    oppo_license_src = oppo_dir / "OPPO Sans 4.0 License Notice.txt"
+    if not oppo_src_ttf.exists():
+        raise FileNotFoundError(f"Missing source font: {oppo_src_ttf}")
+    if not oppo_license_src.exists():
+        raise FileNotFoundError(f"Missing license notice: {oppo_license_src}")
 
     FONTS_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(OPPO_LICENSE_SRC, OPPO_LICENSE_DEST)
+    shutil.copy2(oppo_license_src, OPPO_LICENSE_DEST)
 
     if OPPO_OUT_DIR.exists():
         shutil.rmtree(OPPO_OUT_DIR)
     OPPO_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    font_bytes = OPPO_SRC_TTF.read_bytes()
+    font_bytes = oppo_src_ttf.read_bytes()
     base_font = TTFont(io.BytesIO(font_bytes))
     cmap_keys = set(base_font.getBestCmap().keys())
     base_font.close()
@@ -211,8 +213,19 @@ def build_oppo_sans_chunks() -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build WOFF2 webfont assets and unicode-range CSS slices.")
+    parser.add_argument(
+        "--oppo-dir",
+        type=Path,
+        default=os.environ.get("OPPO_SANS_DIR"),
+        help="Directory containing 'OPPO Sans 4.0.ttf' and 'OPPO Sans 4.0 License Notice.txt' (or set OPPO_SANS_DIR).",
+    )
+    args = parser.parse_args()
+    if args.oppo_dir is None:
+        parser.error("Provide --oppo-dir <path> or set OPPO_SANS_DIR to the extracted OPPO Sans 4.0 folder.")
+
     convert_crimson_pro()
-    build_oppo_sans_chunks()
+    build_oppo_sans_chunks(args.oppo_dir.expanduser().resolve())
 
 
 if __name__ == "__main__":
