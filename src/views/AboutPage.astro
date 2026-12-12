@@ -49,6 +49,22 @@ const jsonLd = buildProfilePageJsonLd(locale, pageUrl, t.aboutLead, [
         <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
         {isZh ? " 协议发布，转载或商业引用前请先了解协议条款。" : "."}
       </p>
+      <p>
+        {isZh ? "本站源码采用 " : "The website source code is open source on "}
+        {
+          isZh ? (
+            <>
+              <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> 协议开源于{" "}
+              <a href="https://github.com/ifsheldon/ideas-reifying">GitHub</a>。
+            </>
+          ) : (
+            <>
+              <a href="https://github.com/ifsheldon/ideas-reifying">GitHub</a> under the{" "}
+              <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> license.
+            </>
+          )
+        }
+      </p>
 
       <h2>{isZh ? "致谢与技术底座" : "Acknowledgements"}</h2>
       <ul>
