@@ -1,0 +1,86 @@
+import rss, { type RSSFeedItem } from "@astrojs/rss";
+import { getAllEssays } from "@/data/posts";
+import { getAllRustWhyPosts } from "@/data/rustwhy";
+import { RUSTWHY_SERIES, SFQC_SERIES } from "@/data/series";
+import { getAllSfqcPosts } from "@/data/sfqc";
+import { TAGS } from "@/data/tags";
+import { type Locale, postUrl, rssUrl, rustwhyPostUrl, sfqcPostUrl, UI_COPY } from "@/i18n/ui";
+import { SITE_URL } from "@/lib/seo/metadata";
+
+interface DatedFeedEntry {
+  sortDate: string;
+  item: RSSFeedItem;
+}
+
+/**
+ * Builds the localized RSS 2.0 XML response combining blog essays and column monographs.
+ */
+export async function buildLocaleRssResponse(locale: Locale, site: URL | undefined): Promise<Response> {
+  const t = UI_COPY[locale];
+  const baseUrl = (site?.toString() ?? SITE_URL).replace(/\/$/, "");
+  const feedUrl = `${baseUrl}${rssUrl(locale)}`;
+
+  const [essays, sfqcPosts, rustwhyPosts] = await Promise.all([
+    getAllEssays(),
+    getAllSfqcPosts(),
+    getAllRustWhyPosts(),
+  ]);
+
+  const entries: DatedFeedEntry[] = [];
+
+  for (const essay of essays) {
+    if (!essay.locales.includes(locale)) continue;
+    entries.push({
+      sortDate: essay.pubDate,
+      item: {
+        title: essay.title[locale],
+        description: essay.description[locale],
+        pubDate: new Date(`${essay.pubDate}T00:00:00Z`),
+        link: postUrl(locale, essay.slug),
+        categories: essay.tags.map((tag) => TAGS[tag].label[locale]),
+      },
+    });
+  }
+
+  for (const post of sfqcPosts) {
+    if (!post.locales.includes(locale)) continue;
+    entries.push({
+      sortDate: post.pubDate,
+      item: {
+        title: `${SFQC_SERIES.title[locale]} · ${post.title[locale]}`,
+        description: post.description[locale],
+        pubDate: new Date(`${post.pubDate}T00:00:00Z`),
+        link: sfqcPostUrl(locale, post.slug),
+        categories: [SFQC_SERIES.title[locale]],
+      },
+    });
+  }
+
+  for (const post of rustwhyPosts) {
+    if (!post.locales.includes(locale)) continue;
+    entries.push({
+      sortDate: post.pubDate,
+      item: {
+        title: `${RUSTWHY_SERIES.title[locale]} · ${post.title[locale]}`,
+        description: post.description[locale],
+        pubDate: new Date(`${post.pubDate}T00:00:00Z`),
+        link: rustwhyPostUrl(locale, post.slug),
+        categories: [RUSTWHY_SERIES.title[locale], "Rust"],
+      },
+    });
+  }
+
+  entries.sort((a, b) => b.sortDate.localeCompare(a.sortDate) || (b.item.link ?? "").localeCompare(a.item.link ?? ""));
+
+  return rss({
+    title: `${t.siteTitle} · ${t.blogTitle}`,
+    description: t.canopyLead,
+    site: baseUrl,
+    trailingSlash: true,
+    xmlns: {
+      atom: "http://www.w3.org/2005/Atom",
+    },
+    customData: `<language>${locale === "zh" ? "zh-CN" : "en-US"}</language><atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />`,
+    items: entries.map((entry) => entry.item),
+  });
+}

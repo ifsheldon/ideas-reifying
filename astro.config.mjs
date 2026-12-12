@@ -1,17 +1,41 @@
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
+import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import rehypeKatex from "rehype-katex";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkMath from "remark-math";
+import { buildSitemapLastmodMap } from "./src/lib/build/sitemap-lastmod";
 import { wellKnownFilesIntegration } from "./src/lib/build/well-known-files";
 import { rehypeProseEnhancements } from "./src/lib/markdown/rehype-prose-enhancements";
 import { KATEX_MACROS } from "./src/lib/math/katex-macros";
 
+const SITE_URL = "https://reify.ing";
+const sitemapLastmodMap = buildSitemapLastmodMap(process.cwd(), SITE_URL);
+
 export default defineConfig({
-  site: "https://reify.ing",
+  site: SITE_URL,
   trailingSlash: "always",
-  integrations: [mdx(), wellKnownFilesIntegration()],
+  integrations: [
+    mdx(),
+    sitemap({
+      i18n: {
+        defaultLocale: "zh",
+        locales: {
+          zh: "zh-CN",
+          en: "en",
+        },
+      },
+      serialize(item) {
+        const lastmod = sitemapLastmodMap.get(item.url);
+        if (lastmod) {
+          item.lastmod = lastmod;
+        }
+        return item;
+      },
+    }),
+    wellKnownFilesIntegration(),
+  ],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, remarkCjkFriendly],

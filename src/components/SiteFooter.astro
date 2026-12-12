@@ -1,5 +1,5 @@
 ---
-import { type Locale, UI_COPY } from "@/i18n/ui";
+import { type Locale, rssUrl, UI_COPY } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -12,5 +12,8 @@ const t = UI_COPY[locale];
 <footer class="site-footer">
   <div class="shell footer-inner">
     <span>{t.footerCopyright}</span>
+    <a class="footer-link" href={rssUrl(locale)} title={t.rssTitle}>
+      {t.rssLabel}
+    </a>
   </div>
 </footer>
