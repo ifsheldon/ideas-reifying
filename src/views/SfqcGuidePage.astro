@@ -9,8 +9,15 @@ import QecHeroMountain from "@/components/sfqc/qec/QecHeroMountain.astro";
 import TocRail from "@/components/TocRail.astro";
 import { SFQC_SERIES } from "@/data/series";
 import type { SfqcEntry } from "@/data/sfqc";
-import { type Locale, sfqcPostUrl, sfqcUrl, UI_COPY } from "@/i18n/ui";
+import { homeUrl, type Locale, sfqcPostUrl, sfqcUrl, UI_COPY } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  buildArticleJsonLd,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "@/lib/seo/metadata";
 
 interface Props {
   locale: Locale;
@@ -35,7 +42,31 @@ const zhAlternatePath = post.locales.includes("zh") ? sfqcPostUrl("zh", post.slu
 const enAlternatePath = post.locales.includes("en") ? sfqcPostUrl("en", post.slug) : undefined;
 const langSwitchHref = sfqcPostUrl(otherLocale, post.slug);
 
-const fullTitle = post.title[contentLocale];
+const pageTitle = `${data.title} · ${SFQC_SERIES.title[locale]} | ${siteText.siteTitle}`;
+const articleSection = SFQC_SERIES.title[contentLocale];
+const articleTags =
+  contentLocale === "zh"
+    ? ["量子计算", "量子纠错", "线性代数"]
+    : ["Quantum Computing", "Quantum Error Correction", "Linear Algebra"];
+const articleUrl = `${SITE_URL}${canonicalPath}`;
+const columnOgImage = SFQC_SERIES.ogImage[contentLocale];
+const jsonLd = buildArticleJsonLd({
+  schemaType: "TechArticle",
+  locale: contentLocale,
+  url: articleUrl,
+  headline: post.title[contentLocale],
+  description: data.description,
+  datePublished: post.pubDate,
+  dateModified: post.updatedDate,
+  imageUrl: toAbsoluteUrl(columnOgImage),
+  keywords: articleTags,
+  articleSection,
+  breadcrumbs: [
+    { name: UI_COPY[contentLocale].siteTitle, url: `${SITE_URL}${homeUrl(contentLocale)}` },
+    { name: articleSection, url: `${SITE_URL}${sfqcUrl(contentLocale)}` },
+    { name: post.title[contentLocale], url: articleUrl },
+  ],
+});
 const topLinks = data.topSections ?? [];
 const tocItems = data.toc
   ? data.toc.map((it, idx) => ({
@@ -52,7 +83,7 @@ const tocItems = data.toc
 ---
 
 <BaseLayout
-  title={`${fullTitle} | ${siteText.siteTitle}`}
+  title={pageTitle}
   description={data.description}
   locale={locale}
   canonicalPath={canonicalPath}
@@ -61,6 +92,20 @@ const tocItems = data.toc
   activeNav="sfqc"
   surfaceKind="sfqc"
   langSwitchHref={langSwitchHref}
+  ogType="article"
+  ogImage={{
+    url: columnOgImage,
+    width: DEFAULT_OG_IMAGE_WIDTH,
+    height: DEFAULT_OG_IMAGE_HEIGHT,
+    alt: post.title[contentLocale],
+  }}
+  articleMeta={{
+    publishedTime: post.pubDate,
+    modifiedTime: post.updatedDate,
+    section: articleSection,
+    tags: articleTags,
+  }}
+  jsonLd={jsonLd}
 >
   <article class="sfqc-guide" data-sfqc-lang={contentLocale}>
     <header class="shell sfqc-header">

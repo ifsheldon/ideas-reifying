@@ -4,6 +4,7 @@ import FeaturedSeriesCard from "@/components/FeaturedSeriesCard.astro";
 import { getAllEssays } from "@/data/posts";
 import { homeUrl, type Locale, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildCollectionPageJsonLd, buildWebsiteJsonLd, SITE_URL } from "@/lib/seo/metadata";
 
 interface Props {
   locale: Locale;
@@ -17,15 +18,28 @@ const isZh = locale === "zh";
 const essays = await getAllEssays();
 const isContentSpace = defaultSpace === "content";
 const pageTitle = isContentSpace ? `${t.blogTitle} · ${t.tagline}` : `${t.siteTitle} · ${t.tagline}`;
+const pageDescription = isContentSpace ? t.heroLead : t.canopyLead;
 const canonicalPath = isContentSpace ? writingUrl(locale) : homeUrl(locale);
 const zhAlternatePath = isContentSpace ? "/ideas/" : "/";
 const enAlternatePath = isContentSpace ? "/en/ideas/" : "/en/";
 const autoEnRedirectPath = isZh ? (isContentSpace ? "/en/ideas/" : "/en/") : undefined;
+const jsonLd = isContentSpace
+  ? buildCollectionPageJsonLd({
+      locale,
+      url: `${SITE_URL}${canonicalPath}`,
+      name: t.blogTitle,
+      description: pageDescription,
+      breadcrumbs: [
+        { name: t.siteTitle, url: `${SITE_URL}${homeUrl(locale)}` },
+        { name: t.navWriting, url: `${SITE_URL}${canonicalPath}` },
+      ],
+    })
+  : buildWebsiteJsonLd(locale, pageDescription);
 ---
 
 <BaseLayout
   title={pageTitle}
-  description={t.heroLead}
+  description={pageDescription}
   locale={locale}
   canonicalPath={canonicalPath}
   zhAlternatePath={zhAlternatePath}
@@ -35,6 +49,7 @@ const autoEnRedirectPath = isZh ? (isContentSpace ? "/en/ideas/" : "/en/") : und
   defaultSpace={defaultSpace}
   autoEnRedirectPath={autoEnRedirectPath}
   langSwitchHref={writingUrl(otherLocale)}
+  jsonLd={jsonLd}
 >
   <section class="shell page-shell" aria-label={t.explorerKicker}>
     <FeaturedSeriesCard locale={locale} />

@@ -12,7 +12,19 @@ import "@/styles/transitions.css";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import UpperCanopy from "@/components/UpperCanopy.astro";
-import { homeUrl, type Locale, type NavSection, type SurfaceKind } from "@/i18n/ui";
+import { homeUrl, type Locale, type NavSection, rssUrl, type SurfaceKind, UI_COPY } from "@/i18n/ui";
+import {
+  type ArticleMeta,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_PATH,
+  DEFAULT_OG_IMAGE_WIDTH,
+  type JsonLdObject,
+  type OgImageMeta,
+  type OgType,
+  SITE_NAME,
+  serializeJsonLd,
+  toAbsoluteUrl,
+} from "@/lib/seo/metadata";
 
 interface Props {
   title: string;
@@ -26,7 +38,10 @@ interface Props {
   defaultSpace?: "canopy" | "content";
   autoEnRedirectPath?: string;
   langSwitchHref?: string;
-  ogImage?: string;
+  ogType?: OgType;
+  ogImage?: string | OgImageMeta;
+  articleMeta?: ArticleMeta;
+  jsonLd?: JsonLdObject | readonly JsonLdObject[];
 }
 
 const {
@@ -41,13 +56,34 @@ const {
   defaultSpace = "content",
   autoEnRedirectPath,
   langSwitchHref,
+  ogType = "website",
   ogImage,
+  articleMeta,
+  jsonLd,
 } = Astro.props;
 
 const siteBase = Astro.site?.toString().replace(/\/$/, "") ?? "https://reify.ing";
 const canonicalUrl = `${siteBase}${canonicalPath}`;
-const resolvedOgImage = ogImage ? (ogImage.startsWith("http") ? ogImage : `${siteBase}${ogImage}`) : undefined;
 const otherLocale: Locale = locale === "zh" ? "en" : "zh";
+const resolvedOgImage: OgImageMeta = !ogImage
+  ? {
+      url: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, siteBase),
+      width: DEFAULT_OG_IMAGE_WIDTH,
+      height: DEFAULT_OG_IMAGE_HEIGHT,
+      alt: title,
+    }
+  : typeof ogImage === "string"
+    ? {
+        url: toAbsoluteUrl(ogImage, siteBase),
+        alt: title,
+      }
+    : {
+        ...ogImage,
+        url: toAbsoluteUrl(ogImage.url, siteBase),
+        alt: ogImage.alt ?? title,
+      };
+const ogLocale = locale === "zh" ? "zh_CN" : "en_US";
+const ogAlternateLocale = locale === "zh" ? "en_US" : "zh_CN";
 const canopyLangSwitchHref =
   defaultSpace === "canopy"
     ? homeUrl(otherLocale)
@@ -230,18 +266,54 @@ const canopyLangSwitchHref =
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalUrl} />
     {zhAlternatePath && <link rel="alternate" hreflang="zh-CN" href={`${siteBase}${zhAlternatePath}`} />}
     {enAlternatePath && <link rel="alternate" hreflang="en" href={`${siteBase}${enAlternatePath}`} />}
     {(zhAlternatePath || enAlternatePath) && (
       <link rel="alternate" hreflang="x-default" href={`${siteBase}${enAlternatePath ?? zhAlternatePath}`} />
     )}
+    <link rel="alternate" type="application/rss+xml" title={UI_COPY[locale].rssTitle} href={`${siteBase}${rssUrl(locale)}`} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={UI_COPY[otherLocale].rssTitle}
+      href={`${siteBase}${rssUrl(otherLocale)}`}
+    />
 
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAlternateLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:type" content="website" />
-    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={resolvedOgImage.url} />
+    {resolvedOgImage.width && <meta property="og:image:width" content={String(resolvedOgImage.width)} />}
+    {resolvedOgImage.height && <meta property="og:image:height" content={String(resolvedOgImage.height)} />}
+    {resolvedOgImage.alt && <meta property="og:image:alt" content={resolvedOgImage.alt} />}
+    {
+      ogType === "article" && articleMeta && (
+        <>
+          <meta property="article:published_time" content={articleMeta.publishedTime} />
+          {articleMeta.modifiedTime && <meta property="article:modified_time" content={articleMeta.modifiedTime} />}
+          {articleMeta.section && <meta property="article:section" content={articleMeta.section} />}
+          {articleMeta.tags?.map((tag) => (
+            <meta property="article:tag" content={tag} />
+          ))}
+        </>
+      )
+    }
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage.url} />
+    {resolvedOgImage.alt && <meta name="twitter:image:alt" content={resolvedOgImage.alt} />}
+
+    {jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
 
     {
       import.meta.env.PROD && (

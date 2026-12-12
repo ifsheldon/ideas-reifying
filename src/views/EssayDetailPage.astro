@@ -1,6 +1,6 @@
 ---
 import "katex/dist/katex.min.css";
-import { Picture } from "astro:assets";
+import { getImage, Picture } from "astro:assets";
 import { render } from "astro:content";
 import BackLink from "@/components/BackLink.astro";
 import EssayMeta from "@/components/EssayMeta.astro";
@@ -8,8 +8,18 @@ import TagList from "@/components/TagList.astro";
 import TocRail from "@/components/TocRail.astro";
 import type { EssayEntry } from "@/data/posts";
 import type { RustWhyEntry } from "@/data/rustwhy";
-import { type Locale, postUrl, rustwhyPostUrl, rustwhyUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { RUSTWHY_SERIES } from "@/data/series";
+import { TAGS } from "@/data/tags";
+import { homeUrl, type Locale, postUrl, rustwhyPostUrl, rustwhyUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  buildArticleJsonLd,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_PATH,
+  DEFAULT_OG_IMAGE_WIDTH,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "@/lib/seo/metadata";
 
 type Props =
   | {
@@ -52,6 +62,48 @@ if (!entry) {
 
 const { Content, headings } = await render(entry);
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const optimizedOgCover = essay?.cover
+  ? await getImage({ src: essay.cover, width: 1200, format: "jpeg", quality: 82 })
+  : undefined;
+const ogImageMeta = optimizedOgCover
+  ? {
+      url: optimizedOgCover.src,
+      width: Number(optimizedOgCover.attributes.width) || undefined,
+      height: Number(optimizedOgCover.attributes.height) || undefined,
+      alt: item.title[contentLocale],
+    }
+  : isRustWhy
+    ? {
+        url: RUSTWHY_SERIES.ogImage[contentLocale],
+        width: DEFAULT_OG_IMAGE_WIDTH,
+        height: DEFAULT_OG_IMAGE_HEIGHT,
+        alt: item.title[contentLocale],
+      }
+    : undefined;
+const articleSection = isRustWhy ? UI_COPY[contentLocale].navRustWhy : UI_COPY[contentLocale].blogTitle;
+const articleTags = essay ? essay.tags.map((tagId) => TAGS[tagId].label[contentLocale]) : ["Rust"];
+const articleUrl = `${SITE_URL}${canonicalPath}`;
+const jsonLd = buildArticleJsonLd({
+  schemaType: isRustWhy ? "TechArticle" : "BlogPosting",
+  locale: contentLocale,
+  url: articleUrl,
+  headline: item.title[contentLocale],
+  description: item.description[contentLocale],
+  datePublished: item.pubDate,
+  dateModified: item.updatedDate,
+  imageUrl: toAbsoluteUrl(ogImageMeta?.url ?? DEFAULT_OG_IMAGE_PATH),
+  keywords: articleTags,
+  articleSection,
+  breadcrumbs: [
+    { name: UI_COPY[contentLocale].siteTitle, url: `${SITE_URL}${homeUrl(contentLocale)}` },
+    {
+      name: articleSection,
+      url: `${SITE_URL}${isRustWhy ? rustwhyUrl(contentLocale) : writingUrl(contentLocale)}`,
+    },
+    { name: item.title[contentLocale], url: articleUrl },
+  ],
+});
 ---
 
 <BaseLayout
@@ -64,7 +116,15 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   activeNav={isRustWhy ? "rustwhy" : "writing"}
   surfaceKind={isRustWhy ? "rustwhy" : "essay"}
   langSwitchHref={langSwitchHref}
-  ogImage={essay?.cover?.src}
+  ogType="article"
+  ogImage={ogImageMeta}
+  articleMeta={{
+    publishedTime: item.pubDate,
+    modifiedTime: item.updatedDate,
+    section: articleSection,
+    tags: articleTags,
+  }}
+  jsonLd={jsonLd}
 >
   <article class="shell page-shell">
     <header class="article-header">

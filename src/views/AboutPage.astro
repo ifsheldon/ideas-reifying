@@ -2,8 +2,9 @@
 import { Image } from "astro:assets";
 import wechatQr from "@/assets/about/wechat-qr-pay.jpg";
 import PageHeader from "@/components/PageHeader.astro";
-import { aboutUrl, type Locale, UI_COPY } from "@/i18n/ui";
+import { aboutUrl, homeUrl, type Locale, UI_COPY } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildProfilePageJsonLd, SITE_URL } from "@/lib/seo/metadata";
 
 interface Props {
   locale: Locale;
@@ -13,18 +14,25 @@ const { locale } = Astro.props;
 const t = UI_COPY[locale];
 const otherLocale: Locale = locale === "zh" ? "en" : "zh";
 const isZh = locale === "zh";
+const canonicalPath = aboutUrl(locale);
+const pageUrl = `${SITE_URL}${canonicalPath}`;
+const jsonLd = buildProfilePageJsonLd(locale, pageUrl, t.aboutLead, [
+  { name: t.siteTitle, url: `${SITE_URL}${homeUrl(locale)}` },
+  { name: t.navAbout, url: pageUrl },
+]);
 ---
 
 <BaseLayout
   title={`${t.navAbout} | ${t.siteTitle}`}
   description={t.aboutLead}
   locale={locale}
-  canonicalPath={aboutUrl(locale)}
+  canonicalPath={canonicalPath}
   zhAlternatePath="/about/"
   enAlternatePath="/en/about/"
   activeNav="about"
   surfaceKind="about"
   langSwitchHref={aboutUrl(otherLocale)}
+  jsonLd={jsonLd}
 >
   <article class="shell page-shell">
     <PageHeader title={t.aboutHeading} lead={t.aboutLead} />

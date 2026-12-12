@@ -36,6 +36,10 @@ export function postUrl(locale: Locale, slug: string): string {
   return locale === "zh" ? `/ideas/${slug}/` : `/en/ideas/${slug}/`;
 }
 
+export function rssUrl(locale: Locale): string {
+  return locale === "zh" ? "/rss.xml" : "/en/rss.xml";
+}
+
 export function formatDotDate(isoDate: string): string {
   return isoDate.replace(/-/g, ".");
 }
@@ -45,6 +49,7 @@ export interface UiStrings {
   blogTitle: string;
   canopyBlogsLabel: string;
   tagline: string;
+  canopyLead: string;
   heroLead: string;
   navWriting: string;
   navSfqc: string;
@@ -73,6 +78,8 @@ export interface UiStrings {
   aboutHeading: string;
   aboutLead: string;
   footerCopyright: string;
+  rssLabel: string;
+  rssTitle: string;
 }
 
 export const UI_COPY: Record<Locale, UiStrings> = {
@@ -81,6 +88,7 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     blogTitle: "Ideas Reifying",
     canopyBlogsLabel: "Ideas Reifying 博客",
     tagline: "站在科技与人文的十字路口",
+    canopyLead: "Reifying 个人站点：收录 Ideas Reifying 博客、《量子计算的南面》交互长卷与 RustWhy 语言设计随笔。",
     heroLead: "关注人机交互、Rust 系统与科学计算、AI 原生系统以及量子纠错。这里既有普通随笔，也有可交互的实验与长卷。",
     navWriting: "博客",
     navSfqc: "量子计算的南面",
@@ -109,12 +117,16 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     aboutHeading: "关于 Reifying",
     aboutLead: "站在科技与人文的十字路口，记录想法如何从混沌中破壳成型。",
     footerCopyright: "内容遵循 CC BY-SA 4.0 协议",
+    rssLabel: "RSS",
+    rssTitle: "Reifying 中文订阅源 (RSS)",
   },
   en: {
     siteTitle: "Reifying",
     blogTitle: "Ideas Reifying",
     canopyBlogsLabel: "Blogs - Ideas Reifying",
     tagline: "Where abstract ideas take tangible form",
+    canopyLead:
+      "Personal site of Reifying, featuring the Ideas Reifying blog, the South Face of Quantum Computing guide, and RustWhy essays.",
     heroLead:
       "Writing on human-computer interaction, Rust & scientific computing, AI-native systems, and quantum error correction. Built for essays, interactive figures, and standalone monographs.",
     navWriting: "Blogs",
@@ -144,5 +156,7 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     aboutHeading: "About Reifying",
     aboutLead: "At the intersection of technology and the humanities, watching raw ideas solidify into artifacts.",
     footerCopyright: "Licensed under CC BY-SA 4.0",
+    rssLabel: "RSS",
+    rssTitle: "Reifying English RSS Feed",
   },
 };

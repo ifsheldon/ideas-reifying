@@ -15,6 +15,7 @@ export interface SeriesMeta {
   title: Record<Locale, string>;
   description: Record<Locale, string>;
   cardSummary: Record<Locale, string>;
+  ogImage: Record<Locale, string>;
   intro: Record<Locale, readonly string[]>;
 }
 
@@ -35,6 +36,10 @@ export const SFQC_SERIES: SeriesMeta = {
   cardSummary: {
     zh: "从比特、程序和线性代数出发，先提出计算上的问题，再让形式体系作为答案出现，为计算机背景的学习者换一条南坡的路走近量子计算。",
     en: "Starting from bits, programs, and linear algebra, posing computational questions first and letting the physical formalism arrive as their answer: a gentler route up quantum computing for CS learners.",
+  },
+  ogImage: {
+    zh: "/og-sfqc-zh.jpg",
+    en: "/og-sfqc-en.jpg",
   },
   intro: {
     zh: [
@@ -69,6 +74,10 @@ export const RUSTWHY_SERIES: SeriesMeta = {
   cardSummary: {
     zh: '围绕关联类型、无继承、无重载与无缺省参数等设计取舍，追问 Rust 特性背后的"为什么"。',
     en: "Exploring why Rust made key design choices around associated types, no class inheritance, no ad-hoc overloading, and no default parameters.",
+  },
+  ogImage: {
+    zh: "/og-rustwhy-zh.jpg",
+    en: "/og-rustwhy-en.jpg",
   },
   intro: {
     zh: [

@@ -3,8 +3,14 @@ import PageHeader from "@/components/PageHeader.astro";
 import RustWhyJoineryBackdrop from "@/components/RustWhyJoineryBackdrop.astro";
 import SfqcMountainBackdrop from "@/components/SfqcMountainBackdrop.astro";
 import type { SeriesMeta, SeriesPartItem } from "@/data/series";
-import { type Locale, UI_COPY } from "@/i18n/ui";
+import { homeUrl, type Locale, UI_COPY } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  buildCollectionPageJsonLd,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  SITE_URL,
+} from "@/lib/seo/metadata";
 
 interface Props {
   locale: Locale;
@@ -17,6 +23,17 @@ const t = UI_COPY[locale];
 const isZh = locale === "zh";
 const canonicalPath = isZh ? series.zhPath : series.enPath;
 const langSwitchHref = isZh ? series.enPath : series.zhPath;
+const seriesUrl = `${SITE_URL}${canonicalPath}`;
+const jsonLd = buildCollectionPageJsonLd({
+  locale,
+  url: seriesUrl,
+  name: series.title[locale],
+  description: series.description[locale],
+  breadcrumbs: [
+    { name: t.siteTitle, url: `${SITE_URL}${homeUrl(locale)}` },
+    { name: series.title[locale], url: seriesUrl },
+  ],
+});
 ---
 
 <BaseLayout
@@ -30,6 +47,13 @@ const langSwitchHref = isZh ? series.enPath : series.zhPath;
   surfaceKind={series.surfaceKind}
   autoEnRedirectPath={isZh ? series.enPath : undefined}
   langSwitchHref={langSwitchHref}
+  ogImage={{
+    url: series.ogImage[locale],
+    width: DEFAULT_OG_IMAGE_WIDTH,
+    height: DEFAULT_OG_IMAGE_HEIGHT,
+    alt: series.title[locale],
+  }}
+  jsonLd={jsonLd}
 >
   <div class:list={["series-backdrop-page", `series-backdrop-${series.id}`]}>
     <div class="series-backdrop-layer" aria-hidden="true">
