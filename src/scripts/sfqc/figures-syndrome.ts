@@ -452,8 +452,8 @@ export function mountSyndromeFigures(h: SfqcHelpers) {
                 `${z ? "比特奇偶部分" : "相位奇偶部分"}：同时运行 ${cur.length} 个 CNOT（${g}）。它们两两不共享量子比特，所以可以同时运行。`,
               )
             : L(
-                `${z ? "Bit-parity part" : "Phase-parity part"}: 1 CNOT (${g}).${one ? " This part has only one check, so its scratch qubit is busy in every step, and no two of its gates can share a step." : ""}`,
-                `${z ? "比特奇偶部分" : "相位奇偶部分"}：1 个 CNOT（${g}）。${one ? "这一部分只有一个校验，它的暂存量子比特每一步都被占用，所以它的门不能两个同在一步。" : ""}`,
+                `${z ? "Bit-parity part" : "Phase-parity part"}: 1 CNOT (${g}).${one ? " This part has only one check, so its scratch qubit is busy at every step, and no two of its gates can share a time step." : ""}`,
+                `${z ? "比特奇偶部分" : "相位奇偶部分"}：1 个 CNOT（${g}）。${one ? "这一部分只有一个校验，它的暂存量子比特每一步都被占用，所以没有哪两个门能排进同一个时间步。" : ""}`,
               );
       }
     };

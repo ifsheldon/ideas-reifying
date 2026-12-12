@@ -1,8 +1,8 @@
 ---
 title: "South Face of Quantum Error Correction"
 subtitle: "An introduction to QEC for CS learners"
-description: "This guide is a route up to CSS codes and the code families built from them, and back down to the circuits that run their checks, for learners who know linear algebra and basic quantum computing but no physics or classical coding theory. Every step starts from a problem. Each formula, term or piece of physics enters only as the answer to that problem, and every term is defined by what it computes."
-lead: "This guide is a route up to CSS codes and the code families built from them, and back down to the circuits that run their checks, for learners who know linear algebra and basic quantum computing but no physics or classical coding theory. Every step starts from a problem. Each formula, term or piece of physics enters only as the answer to that problem, and every term is defined by what it computes."
+description: "This guide traces a route up to CSS codes and their code families, and back down to the circuits that run each code's checks. It is written for learners who know linear algebra and basic quantum computing, without assuming physics or classical coding theory. Every step starts from a problem: each formula, term or piece of physics enters only as its answer, and every term is defined by what it computes."
+lead: "This guide traces a route up to CSS codes and their code families, and back down to the circuits that run each code's checks. It is written for learners who know linear algebra and basic quantum computing, without assuming physics or classical coding theory. Every step starts from a problem: each formula, term or piece of physics enters only as its answer, and every term is defined by what it computes."
 lang: en
 pubDate: "2026-12-12"
 order: 1
@@ -90,11 +90,11 @@ export const gback = "Where this term is introduced";
 
 **Two faces of one mountain.** Learning quantum error correction is like climbing a mountain with two faces. Physicists usually take the north face, and most introductions follow them up it. It is steep and scenic. It opens with the formalism, such as observables, the Pauli group, stabilizers and anticommutation, before the reader has seen the problem each piece solves. Many guides also walk through codes in the order they were found, from the repetition code and Shor's code to the surface code and bivariate bicycle codes, without a map of how the codes relate. For a CS learner, this face is full of crevasses that cannot be seen from below. Physics shorthand such as "measure $Z_0Z_1$" or "syndrome" looks like solid ground, yet each phrase hides a computation that a CS learner already knows: compute a parity into a scratch bit, then read that bit.
 
-**The south face.** This guide climbs the south face, which physicists rarely use. It is longer and gentler. It starts from what we want, which is to protect a qubit that we cannot look at, and builds CSS codes as the answers to the problems that come up on the way. Each of the first three parts climbs to a camp. Part 1 uses circuits, because a CS learner already reads them. Part 2 switches to matrices, at the point where tracing circuits gets too slow. Part 3 turns everything into bits and classical codes. Part 4 is the summit, where all the code families fit on one map. Part 5 walks back down to circuits and turns the check matrices into the circuit that the hardware runs. The closest earlier route we know of is chapter 5 of Mermin's textbook for computer scientists<Cite bib={qecBib} keys={["mermin"]} />, which also starts from the parity circuit and uses it to define what "measuring" an operator means.
+**The south face.** This guide climbs the south face, a route physicists rarely take. It is longer and gentler. It starts from what we want, which is to protect a qubit that we cannot look at, and builds CSS codes as the answers to the problems that come up on the way. Each of the first three parts climbs to a camp. Part 1 uses circuits, because a CS learner already reads them. Part 2 switches to matrices, at the point where tracing circuits gets too slow. Part 3 turns everything into bits and classical codes. Part 4 is the summit, where all the code families fit on one map. Part 5 walks back down to circuits, turning the check matrices into the circuits that hardware actually runs. The closest earlier route we know of is chapter 5 of Mermin's textbook for computer scientists<Cite bib={qecBib} keys={["mermin"]} />, which also starts from the parity circuit and uses it to define what "measuring" an operator means.
 
 **The AI guide.** An AI assistant is like a guide standing on the summit. It has climbed both faces and knows every route, but it learned mostly from physics texts, so it often points down the north face without seeing the crevasses a CS learner will fall into. This guide was written on the way up, by a CS learner and an AI guide. Each time the guide pointed north and the learner fell in, we marked the crevasse and looked for a path around it.
 
-**What the south face misses.** The gentler route has a price. Some views can only be seen from the north face, and this guide walks past them or sees them only from a distance. Among them are measurements more general than the projections of [Step 7](#step-7), the Pauli group and the full stabilizer formalism, codes that are not CSS ([Step 14](#step-14) points at them and moves on), and fault tolerance, which asks what happens when the checks themselves go wrong (Part 5 builds the check circuits but assumes that their gates work). Nothing on this route needs them, but they are worth the climb. Curious learners can always take on the north face, for example with a textbook<Cite bib={qecBib} keys={["nc"]} /> or with the guides of Gottesman<Cite bib={qecBib} keys={["gottesman"]} /> and Roffe<Cite bib={qecBib} keys={["roffe"]} />. From the summit it is less dangerous: you will know what lies at the bottom of each crevasse, and the Glossary gives the physics name for every idea on this route.
+**What the south face misses.** The gentler route has a price. Some views can only be seen from the north face, and this guide walks past them or sees them only from a distance. Among them are measurements more general than the projections of [Step 7](#step-7); the Pauli group and the full stabilizer formalism; non-CSS codes, which [Step 14](#step-14) only points to before moving on; and fault tolerance, which asks what happens when the checks themselves fail, whereas Part 5 builds the check circuits assuming their gates work. Nothing on this route needs them, but they are worth the climb. Curious learners can always take on the north face, for example with a textbook<Cite bib={qecBib} keys={["nc"]} /> or with the guides of Gottesman<Cite bib={qecBib} keys={["gottesman"]} /> and Roffe<Cite bib={qecBib} keys={["roffe"]} />. From the summit it is less dangerous: you will know what lies at the bottom of each crevasse, and the Glossary gives the physics name for every idea on this route.
 
 Three ground rules keep us on the south face:
 
@@ -109,7 +109,7 @@ Three ground rules keep us on the south face:
 - Linear algebra over the complex numbers: vectors, matrices, eigenvectors, projecting a vector onto a subspace, and Hermitian ($A^\dagger = A$) and unitary ($U^\dagger U = I$) matrices, where $A^\dagger$ is the conjugate transpose.
 - Qubit states as unit vectors in bra-ket notation: $\ket{0}$ and $\ket{1}$, two-qubit basis states $\ket{00}$ to $\ket{11}$, inner products $\braket{v|\psi}$ and outer products $\ketbra{v}{v}$, amplitudes and superposition.
 - The gates $X$ (NOT), $Z$, $H$ (Hadamard) and CNOT (every gate is a unitary matrix), and the tensor product $\otimes$ for placing qubits or gates side by side.
-- Measuring a qubit in the 0/1 basis: an outcome's probability is the squared size of its amplitudes, and afterwards the state keeps only the part that matches the outcome. This also holds when you measure one qubit out of several.
+- Measuring a qubit in the 0/1 basis: an outcome's probability is the squared magnitude of its amplitude, and afterwards the state keeps only the part matching that outcome. This also holds when you measure one qubit out of several.
 - XOR, that is, addition mod 2.
 
 Not assumed: any physics beyond this, "observables", the stabilizer formalism, or classical coding theory.
@@ -119,7 +119,7 @@ Not assumed: any physics beyond this, "observables", the stabilizer formalism, o
 - **Qubit order.** Qubits are numbered from 0, and in circuit drawings qubit 0 is the top wire. In a ket, qubit 0 is the leftmost bit: $\ket{q_0 q_1\cdots q_{n-1}}$. With three qubits, $\ket{100}$ means qubit 0 is 1 and qubits 1 and 2 are 0, so a bit flip on qubit 0 turns $\ket{000}$ into $\ket{100}$. This is the order of most textbooks<Cite bib={qecBib} keys={["nc"]} />; Qiskit writes kets the other way round. Scratch qubits get the highest numbers, so they are written last.
 - **Tensor products follow the kets.** In $A\otimes B$ the left-hand factor acts on the lower-numbered qubits, so $\ket{1}\otimes\ket{0} = \ket{10}$ puts qubit 0 in $\ket{1}$ and qubit 1 in $\ket{0}$.
 - **Side by side means a matrix product; an underline means a tensor product.** Matrices written next to each other are multiplied: $ABC$ means $A\cdot B\cdot C$. Letters under one underline sit on different qubits instead: $\underline{ABC}$ means $A\otimes B\otimes C$, and $\underline{AB}\,C$ means $(A\otimes B)\cdot C$. Two underlined strings multiply letter by letter, because $(A\otimes B)\cdot(C\otimes D) = (A\cdot C)\otimes(B\cdot D)$. In a product, the matrix next to the state acts first: in $AB\psi$, $B$ acts on $\psi$ and then $A$ acts. Circuits are drawn in time order, so the circuit for $AB$ shows $B$ to the left of $A$.
-- **Flip patterns written as strings follow the kets too.** In $\underline{XII}$ the leftmost letter acts on qubit 0. A subscript names the qubit instead: $X_0$ is the full-size matrix with $X$ on qubit 0 and $I$ on every other qubit, so on three qubits $X_0 = \underline{XII}$. A product of these is an ordinary matrix product, for example $Z_0Z_1 = \underline{ZII}\,\underline{IZI} = \underline{ZZI}$.
+- **Flip patterns written as strings follow the kets too.** In $\underline{XII}$ the leftmost letter acts on qubit 0. A subscript names the qubit instead: $X_0$ is the $n$-qubit matrix with $X$ on qubit 0 and $I$ on every other qubit, so on three qubits $X_0 = \underline{XII}$. A product of these is an ordinary matrix product, for example $Z_0Z_1 = \underline{ZII}\,\underline{IZI} = \underline{ZZI}$.
 - **Vectors and tuples use the same order.** Bit vectors, matrix columns and syndromes list their entries in index order, index 0 first, like a Python list. So $\underline{XII}$ has the bit-flip vector $e_x = (1, 0, 0)$, and the syndrome of checks $c_0$ and $c_1$ is written $(c_0, c_1)$.
 - **State vectors.** Amplitudes are listed in the order $\ket{00}, \ket{01}, \ket{10}, \ket{11}$, counting in binary.
 - <Term id="g-26" tag="span">**Bits.**</Term> Arithmetic on bits is mod 2, so $1 + 1 = 0$ and addition is XOR. A classical code with $n$ bits, $k$ data bits and distance $d$ is written $[n, k, d]$, and a quantum code uses double brackets, $[[n, k, d]]$.
@@ -158,7 +158,7 @@ A sign flip changes no bit value, yet it is real damage. It turns $\ket{+} = (\k
 
 <Term id="g-2" tag="span">Doing both</Term> gives $XZ$, which maps $\ket{0}$ to $\ket{1}$ and $\ket{1}$ to $-\ket{0}$. Physicists write $Y = iXZ$. The extra factor $i$ multiplies the whole state, and a factor on the whole state changes no measurement probability, so "both flips" and $Y$ are the same damage.
 
-**Flip patterns.** A <Term id="g-3">flip pattern</Term> says, for each qubit, whether it gets nothing, a bit flip, a sign flip or both. We write it as a string with one letter per qubit, $I$ for nothing and $X$, $Z$ or $Y$ for the flips, with qubit 0 on the left as in the kets. The string is underlined because its letters sit on different qubits: it is the tensor product of its letters (see Conventions). So $\underline{XII}$ is a bit flip on qubit 0, also written $X_0$, and $\underline{IZZ}$ is sign flips on qubits 1 and 2, also written $Z_1Z_2$. Physicists call this a <dfn>Pauli string</dfn>, after the Pauli matrices $X, Y, Z$, and an error that is exactly one flip pattern a <dfn>Pauli error</dfn>.
+**Flip patterns.** A <Term id="g-3">flip pattern</Term> says, for each qubit, whether it gets nothing, a bit flip, a sign flip or both. We write it as a string with one letter per qubit, $I$ for nothing and $X$, $Z$ or $Y$ for the flips, with qubit 0 on the left as in the kets. The string is underlined because its letters sit on different qubits: it is the tensor product of its letters (see Conventions). So $\underline{XII}$ is a bit flip on qubit 0, also written $X_0$, and $\underline{IZZ}$ is sign flips on qubits 1 and 2, also written $Z_1Z_2$. Physicists call this a <dfn>Pauli string</dfn>, after the Pauli matrices $X, Y, Z$, and call an error that is a single flip pattern a <dfn>Pauli error</dfn>.
 
 <Term id="g-4" tag="span">**Every error is a combination of flips.**</Term> This is a linear-algebra fact. The four matrices $I, X, Y, Z$ form a basis of all $2\times 2$ complex matrices, so any such matrix is a weighted sum of them:
 
@@ -201,7 +201,7 @@ For a typical error most weights are 0. For example, a small rotation of qubit 0
 
 <QecParityFigure locale="en" />
 
-**Why definite answers matter for a code.** A code runs its checks again and again, and most of the time nothing has gone wrong. So on undamaged data every check must give a definite answer, for two reasons. First, otherwise reading the check would itself damage the data. On $a\ket{00} + b\ket{11}$, the question "is qubit 0 a 0 or a 1?" answers 0 with probability $\abs{a}^2$, and reading it collapses the state to $\ket{00}$ or $\ket{11}$, which destroys $a$ and $b$. The parity question answers 0 every time on this state, so asking it learns nothing about $a$ and $b$ and changes nothing. Second, only a definite answer makes a reading meaningful: if a check could read 1 with nothing wrong, a 1 would not signal an error. Readings can still be random after an error, as [Step 5](#step-5) shows, but only about which error happened, never about $a$ and $b$.
+**Why definite answers matter for a code.** A code runs its checks again and again, and most of the time nothing has gone wrong. So on undamaged data every check must give a definite answer, for two reasons. First, if the answer were not definite, reading the check would itself damage the data. On $a\ket{00} + b\ket{11}$, the question "is qubit 0 a 0 or a 1?" answers 0 with probability $\abs{a}^2$, and reading it collapses the state to $\ket{00}$ or $\ket{11}$, which destroys $a$ and $b$. On this state the parity question answers 0 every time, so asking it reveals nothing about $a$ and $b$ and changes nothing. Second, only a definite answer makes a reading meaningful: if a check could read 1 with nothing wrong, a 1 would not signal an error. Readings can still be random after an error, as [Step 5](#step-5) shows, but only about which error happened, never about $a$ and $b$.
 
 **Names.** This question is a <Term id="g-5">check</Term>, and since it asks about bit values it is a <Term id="g-6">bit-parity check</Term>. The scratch qubit is called an <dfn>ancilla</dfn>, Latin for helper. The bit read from it is a <dfn>syndrome bit</dfn>, and the list of all syndrome bits is the <Term id="g-10">syndrome</Term>, the same word classical coding uses. A check can cover any set of qubits: one CNOT from each into the same scratch qubit computes the XOR of all of them. Physicists call this circuit "measuring $Z_0Z_1$"<Cite bib={qecBib} keys={["roffe"]} />; [Step 7](#step-7) explains the name.
 
@@ -261,7 +261,7 @@ For qubits, valid means that every branch is a valid string, as in $a\ket{000} +
 
 Applying $X$ again undoes a bit flip, because $XX = I$. The correction never reads $a$ or $b$. This is the majority vote, done without looking.
 
-**Decoding has limits.** Different flip patterns, that is, different choices of which qubits get flipped ([Step 2](#step-2)), can share a syndrome. Bit flips on qubits 1 and 2 together, the pattern $\underline{IXX}$, turn $\ket{000}$ into $\ket{011}$, which also gives (1, 0). The <Term id="g-12">decoder</Term> has to choose which pattern to undo. The sensible rule is the fewest flips, since rare errors seldom arrive in pairs. If the true error was the double flip, undoing qubit 0 leaves $a\ket{111} + b\ket{000}$, and the data is wrong.
+**Decoding has limits.** Different flip patterns, meaning different combinations of flipped qubits from [Step 2](#step-2), can produce the same syndrome. Bit flips on qubits 1 and 2 together, the pattern $\underline{IXX}$, turn $\ket{000}$ into $\ket{011}$, which also gives (1, 0). The <Term id="g-12">decoder</Term> has to choose which pattern to undo. The sensible rule is the fewest flips, since rare errors seldom arrive in pairs. If the true error was the double flip, flipping qubit 0 back leaves $a\ket{111} + b\ket{000}$, corrupting the encoded data.
 
 **Logical operators and distance.** Flipping all three bits turns $a\ket{000} + b\ket{111}$ into $a\ket{111} + b\ket{000}$. Every check still reads 0, so nothing notices, yet the data has changed: this is a bit flip of the encoded qubit itself. A flip pattern that no check notices but that changes the data is a <Term id="g-13">logical operator</Term>. The fewest flips in any logical operator is the code's <Term id="g-14">distance</Term>, here 3, so any single bit flip can be corrected. A code that uses $n$ qubits to store $k$ qubits with distance $d$ is written $[[n, k, d]]$, with double brackets for a quantum code. Against bit flips this code acts as $[[3, 1, 3]]$. [Step 6](#step-6) shows its weakness.
 
@@ -281,7 +281,7 @@ The error could have had any of infinitely many values of $\theta$. Reading the 
 
 <QecDiscretizationFigure locale="en" />
 
-**Random, but only about the error.** The two outcomes have probabilities $\cos^2\theta$ and $\sin^2\theta$, which depend on the error alone and not on $a$ or $b$. So the reading learns which flip pattern happened and nothing about the data. Within each outcome the syndrome is definite again, as in [Step 4](#step-4)'s table, so reading it leaves $a$ and $b$ alone. This is [Step 3](#step-3)'s rule at work: a reading whose probabilities depended on $a$ and $b$ would be measuring the data, and would destroy it.
+**Random, but only about the error.** The two outcomes have probabilities $\cos^2\theta$ and $\sin^2\theta$, which depend on the error alone and not on $a$ or $b$. So the reading reveals which flip pattern occurred and nothing about the data. Within each error branch, both data terms carry the same definite syndrome, just as in [Step 4](#step-4)'s table, so collapsing onto either outcome leaves $a$ and $b$ untouched. This is [Step 3](#step-3)'s rule at work: a reading whose probabilities depended on $a$ and $b$ would be measuring the data, and would destroy it.
 
 **The general rule.** Write any error as a weighted sum of flip patterns, $E = \sum_P c_P\,P$, as in [Step 2](#step-2). Each pattern sends the codeword to a state carrying that pattern's syndrome. Reading the syndrome keeps only the patterns that share the observed syndrome. If the correction for that syndrome undoes those patterns, the codeword is restored exactly. Strictly, the state collapses onto one syndrome, not onto one pattern: patterns that share a syndrome stay mixed, and choosing among them is the decoding problem from [Step 4](#step-4).
 
@@ -312,13 +312,13 @@ The recipe above puts $H$ on each data qubit of the check, before and after the 
 
 <p class="neq">$H_0H_2\,\mathrm{CNOT}_{0\to 2}\,H_0H_2 = \mathrm{CNOT}_{2\to 0}.$</p>
 
-Put one more $H_2$ on each end of both sides. Since $H_2H_2 = I$, this gives $H_0\,\mathrm{CNOT}_{0\to 2}\,H_0 = H_2\,\mathrm{CNOT}_{2\to 0}\,H_2$, which is frame 3.
+Multiply both sides on the left and right by $H_2$. Since $H_2H_2 = I$, this gives $H_0\,\mathrm{CNOT}_{0\to 2}\,H_0 = H_2\,\mathrm{CNOT}_{2\to 0}\,H_2$, which is frame 3.
 
 **Why hardware prefers the second form.** The data qubits are touched only by the CNOTs and never leave the 0/1 basis, and each check needs two $H$ gates on its own scratch qubit instead of two on every data qubit it covers. Every gate on a data qubit is another chance to damage the data. The second form is also [Step 7](#step-7)'s Hadamard test with $C = X\otimes X$: there, the controlled gates are controlled-$X$, which is a CNOT from the scratch.
 
 </MarginNote>
 
-**Why this check is named $X$.** Physicists call this check "measuring $X_0X_1$", or an <dfn>$X$-type check</dfn>, and call the bit-parity check a <dfn>$Z$-type check</dfn>. The letter names a gate, and the check asks what that gate would do to the state: leave it unchanged, or flip its sign. For one qubit, $X\ket{+} = \ket{+}$ and $X\ket{-} = -\ket{-}$, so "is the qubit $+$ or $-$?" is the same question as "does $X$ leave the qubit unchanged, or flip its sign?" For two qubits, $X$ on both leaves $\ket{{+}{+}}$ and $\ket{{-}{-}}$ unchanged and flips the sign of $\ket{{+}{-}}$ and $\ket{{-}{+}}$, so "do qubits 0 and 1 have the same $\pm$ value?" is the question about $X_0X_1$. In the same way $Z\ket{0} = \ket{0}$ and $Z\ket{1} = -\ket{1}$, so the 0/1 question is about $Z$, and [Step 3](#step-3)'s bit-parity check is about $Z_0Z_1$. The circuit never applies $X_0X_1$ to the data. The letter only names the question, and [Step 7](#step-7) derives it from the question. Why "unchanged or sign flipped" is the right thing to ask about comes in Part 2: the scratch bit reads the same value every time exactly when the check's gate leaves the state unchanged or flips its sign ([Steps 7](#step-7) and [8](#step-8)), and an error is detected exactly when it swaps those two cases ([Step 9](#step-9)).
+**Why this check is named $X$.** Physicists call this check "measuring $X_0X_1$", or an <dfn>$X$-type check</dfn>, and call the bit-parity check a <dfn>$Z$-type check</dfn>. The letter names a gate, and the check asks what that gate would do to the state: leave it unchanged, or flip its sign. For one qubit, $X\ket{+} = \ket{+}$ and $X\ket{-} = -\ket{-}$, so "is the qubit $+$ or $-$?" is the same question as "does $X$ leave the qubit unchanged, or flip its sign?" For two qubits, $X$ on both leaves $\ket{{+}{+}}$ and $\ket{{-}{-}}$ unchanged and flips the sign of $\ket{{+}{-}}$ and $\ket{{-}{+}}$, so "do qubits 0 and 1 have the same $\pm$ value?" is the question about $X_0X_1$. In the same way $Z\ket{0} = \ket{0}$ and $Z\ket{1} = -\ket{1}$, so the 0/1 question is about $Z$, and [Step 3](#step-3)'s bit-parity check is about $Z_0Z_1$. The circuit never applies $X_0X_1$ to the data. The letter only names the question, and [Step 7](#step-7) derives it from the question. Part 2 explains why "unchanged or sign-flipped" is the right question to ask: the scratch bit reads the same value every time exactly when the check's gate leaves the state unchanged or flips its sign ([Steps 7](#step-7) and [8](#step-8)), and an error is detected exactly when it swaps those two cases ([Step 9](#step-9)).
 
 **Why the letters cross.** A $Z$-type check catches bit flips ($X$ errors), and an $X$-type check catches sign flips ($Z$ errors). An error is caught when it changes the check's answer. $X$ swaps $\ket{0}$ and $\ket{1}$, so it changes the answer to the $Z$ question, but it only multiplies $\ket{-}$ by $-1$, so it leaves the answer to the $X$ question alone. $Z$ does the opposite. So each kind of check is blind to errors of its own letter and catches errors of the other letter.
 
@@ -346,7 +346,7 @@ So one shared qubit rules the pair out, and two shared qubits allow it. [Step 1
 
 ### Step 7: A question written as a matrix \{#step-7\}
 
-**Problem.** Answer [Step 6](#step-6)'s two questions by calculation instead of by tracing circuits. Start with the second, which errors a check catches. A check catches an error $E$ when $E$ moves the data from the states that read 0 into the states that read 1. Errors are already matrices ([Step 2](#step-2)). If a check is a matrix too, this test becomes a calculation. This step finds that matrix by asking four questions in turn: what does reading the scratch qubit do to the data, can a gate do the same, what can a gate do instead, and how does the circuit read the result?
+**Problem.** Answer [Step 6](#step-6)'s two questions by calculation instead of by tracing circuits. Start with the second question: which errors a check catches. A check catches an error $E$ when $E$ moves the data from the states that read 0 into the states that read 1. Errors are already matrices ([Step 2](#step-2)). If a check is a matrix too, this test becomes a calculation. This step finds that matrix by asking four questions in turn: what does reading the scratch qubit do to the data, can a gate do the same, what can a gate do instead, and how does the circuit read the result?
 
 **What a check does, abstractly.** A two-answer question splits the states into two perpendicular subspaces: the states that always give one answer, and the states that always give the other. For the bit parity of qubits 0 and 1, these are $V_{\text{even}} = \Span\{\ket{00}, \ket{11}\}$ and $V_{\text{odd}} = \Span\{\ket{01}, \ket{10}\}$. Every state has a part in each:
 
@@ -432,7 +432,7 @@ $$
 \begin{aligned} C\psi = \psi: &\quad \tfrac{1}{\sqrt{2}}\big(\psi\,\ket{0} + (C\psi)\,\ket{1}\big) = \tfrac{1}{\sqrt{2}}\big(\psi\,\ket{0} + \psi\,\ket{1}\big) = \psi\,\ket{+}, \\ C\psi = -\psi: &\quad \tfrac{1}{\sqrt{2}}\big(\psi\,\ket{0} + (C\psi)\,\ket{1}\big) = \tfrac{1}{\sqrt{2}}\big(\psi\,\ket{0} - \psi\,\ket{1}\big) = \psi\,\ket{-}. \end{aligned}
 $$
 
-The state is separable: the scratch qubit is in $\ket{+}$ or $\ket{-}$ on its own, and the data, that is $\psi$, ends where it started. The sign of $C$ now sits on the scratch qubit, where the second $H$ turns it into the same reading every time. This move is called <dfn>phase kickback</dfn><Cite bib={qecBib} keys={["cleve98"]} />.
+The state is separable: the scratch qubit sits in $\ket{+}$ or $\ket{-}$ on its own, and the data state $\psi$ is left unchanged. The sign of $C$ now sits on the scratch qubit, where the second $H$ turns it into the same reading every time. This move is called <dfn>phase kickback</dfn><Cite bib={qecBib} keys={["cleve98"]} />.
 
 When $\psi$ has both parts, the state after the controlled-$C$ is $P_+\psi\,\ket{+} + P_-\psi\,\ket{-}$ instead. It is entangled: $\ket{+}$ goes with the part that reads 0 and $\ket{-}$ with the part that reads 1, so the scratch qubit has no state of its own, and the reading is random. This is the general case that the Hadamard test above handles. [Step 8](#step-8) returns to the states with a definite answer.
 
@@ -461,7 +461,7 @@ $$
 C = P_{\text{even}} - P_{\text{odd}} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}.
 $$
 
-In bra-ket notation, a projector is the sum of $\ketbra{v}{v}$ over perpendicular unit vectors $v$ that span its subspace, for example $P_{\text{even}} = \ketbra{00}{00} + \ketbra{11}{11}$ and $P_{\text{odd}} = \ketbra{01}{01} + \ketbra{10}{10}$.
+In bra-ket notation, a projector is the sum of $\ketbra{v}{v}$ over mutually perpendicular unit vectors $v$ spanning its subspace; for example, $P_{\text{even}} = \ketbra{00}{00} + \ketbra{11}{11}$ and $P_{\text{odd}} = \ketbra{01}{01} + \ketbra{10}{10}$.
 
 The bit-parity matrix is built from questions about single qubits, so first look at the two simplest: is the qubit 0 or 1, and is it $+$ or $-$? They are asked with the same test, with $C$ replaced by a one-qubit matrix. For the 0/1 question, $P_+ = \ketbra{0}{0}$ and $P_- = \ketbra{1}{1}$, so
 
@@ -556,7 +556,7 @@ Every basis state $\ket{x}$ in a code state has $f(x) = 0$, so after the flips e
 
 ### Step 8: Definite answers are eigenvectors \{#step-8\}
 
-**Problem.** [Step 7](#step-7) showed that a definite answer gives $C\psi = \psi$ or $C\psi = -\psi$. Does the converse hold? If it does, "definite answer" is exactly an equation, and [Step 3](#step-3)'s demand on codewords, that every check has a definite answer, becomes a set of equations. [Step 6](#step-6)'s two open questions, whether an error changes a check's answer and which checks can all have definite answers at once, can then be answered by algebra on these equations instead of by tracing circuits.
+**Problem.** [Step 7](#step-7) showed that a definite answer gives $C\psi = \psi$ or $C\psi = -\psi$. Does the converse hold? If it does, having a definite answer is the same as satisfying an equation, and [Step 3](#step-3)'s rule that a codeword gives every check a definite answer becomes a set of equations. Algebra on those equations can then answer both of [Step 6](#step-6)'s open questions: whether an error changes a check's answer, and which checks can all have definite answers at once.
 
 **From the gate.** For any state, $C\psi = P_+\psi - P_-\psi$ while $\psi = P_+\psi + P_-\psi$. So $C\psi = \psi$ exactly when $P_-\psi = 0$: $\psi$ has no part that reads 1, and the scratch reads 0 every time. Likewise, $C\psi = -\psi$ exactly when $P_+\psi = 0$, and the scratch reads 1 every time. So "$\psi$ has the definite answer with label $c$" means exactly $C\psi = c\psi$: $\psi$ is an eigenvector of $C$, and its eigenvalue $c$ is the answer's label. This is the eigenvalue equation of linear algebra, so every fact about eigenvectors applies to definite answers; [Step 10](#step-10) uses one of them.
 
@@ -575,7 +575,7 @@ Every basis state $\ket{x}$ in a code state has $f(x) = 0$, so after the flips e
 
 **When each view helps.** For one check, the circuit view of [Step 3](#step-3) is enough. The matrix view pays off in three situations:
 
-- reasoning about many checks against many errors without simulating ([Steps 9](#step-9) and [10](#step-10));
+- reasoning about how many checks respond to many errors without simulating each pair ([Steps 9](#step-9) and [10](#step-10));
 - treating both bases with one description, since $Z\otimes Z$ and $X\otimes X$ are handled identically;
 - separating what a check asks from how a circuit asks it. Many circuits can carry out the same check, for example with the CNOTs in a different order. In CS terms the matrix is the specification, each circuit is an implementation, and the table above is the proof that the implementation meets the specification.
 
@@ -585,7 +585,7 @@ Every basis state $\ket{x}$ in a code state has $f(x) = 0$, so after the flips e
 
 **The goal comes first.** On a codeword every check has a definite answer. We want each likely error to flip the answer of at least one check, turning a reliable 0 into a reliable 1.
 
-**Derivation.** A codeword $\psi$ has a definite answer for check $C$; call its label $c$ ([Step 7](#step-7)), so $C\psi = c\psi$. The error turns $\psi$ into $E\psi$. We want $C$'s answer on $E\psi$, so we need $C(E\psi)$. All we know is how $C$ acts on $\psi$, and in $C(E\psi)$ the error $E$ stands between them. So swap the order of $C$ and $E$, which can cost a sign, to bring $C$ next to $\psi$:
+**Derivation.** A codeword $\psi$ has a definite answer for check $C$; call its label $c$ ([Step 7](#step-7)), so $C\psi = c\psi$. The error turns $\psi$ into $E\psi$. We want $C$'s answer on $E\psi$, so we need $C(E\psi)$. All we know is how $C$ acts on $\psi$, and in $C(E\psi)$ the error $E$ stands between them. So swap the order of $C$ and $E$, at the possible cost of a minus sign, to bring $C$ next to $\psi$:
 
 - If $CE = -EC$, then $C(E\psi) = -E(C\psi) = -c\,(E\psi)$. The damaged state has a definite answer with the opposite label $-c$, so the scratch bit flips from a reliable 0 to a reliable 1. <mark>The error is detected.</mark>
 - If $CE = EC$, then $C(E\psi) = E(C\psi) = c\,(E\psi)$. The damaged state gives the same answer as before, so <mark>this check cannot tell whether $E$ happened.</mark>
@@ -614,7 +614,7 @@ Odd $m$ means the answer flips; even $m$ means it does not.
 
 **Anticommuting checks can never both be definite.** Suppose $C_1\psi = c_1\psi$ and $C_2\psi = c_2\psi$, while $C_1C_2 = -C_2C_1$. Then $C_1C_2\psi = c_1c_2\psi$, but also $C_1C_2\psi = -C_2C_1\psi = -c_1c_2\psi$. So $c_1c_2\psi = -c_1c_2\psi$, and since $c_1c_2$ is $\pm 1$, $\psi = 0$. No state has definite answers to both.
 
-**Commuting checks can.** Every check matrix is Hermitian: each $\ketbra{v}{v}$ does, so $C = P_+ - P_-$ does too (the side note [“Question or gate?”](#note-gate-or-question) in [Step 7](#step-7) has the details). A standard linear-algebra fact says that commuting Hermitian matrices share a basis of eigenvectors, so some states are eigenvectors of all the checks at once.
+**Commuting checks can.** Every check matrix is Hermitian: each $\ketbra{v}{v}$ is, and therefore so is $C = P_+ - P_-$, as detailed in [Step 7](#step-7)'s side note [“Question or gate?”](#note-gate-or-question). A standard linear-algebra fact says that commuting Hermitian matrices share a basis of eigenvectors, so some states are eigenvectors of all the checks at once.
 
 **Step 6's examples, revisited.** The check $Z$ on qubit 0 and the check $X$ on qubit 0 differ on one qubit, so $m = 1$: they anticommute, and no state is definite for both. $Z_0Z_1$ and $X_0X_1$ differ on two qubits, so $m = 2$: they commute, and $(\ket{00} + \ket{11})/\sqrt{2}$ is definite for both.
 
@@ -636,7 +636,7 @@ With $n$ qubits and $r$ independent commuting checks, each check halves the spac
 
 ### Step 11: Errors and checks become bit vectors and check matrices \{#step-11\}
 
-**Problem.** In [Step 9](#step-9), whether a check detects an error depends on whether $m$ is odd, where $m$ is the number of qubits on which their letters differ and neither is $I$. [Step 10](#step-10) decides whether two checks can both be definite by counting the same $m$. With a large code and many checks and errors, counting letter by letter gets tedious. Can errors and checks be written as 0/1 vectors, so that "is $m$ odd" becomes a dot product mod 2, and one matrix product gives every check's response to an error?
+**Problem.** In [Step 9](#step-9), whether a check detects an error depends on the parity of $m$, the number of qubits on which their letters differ and neither is $I$. [Step 10](#step-10) uses the parity of that same count $m$ to decide whether two checks can both be definite. With a large code and many checks and errors, counting letter by letter gets tedious. Can errors and checks be written as 0/1 vectors, so that "is $m$ odd" becomes a dot product mod 2, and one matrix product gives every check's response to an error?
 
 **Errors as bits.** A flip pattern on $n$ qubits is fully described by two bit vectors: $e_x$ marks which qubits get a bit flip, and $e_z$ marks which get a sign flip. A $Y$ on a qubit sets both. On three qubits, $\underline{XII}$ (that is, $X_0$) has $e_x = (1, 0, 0)$ and $e_z = (0, 0, 0)$; $\underline{IZZ}$ ($Z_1Z_2$) has $e_x = (0, 0, 0)$ and $e_z = (0, 1, 1)$; $\underline{YII}$ has $e_x = e_z = (1, 0, 0)$. The vectors list qubit 0 first, in the same order as the strings.
 
@@ -658,7 +658,7 @@ The subscripts cross for the same reason as in [Step 6](#step-6). $H_Z$ holds t
 
 **Example.** For the repetition code, $H_Z = \smat{1 & 1 & 0 \\ 0 & 1 & 1}$. A bit flip on qubit 1 is $e_x = (0, 1, 0)$, so $s_Z = (1, 1)$, matching [Step 4](#step-4)'s table.
 
-**This is exactly classical coding.** A classical linear code is defined by a parity-check matrix $H$<Cite bib={qecBib} keys={["ibm", "gottesman"]} />, which has nothing to do with the Hadamard gate $H$ (both names are standard): a word $w$ is valid when $Hw = 0$, and an error $e$ has syndrome $He$. So a quantum code's bit-parity checks form a classical code against bit flips, and its phase-parity checks form a second classical code against sign flips. That is where the 0/1 matrices of CSS codes come from.
+**This is exactly classical coding.** A classical linear code is defined by a parity-check matrix $H$<Cite bib={qecBib} keys={["ibm", "gottesman"]} />: a word $w$ is valid when $Hw = 0$, and an error $e$ has syndrome $He$. This $H$ has nothing to do with the Hadamard gate; both fields simply use the same standard letter. So a quantum code's bit-parity checks form a classical code against bit flips, and its phase-parity checks form a second classical code against sign flips. That is where the 0/1 matrices of CSS codes come from.
 
 **General stabilizer codes.** A check may mix letters, as $\underline{IXZZX}$ does. It is then a pair of bit vectors $(h_x, h_z)$, and [Step 9](#step-9)'s count becomes $h_x\cdot e_z + h_z\cdot e_x \pmod 2$: the check's $X$s meet the error's sign flips, and its $Z$s meet the error's bit flips. A $Y$ in both the check and the error counts twice and cancels, matching the fact that $Y$ commutes with $Y$. The whole code is then one matrix with $2n$ columns. CSS codes are the special case where every check is pure $X$ or pure $Z$, so that one matrix splits into the two matrices $H_X$ and $H_Z$.
 
@@ -721,7 +721,7 @@ Set $H_X = H_Z = H$.
 
 **Problem.** [Step 12](#step-12) says what a CSS code needs: two 0/1 matrices with $H_X H_Z^{\T} = 0$. It does not say how to find them. Filling in entries at random almost never works, because every phase-parity row has to overlap every bit-parity row evenly. On top of that we want many stored qubits (large $k$), a large distance (large $d$), and few qubits per check, which keeps the check circuits cheap. A recipe that makes the constraint hold by construction leaves only $k$ and $d$ to search for. Here are three, from the simplest to the most general.
 
-**Recipe 1: use one classical code twice.** Choose a classical parity-check matrix $H$ whose rows overlap themselves evenly: every row has an even number of 1s, and every pair of rows shares an even number of positions. Then $HH^{\T} = 0$, and setting $H_X = H_Z = H$ meets the constraint. Such a code is called <Term id="g-27">self-orthogonal</Term>.
+**Recipe 1: use one classical code twice.** Choose a classical parity-check matrix $H$ whose rows overlap evenly with themselves and with one another: every row has an even number of 1s, and every pair of rows shares 1s in an even number of columns. Then $HH^{\T} = 0$, and setting $H_X = H_Z = H$ meets the constraint. Such a code is called <Term id="g-27">self-orthogonal</Term>.
 
 - **The smallest example.** Take the single row $H = \begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}$. It has four 1s, and there is no other row to compare with, so the recipe applies. The code stores $k = 4 - 1 - 1 = 2$ qubits. Bit flips on qubits 0 and 1 give $H_Z\,e_x = 1 + 1 = 0 \pmod 2$, so no check notices them, and $e_x = 1100$ is not a sum of rows of $H_X$, so it is a logical operator with two flips. This is the $[[4, 2, 2]]$ code: it detects any single flip, but every single flip gives the same syndrome, so it cannot tell which qubit to fix.
 - **The Steane code** of [Step 12](#step-12) is the same recipe applied to the Hamming code.
@@ -767,7 +767,7 @@ $$
 
 Each of the four pairs of rows shares exactly two qubits; for example, row 0 of $H_X$ and row 0 of $H_Z$ share qubits 0 and 4. The code stores $k = 5 - 2 - 2 = 1$ qubit. Bit flips on qubits 0 and 1 meet each row of $H_Z$ an even number of times and are not a sum of rows of $H_X$, so they form a logical operator with two flips. This is a $[[5, 1, 2]]$ code.
 
-**The key instance.** <mark>The product of two repetition codes is the surface code</mark>, and the example above is its smallest case. With two open repetition codes on $d$ bits ($d - 1$ checks between neighbours), the product has $d^2 + (d-1)^2$ qubits and is the <dfn>planar surface code</dfn>, with $k = 1$ and distance $d$. With two cyclic repetition codes, where bit $d - 1$ also neighbours bit 0, the product is Recipe 2's toric code. So the familiar route "repetition code, then surface code" is a single product step.
+**The key instance.** <mark>The product of two repetition codes is the surface code</mark>, and the example above is its smallest case. For two $d$-bit open-chain repetition codes, each having $d - 1$ checks between neighbouring bits, the product has $d^2 + (d-1)^2$ qubits and forms the <dfn>planar surface code</dfn> with $k = 1$ and distance $d$. With two cyclic repetition codes, where bit $d - 1$ also neighbours bit 0, the product is Recipe 2's toric code. So the familiar route "repetition code, then surface code" is a single product step.
 
 <QecProductFigure locale="en" />
 
@@ -792,10 +792,10 @@ Each of the four pairs of rows shares exactly two qubits; for example, row 0 of 
 | $[[4, 2, 2]]$ code | CSS | Recipe 1, from $H = \begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}$ | $[[4, 2, 2]]$ | [Step 13](#step-13) |
 | Steane code | CSS | Recipe 1, from the Hamming code | $[[7, 1, 3]]$ | [Steps 12](#step-12) and [13](#step-13) |
 | Toric code | CSS | Recipe 2 on a torus, and Recipe 3 with cyclic repetition codes | $[[2L^2, 2, L]]$ | [Step 13](#step-13) |
-| Planar surface code | CSS | Recipe 3 with open repetition codes | $[[d^2 + (d-1)^2, 1, d]]$ | [Step 13](#step-13) |
+| Planar surface code | CSS | Recipe 3 with open-chain repetition codes | $[[d^2 + (d-1)^2, 1, d]]$ | [Step 13](#step-13) |
 | $[[5, 1, 3]]$ code | Stabilizer, not CSS | Checks that mix letters | $[[5, 1, 3]]$ | [Steps 11](#step-11) and [14](#step-14) |
 
-**Families overlap.** The toric code is reached by two recipes, so the map is not a tree: it is one constraint with several ways of meeting it, drawn in the figure below.
+**Families overlap.** Because the toric code is reached by two recipes, the families do not form a strict tree; instead, the map below shows one shared constraint and several overlapping ways to meet it.
 
 <QecCodeFamiliesMap locale="en" />
 
@@ -822,7 +822,7 @@ If the hardware offers only CNOTs, a controlled-$Z$ is a CNOT with $H$ on its ta
 
 <QecOneCheckFigure locale="en" />
 
-**The two kinds of CSS check.** In a CSS code every check is all $Z$ or all $X$, and both kinds reduce to CNOTs alone. The figure after the two items draws both, on data qubits 0 and 1.
+**The two kinds of CSS check.** In a CSS code every check is all $Z$ or all $X$, and both kinds reduce to CNOTs alone. The next figure draws both circuits on data qubits 0 and 1.
 
 - **A bit-parity check, a row of $H_Z$.** Every letter is $Z$, so every gate is a controlled-$Z$. The figure in [Step 7](#step-7) rewrote exactly this circuit into [Step 3](#step-3)'s circuit: the $H$ gates disappear, and the CNOTs point into the scratch qubit.
 - **A phase-parity check, a row of $H_X$.** Every letter is $X$, so every gate is already a CNOT, pointing out of the scratch qubit. [Step 6](#step-6) asked the same question with $H$ gates on the data qubits instead. Both circuits carry out the same check, so both give the same readings, and this one needs $H$ only on the scratch qubit.
@@ -855,33 +855,33 @@ The row says which qubits, and the matrix it sits in says which way the CNOTs po
 <CollapsibleNote id="note-edge-colouring">
 <Fragment slot="summary">How to colour the edges with $\Delta$ colours</Fragment>
 
-Colour the edges one at a time, keeping the colouring proper after each edge. Take an uncoloured edge between a check $u$ and a data qubit $v$. Each of them has at most $\Delta - 1$ coloured edges, so some colour $\alpha$ is missing at $u$, and some colour $\beta$ is missing at $v$.
+Colour the edges one at a time, keeping the colouring valid after each step so that no two edges meeting at a vertex share a colour. Take an uncoloured edge between a check $u$ and a data qubit $v$. Each of them has at most $\Delta - 1$ coloured edges, so some colour $\alpha$ is missing at $u$, and some colour $\beta$ is missing at $v$.
 
 - If $\alpha$ is missing at $v$ too, colour the edge $\alpha$, and you are done.
-- Otherwise, start at $v$ and walk along its $\alpha$ edge, then along the $\beta$ edge of the vertex you reach, then an $\alpha$ edge again, and so on, until the vertex you reach has no edge of the next colour. Swap $\alpha$ and $\beta$ on every edge of this path. Each vertex inside the path still has one $\alpha$ edge and one $\beta$ edge, and the vertex at the far end was missing the colour it now gains, so the colouring stays proper. At $v$, the path's first edge turns from $\alpha$ into $\beta$, which $v$ was missing, so now $\alpha$ is missing at $v$.
+- Otherwise, start at $v$ and walk along its $\alpha$ edge, then along the $\beta$ edge of the vertex you reach, then an $\alpha$ edge again, and so on, until the vertex you reach has no edge of the next colour. Swap $\alpha$ and $\beta$ on every edge of this path. Each vertex inside the path still has one $\alpha$ edge and one $\beta$ edge, and the vertex at the far end was missing the colour it now gains, so the colouring stays valid. At $v$, the path's first edge turns from $\alpha$ into $\beta$, which $v$ was missing, so now $\alpha$ is missing at $v$.
 - The path never reaches $u$. It starts on the data side and alternates sides, so it arrives at every check by an $\alpha$ edge, and $u$ has no $\alpha$ edge. So $\alpha$ is still missing at $u$, and the edge can be coloured $\alpha$.
 
 The last point is where the graph being bipartite matters. The figure below runs exactly this algorithm on each part.
 
 </CollapsibleNote>
 
-**The simplest way: colour the two parts separately.** For a CSS code, the simplest schedule colours the edges of the bit-parity checks and the edges of the phase-parity checks on their own. It runs all the time steps of the bit-parity part first, then all those of the phase-parity part. This is safe if the order of gates from different checks does not matter inside each part, which we can check by tracking bits, as in [Step 3](#step-3). Every gate here is a CNOT, which maps each basis state to a basis state, so two orders that do the same to every basis state are the same circuit.
+**The simplest way: colour the two parts separately.** For a CSS code, the simplest schedule colours the bit-parity edges and the phase-parity edges separately, running all time steps of the bit-parity part before those of the phase-parity part. This is safe because, within each part, gates from different checks can run in any order, as we can verify by tracking bits just as in [Step 3](#step-3). Every gate here is a CNOT, which maps each basis state to a basis state, so two orders that do the same to every basis state are the same circuit.
 
 - In the bit-parity part, every gate is a CNOT from a data qubit onto a scratch qubit: it reads a data bit and XORs it into a scratch bit. No gate in this part changes a data bit, so each scratch qubit ends with the XOR of its data bits, whatever the order.
 - In the phase-parity part, every gate is a CNOT from a scratch qubit onto a data qubit: it reads a scratch bit, which no gate in this part changes, and XORs it into a data bit. XORs into the same bit can be done in any order.
 
-So with $\Delta_Z$ for the largest number of edges at a vertex of the bit-parity part and $\Delta_X$ for the phase-parity part, the CNOTs fit in $\Delta_Z + \Delta_X$ time steps, plus the $H$ gates and the readings. In the Steane code every row has four 1s, and qubit 6 is in all three checks of each kind, so $\Delta_Z = \Delta_X = 4$ and the 24 CNOTs fit in 8 time steps instead of 24. Tremblay, Delfosse and Beverland build their circuits this way<Cite bib={qecBib} keys={["tremblay22"]} />. The figure below runs the algorithm on a few codes and steps through the schedule.
+Writing $\Delta_Z$ and $\Delta_X$ for the maximum number of edges meeting at any vertex in the bit-parity and phase-parity parts, all the CNOTs fit into $\Delta_Z + \Delta_X$ time steps, alongside the $H$ gates and the final readings. In the Steane code every row has four 1s, and qubit 6 is in all three checks of each kind, so $\Delta_Z = \Delta_X = 4$ and the 24 CNOTs fit in 8 time steps instead of 24. Tremblay, Delfosse and Beverland build their circuits this way<Cite bib={qecBib} keys={["tremblay22"]} />. The figure below runs the algorithm on a few codes and steps through the schedule.
 
 <QecScheduleFigure locale="en" />
 
-**Mixing the two parts.** Coloured as one graph, the Steane code has $\Delta = 6$: qubit 6 has three edges of each kind, and each check has four. So one colouring could finish in 6 time steps instead of 8. But now the order between the two parts matters. Take a data qubit $q$ shared by a phase-parity check with scratch qubit $a$ and a bit-parity check with scratch qubit $b$. It meets two gates: the CNOT from $a$ onto $q$ changes $q$, and the CNOT from $q$ onto $b$ reads $q$. In CS terms, this is a read-after-write hazard. Track the bits:
+**Mixing the two parts.** If we colour the Steane code's full Tanner graph at once, $\Delta = 6$: qubit 6 meets three edges of each type, while every check meets four. So one colouring could finish in 6 time steps instead of 8. But now the order between the two parts matters. Take a data qubit $q$ shared by a phase-parity check with scratch qubit $a$ and a bit-parity check with scratch qubit $b$. It meets two gates: the CNOT from $a$ onto $q$ changes $q$, and the CNOT from $q$ onto $b$ reads $q$. In CS terms, this is a read-after-write hazard. Track the bits:
 
 - Bit-parity gate first: $b$ becomes $b \xor q$, then $q$ becomes $q \xor a$.
 - Phase-parity gate first: $q$ becomes $q \xor a$, then $b$ becomes $b \xor q \xor a$.
 
 The two orders differ only by an extra $a$ XORed into $b$. So "phase-parity gate first" is "bit-parity gate first" followed by an extra CNOT from $a$ onto $b$, and that extra CNOT can change the readings.
 
-**The rule.** For each pair of a phase-parity check and a bit-parity check, count the shared qubits on which the phase-parity check's gate comes first. If the count is even for every pair, the extra CNOTs cancel in pairs, and the readings are those of the two parts run one after the other. If the count is odd for some pair, an extra CNOT is left over, and the readings go wrong: in the example below they become random. The collapsed block below derives both claims. Since every such pair shares an even number of qubits ([Step 12](#step-12)), the count with the phase-parity gate first is even exactly when the count with the bit-parity gate first is even.
+**The rule.** For each pair of a phase-parity check and a bit-parity check, count the shared qubits on which the phase-parity check's gate comes first. If the count is even for every pair, the extra CNOTs cancel in pairs, and the readings are those of the two parts run one after the other. If the count is odd for some pair, an extra CNOT is left over, and the readings go wrong: in the example below they become random. The collapsed block below derives both claims. Since every such pair shares an even number of qubits ([Step 12](#step-12)), counting the shared qubits where the phase-parity gate comes first and counting those where the bit-parity gate comes first always give the same parity.
 
 <CollapsibleNote id="note-hazard-count" summary="Why the count must be even">
 
@@ -903,7 +903,7 @@ so each of the four pairs of readings has probability $\tfrac14$: neither scratc
 
 </CollapsibleNote>
 
-**Example: the $[[4, 2, 2]]$ code.** It has one phase-parity check $\underline{XXXX}$ with scratch qubit $a$ and one bit-parity check $\underline{ZZZZ}$ with scratch qubit $b$. Run one part after the other, it takes $4 + 4 = 8$ time steps. Coloured as one graph, each data qubit has two edges and each check four, so $\Delta = 4$. In time step $t$, for $t = 0, 1, 2, 3$, let $a$ act on qubit $t$, and let $b$ read a different qubit. Two choices look equally good.
+**Example: the $[[4, 2, 2]]$ code.** It has one phase-parity check $\underline{XXXX}$ with scratch qubit $a$ and one bit-parity check $\underline{ZZZZ}$ with scratch qubit $b$. Running one part after the other takes $4 + 4 = 8$ time steps. In the combined Tanner graph, each data qubit has two edges and each check has four, so $\Delta = 4$. In time step $t$, for $t = 0, 1, 2, 3$, let $a$ act on qubit $t$, and let $b$ read a different qubit. Two choices look equally good.
 
 - **Scheme A:** $b$ reads qubit $t + 1 \bmod 4$. Qubit 0 is changed in step 0 and read in step 3, so the phase-parity gate comes first. Qubits 1, 2 and 3 are read one step before they are changed. The count is 1, which is odd, so this scheme is wrong.
 - **Scheme B:** $b$ reads qubit $t + 2 \bmod 4$. Qubits 0 and 1 are changed in steps 0 and 1 and read in steps 2 and 3, so the phase-parity gate comes first on both. Qubits 2 and 3 are read in steps 0 and 1, before they are changed. The count is 2, which is even, so this scheme is right.
@@ -960,7 +960,7 @@ Each question below should now have a short answer, and the step in brackets hol
 | <a class="gback" href="#g-24" title={gback}>Check matrix</a> | 0/1 matrix whose rows are checks | Parity-check matrix, $H_X$ and $H_Z$ | [11](#step-11) |
 | <a class="gback" href="#g-25" title={gback}>CSS code</a> | Pure bit-parity and pure phase-parity checks with $H_X H_Z^{\T} = 0$ | Calderbank–Shor–Steane code | [12](#step-12) |
 | <a class="gback" href="#g-26" title={gback}>$[[n, k, d]]$</a> | Qubits used, qubits stored, distance | Code parameters | [4](#step-4), [12](#step-12) |
-| <a class="gback" href="#g-27" title={gback}>Self-orthogonal code</a> | Classical code whose rows overlap themselves evenly, $HH^{\T} = 0$ | Self-orthogonal code | [13](#step-13) |
+| <a class="gback" href="#g-27" title={gback}>Self-orthogonal code</a> | Classical code whose rows overlap evenly with themselves and one another, $HH^{\T} = 0$ | Self-orthogonal code | [13](#step-13) |
 | <a class="gback" href="#g-28" title={gback}>Product of two codes</a> | $H_X$ and $H_Z$ built from two classical check matrices | Hypergraph product | [13](#step-13) |
 | <a class="gback" href="#g-29" title={gback}>Check circuit</a> | The circuit that runs every check: one scratch qubit per check, one controlled gate per letter | Syndrome extraction circuit | [15](#step-15) |
 | <a class="gback" href="#g-30" title={gback}>Tanner graph</a> | A vertex per data qubit and per check, an edge where a check covers a qubit | Tanner graph | [16](#step-16) |
