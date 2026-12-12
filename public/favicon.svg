@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .tile { fill: #fdfdfc; stroke: #d8d4ca; }
+    .wire { stroke: #1f3b52; }
+    .knockout { fill: #fdfdfc; }
+    .solid { fill: #161615; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #161615; stroke: #34322e; }
+      .wire { stroke: #97bad8; }
+      .knockout { fill: #161615; }
+      .solid { fill: #eceae4; }
+    }
+  </style>
+  <rect class="tile" x="3" y="3" width="58" height="58" rx="13" stroke-width="2" />
+  <path
+    class="wire"
+    d="M12 19.5 V13 H19.5 M23.5 13 H27.5 M31.5 13 H38 V19.5 M38 23.5 V27.5 M12 23.5 V27.5 M12 31.5 V39 H19.5"
+    fill="none"
+    stroke-width="3.6"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <rect class="knockout" x="23" y="22" width="30" height="30" rx="3" />
+  <rect class="solid" x="26" y="25" width="26" height="26" rx="2" />
+</svg>
