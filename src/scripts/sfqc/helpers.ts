@@ -5,7 +5,13 @@ import { KATEX_MACROS } from "@/lib/math/katex-macros";
 type Lang = Locale;
 
 export type Katex = typeof katexType;
-export type Gate = { t: "H" | "Z" | "C" | "c" | "x" | "m" | "B"; w: number; hl?: boolean; to?: number; lab?: string };
+export type Gate = {
+  t: "H" | "X" | "Y" | "Z" | "C" | "c" | "x" | "m" | "B" | "E";
+  w: number;
+  hl?: boolean;
+  to?: number;
+  lab?: string;
+};
 export type Box = [number, number, number, string];
 export type Bits = ArrayLike<number> & { [i: number]: number };
 export type Cell = { x: number; y: number };
@@ -241,19 +247,21 @@ export function createSfqcHelpers(lang: Lang, doc: HTMLElement, katex: Katex, en
       s += `<text x="${lw - 34}" y="${Y(w) + 4.5}" text-anchor="end" class="cn">${n}</text><text x="${lw - 28}" y="${Y(w) + 4.5}" class="cn cq"><tspan class="kmi">q</tspan><tspan dy="3.5" class="ksub">${w}</tspan></text><line x1="${lw - 6}" y1="${Y(w)}" x2="${W - 6}" y2="${Y(w)}" class="cw"/>`;
     });
     cols.forEach((col, i) => {
-      const ws = col.filter((g) => g.t !== "H" && g.t !== "m").map((g) => g.w);
+      const ws = col.filter((g) => g.t !== "H" && g.t !== "m" && g.t !== "E").map((g) => g.w);
       if (ws.length > 1)
         s += `<line x1="${X(i)}" y1="${Y(Math.min(...ws))}" x2="${X(i)}" y2="${Y(Math.max(...ws))}" class="cw"/>`;
       for (const g of col) {
         const x = X(i);
         const y = Y(g.w);
-        if (g.t === "H" || g.t === "Z" || g.t === "C")
+        if (g.t === "H" || g.t === "X" || g.t === "Y" || g.t === "Z" || g.t === "C")
           s += `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" rx="5" class="cg${g.hl ? " hl" : ""}"/><text x="${x - 0.5}" y="${y + 6.5}" text-anchor="middle" class="ct"${g.t === "C" ? ' font-style="italic"' : ""}>${g.t}</text>`;
         else if (g.t === "B") {
           const y1 = Y(g.to ?? g.w);
           const lab = (g.lab ?? "").replace(/⊗/g, '<tspan class="cop">⊗</tspan>');
           s += `<rect x="${x - 25}" y="${y - 14}" width="50" height="${y1 - y + 28}" rx="5" class="cg${g.hl ? " hl" : ""}"/><text x="${x}" y="${(y + y1) / 2 + 6}" text-anchor="middle" class="ct" style="font-size:17px">${lab}</text>`;
-        } else if (g.t === "c") s += `<circle cx="${x}" cy="${y}" r="5.5" class="cd"/>`;
+        } else if (g.t === "E")
+          s += `<g class="cerr"><rect x="${x - 14}" y="${y - 14}" width="28" height="28" rx="5"/><text x="${x - 0.5}" y="${y + 6.5}" text-anchor="middle" class="ct">X</text><path d="M${x + 9} ${y - 25}l-7 10h5l-4 9 10-12h-5l4-7z"/></g>`;
+        else if (g.t === "c") s += `<circle cx="${x}" cy="${y}" r="5.5" class="cd"/>`;
         else if (g.t === "x")
           s += `<circle cx="${x}" cy="${y}" r="12" class="co"/><path d="M${x - 12} ${y}H${x + 12}M${x} ${y - 12}V${y + 12}" class="cw"/>`;
         else if (g.t === "m")
@@ -446,6 +454,11 @@ export function createSfqcHelpers(lang: Lang, doc: HTMLElement, katex: Katex, en
     });
   }
 
+  const trackRaf = (id: number) => {
+    env.rafs.push(id);
+    return id;
+  };
+
   return {
     ZH,
     L,
@@ -453,6 +466,7 @@ export function createSfqcHelpers(lang: Lang, doc: HTMLElement, katex: Katex, en
     KETS,
     on,
     observe,
+    trackRaf,
     $,
     $$,
     tx,

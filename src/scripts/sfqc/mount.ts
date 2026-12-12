@@ -5,7 +5,7 @@ import { mountSfqcFigures } from "@/scripts/sfqc/figures";
 import { createSfqcHelpers, type Env } from "@/scripts/sfqc/helpers";
 
 const SFQC_MOUNT_SELECTOR =
-  "#fig-parity, #fig-rep, #fig-disc, #fig-basis, #fig-two, #fig-overlap, #fig-css, #fig-product, .enc, .htest, .xform";
+  "#fig-parity, #fig-rep, #fig-disc, #fig-basis, #fig-two, #fig-overlap, #fig-css, #fig-product, .enc, .htest, .xform, #fig-onecheck, #fig-cssck, #fig-morph, #fig-sched, #fig-merge";
 
 let activeCleanup: (() => void) | null = null;
 

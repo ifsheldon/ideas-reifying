@@ -21,6 +21,14 @@
   border-color: var(--mute);
 }
 
+:is(.sfqc-guide, .sfqc-viz) :where(button):disabled {
+  color: var(--mute);
+  background: transparent;
+  border-color: var(--line);
+  opacity: 0.55;
+  cursor: default;
+}
+
 :is(.sfqc-guide, .sfqc-viz) :where(button)[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
@@ -252,6 +260,24 @@
 
 :is(.sfqc-guide, .sfqc-viz) .cq .ksub {
   font-size: 11px;
+}
+
+/* Error on a wire: bit-flip colours with a lightning bolt. */
+:is(.sfqc-guide, .sfqc-viz) .cerr rect {
+  fill: var(--bit2);
+  stroke: var(--bit);
+  stroke-width: 1.8;
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cerr .ct {
+  fill: var(--bit);
+}
+
+:is(.sfqc-guide, .sfqc-viz) .cerr path {
+  fill: var(--bit);
+  stroke: var(--bg);
+  stroke-width: 1;
+  stroke-linejoin: round;
 }
 
 :is(.sfqc-guide, .sfqc-viz) .cbox {

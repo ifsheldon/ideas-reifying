@@ -1,0 +1,54 @@
+---
+import "@/styles/sfqc-figures.css";
+import "@/styles/sfqc-syndrome.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-merge" data-locale={locale}>
+  <figcaption class="top">
+    {
+      zh ? (
+        <>
+          <Tex tex="[[4, 2, 2]]" /> 码的三种时间表。暂存量子比特 <Tex tex="a" /> 属于校验{" "}
+          <Tex tex={String.raw`\underline{XXXX}`} />，暂存量子比特 <Tex tex="b" /> 属于校验{" "}
+          <Tex tex={String.raw`\underline{ZZZZ}`} />
+          ；每个虚线框是一个时间步。选“量子比特 0 比特翻转”时，错误画成量子比特 0 上带闪电的红色 <Tex tex="X" />
+          ，发生在校验运行之前。表格列出每个数据量子比特先遇到哪个门，柱条给出在码字{" "}
+          <Tex tex={String.raw`(\ket{0000} + \ket{1111})/\sqrt{2}`} /> 上模拟运行的读数。
+        </>
+      ) : (
+        <>
+          Three schedules for the <Tex tex="[[4, 2, 2]]" /> code. Scratch qubit <Tex tex="a" /> belongs to the check{" "}
+          <Tex tex={String.raw`\underline{XXXX}`} />, and scratch qubit <Tex tex="b" /> to the check{" "}
+          <Tex tex={String.raw`\underline{ZZZZ}`} />
+          ; each dashed box is one time step. With “Bit flip on qubit 0”, the error is drawn as a red <Tex tex="X" />{" "}
+          with a lightning bolt on qubit 0, before the checks run. The table shows which gate reaches each data qubit
+          first, and the bars show the readings of a simulated run on the codeword{" "}
+          <Tex tex={String.raw`(\ket{0000} + \ket{1111})/\sqrt{2}`} />.
+        </>
+      )
+    }
+  </figcaption>
+  <div class="ctl presets">
+    <button type="button" data-s="S">{zh ? "两部分先后运行" : "One part after the other"}</button>
+    <button type="button" data-s="A" aria-pressed="true">{zh ? "方案 A" : "Scheme A"}</button>
+    <button type="button" data-s="B">{zh ? "方案 B" : "Scheme B"}</button>
+  </div>
+  <div class="ctl">
+    <span class="seg">
+      <button type="button" data-f="0" aria-pressed="true">{zh ? "没有错误" : "No error"}</button>
+      <button type="button" data-f="1">{zh ? "量子比特 0 比特翻转" : "Bit flip on qubit 0"}</button>
+    </span>
+  </div>
+  <div class="circ"></div>
+  <div class="order scroll"></div>
+  <div class="res" aria-live="polite"></div>
+</figure>

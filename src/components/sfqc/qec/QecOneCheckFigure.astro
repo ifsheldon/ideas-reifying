@@ -1,0 +1,38 @@
+---
+import "@/styles/sfqc-figures.css";
+import "@/styles/sfqc-syndrome.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-onecheck" data-locale={locale}>
+  <figcaption class="top">
+    {
+      zh ? (
+        <>
+          <Tex tex="[[5, 1, 3]]" /> 码的校验 <Tex tex={String.raw`\underline{IXZZX}`} />
+          。点击一个字母可以改变它（依次为 <Tex tex="I" />、<Tex tex="X" />、<Tex tex="Y" />、<Tex tex="Z" />
+          ）。电路就是第 7 步对这个校验的 Hadamard 测试，每个字母一个受控门：<Tex tex="X" /> 是一个 CNOT，
+          <Tex tex="Z" /> 或 <Tex tex="Y" /> 是一个方框，连到暂存量子比特上的一个圆点。
+        </>
+      ) : (
+        <>
+          The check <Tex tex={String.raw`\underline{IXZZX}`} /> of the <Tex tex="[[5, 1, 3]]" /> code. Click a letter to
+          change it (<Tex tex="I" />, <Tex tex="X" />, <Tex tex="Y" />, <Tex tex="Z" /> in turn). The circuit is Step
+          7’s Hadamard test for that check, with one controlled gate per letter: a CNOT for <Tex tex="X" />, a box for{" "}
+          <Tex tex="Z" /> or <Tex tex="Y" />, joined to a dot on the scratch qubit.
+        </>
+      )
+    }
+  </figcaption>
+  <div class="ctl letters" aria-label={zh ? "校验，每个数据量子比特一个字母" : "The check, one letter per data qubit"}></div>
+  <div class="circ"></div>
+  <p class="status" aria-live="polite"></p>
+</figure>

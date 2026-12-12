@@ -1,0 +1,79 @@
+---
+import "@/styles/sfqc-figures.css";
+import "@/styles/sfqc-syndrome.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-cssck" data-locale={locale}>
+  <figcaption class="top">
+    {
+      zh ? (
+        <>
+          数据量子比特 0 和 1 上的两种 CSS 校验：比特奇偶校验 <Tex tex="Z_0Z_1" />
+          ，先是第 7 步的测试形式，再是第 7 步的图改写之后的样子；以及相位奇偶校验 <Tex tex="X_0X_1" />。
+        </>
+      ) : (
+        <>
+          The two kinds of CSS check on data qubits 0 and 1: the bit-parity check <Tex tex="Z_0Z_1" />, first as Step
+          7’s test and then as the figure in Step 7 rewrote it, and the phase-parity check <Tex tex="X_0X_1" />.
+        </>
+      )
+    }
+  </figcaption>
+  <div class="cols">
+    <div>
+      <p class="lab">
+        {
+          zh ? (
+            <>
+              比特奇偶校验 <Tex tex="Z_0Z_1" />，测试的形式
+            </>
+          ) : (
+            <>
+              Bit-parity check <Tex tex="Z_0Z_1" />, as the test
+            </>
+          )
+        }
+      </p>
+      <div class="circ" data-c="zt"></div>
+      <p class="lab">
+        {
+          zh ? (
+            <>
+              同一个校验改写之后：CNOT 指向暂存量子比特，没有 <Tex tex="H" />
+            </>
+          ) : (
+            <>
+              The same check, rewritten: CNOTs into the scratch qubit, no <Tex tex="H" />
+            </>
+          )
+        }
+      </p>
+      <div class="circ" data-c="zc"></div>
+    </div>
+    <div>
+      <p class="lab">
+        {
+          zh ? (
+            <>
+              相位奇偶校验 <Tex tex="X_0X_1" />：CNOT 从暂存量子比特指出去
+            </>
+          ) : (
+            <>
+              Phase-parity check <Tex tex="X_0X_1" />: CNOTs out of the scratch qubit
+            </>
+          )
+        }
+      </p>
+      <div class="circ" data-c="x"></div>
+    </div>
+  </div>
+</figure>

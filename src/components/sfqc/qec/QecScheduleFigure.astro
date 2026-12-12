@@ -1,0 +1,49 @@
+---
+import "@/styles/sfqc-figures.css";
+import "@/styles/sfqc-syndrome.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-sched" data-locale={locale}>
+  <figcaption class="top">
+    {
+      zh
+        ? "选一个码。圆圈是数据量子比特；上方的蓝色方块是相位奇偶校验，下方的红色方块是比特奇偶校验，各代表自己的暂存量子比特。每条边是一个 CNOT。时间表由上面折叠块里的算法算出；逐步查看时，每个时间步的边会加粗，并标上这一步的编号。先运行比特奇偶部分，再运行相位奇偶部分。"
+        : "Pick a code. Circles are data qubits; blue squares above are phase-parity checks and red squares below are bit-parity checks, each standing for its scratch qubit. Every edge is one CNOT. Step through the schedule, which the algorithm in the collapsed block above computes: each time step shows its edges thick, labelled with the step’s number. The bit-parity part runs first, then the phase-parity part."
+    }
+  </figcaption>
+  <div class="ctl presets">
+    <button type="button" data-k="rep">{zh ? "重复码" : "Repetition code"}</button>
+    <button type="button" data-k="c422"><Tex tex="[[4, 2, 2]]" /></button>
+    <button type="button" data-k="prod">
+      {zh ? "第 13 步的 " : ""}
+      <Tex tex="[[5, 1, 2]]" />
+      {zh ? "" : " from Step 13"}
+    </button>
+    <button type="button" data-k="steane" aria-pressed="true">Steane</button>
+  </div>
+  <svg
+    class="tanner"
+    role="img"
+    aria-label={
+      zh
+        ? "码的 Tanner 图，每条边标着它的时间步"
+        : "Tanner graph of the code, with each edge labelled by its time step"
+    }
+  >
+  </svg>
+  <div class="ctl">
+    <button type="button" data-act="prev">{zh ? "上一步" : "Previous"}</button>
+    <button type="button" data-act="next">{zh ? "下一步" : "Next"}</button>
+    <span class="stepl small"></span>
+  </div>
+  <p class="status" aria-live="polite"></p>
+</figure>

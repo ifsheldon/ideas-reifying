@@ -1,0 +1,49 @@
+---
+import "@/styles/sfqc-figures.css";
+import "@/styles/sfqc-syndrome.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<figure class="viz wide sfqc-viz" id="fig-morph" data-locale={locale}>
+  <figcaption class="top">
+    {
+      zh ? (
+        <>
+          从电路到 Tanner 图。红色的 CNOT 属于校验 <Tex tex="Z_0Z_1" />，蓝色的属于校验 <Tex tex="X_0X_1" />
+          。把滑块拖向右边：门渐渐消失，每根线缩成一个顶点，四个 CNOT 变成四条边。
+        </>
+      ) : (
+        <>
+          From circuit to Tanner graph. The red CNOTs belong to the check <Tex tex="Z_0Z_1" />, and the blue ones to the
+          check <Tex tex="X_0X_1" />. Slide to the right: the gates fade, each wire shrinks to a vertex, and the four
+          CNOTs become the four edges.
+        </>
+      )
+    }
+  </figcaption>
+  <svg
+    class="tanner morph"
+    viewBox="0 0 560 230"
+    role="img"
+    aria-label={
+      zh
+        ? "一个有两个数据量子比特和两个暂存量子比特的电路，变成它的 Tanner 图"
+        : "A circuit with two data qubits and two scratch qubits turning into its Tanner graph"
+    }
+  >
+  </svg>
+  <div class="ctl">
+    <button type="button" data-act="play">{zh ? "播放" : "Play"}</button>
+    <span class="small">{zh ? "电路" : "Circuit"}</span>
+    <input type="range" min="0" max="100" value="0" aria-label={zh ? "从电路到 Tanner 图" : "From circuit to Tanner graph"} />
+    <span class="small">{zh ? "Tanner 图" : "Tanner graph"}</span>
+  </div>
+</figure>

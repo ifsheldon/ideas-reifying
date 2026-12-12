@@ -13,7 +13,7 @@ const cols = zh ? ["步骤", "问题", "收获"] : ["Step", "The problem", "What
 
 interface GroupDef {
   id: string;
-  icon: "tent" | "flag";
+  icon: "tent" | "flag" | "descent";
   linkLabel: string;
   suffix: string;
 }
@@ -132,6 +132,19 @@ const ROWS: RowDef[] = [
     outcomeZh: "两层限制加上配方，把它们分成码族",
     outcomeEn: "Two restrictions and the recipes sort them into families",
   },
+  {
+    step: 15,
+    group: zh
+      ? { id: "part-5", icon: "descent", linkLabel: "第五部分", suffix: "把校验变回电路" }
+      : { id: "part-5", icon: "descent", linkLabel: "Part 5", suffix: " turns the checks back into circuits" },
+    problemZh: "校验矩阵只说要问什么，没说要运行哪些门",
+    problemEn: "A check matrix says what to ask, not which gates to run",
+  },
+  {
+    step: 16,
+    problemZh: "用尽量少的时间步运行全部校验",
+    problemEn: "Run all the checks in as few time steps as possible",
+  },
 ];
 ---
 
@@ -166,6 +179,24 @@ const ROWS: RowDef[] = [
                           fill="currentColor"
                           stroke="currentColor"
                           stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    ) : row.group.icon === "descent" ? (
+                      <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+                        <path
+                          d="M1 15 L7 5 L13 15 Z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M17 1.5 V13.5 M14 10.5 L17 13.8 L20 10.5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
                           stroke-linejoin="round"
                         />
                       </svg>
@@ -241,7 +272,36 @@ const ROWS: RowDef[] = [
                     )}
                   </>
                 )}
-                {row.step !== 7 && row.step !== 11 && row.step !== 12 && (zh ? row.outcomeZh : row.outcomeEn)}
+                {row.step === 15 && (
+                  <>
+                    {zh ? (
+                      <>
+                        一个暂存量子比特，每个字母一个受控门；对 CSS 码，CNOT 可以直接从 <Tex tex="H_X" /> 和{" "}
+                        <Tex tex="H_Z" /> 读出
+                      </>
+                    ) : (
+                      <>
+                        One scratch qubit and one controlled gate per letter; for a CSS code, CNOTs read straight off{" "}
+                        <Tex tex="H_X" /> and <Tex tex="H_Z" />
+                      </>
+                    )}
+                  </>
+                )}
+                {row.step === 16 && (
+                  <>
+                    {zh ? (
+                      <>
+                        时间表就是 Tanner 图的边着色：<Tex tex={String.raw`\Delta_Z + \Delta_X`} /> 步，以及混排两个部分时的奇偶规则
+                      </>
+                    ) : (
+                      <>
+                        A schedule is an edge colouring of the Tanner graph: <Tex tex={String.raw`\Delta_Z + \Delta_X`} />{" "}
+                        steps, and a parity rule for mixing the two parts
+                      </>
+                    )}
+                  </>
+                )}
+                {row.step !== 7 && row.step !== 11 && row.step !== 12 && row.step !== 15 && row.step !== 16 && (zh ? row.outcomeZh : row.outcomeEn)}
               </td>
             </tr>
           </>
