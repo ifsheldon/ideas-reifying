@@ -577,7 +577,7 @@ Every basis state $\ket{x}$ in a code state has $f(x) = 0$, so after the flips e
 
 - reasoning about many checks against many errors without simulating ([Steps 9](#step-9) and [10](#step-10));
 - treating both bases with one description, since $Z\otimes Z$ and $X\otimes X$ are handled identically;
-- separating what a check asks from how a circuit asks it. Many circuits ask the same check, for example with the CNOTs in a different order. In CS terms the matrix is the specification, each circuit is an implementation, and the table above is the proof that the implementation meets the specification.
+- separating what a check asks from how a circuit asks it. Many circuits can carry out the same check, for example with the CNOTs in a different order. In CS terms the matrix is the specification, each circuit is an implementation, and the table above is the proof that the implementation meets the specification.
 
 ### Step 9: Detecting an error is a minus sign \{#step-9\}
 
@@ -803,7 +803,7 @@ Each of the four pairs of rows shares exactly two qubits; for example, row 0 of 
 
 ### Step 15: Reading a check's circuit off its row \{#step-15\}
 
-**Problem.** Parts 3 and 4 describe a code by its check matrices: $H_X$ and $H_Z$ for a CSS code, or one matrix with $2n$ columns for a general stabilizer code ([Step 11](#step-11)). Hardware runs circuits, not matrices, so we need the way back: given a row of a check matrix, which circuit asks that check? [Step 3](#step-3) built a circuit for bit-parity checks and [Step 6](#step-6) one for phase-parity checks. A check such as $\underline{IXZZX}$ from the $[[5, 1, 3]]$ code ([Step 14](#step-14)) mixes letters, and neither recipe covers it: [Step 3](#step-3)'s circuit handles only $Z$ letters, and [Step 6](#step-6)'s only $X$ letters.
+**Problem.** Parts 3 and 4 describe a code by its check matrices: $H_X$ and $H_Z$ for a CSS code, or one matrix with $2n$ columns for a general stabilizer code ([Step 11](#step-11)). Hardware runs circuits, not matrices, so we need the way back: given a row of a check matrix, which circuit runs that check? [Step 3](#step-3) built a circuit for bit-parity checks and [Step 6](#step-6) one for phase-parity checks. A check such as $\underline{IXZZX}$ from the $[[5, 1, 3]]$ code ([Step 14](#step-14)) mixes letters, and neither recipe covers it: [Step 3](#step-3)'s circuit handles only $Z$ letters, and [Step 6](#step-6)'s only $X$ letters.
 
 **Start from the Hadamard test.** [Step 7](#step-7) gives a circuit for any check $C$: put the scratch qubit in $\ket{+}$, apply controlled-$C$, apply $H$ to the scratch qubit, and read it. Nothing in that derivation assumed that $C$ has only one kind of letter. What remains is to build controlled-$C$ from gates that the hardware has.
 
@@ -825,7 +825,7 @@ If the hardware offers only CNOTs, a controlled-$Z$ is a CNOT with $H$ on its ta
 **The two kinds of CSS check.** In a CSS code every check is all $Z$ or all $X$, and both kinds reduce to CNOTs alone. The figure after the two items draws both, on data qubits 0 and 1.
 
 - **A bit-parity check, a row of $H_Z$.** Every letter is $Z$, so every gate is a controlled-$Z$. The figure in [Step 7](#step-7) rewrote exactly this circuit into [Step 3](#step-3)'s circuit: the $H$ gates disappear, and the CNOTs point into the scratch qubit.
-- **A phase-parity check, a row of $H_X$.** Every letter is $X$, so every gate is already a CNOT, pointing out of the scratch qubit. [Step 6](#step-6) asked the same question with $H$ gates on the data qubits instead. Both circuits ask the same check, so both give the same readings, and this one needs $H$ only on the scratch qubit.
+- **A phase-parity check, a row of $H_X$.** Every letter is $X$, so every gate is already a CNOT, pointing out of the scratch qubit. [Step 6](#step-6) asked the same question with $H$ gates on the data qubits instead. Both circuits carry out the same check, so both give the same readings, and this one needs $H$ only on the scratch qubit.
 
 **Reading the circuit off the matrices.** So the circuit of a CSS code can be read straight off $H_X$ and $H_Z$, with one scratch qubit per row:
 
@@ -834,7 +834,7 @@ If the hardware offers only CNOTs, a controlled-$Z$ is a CNOT with $H$ on its ta
 
 <QecCssCheckFigure locale="en" />
 
-The row says which qubits, and the matrix it sits in says which way the CNOTs point. The whole circuit, which asks every check and reads every scratch qubit, is the code's check circuit. Physicists call it the <Term id="g-29">syndrome extraction circuit</Term>. For the Steane code of [Step 12](#step-12) it uses $7 + 3 + 3 = 13$ qubits and $12 + 12 = 24$ CNOTs, one for each 1 in the two matrices.
+The row says which qubits, and the matrix it sits in says which way the CNOTs point. The whole circuit, which runs every check and reads every scratch qubit, is the code's check circuit. Physicists call it the <Term id="g-29">syndrome extraction circuit</Term>. For the Steane code of [Step 12](#step-12) it uses $7 + 3 + 3 = 13$ qubits and $12 + 12 = 24$ CNOTs, one for each 1 in the two matrices.
 
 ### Step 16: Scheduling the gates by colouring a graph \{#step-16\}
 
@@ -926,7 +926,7 @@ Each question below should now have a short answer, and the step in brackets hol
 6. Why do check matrices contain only 0s and 1s? ([Step 11](#step-11))
 7. Where do the check matrices of a given CSS code come from? ([Steps 12](#step-12) and [13](#step-13))
 8. In what sense is the surface code a product of two repetition codes? ([Step 13](#step-13))
-9. Which circuit asks a check that mixes letters, such as $\underline{IXZZX}$? ([Step 15](#step-15))
+9. Which circuit runs a check that mixes letters, such as $\underline{IXZZX}$? ([Step 15](#step-15))
 10. Why can the checks of a CSS code run in $\Delta_Z + \Delta_X$ time steps, and what goes wrong when the two kinds of gate are mixed carelessly? ([Step 16](#step-16))
 
 ## Glossary \{#glossary\}
@@ -962,7 +962,7 @@ Each question below should now have a short answer, and the step in brackets hol
 | <a class="gback" href="#g-26" title={gback}>$[[n, k, d]]$</a> | Qubits used, qubits stored, distance | Code parameters | [4](#step-4), [12](#step-12) |
 | <a class="gback" href="#g-27" title={gback}>Self-orthogonal code</a> | Classical code whose rows overlap themselves evenly, $HH^{\T} = 0$ | Self-orthogonal code | [13](#step-13) |
 | <a class="gback" href="#g-28" title={gback}>Product of two codes</a> | $H_X$ and $H_Z$ built from two classical check matrices | Hypergraph product | [13](#step-13) |
-| <a class="gback" href="#g-29" title={gback}>Check circuit</a> | The circuit that asks every check: one scratch qubit per check, one controlled gate per letter | Syndrome extraction circuit | [15](#step-15) |
+| <a class="gback" href="#g-29" title={gback}>Check circuit</a> | The circuit that runs every check: one scratch qubit per check, one controlled gate per letter | Syndrome extraction circuit | [15](#step-15) |
 | <a class="gback" href="#g-30" title={gback}>Tanner graph</a> | A vertex per data qubit and per check, an edge where a check covers a qubit | Tanner graph | [16](#step-16) |
 | <a class="gback" href="#g-31" title={gback}>Time step</a> | Gates that share no qubit and run at once; a schedule splits the CNOTs into them | Edge colouring (one colour per time step) | [16](#step-16) |
 
