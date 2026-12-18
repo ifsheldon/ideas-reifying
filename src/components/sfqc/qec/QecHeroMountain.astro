@@ -36,8 +36,8 @@ const camps = zh
       c3Steps: "第 11–12 步",
       summitTitle: "峰顶 · CSS 码及其码族",
       summitSteps: "第 13–14 步",
-      descentTitle: "下山 · 回到电路",
-      descentSteps: "第 15–16 步",
+      descentTitle: "下山 · 电路与译码",
+      descentSteps: "第 15–18 步",
     }
   : {
       trailhead: "Trailhead",
@@ -49,8 +49,8 @@ const camps = zh
       c3Steps: "Steps 11–12",
       summitTitle: "Summit · CSS codes & families",
       summitSteps: "Steps 13–14",
-      descentTitle: "The way down · Circuits",
-      descentSteps: "Steps 15–16",
+      descentTitle: "Circuits & decoding",
+      descentSteps: "Steps 15–18",
     };
 
 const northSlopeCrevasses = [
@@ -111,8 +111,8 @@ const southCamps = [
     <desc id="mtn-d">
       {
         zh
-          ? "一座山的侧面。左边是背阴的陡峭北坡：两名结组的物理学家沿坡攀登，经过标着可观测量、“测量 Z0Z1”、泡利群、反对易和稳定子形式体系的冰裂缝；一名计算机背景的学习者悬挂在“测量 Z0Z1”裂缝的边缘。右边是洒满阳光的南坡：背着背包的学习者从登山口出发，沿之字形山路经过一号营地（电路）、二号营地（矩阵）和三号营地（比特）登上插着 CSS 码旗子的峰顶，再从南坡上侧沿着一条小路下山回到电路。峰顶上一位 AI 向导指着北坡说：“这边更快！”"
-          : "A mountain seen from the side. On the left, the steep north face in shadow: two roped physicists climb it past crevasses labelled observables, “measure Z0Z1”, Pauli group, anticommutation and stabilizer formalism, and a CS learner hangs from the lip of the “measure Z0Z1” crevasse. On the right, the sunlit south face: CS learners with backpacks walk a switchback trail from the trailhead past Camp 1 (circuits), Camp 2 (matrices) and Camp 3 (bits) to the summit under a flag reading CSS codes, then walk back down the upper south shoulder toward circuits. At the summit, an AI guide points down the north face and says “This way is quicker!”"
+          ? "一座山的侧面。左边是背阴的陡峭北坡：两名结组的物理学家沿坡攀登，经过标着可观测量、“测量 Z0Z1”、泡利群、反对易和稳定子形式体系的冰裂缝；一名计算机背景的学习者悬挂在“测量 Z0Z1”裂缝的边缘。右边是洒满阳光的南坡：背着背包的学习者从登山口出发，沿之字形山路经过一号营地（电路）、二号营地（矩阵）和三号营地（比特）登上插着 CSS 码旗子的峰顶。沿南坡的小路下山时，他们运行校验电路，根据读数纠正错误。峰顶上一位 AI 向导指着北坡说：“这边更快！”"
+          : "A mountain seen from the side. On the left, the steep north face in shadow: two roped physicists climb it past crevasses labelled observables, “measure Z0Z1”, Pauli group, anticommutation and stabilizer formalism, and a CS learner hangs from the lip of the “measure Z0Z1” crevasse. On the right, the sunlit south face: CS learners with backpacks walk a switchback trail from the trailhead past Camp 1 (circuits), Camp 2 (matrices) and Camp 3 (bits) to the summit under a flag reading CSS codes, then walk back down the upper south shoulder to run the checks and decode their results. At the summit, an AI guide points down the north face and says “This way is quicker!”"
       }
     </desc>
 
@@ -402,7 +402,7 @@ const southCamps = [
       <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
     </g>
 
-    {/* Part 5 Descent Trail along upper South shoulder back to circuits */}
+    {/* Descent to circuits and decoding */}
     <polyline
       points="568,112 618,148 694,198 782,250 880,302 984,352 1094,396 1164,422"
       fill="none"
@@ -440,7 +440,7 @@ const southCamps = [
       </text>
     </g>
 
-    {/* Descending CS learner walking right/down along Part 5 shoulder */}
+    {/* Descending CS learner walking right/down along the south shoulder */}
     <g transform="translate(886 303) rotate(24) scale(0.84)" stroke-linecap="round" stroke-linejoin="round">
       <rect x="-10" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-descent)" />
       <path d="M 0 -12 L -4.5 0 M 0 -12 L 5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
@@ -540,7 +540,7 @@ const southCamps = [
             <Tex tex="Z_0Z_1" />”这道冰裂缝里。
           </p>
           <p>
-            <b>南坡：</b>本指南的路线。路更长，坡更缓，依次经过电路、矩阵和比特三座营地登上峰顶，再沿着同一面山坡下山回到电路。
+            <b>南坡：</b>本指南的路线。路更长，坡更缓，依次经过电路、矩阵和比特三座营地登上峰顶。下山时，我们运行校验电路，根据读数纠正错误。
           </p>
         </>
       ) : (
@@ -555,7 +555,7 @@ const southCamps = [
           </p>
           <p>
             <b>South face.</b> This guide’s route: longer and gentler, climbing past circuits, matrices and bits to the
-            summit, then walking back down to the circuits.
+            summit, then returning to the circuits and decoding their readings.
           </p>
         </>
       )

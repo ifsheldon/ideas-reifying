@@ -1,0 +1,234 @@
+---
+import "@/styles/sfqc-figures.css";
+import Tex from "@/components/editorial/Math.astro";
+import type { Locale } from "@/i18n/ui";
+import { FACES, horizontal, RING_SIZE, SIDE, vertical } from "@/lib/diagrams/qec-decoding";
+
+interface Props {
+  layout: "ring" | "torus";
+  locale: Locale;
+}
+
+const { layout, locale } = Astro.props;
+const zh = locale === "zh";
+const ring = layout === "ring";
+const label = ring
+  ? zh
+    ? "九个量子比特组成的环"
+    : "Nine qubits on a ring"
+  : zh
+    ? "五乘五环面网格上的边和面校验"
+    : "Edge qubits and face checks on a five by five torus";
+
+const presets = ring
+  ? [
+      { label: zh ? "翻转一个" : "One flip", flips: [2] },
+      { label: zh ? "连续三个" : "Three in a row", flips: [2, 3, 4] },
+      { label: zh ? "连续五个" : "Five in a row", flips: [2, 3, 4, 5, 6] },
+    ]
+  : [
+      { label: zh ? "翻转一个" : "One flip", flips: [horizontal(2, 2)] },
+      { label: zh ? "连续两个" : "Two in a row", flips: [vertical(2, 2), vertical(2, 3)] },
+      { label: zh ? "换一条路" : "Another path", flips: [horizontal(2, 1), vertical(2, 2)] },
+      { label: zh ? "连续三个" : "Three in a row", flips: [vertical(2, 1), vertical(2, 2), vertical(2, 3)] },
+    ];
+
+const indices = (n: number) => Array.from({ length: n }, (_, i) => i);
+const point = (i: number, radius: number) => {
+  const angle = (2 * Math.PI * i) / RING_SIZE;
+  return { x: 170 + radius * Math.sin(angle), y: 170 - radius * Math.cos(angle) };
+};
+const origin = 25;
+const cell = 58;
+const end = origin + SIDE * cell;
+const checks = indices(ring ? RING_SIZE : FACES).map((i) =>
+  ring
+    ? point(i + 0.5, 112)
+    : {
+        x: origin + ((i % SIDE) + 0.5) * cell,
+        y: origin + (Math.floor(i / SIDE) + 0.5) * cell,
+      },
+);
+
+// A correction crosses a qubit on its way between two checks. At either seam,
+// draw half the segment on each side, with a faint copy of the same qubit.
+function gridEdge(r: number, c: number, isHorizontal: boolean) {
+  const x = origin + (c + (isHorizontal ? 0.5 : 0)) * cell;
+  const y = origin + (r + (isHorizontal ? 0 : 0.5)) * cell;
+  const half = cell / 2;
+  const path = isHorizontal
+    ? r === 0
+      ? `M${x} ${y + half}V${origin} M${x} ${end}v${-half}`
+      : `M${x} ${y - half}v${cell}`
+    : c === 0
+      ? `M${x + half} ${y}H${origin} M${end} ${y}h${-half}`
+      : `M${x - half} ${y}h${cell}`;
+  const direction = isHorizontal ? (zh ? "上边" : "top") : zh ? "左边" : "left";
+  return {
+    q: isHorizontal ? horizontal(r, c) : vertical(r, c),
+    x,
+    y,
+    path,
+    label: zh
+      ? `第 ${r + 1} 行第 ${c + 1} 列，${direction}的量子比特`
+      : `Qubit on ${direction} edge of row ${r + 1}, column ${c + 1}`,
+  };
+}
+const qubits = ring
+  ? indices(RING_SIZE).map((q) => {
+      const a = point(q - 0.5, 142);
+      const b = point(q + 0.5, 142);
+      return {
+        q,
+        ...point(q, 112),
+        path: `M${a.x} ${a.y}A142 142 0 0 1 ${b.x} ${b.y}`,
+        label: zh ? `量子比特 ${q}` : `Qubit ${q}`,
+      };
+    })
+  : indices(SIDE).flatMap((r) => indices(SIDE).flatMap((c) => [gridEdge(r, c, true), gridEdge(r, c, false)]));
+---
+
+<figure class="viz sfqc-viz decoder" id={`fig-${layout}`} data-locale={locale}>
+  <figcaption class="top">
+    {ring ? (
+      zh ? "九个量子比特排成一圈。每个方块都校验两侧量子比特的比特奇偶性。" :
+        "Nine qubits form a ring. Each square checks the bit parity of its two neighbours."
+    ) : zh ? (
+      <>
+        这是一个 <Tex tex={String.raw`5\times 5`} /> 的环面码网格。圆点是边上的量子比特，方块是面校验。
+        网格左右相接、上下相接，虚线上的量子比特是另一侧的副本。
+      </>
+    ) : (
+      <>
+        On this <Tex tex={String.raw`5\times 5`} /> toric grid, circles are edge qubits and squares are face checks.
+        The grid wraps in both directions. The dashed boundaries repeat the qubits on the opposite edges.
+      </>
+    )}
+    {zh
+      ? "点选量子比特来翻转它，或试试下面的预设。实心方块表示读数为 1 的校验。"
+      : " Select qubits to flip them or try a preset. Filled squares mark checks that read 1."}
+    {ring
+      ? zh ? "环外的弧线连接配对的校验，虚线圈标出译码器要翻转的量子比特。" :
+        " Arcs outside the ring pair up the checks. Dashed circles mark the qubits the decoder flips."
+      : zh ? "穿过各个面的线段连接配对的校验，虚线圈标出译码器要翻转的量子比特。" :
+        " Paths through the faces connect paired checks. Dashed circles mark the qubits the decoder flips."}
+  </figcaption>
+  <div class="ctl presets">
+    {presets.map(({ label, flips }) => (
+      <button type="button" data-flips={flips.join(",")} aria-pressed="false">{label}</button>
+    ))}
+    <button type="button">{zh ? "清空" : "Clear"}</button>
+  </div>
+  <svg viewBox="0 0 340 340" role="group" aria-label={label}>
+    {ring ? (
+      <circle class="guide" cx="170" cy="170" r="112" />
+    ) : (
+      indices(SIDE + 1).map((i) => (
+        <>
+          <path class="guide" stroke-dasharray={i === SIDE ? "4 4" : undefined}
+            d={`M${origin} ${origin + i * cell}H${end} M${origin + i * cell} ${origin}V${end}`} />
+          {indices(SIDE + 1).map((j) => <circle class="vertex" cx={origin + j * cell} cy={origin + i * cell} r="2.5" />)}
+        </>
+      ))
+    )}
+    {qubits.map(({ q, path }) => <path class="route" data-route={q} d={path} />)}
+    {checks.map(({ x, y }, i) => (
+      <>
+        <rect class="check" x={x - 8} y={y - 8} width="16" height="16" rx="2" />
+        {ring && <text class="index" x={point(i + 0.5, 85).x} y={point(i + 0.5, 85).y + 4}>c<tspan dy="3" font-size="9">{i}</tspan></text>}
+      </>
+    ))}
+    {qubits.map(({ q, x, y, label }) => (
+      <>
+        <g data-q={q} transform={`translate(${x} ${y})`} role="button" tabindex="0" aria-pressed="false" aria-label={label}>
+          <circle r={ring ? 21 : 17} fill="transparent" />
+          <circle class="qubit" r={ring ? 15 : 8} />
+          <circle class="target" r={ring ? 20 : 13} />
+          {ring && <text class="number" y="4.5">{q}</text>}
+          <text class="flip" y={ring ? 5 : 3.5} font-size={ring ? 17 : 11}>X</text>
+        </g>
+        {!ring && (x === origin || y === origin) && (
+          <circle data-copy={q} class="qubit" cx={x === origin ? end : x} cy={y === origin ? end : y} r="8" aria-hidden="true" />
+        )}
+      </>
+    ))}
+  </svg>
+  <div class="out" aria-live="polite" aria-atomic="true"></div>
+</figure>
+
+<style>
+  svg {
+    display: block;
+    width: min(100%, 400px);
+    margin: 4px auto 8px;
+  }
+  .guide {
+    fill: none;
+    stroke: var(--hairline-strong);
+    stroke-width: 1.6;
+  }
+  .vertex, .index {
+    fill: var(--mute);
+  }
+  text {
+    font-family: var(--sans);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .number, .index {
+    font-size: 13px;
+  }
+  .number {
+    fill: var(--ink);
+  }
+  .index, .flip {
+    font-family: var(--mathi);
+    font-style: italic;
+  }
+  .flip {
+    fill: var(--bit);
+  }
+  [data-q] {
+    cursor: pointer;
+    outline: none;
+  }
+  .qubit, .check {
+    fill: var(--bg);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+  [data-copy] {
+    opacity: 0.4;
+  }
+  .check {
+    stroke: var(--bit);
+  }
+  .check.lit {
+    fill: var(--bit);
+  }
+  [aria-pressed="true"] .qubit, [data-copy].flipped {
+    fill: var(--bit2);
+    stroke: var(--bit);
+    stroke-width: 2;
+  }
+  [data-q]:focus-visible .qubit {
+    stroke: var(--sign);
+    stroke-width: 3;
+  }
+  [aria-pressed="true"] .number, [aria-pressed="false"] .flip,
+  .route:not(.active), [data-q]:not(.corrected) .target {
+    display: none;
+  }
+  .route, .target {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+  .target {
+    stroke-dasharray: 3 2.5;
+  }
+  .route {
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+</style>

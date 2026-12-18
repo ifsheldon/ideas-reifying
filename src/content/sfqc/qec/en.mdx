@@ -1,10 +1,11 @@
 ---
 title: "South Face of Quantum Error Correction"
 subtitle: "An introduction to QEC for CS learners"
-description: "This guide traces a route up to CSS codes and their code families, and back down to the circuits that run each code's checks. It is written for learners who know linear algebra and basic quantum computing, without assuming physics or classical coding theory. Every step starts from a problem: each formula, term or piece of physics enters only as its answer, and every term is defined by what it computes."
-lead: "This guide traces a route up to CSS codes and their code families, and back down to the circuits that run each code's checks. It is written for learners who know linear algebra and basic quantum computing, without assuming physics or classical coding theory. Every step starts from a problem: each formula, term or piece of physics enters only as its answer, and every term is defined by what it computes."
+description: "Build CSS codes from parity circuits, see how the code families fit together, then schedule the checks and decode their readings. The guide assumes linear algebra and basic quantum computing, with no background in physics or classical coding theory."
+lead: "On the way up, we start with circuits, build CSS codes and see how the code families fit together. On the way down, we turn check matrices back into circuits and use decoders to turn their readings into corrections. You need linear algebra and basic quantum computing, but no physics or classical coding theory. Each step starts with a problem and explains new concepts through the computation that solves it."
 lang: en
 pubDate: "2026-12-12"
+updatedDate: "2026-12-18"
 order: 1
 hero: "qec-mountain"
 numberEquations: true
@@ -36,6 +37,9 @@ toc:
   - { id: "part-5", label: "Part 5: Back to circuits", kind: "part" }
   - { id: "step-15", label: "A check's circuit", kind: "item", number: 15, group: "part-5" }
   - { id: "step-16", label: "Scheduling by colouring", kind: "item", number: 16, group: "part-5" }
+  - { id: "part-6", label: "Part 6: Correcting errors", kind: "part" }
+  - { id: "step-17", label: "From syndrome to correction", kind: "item", number: 17, group: "part-6" }
+  - { id: "step-18", label: "Decoding by pairing", kind: "item", number: 18, group: "part-6" }
   - { id: "self-check", label: "Check yourself", kind: "part" }
   - { id: "glossary", label: "Glossary", kind: "part" }
   - { id: "references", label: "References", kind: "part" }
@@ -50,6 +54,7 @@ topSections:
   - { id: "part-3", label: "3 Bits" }
   - { id: "part-4", label: "4 Code families" }
   - { id: "part-5", label: "5 Back to circuits" }
+  - { id: "part-6", label: "6 Correcting errors" }
   - { id: "self-check", label: "Check yourself" }
   - { id: "glossary", label: "Glossary" }
   - { id: "references", label: "References" }
@@ -66,6 +71,7 @@ import QecBasisFigure from "@/components/sfqc/qec/QecBasisFigure.astro";
 import QecCodeFamiliesMap from "@/components/sfqc/qec/QecCodeFamiliesMap.astro";
 import QecCssCheckFigure from "@/components/sfqc/qec/QecCssCheckFigure.astro";
 import QecCssFigure from "@/components/sfqc/qec/QecCssFigure.astro";
+import QecDecodingFigure from "@/components/sfqc/qec/QecDecodingFigure.astro";
 import QecDiscretizationFigure from "@/components/sfqc/qec/QecDiscretizationFigure.astro";
 import QecEncodeCircuit from "@/components/sfqc/qec/QecEncodeCircuit.astro";
 import QecGridGeomFigure from "@/components/sfqc/qec/QecGridGeomFigure.astro";
@@ -91,11 +97,18 @@ export const gback = "Where this term is introduced";
 
 **Two faces of one mountain.** Learning quantum error correction is like climbing a mountain with two faces. Physicists usually take the north face, and most introductions follow them up it. It is steep and scenic. It opens with the formalism, such as observables, the Pauli group, stabilizers and anticommutation, before the reader has seen the problem each piece solves. Many guides also walk through codes in the order they were found, from the repetition code and Shor's code to the surface code and bivariate bicycle codes, without a map of how the codes relate. For a CS learner, this face is full of crevasses that cannot be seen from below. Physics shorthand such as "measure $Z_0Z_1$" or "syndrome" looks like solid ground, yet each phrase hides a computation that a CS learner already knows: compute a parity into a scratch bit, then read that bit.
 
-**The south face.** This guide climbs the south face, a route physicists rarely take. It is longer and gentler. It starts from what we want, which is to protect a qubit that we cannot look at, and builds CSS codes as the answers to the problems that come up on the way. Each of the first three parts climbs to a camp. Part 1 uses circuits, because a CS learner already reads them. Part 2 switches to matrices, at the point where tracing circuits gets too slow. Part 3 turns everything into bits and classical codes. Part 4 is the summit, where all the code families fit on one map. Part 5 walks back down to circuits, turning the check matrices into the circuits that hardware actually runs. The closest earlier route we know of is chapter 5 of Mermin's textbook for computer scientists<Cite bib={qecBib} keys={["mermin"]} />, which also starts from the parity circuit and uses it to define what "measuring" an operator means.
+**The south face.** This guide climbs the south face, a route physicists rarely take. It is longer and gentler. It starts from what we want, which is to protect a qubit that we cannot look at, and builds CSS codes as the answers to the problems that come up on the way. Each of the first three parts climbs to a camp. Part 1 uses circuits, because a CS learner already reads them. Part 2 switches to matrices, at the point where tracing circuits gets too slow. Part 3 turns everything into bits and classical codes. Part 4 is the summit, where all the code families fit on one map. Part 5 walks back down to circuits, turning the check matrices into the circuits that hardware actually runs.
+Part 6 brings us back to base camp, where a decoder uses the readings to decide which qubits to flip.
+The closest earlier route we know of is chapter 5 of Mermin's textbook for computer scientists<Cite bib={qecBib} keys={["mermin"]} />, which also starts from the parity circuit and uses it to define what "measuring" an operator means.
 
 **The AI guide.** An AI assistant is like a guide standing on the summit. It has climbed both faces and knows every route, but it learned mostly from physics texts, so it often points down the north face without seeing the crevasses a CS learner will fall into. This guide was written on the way up, by a CS learner and an AI guide. Each time the guide pointed north and the learner fell in, we marked the crevasse and looked for a path around it.
 
-**What the south face misses.** The gentler route has a price. Some views can only be seen from the north face, and this guide walks past them or sees them only from a distance. Among them are measurements more general than the projections of [Step 7](#step-7); the Pauli group and the full stabilizer formalism; non-CSS codes, which [Step 14](#step-14) only points to before moving on; and fault tolerance, which asks what happens when the checks themselves fail, whereas Part 5 builds the check circuits assuming their gates work. Nothing on this route needs them, but they are worth the climb. Curious learners can always take on the north face, for example with a textbook<Cite bib={qecBib} keys={["nc"]} /> or with the guides of Gottesman<Cite bib={qecBib} keys={["gottesman"]} /> and Roffe<Cite bib={qecBib} keys={["roffe"]} />. From the summit it is less dangerous: you will know what lies at the bottom of each crevasse, and the Glossary gives the physics name for every idea on this route.
+**What the south face misses.** Some topics are easier to see from the north face.
+We pass over measurements more general than the projections of [Step 7](#step-7), the Pauli group and the full stabilizer formalism.
+[Step 14](#step-14) only touches on non-CSS codes.
+We also leave out fault tolerance, which asks what happens when the checks themselves fail.
+Part 5 assumes that the gates work, and Part 6 assumes that the readings are reliable.
+If you want to explore those topics, you can try the north face with a textbook<Cite bib={qecBib} keys={["nc"]} /> or with the guides of Gottesman<Cite bib={qecBib} keys={["gottesman"]} /> and Roffe<Cite bib={qecBib} keys={["roffe"]} />. From the summit it is less dangerous: you will know what lies at the bottom of each crevasse, and the Glossary gives the physics name for every idea on this route.
 
 Three ground rules keep us on the south face:
 
@@ -629,6 +642,42 @@ Odd $m$ means the answer flips; even $m$ means it does not.
 
 **The code space and its size.** The code space is the set of states on which every check answers 0. Physicists call the checks <dfn>stabilizer generators</dfn>, and all their products together the <Term id="g-23">stabilizer</Term>, because each one leaves every codeword unchanged ($C\psi = \psi$). A code defined this way is a <dfn>stabilizer code</dfn>.
 
+<MarginNote id="note-stabilizer-scope" locale="en" title="Stabilizer codes in other texts">
+
+Here we use qubits and write each check as a Pauli string with no leading sign.
+Other texts go further in four ways.
+
+**A check can carry a sign.** Take $-Z_0Z_1$.
+It has label $+1$ exactly where $Z_0Z_1$ answers 1, so it keeps the other half of the space.
+We still ask which states every stabilizer element leaves unchanged.
+The sign is part of the element.
+
+**No product of checks may equal $-I$.** Otherwise a codeword would have to satisfy $-\psi = \psi$.
+Only the zero vector does, so no state could pass all the checks.
+Even unsigned strings can produce a minus sign.
+The strings $\underline{XX}$, $\underline{ZZ}$ and $\underline{YY}$ commute in pairs.
+Since $Y = iXZ$, each $XZ$ contributes $-iY$.
+So $\underline{XX}\,\underline{ZZ} = (-i)^2\,\underline{YY} = -\underline{YY}$.
+Multiplying by $\underline{YY}$ gives $-I$.
+
+This is why the stabilizer is a group of commuting Pauli strings that excludes $-I$.
+The problem cannot arise if no check is a product of the others up to a sign.
+The unsigned CSS checks in [Step 12](#step-12) are safe too.
+We can group all the $X$ strings together and all the $Z$ strings together, and neither group produces a sign.
+
+**Qudits.** A qudit has $q$ levels.
+A generalized Pauli check can have $q$ possible readings, labelled by the $q$th roots of unity.
+For prime $q$, each independent check reduces the dimension by a factor of $q$.
+For composite $q$, the count takes more care.
+Here we use $q = 2$.
+
+**Nonadditive codes.** A quantum code picks a subspace in which we can detect or correct errors.
+For a qubit stabilizer code, its dimension must be a power of two, $2^{n-r}$.
+The first nonadditive example uses five qubits to encode a six-dimensional space and detects any single-qubit error<Cite bib={qecBib} keys={["rains97"]} />.
+With the same five qubits and protection, a stabilizer code has dimension at most four.
+
+</MarginNote>
+
 With $n$ qubits and $r$ independent commuting checks, each check halves the space of allowed states, which leaves $2^{n-r}$ dimensions, so the code stores $k = n - r$ qubits.
 
 "Independent" means no check is a product of the others. For example, $(Z_0Z_1)(Z_1Z_2) = Z_0(Z_1Z_1)Z_2 = Z_0Z_2$, because $Z_1Z_1 = I$. So $Z_0Z_2$ adds no new information. As strings, $\underline{ZZI}\,\underline{IZZ} = \underline{ZIZ}$: the strings multiply letter by letter, and on qubit 1 the two $Z$s cancel because $ZZ = I$. In bits, $(b_0 \xor b_1) \xor (b_1 \xor b_2) = b_0 \xor b_2$, so once the first two checks have been read, the answer to the third can be worked out on paper. Why each check halves the space: for each check there is a flip pattern that flips its answer and leaves every other check's answer alone. That pattern maps the states where the check answers 0 one to one onto the states where it answers 1, so the two halves have the same size. Such a pattern exists whenever the checks are independent: it is a solution of $r$ linear equations mod 2, one per check, and independent equations always have a solution. For the repetition code, $n = 3$ and $r = 2$. Of the 8 basis states, $Z_0Z_1$ answers 0 on the 4 with $b_0 = b_1$ (000, 001, 110 and 111), and $X_0$ flips only this check, swapping these 4 with the other 4. Then $Z_1Z_2$ keeps the 2 of those with $b_1 = b_2$ (000 and 111), and $X_2$ flips only $Z_1Z_2$. That leaves $2 = 2^{3-2}$ dimensions, so $k = 1$.
@@ -722,7 +771,12 @@ Set $H_X = H_Z = H$.
 
 **Problem.** [Step 12](#step-12) says what a CSS code needs: two 0/1 matrices with $H_X H_Z^{\T} = 0$. It does not say how to find them. Filling in entries at random almost never works, because every phase-parity row has to overlap every bit-parity row evenly. On top of that we want many stored qubits (large $k$), a large distance (large $d$), and few qubits per check, which keeps the check circuits cheap. A recipe that makes the constraint hold by construction leaves only $k$ and $d$ to search for. Here are three, from the simplest to the most general.
 
-**Recipe 1: use one classical code twice.** Choose a classical parity-check matrix $H$ whose rows overlap evenly with themselves and with one another: every row has an even number of 1s, and every pair of rows shares 1s in an even number of columns. Then $HH^{\T} = 0$, and setting $H_X = H_Z = H$ meets the constraint. Such a code is called <Term id="g-27">self-orthogonal</Term>.
+**Recipe 1: use one classical code twice.** Choose a classical parity-check matrix $H$ in which each row has an even number of 1s and each pair of rows shares 1s in an even number of columns.
+Then $HH^{\T} = 0$, and setting $H_X = H_Z = H$ meets the constraint.
+The classical code checked by $H$ is <Term id="g-27">dual-containing</Term>.
+The rows of $H$ span its dual, and $HH^{\T} = 0$ means those rows themselves pass every check in $H$.
+So the code contains its dual.
+The dual is self-orthogonal because every pair of its words has dot product zero.
 
 - **The smallest example.** Take the single row $H = \begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}$. It has four 1s, and there is no other row to compare with, so the recipe applies. The code stores $k = 4 - 1 - 1 = 2$ qubits. Bit flips on qubits 0 and 1 give $H_Z\,e_x = 1 + 1 = 0 \pmod 2$, so no check notices them, and $e_x = 1100$ is not a sum of rows of $H_X$, so it is a logical operator with two flips. This is the $[[4, 2, 2]]$ code: it detects any single flip, but every single flip gives the same syndrome, so it cannot tell which qubit to fix.
 - **The Steane code** of [Step 12](#step-12) is the same recipe applied to the Hamming code.
@@ -913,7 +967,172 @@ The figure below runs both schemes on a codeword of the $[[4, 2, 2]]$ code and s
 
 <QecMergeFigure locale="en" />
 
-**Where this stops.** Finding a merged colouring that is short and keeps every count even is a harder problem, and this guide stops here. For the surface code a 4-step order that does it is known, with both kinds of check running at the same time<Cite bib={qecBib} keys={["fowler12"]} />. Which order is best when a gate of the circuit itself fails is a question of fault tolerance, which this guide does not cover.
+**Can we do better?** Finding a short combined schedule that keeps every count even is harder.
+For the surface code, a known four-step schedule runs both kinds of check at once<Cite bib={qecBib} keys={["fowler12"]} />.
+Choosing the best order when gates can fail is a question for fault tolerance.
+For now, we have a circuit that gives us a syndrome.
+What should we do with it?
+
+<CampHeading id="part-6" icon="return" stageTitle="Back at base camp">Part 6: Correcting errors</CampHeading>
+
+### Step 17: From a syndrome to a correction \{#step-17\}
+
+**Problem.** The circuits in Part 5 hand a classical computer a string of syndrome bits.
+In [Step 4](#step-4) we wrote a table by hand to tell the computer what to do with each string.
+That worked for one small code.
+How do we find a correction for any code?
+
+**Run the equation backwards.** Start with bit flips in a CSS code.
+[Step 12](#step-12) lets us handle sign flips separately, using $H_X$ in place of $H_Z$.
+In [Step 11](#step-11) we knew which qubits had flipped and computed the syndrome.
+Now the decoder knows $s_Z$ and needs a flip pattern $e_x$ that solves
+
+$$
+H_Z\,e_x = s_Z \pmod 2
+$$
+
+Several patterns can give the same answer.
+If $e_x$ and $e'_x$ both solve the equation, then $H_Z\,(e_x + e'_x) = s_Z + s_Z = 0$.
+The two patterns differ by a set of flips that no bit-parity check detects.
+
+**Three ways to get the same syndrome.** In the Steane code of [Step 12](#step-12), column $j$ of $H$ gives the binary digits of $j+1$, with the lowest bit first.
+A single flip on qubit $j$ gives us exactly that column.
+The syndrome $(0, 1, 0)$ spells out 2, which points to qubit 1.
+But try adding columns 0 and 2, or columns 4 and 6.
+
+- Flips on qubits 0 and 2 give $(1, 0, 0) + (1, 1, 0) = (0, 1, 0)$.
+- Flips on qubits 4 and 6 give $(1, 0, 1) + (1, 1, 1) = (0, 1, 0)$.
+
+<Term id="g-33" tag="span">**Choose the fewest flips.**</Term> Suppose each of the $n$ qubits flips independently with the same small probability $p$.
+A particular pattern of $w$ flips has probability $p^w(1-p)^{n-w}$.
+Each extra flip multiplies that probability by $p/(1-p)$, a small number.
+So a simple decoder picks a solution with the fewest flips, just as we did in [Step 4](#step-4).
+For $(0, 1, 0)$ it flips qubit 1.
+
+**Store the answers.** For a small code we can make these choices once.
+A <Term id="g-32">lookup table</Term> stores one minimum-weight pattern for each possible syndrome.
+[Step 4](#step-4) gave us the table for the repetition code.
+The Steane code needs just $2^3 = 8$ rows for bit flips.
+For $(0, 0, 0)$ we do nothing, and each of the other seven rows names a single qubit.
+
+With $r$ checks we have at most $2^r$ syndromes.
+If one check row is a sum of others, some strings can never occur.
+Still, 100 independent checks would need $2^{100}$ rows.
+For larger codes we need to compute the answer as we go.
+[Step 18](#step-18) shows how.
+
+**Did the correction work?** Say the actual error was $e_x$ and the decoder chose a correction $c$.
+As in [Step 11](#step-11), two flips on the same qubit cancel, so the pattern left on the data is $e_x + c \pmod 2$.
+Both patterns gave us $s_Z$, so $H_Z\,(e_x + c) = 0$.
+The checks now see nothing, but there are three ways that can happen.
+
+- **Nothing is left.** If $e_x + c = 0$, the correction undid the error exactly.
+- **A <Term id="g-34">harmless pattern</Term> is left.** The remaining flips add up to a sum of rows of $H_X$.
+  Each row is a phase-parity check.
+  As we saw in [Step 6](#step-6), it asks whether applying $X$ to the qubits in that row leaves the state unchanged.
+  Every codeword has label $+1$ for that check ([Steps 8](#step-8) and [10](#step-10)), so the answer is yes.
+  Applying several such strings in succession still leaves the codeword unchanged.
+  The check circuit tests this property without applying the string as a correction.
+  Here the error and the correction happen to add up to it.
+- **A logical operator is left.** If the remaining pattern lies outside the span of the rows of $H_X$, [Step 12](#step-12) tells us it acts as a logical bit flip.
+  It can change the encoded data without changing any check reading.
+
+**Try all three in the Steane code.** Suppose we read $(0, 1, 0)$ and flip qubit 1.
+
+- If qubit 1 flipped, the two flips cancel.
+- If qubits 0 and 2 flipped, we are left with flips on 0, 1 and 2.
+  Every sum of rows of $H$ has either zero or four 1s, as we saw in [Step 12](#step-12).
+  These three flips therefore act as a logical operator.
+  A distance-3 code cannot guarantee recovery from two flips, just as in [Step 4](#step-4).
+- Keep the error on qubits 0 and 2, but try a different correction for the same syndrome.
+  Flip qubits 4 and 6.
+  The four flips on 0, 2, 4 and 6 give exactly row 0 of $H$.
+  The data is intact.
+
+**Which answer is most likely to work?** A classical decoder that recovers the original bit string has to undo the exact error.
+A quantum decoder succeeds in either of the first two cases above.
+Group together patterns that differ by a harmless pattern and add up their probabilities.
+The best decoder chooses the group with the largest total probability.
+Minimizing the number of flips is a useful shortcut, but it ignores how many patterns contribute to each group.
+
+### Step 18: Decoding by pairing on a ring and a grid \{#step-18\}
+
+**Problem.** How can we avoid storing up to $2^r$ answers?
+When the checks sit on a ring or a grid, the positions of the 1s in the syndrome tell us where to look.
+
+**Close the repetition code into a ring.** Take the repetition code from [Step 4](#step-4) and put $n$ qubits in a circle.
+Check $c_i$ reads the bit parity of qubits $i$ and $i+1$, with qubit 0 following qubit $n-1$.
+For now we only care about bit flips.
+Flip a run of neighbouring qubits.
+Each check inside the run covers two flips, so its parity stays the same.
+Only the two checks at the ends cover one flip each.
+They read 1, so we say they light up.
+The number of lit checks is always even.
+
+**Pair up the ends.** The decoder sees only the lit checks.
+With two lit checks, it can flip the qubits on either of the two arcs between them.
+It chooses the shorter arc.
+If the error took the longer arc, the error and correction together flip the whole ring.
+That is a logical bit flip, just like flipping all three qubits in [Step 4](#step-4).
+
+With more lit checks, go round the ring and pair consecutive lit checks.
+There are two ways to do this, depending on which neighbour we pair with the first check.
+The decoder picks the pairing with fewer flips in total.
+Try three flips in a row and then five in the figure below.
+
+<QecDecodingFigure locale="en" layout="ring" />
+
+**Move to a grid.** In the toric code of [Step 13](#step-13), a bit flip on an edge changes the two face checks on either side.
+A chain of flips crosses from face to face and lights up just the two faces at its ends.
+Again the decoder pairs up the lit faces.
+It joins each pair by a shortest path and flips the qubits on the edges that path crosses.
+Two paths with the same ends combine to form a closed loop.
+
+- **A loop around a patch of vertices.** Add up the phase-parity checks of the vertices inside.
+  An edge with both ends inside appears twice and cancels.
+  An edge with just one end inside appears once.
+  Those are exactly the edges the loop crosses, so the loop is a harmless sum of vertex checks.
+  The smallest example crosses the four edges around one vertex.
+  Try **Another path** below to see a correction that takes a different route and still works.
+- **A loop around the torus.** A loop that winds once around the torus cannot be a sum of vertex checks.
+  It acts as a logical operator, as we saw in [Step 13](#step-13).
+  With several loops, count the windings in each direction modulo 2.
+  Two windings in the same direction cancel.
+
+A logical error on an $L\times L$ grid needs at least $L$ flips in the combined pattern.
+The actual error solves the syndrome equation, so a minimum-weight correction uses at most as many flips as the error.
+So at least $L/2$ flips must have occurred in the error alone.
+When errors are sufficiently rare, a larger grid fails less often.
+
+<QecDecodingFigure locale="en" layout="torus" />
+
+**How to choose the pairs.** Make each lit check a vertex in a graph.
+Give each pair a weight equal to the number of flips along a shortest path between them.
+We want to pair every vertex exactly once and minimize the total weight.
+This problem is called <Term id="g-35">minimum-weight perfect matching</Term>.
+Dennis, Kitaev, Landahl and Preskill proposed using it to decode the toric code<Cite bib={qecBib} keys={["dennis02"]} />.
+Higgott and Gidney report that their implementation can correct about a million errors per second on one processor core<Cite bib={qecBib} keys={["higgott25"]} />.
+
+**Other decoders.** The union-find decoder grows a cluster around each lit check until each cluster contains an even number of lit checks, then corrects within each cluster.
+It runs in almost linear time at some cost in accuracy compared with matching<Cite bib={qecBib} keys={["delfosse21"]} />.
+Many codes built by Recipe 3 have no obvious ring or grid.
+One option is to borrow belief propagation from classical coding and follow it with a clean-up step called ordered statistics decoding.
+Together they go by BP+OSD<Cite bib={qecBib} keys={["roffe20"]} />.
+
+**Wait until readout.** For stored data, we can keep a record of bit and sign flips in software.
+Each time the decoder picks a correction, we XOR it into the record.
+At the next round we XOR the record's own syndrome into the new readings so the decoder sees only what the record has yet to explain.
+When we finally read the data in the 0/1 basis, we invert the bits marked for a bit flip.
+Sign flips have no effect on those readings.
+This is a lazy way to apply corrections.
+Physicists call the record a <Term id="g-36">Pauli frame</Term>.
+
+**What if the checks go wrong?** A gate can fail, or a reading can be wrong.
+Then we cannot trust a single round.
+We repeat the checks and pair up changes in the syndrome across space and time.
+The same matching problem now lives on a graph with a time axis<Cite bib={qecBib} keys={["dennis02"]} />.
+How rare must errors be for a larger code to help?
+That threshold is a question for fault tolerance, which we leave to the north face.
 
 ## Check yourself \{#self-check\}
 
@@ -929,6 +1148,8 @@ Each question below should now have a short answer, and the step in brackets hol
 8. In what sense is the surface code a product of two repetition codes? ([Step 13](#step-13))
 9. Which circuit runs a check that mixes letters, such as $\underline{IXZZX}$? ([Step 15](#step-15))
 10. Why can the checks of a CSS code run in $\Delta_Z + \Delta_X$ time steps, and what goes wrong when the two kinds of gate are mixed carelessly? ([Step 16](#step-16))
+11. How can a correction differ from the error and still restore the data? ([Step 17](#step-17))
+12. Why does a run of flips on a ring light up only two checks? When does the decoder’s choice lead to a logical error? ([Step 18](#step-18))
 
 ## Glossary \{#glossary\}
 
@@ -961,11 +1182,16 @@ Each question below should now have a short answer, and the step in brackets hol
 | <a class="gback" href="#g-24" title={gback}>Check matrix</a> | 0/1 matrix whose rows are checks | Parity-check matrix, $H_X$ and $H_Z$ | [11](#step-11) |
 | <a class="gback" href="#g-25" title={gback}>CSS code</a> | Pure bit-parity and pure phase-parity checks with $H_X H_Z^{\T} = 0$ | Calderbank–Shor–Steane code | [12](#step-12) |
 | <a class="gback" href="#g-26" title={gback}>$[[n, k, d]]$</a> | Qubits used, qubits stored, distance | Code parameters | [4](#step-4), [12](#step-12) |
-| <a class="gback" href="#g-27" title={gback}>Self-orthogonal code</a> | Classical code whose rows overlap evenly with themselves and one another, $HH^{\T} = 0$ | Self-orthogonal code | [13](#step-13) |
+| <a class="gback" href="#g-27" title={gback}>Dual-containing code</a> | A classical code that contains its dual, with $HH^{\T} = 0$ for its check matrix | Dual-containing code | [13](#step-13) |
 | <a class="gback" href="#g-28" title={gback}>Product of two codes</a> | $H_X$ and $H_Z$ built from two classical check matrices | Hypergraph product | [13](#step-13) |
 | <a class="gback" href="#g-29" title={gback}>Check circuit</a> | The circuit that runs every check: one scratch qubit per check, one controlled gate per letter | Syndrome extraction circuit | [15](#step-15) |
 | <a class="gback" href="#g-30" title={gback}>Tanner graph</a> | A vertex per data qubit and per check, an edge where a check covers a qubit | Tanner graph | [16](#step-16) |
 | <a class="gback" href="#g-31" title={gback}>Time step</a> | Gates that share no qubit and run at once; a schedule splits the CNOTs into them | Edge colouring (one colour per time step) | [16](#step-16) |
+| <a class="gback" href="#g-32" title={gback}>Lookup table</a> | Stores one pattern with the fewest flips for each possible syndrome | Lookup-table decoder | [17](#step-17) |
+| <a class="gback" href="#g-33" title={gback}>Fewest flips</a> | Find a pattern of minimum weight that gives the observed syndrome | Minimum-weight decoding | [17](#step-17) |
+| <a class="gback" href="#g-34" title={gback}>Harmless pattern</a> | A sum of rows of the other check matrix that leaves every codeword unchanged | A product of stabilizer generators. Distinct correctable errors with the same effect on codewords are called degenerate | [12](#step-12), [17](#step-17) |
+| <a class="gback" href="#g-35" title={gback}>Pairing decoder</a> | Pairs lit checks to minimize the total path length | Minimum-weight perfect matching (MWPM) | [18](#step-18) |
+| <a class="gback" href="#g-36" title={gback}>Correction record</a> | Tracks corrections in software to interpret the final readout | Pauli frame | [18](#step-18) |
 
 ## References \{#references\}
 
@@ -973,13 +1199,17 @@ Each question below should now have a short answer, and the step in brackets hol
 
 ## Metadata \{#metadata\}
 
-Version: 0.1.0
+Version: 0.2.0
 
-Date: 2026-12-12
+Date: 2026-12-18
 
 License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ### Changelog \{#changelog\}
+
+2026.12.18 · v0.2.0 adds [Part 6](#part-6) with interactive pairing decoders on a ring and a grid.
+[Step 10](#step-10) adds a note on stabilizer codes, and [Step 13](#step-13) clarifies which code is dual-containing and which is self-orthogonal.
+Thanks Dr. Yang Li for proofreading this article and pointing out issues.
 
 2026.12.12: Initial release v0.1.0
 
@@ -995,6 +1225,6 @@ If you cite this guide in a paper, course material, or notes, you can use the fo
   year         = {2026},
   month        = dec,
   url          = {https://reify.ing/en/south-face-of-qc/qec/},
-  note         = {Version 0.1.0}
+  note         = {Version 0.2.0}
 }
 ```

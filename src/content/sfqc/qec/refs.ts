@@ -10,6 +10,7 @@ export const QEC_CITE_ORDER = [
   "shor95",
   "kitaev95",
   "cleve98",
+  "rains97",
   "ibm",
   "cs96",
   "steane96",
@@ -23,6 +24,10 @@ export const QEC_CITE_ORDER = [
   "diestel",
   "tremblay22",
   "fowler12",
+  "dennis02",
+  "higgott25",
+  "delfosse21",
+  "roffe20",
 ] as const;
 
 export const qecBib = createBibliography(refsBib, ieeeCsl, QEC_CITE_ORDER);
