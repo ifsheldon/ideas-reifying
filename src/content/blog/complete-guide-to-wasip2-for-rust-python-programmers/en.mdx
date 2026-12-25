@@ -12,6 +12,7 @@ showCover: true
 ---
 
 import WasiP2Diagram from "@/components/diagrams/WasiP2Diagram.astro";
+import ChangelogEntry from "@/components/editorial/ChangelogEntry.astro";
 
 Since long time ago, programmers have dreamed of a universal runtime that unifies all the languages and platforms. Any programs targeting this runtime can be run on any platform without any modification. One (virtual) machine to run them all.
 For me, the first "universal runtime" that comes to mind is Java Virtual Machine (JVM). If you come from different backgrounds, you might think of .NET Runtime, Beam VM, or even Javascript runtimes. Yes, they are successful and widely used, but they are still not that universal.
@@ -898,14 +899,37 @@ License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ### Changelog
 
-2025.01.08: Updated tracking issues
+<ChangelogEntry date="2026-09-22">
 
-2025.03.03: Updated to `wasmtime >= 30.0` and fixed typos
+- Updated Rust examples to `wasmtime 49.0`, `wasmtime-wasi 49.0`, and `wit-bindgen 0.62.0` and fixed how they call the host API.
+- Fixed a bug that prevented the KV connection from persisting across calls.
+- Switched command-component builds to ordinary Cargo targeting `wasm32-wasip2`.
+- Clarified the Python bindings and pinned `componentize-py` to `0.21.0`.
+  Python Wasmtime remains at `38.0.0`.
 
-2025.11.14: Updated to use latest code
+</ChangelogEntry>
 
-2025.11.21: Updated to use latest `wasmtime 39`
+<ChangelogEntry date="2025-11-21">
 
-2026.09.22: Updated Rust examples to `wasmtime 49.0`, `wasmtime-wasi 49.0`, and `wit-bindgen 0.62.0`, including host API fixes.
-Fixed KV connection persistence and switched command-component builds to ordinary Cargo targeting `wasm32-wasip2`.
-Clarified Python bindings and pinned `componentize-py` to `0.21.0`; Python Wasmtime remains at `38.0.0`.
+Updated to use latest `wasmtime 39`
+
+</ChangelogEntry>
+
+<ChangelogEntry date="2025-11-14">
+
+Updated to use latest code
+
+</ChangelogEntry>
+
+<ChangelogEntry date="2025-03-03">
+
+- Updated to `wasmtime >= 30.0`.
+- Fixed typos.
+
+</ChangelogEntry>
+
+<ChangelogEntry date="2025-01-08">
+
+Updated tracking issues
+
+</ChangelogEntry>

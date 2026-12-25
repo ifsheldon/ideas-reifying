@@ -12,6 +12,7 @@ showCover: true
 ---
 
 import WasiP2Diagram from "@/components/diagrams/WasiP2Diagram.astro";
+import ChangelogEntry from "@/components/editorial/ChangelogEntry.astro";
 
 长久以来，程序员一直梦想着一个统一所有语言和平台的通用运行时。任何对这个运行时编译的程序都可以在任何平台上运行，无需任何修改。一个（虚拟）机器就能运行所有程序。说到虚拟机，我首先想到的"通用运行时"是 Java 虚拟机 (JVM)。如果你有不同技术背景，你可能会想到 .NET 运行时、Beam VM，或者甚至是 JavaScript
 运行时。它们都很成功且被广泛使用，但它们还是不够通用。 比如说，JVM 主要是为 Java 设计的，所以它内置了垃圾收集器，但并非所有语言都需要。我最爱的 Rust 就不需要垃圾收集，而我也同样喜欢 Python，但是它的垃圾回收跟 Java 有所不同。 既然浏览器无处不在，我们可以只写 JS 程序？可以，看 Electron 和 Node.js 就知道，但同时我们也知道
@@ -889,10 +890,24 @@ fn main() -> Result<()> {
 
 ### 更新日志
 
-2025.11.14: 更新到最新代码
+<ChangelogEntry date="2026-09-22">
 
-2025.11.21: 更新到最新代码，使用 `wasmtime 39`
+- Rust 示例更新到 `wasmtime 49.0`、`wasmtime-wasi 49.0` 和 `wit-bindgen 0.62.0`，并修正了主机 API 的用法。
+- 修复了多次调用之间无法保留 KV 连接的问题。
+- 命令组件改用普通 Cargo 编译到 `wasm32-wasip2`。
+- 澄清了 Python 绑定的说明，将 `componentize-py` 固定为 `0.21.0`。
+  Python Wasmtime 仍为 `38.0.0`。
 
-2026.09.22: Rust 示例更新到 `wasmtime 49.0`、`wasmtime-wasi 49.0` 和 `wit-bindgen 0.62.0`，并修复主机 API 用法。
-修复 KV 连接在多次调用之间的保留问题，命令组件改用普通 Cargo 编译到 `wasm32-wasip2`。
-澄清 Python 绑定说明，将 `componentize-py` 固定为 `0.21.0`；Python Wasmtime 仍为 `38.0.0`。
+</ChangelogEntry>
+
+<ChangelogEntry date="2025-11-21">
+
+更新到最新代码，使用 `wasmtime 39`
+
+</ChangelogEntry>
+
+<ChangelogEntry date="2025-11-14">
+
+更新到最新代码
+
+</ChangelogEntry>
