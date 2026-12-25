@@ -61,6 +61,7 @@ topSections:
   - { id: "metadata", label: "Metadata" }
 ---
 
+import ChangelogEntry from "@/components/editorial/ChangelogEntry.astro";
 import Cite from "@/components/editorial/Cite.astro";
 import CollapsibleNote from "@/components/editorial/CollapsibleNote.astro";
 import MarginNote from "@/components/editorial/MarginNote.astro";
@@ -1207,11 +1208,20 @@ License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ### Changelog \{#changelog\}
 
-2026.12.18 · v0.2.0 adds [Part 6](#part-6) with interactive pairing decoders on a ring and a grid.
-[Step 10](#step-10) adds a note on stabilizer codes, and [Step 13](#step-13) clarifies which code is dual-containing and which is self-orthogonal.
-Thanks Dr. Yang Li for proofreading this article and pointing out issues.
+<ChangelogEntry version="0.2.0" date="2026-12-18">
 
-2026.12.12: Initial release v0.1.0
+- [Part 6](#part-6) introduces interactive pairing decoders on a ring and a grid.
+- [Step 10](#step-10) adds a side note on stabilizer codes.
+- [Step 13](#step-13) clarifies which code in Recipe 1 is dual-containing and which is self-orthogonal.
+
+<Fragment slot="footer">Thanks Dr. Yang Li for proofreading this article and pointing out issues.</Fragment>
+</ChangelogEntry>
+
+<ChangelogEntry version="0.1.0" date="2026-12-12">
+
+Initial release.
+
+</ChangelogEntry>
 
 ### Citation \{#citation\}
 

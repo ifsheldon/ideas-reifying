@@ -61,6 +61,7 @@ topSections:
   - { id: "metadata", label: "元数据" }
 ---
 
+import ChangelogEntry from "@/components/editorial/ChangelogEntry.astro";
 import Cite from "@/components/editorial/Cite.astro";
 import CollapsibleNote from "@/components/editorial/CollapsibleNote.astro";
 import MarginNote from "@/components/editorial/MarginNote.astro";
@@ -1207,11 +1208,20 @@ Dennis、Kitaev、Landahl 和 Preskill 提出了用它给环面码译码的方�
 
 ### 更新日志 \{#changelog\}
 
-2026.12.18 · v0.2.0 新增[第六部分](#part-6)，可以在环和网格上动手试验配对译码。
-[第 10 步](#step-10)补充了稳定子码的旁注，[第 13 步](#step-13)更正了配方 1 里的术语，区分了对偶包含码和自正交码。
-感谢李洋博士校对本文并指出其中的问题。
+<ChangelogEntry version="0.2.0" date="2026-12-18">
 
-2026.12.12：发布初版 v0.1.0
+- 新增[第六部分](#part-6)，可以在环和网格上动手试验配对译码。
+- [第 10 步](#step-10)补充了稳定子码的旁注。
+- [第 13 步](#step-13)更正了配方 1 里的术语，区分了对偶包含码和自正交码。
+
+<Fragment slot="footer">感谢李洋博士校对本文并指出其中的问题。</Fragment>
+</ChangelogEntry>
+
+<ChangelogEntry version="0.1.0" date="2026-12-12">
+
+发布初版。
+
+</ChangelogEntry>
 
 ### 引用 \{#citation\}
 

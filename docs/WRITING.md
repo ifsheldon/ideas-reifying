@@ -74,6 +74,11 @@ English prose should feel brisk, readable, and alert rather than dry or pompous.
 
 ### Math, MDX Components, and Assets
 
+- **Changelogs** use one [`ChangelogEntry`](../src/components/editorial/ChangelogEntry.astro) per update, newest first.
+  For a versioned release, use `<ChangelogEntry version="0.3.0" date="2026-12-25">`.
+  For a blog update with only a date, use `<ChangelogEntry date="2024-10-09">`.
+  Write a short update as a sentence or use a Markdown list with one change per item, leaving a blank line around the list.
+  Put acknowledgements in `<Fragment slot="footer">…</Fragment>` inside the entry.
 - **Math syntax**: Use `$...$` for inline math and fenced `$$ ... $$` blocks on their own lines for display math (`remark-math` and `remark-cjk-friendly` handle CJK spacing around `$`). Shared LaTeX macros live in [`src/lib/math/katex-macros.ts`](../src/lib/math/katex-macros.ts).
 - **Unnumbered equations in numbered guides**: In columns with `numberEquations: true`, wrap unnumbered display equations inside `<div class="neq">` (or `<p class="neq">`).
 - **Interactive & editorial primitives**: Import shared editorial components from [`src/components/editorial/`](../src/components/editorial/): `<Term id="g-...">`, `<dfn>`, `<Cite bib={...} keys={[...]} />`, `<References bib={...} />`, `<MarginNote>`, `<CollapsibleNote>`, plus custom figure components.

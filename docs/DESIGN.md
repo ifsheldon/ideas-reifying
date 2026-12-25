@@ -112,6 +112,10 @@ Maintain these rules strictly:
 
 ## 6. Component Reuse and Content Layout Rules
 
+- **[Changelog entries](../src/components/editorial/ChangelogEntry.astro)** sit directly on the page without a background fill or an outer border.
+  Align each entry with the heading and use whitespace to separate updates.
+  Keep the version and date in a narrow column beside the changes on wide screens and move them to one row above the changes on small screens.
+  Set acknowledgements in smaller, secondary text below the changes without a horizontal rule.
 - **Header symmetry ([`SiteHeader.astro`](../src/components/SiteHeader.astro), [`chrome.css`](../src/styles/chrome.css))**: The language switch and theme toggle always share one horizontal container (`.header-controls` in the sticky header, `.cover-icons` on the canopy) with matched vertical alignment (`line-height: 1`) and balanced text/icon sizing (`1.22em` on canopy icons, `0.88rem` control row).
 - **Consistent [`BackLink.astro`](../src/components/BackLink.astro) placement**: Back links belong strictly on detail pages (`EssayDetailPage.astro`, `SfqcGuidePage.astro`), rendered via `placement="rail"` at the bottom of the sticky desktop `TocRail` and `placement="mobile-header"` above the article title on viewports below `1240px`. Never add a back link on top-level navigation pages (`/ideas/`, `/south-face-of-qc/`, `/rustwhy/`, `/about/`).
 - **Text-first blog index ([`EssayExplorer.astro`](../src/components/EssayExplorer.astro))**: Essay list rows show monospace metadata (date, optional featured `★` marker, reading/language hints), title, a two-line clamped summary (`.essay-desc`), and clickable tag chips. Do not add cover image thumbnails to blog list rows.
