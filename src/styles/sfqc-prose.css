@@ -520,12 +520,10 @@
   margin-top: 0.5rem;
 }
 
-.sfqc-guide .doc :is(h2[id], h3[id], .anchor[id], .gt, .refs li, figure[id]) {
-  scroll-margin-top: 7.5rem;
-}
+.sfqc-guide .doc :is(h2[id], h3[id], .anchor[id], .gt, .refs li, figure[id], aside.note, details.more) {
+  scroll-margin-top: max(7.5rem, var(--header-scroll-margin));
 
-@media (min-width: 1240px) {
-  .sfqc-guide .doc :is(h2[id], h3[id], .anchor[id], .gt, .refs li, figure[id]) {
+  @media (min-width: 1240px) {
     scroll-margin-top: 5.25rem;
   }
 }

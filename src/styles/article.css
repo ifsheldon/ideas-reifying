@@ -208,7 +208,7 @@
 }
 
 .prose :is(h2, h3, h4) {
-  scroll-margin-top: 4.75rem;
+  scroll-margin-top: var(--header-scroll-margin);
   font-weight: 580;
 }
 

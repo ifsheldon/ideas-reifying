@@ -113,9 +113,8 @@
   animation: editorial-flash 2.4s ease-out;
 }
 
-:is(.prose, .sfqc-guide .doc) aside.note,
-:is(.prose, .sfqc-guide .doc) details.more {
-  scroll-margin-top: 96px;
+.prose :is(aside.note, details.more) {
+  scroll-margin-top: max(96px, var(--header-scroll-margin));
 }
 
 :is(.prose, .sfqc-guide .doc) :is(aside.note, details.more):is(:target, .is-target-flash) {

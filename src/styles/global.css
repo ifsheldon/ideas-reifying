@@ -69,6 +69,16 @@
   --prose-font-size: clamp(1.02rem, calc(0.35vw + 0.7rem), 1.125rem);
   --rail-font-size: clamp(0.8rem, calc(0.15vw + 0.68rem), 0.86rem);
   --radius-sm: 2px;
+  --header-scroll-margin: 4.75rem;
+
+  /* The site navigation can take two or three lines below the brand. */
+  @media (max-width: 740px) {
+    --header-scroll-margin: 9rem;
+  }
+
+  @media (width < 320px) {
+    --header-scroll-margin: 11rem;
+  }
 
   @media (prefers-color-scheme: dark) {
     --bg-canvas: var(--bg-canvas-dark);
