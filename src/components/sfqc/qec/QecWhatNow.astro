@@ -1,0 +1,77 @@
+---
+import QecMountainHiker from "@/components/sfqc/qec/QecMountainHiker.astro";
+import QecMountainSky from "@/components/sfqc/qec/QecMountainSky.astro";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const zh = Astro.props.locale === "zh";
+---
+
+<figure class="sfqc-hero-mtn">
+  <svg class="mtn" viewBox="0 0 1200 456" role="img" aria-labelledby="what-now-title what-now-desc">
+    <title id="what-now-title">{zh ? "山顶上的选择" : "A choice at the summit"}</title>
+    <desc id="what-now-desc">
+      {zh
+        ? "登山者站在南坡小路尽头的山顶，身旁浮着一个问号。左边是陡峭的北坡，右边隔着山谷，矗立着一座更高的雪峰。"
+        : "A hiker stands at the top of the south face trail with a question mark beside them. The north face drops away to the left. A higher snowcapped peak rises across the valley to the right."}
+    </desc>
+
+    <QecMountainSky prefix="wn" height={456} />
+
+    <path d="M18 114h8 M18 248h8 M1174 114h8 M1174 248h8" stroke="var(--hm-grid)" />
+    <path d="M0 352 59 303 112 332 183 261 276 341 339 456H0Z" fill="var(--hm-far-north)" />
+    <path d="M350 456 505 307 549 329 626 242 710 318 809 456Z" fill="var(--hm-far-south)" />
+    <path d="M287 456 472 350 526 378 601 314 695 392 774 456Z" fill="var(--hm-far-north)" />
+
+    {/* The higher peak across the valley */}
+    <path d="M852 42 912 123 977 195 1050 261 1126 313 1200 355V456H931L895 292 872 164Z" fill="url(#wn-south-grad)" />
+    <path d="M852 42 813 109 761 175 723 235 671 281 631 340 518 456H931L895 292 872 164Z" fill="url(#wn-north-grad)" />
+    <path d="M852 42 813 109 761 175 723 235 671 281 631 340 712 316 766 241 818 141Z" fill="var(--hm-north-facet)" />
+    <path d="M723 235 769 214 722 291 762 268 703 359 658 367 588 456H518L631 340 671 281Z" fill="var(--hm-north-facet)" />
+    <g fill="none" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M801 151 777 185 M825 185 792 230 M785 261 753 310 M740 343 698 400 M824 286 792 329 M784 374 750 429" stroke="var(--hm-north-hatch)" />
+      <path d="M872 164 Q942 197 977 195 M885 236 Q978 280 1050 261 M901 320 Q1035 356 1149 326 M918 397 Q1076 429 1200 387" stroke="var(--hm-south-contour)" />
+      <path d="M852 42 813 109 761 175 723 235 671 281 631 340 518 456" stroke="var(--hm-ridge-north)" />
+      <path d="M852 42 912 123 977 195 1050 261 1126 313 1200 355" stroke="var(--hm-ridge-south)" />
+      <path d="M852 42 872 164 895 292 931 456" stroke="var(--hm-divide)" />
+    </g>
+    <path d="M852 42 813 109 835 96 826 129 859 100 877 135 882 105 912 123Z" fill="var(--hm-snow)" />
+    <path d="M852 42 813 109 835 96 826 129 859 100Z" fill="var(--hm-north-facet)" opacity="0.55" />
+
+    {/* The familiar north face and the switchbacks on the south face */}
+    <path d="M310 192 335 195 404 247 479 297 573 348 690 398 856 456H368L343 349 322 254Z" fill="url(#wn-south-grad)" />
+    <path d="M310 192 291 195 256 248 202 340 157 405 126 456H368L343 349 322 254Z" fill="url(#wn-north-grad)" />
+    <path d="M291 195 256 248 202 340 157 405 219 394 261 320 292 239 310 192Z" fill="var(--hm-north-facet)" />
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M281 256 263 285 M268 313 239 356 M241 383 209 433" stroke="var(--hm-north-hatch)" />
+      <path d="M322 254 Q407 291 479 297 M338 327 Q452 357 573 348 M356 401 Q527 431 690 398" stroke="var(--hm-south-contour)" />
+      <path d="M310 192 291 195 256 248 202 340 157 405 126 456" stroke="var(--hm-ridge-north)" stroke-width="1.35" />
+      <path d="M310 192 335 195 404 247 479 297 573 348 690 398 856 456" stroke="var(--hm-ridge-south)" stroke-width="1.2" />
+      <path d="M310 192 322 254 343 349 368 456" stroke="var(--hm-divide)" stroke-width="1.15" />
+    </g>
+    <path d="M310 192 291 195 273 222 296 216 317 232 331 212 369 221 335 195Z" fill="var(--hm-snow)" />
+    <path d="M310 192 291 195 273 222 296 216 317 232Z" fill="var(--hm-north-facet)" opacity="0.55" />
+    <path d="M221 322 247 318 237 334Z M173 397 203 393 194 411Z" fill="var(--hm-crevasse-fill)" stroke="var(--hm-crevasse-rim)" />
+
+    <path
+      d="M330 202 393 264 373 277 471 316 419 340 579 376 488 412 712 456"
+      fill="none"
+      stroke="var(--hm-trail)"
+      stroke-width="2.4"
+      stroke-dasharray="5 6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M930 456 Q1062 400 1200 374V456Z" fill="var(--hm-meadow)" />
+    <path d="M1094 419 1103 393 1112 419Z M1118 425 1129 393 1140 425Z M1151 410 1159 387 1167 410Z" fill="var(--hm-tree)" />
+
+    <QecMountainHiker transform="translate(309 193) scale(2.4)" />
+    <g transform="translate(373 111) scale(2.6)">
+      <circle r="9.5" fill="var(--hm-callout-bg)" stroke="var(--hm-hiker-pack)" stroke-width="1" />
+      <text class="mt-q" y="4.5" text-anchor="middle">?</text>
+    </g>
+  </svg>
+</figure>

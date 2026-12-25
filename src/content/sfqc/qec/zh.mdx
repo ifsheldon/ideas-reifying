@@ -41,6 +41,7 @@ toc:
   - { id: "step-17", label: "从校正子到纠正", kind: "item", number: 17, group: "part-6" }
   - { id: "step-18", label: "配对译码", kind: "item", number: 18, group: "part-6" }
   - { id: "self-check", label: "自测", kind: "part" }
+  - { id: "what-now", label: "接下来呢？", kind: "part" }
   - { id: "glossary", label: "术语表", kind: "part" }
   - { id: "references", label: "参考文献", kind: "part" }
   - { id: "metadata", label: "元数据", kind: "part" }
@@ -56,6 +57,7 @@ topSections:
   - { id: "part-5", label: "5 回到电路" }
   - { id: "part-6", label: "6 纠正错误" }
   - { id: "self-check", label: "自测" }
+  - { id: "what-now", label: "接下来呢？" }
   - { id: "glossary", label: "术语表" }
   - { id: "references", label: "参考文献" }
   - { id: "metadata", label: "元数据" }
@@ -90,6 +92,7 @@ import QecRepValidCube from "@/components/sfqc/qec/QecRepValidCube.astro";
 import QecScheduleFigure from "@/components/sfqc/qec/QecScheduleFigure.astro";
 import QecStepMapTable from "@/components/sfqc/qec/QecStepMapTable.astro";
 import QecTwoReadingsFigure from "@/components/sfqc/qec/QecTwoReadingsFigure.astro";
+import QecWhatNow from "@/components/sfqc/qec/QecWhatNow.astro";
 import ThreeRotations from "@/components/sfqc/qec/notes/ThreeRotations.zh.mdx";
 import IndependentChecks from "@/components/sfqc/qec/notes/IndependentChecks.zh.mdx";
 import PureLogicalOperators from "@/components/sfqc/qec/notes/PureLogicalOperators.zh.mdx";
@@ -1517,6 +1520,23 @@ Dennis、Kitaev、Landahl 和 Preskill 提出了用它给环面码译码的方�
 10. 两类校验先后运行时，为什么 CSS 码校验的 CNOT 能排进 $\Delta_Z + \Delta_X$ 个时间步？混排时，为什么光让同一时间步的门不共享量子比特还不够？（[第 16 步](#step-16)）
 11. 为什么纠正和错误可以不同，却一样能恢复数据？（[第 17 步](#step-17)）
 12. 在环上翻转一段相邻的量子比特，为什么只会点亮两个校验？译码器选的路径什么时候会导致逻辑错误？（[第 18 步](#step-18)）
+
+## 接下来呢？ \{#what-now\}
+
+<QecWhatNow locale="zh" />
+
+你可以从[北坡](#north-face)再上山，看看上次错过的风景。
+
+也可以去爬更高的山。
+你想先试试哪一座？
+
+- **译码器怎么做？** 如果[不止一种纠正](#step-17)能恢复数据，训练神经网络译码器时，怎么算它答对了？
+- **纠错码怎么构造？** 除了[这三种配方](#step-13)，CSS 码还能怎么造？除了[五量子比特码](#note-no-pure-checks)，还有哪些非 CSS 码？
+- **群论能告诉我们什么？** [稳定子群](#code-space)是阿贝尔群。两个码的稳定子群同构，码距也一定相同吗？
+- **纠错电路怎么编译？** 如果只有相邻量子比特能做 CNOT，怎样调整布局和排程，才能把[第 16 步](#step-16)的电路深度降到最低？
+- **硬件和纠错码怎么协同设计？** 如果每个量子比特最多只能连三个邻居，你会选哪些校验，又会给哪些量子比特连线？
+- **校验也会出错怎么办？** 连读三次得到 0、1、0，怎么分辨是数据翻转了两次，还是中间读错了？
+- **怎么一边纠错，一边做计算？** 怎样在两个用[表面码](#key-instance)保护的量子比特之间做一次容错 CNOT？
 
 ## 术语表 \{#glossary\}
 

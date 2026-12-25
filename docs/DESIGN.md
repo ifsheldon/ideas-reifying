@@ -141,6 +141,9 @@ All motion follows [`src/styles/transitions.css`](../src/styles/transitions.css)
 Inline diagrams and hero figures (`src/components/diagrams/`, `src/components/sfqc/`) use fine architectural linework (`0.85px` to `1.5px`), clean geometric shapes, subtle hatch or contour lines, and light-dark token palettes rather than cartoon outlines or unstyled clipart.
 Avoid orphan decorative strokes or unnecessary accent underlines beneath SVG headings.
 
+The QEC guide’s [opening mountain](../src/components/sfqc/qec/QecHeroMountain.astro) and [closing panorama](../src/components/sfqc/qec/QecWhatNow.astro) share the sky, gradients, hiker and theme palette.
+Give each sky a distinct SVG ID prefix so its gradients resolve within the same illustration.
+
 ### Column and 404 Page Backdrops
 
 Both column index pages and the 404 page mount a sticky full-viewport SVG layer behind `.series-backdrop-content`:

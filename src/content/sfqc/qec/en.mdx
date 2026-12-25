@@ -41,6 +41,7 @@ toc:
   - { id: "step-17", label: "From syndrome to correction", kind: "item", number: 17, group: "part-6" }
   - { id: "step-18", label: "Decoding by pairing", kind: "item", number: 18, group: "part-6" }
   - { id: "self-check", label: "Check yourself", kind: "part" }
+  - { id: "what-now", label: "What Now", kind: "part" }
   - { id: "glossary", label: "Glossary", kind: "part" }
   - { id: "references", label: "References", kind: "part" }
   - { id: "metadata", label: "Metadata", kind: "part" }
@@ -56,6 +57,7 @@ topSections:
   - { id: "part-5", label: "5 Back to circuits" }
   - { id: "part-6", label: "6 Correcting errors" }
   - { id: "self-check", label: "Check yourself" }
+  - { id: "what-now", label: "What Now" }
   - { id: "glossary", label: "Glossary" }
   - { id: "references", label: "References" }
   - { id: "metadata", label: "Metadata" }
@@ -90,6 +92,7 @@ import QecRepValidCube from "@/components/sfqc/qec/QecRepValidCube.astro";
 import QecScheduleFigure from "@/components/sfqc/qec/QecScheduleFigure.astro";
 import QecStepMapTable from "@/components/sfqc/qec/QecStepMapTable.astro";
 import QecTwoReadingsFigure from "@/components/sfqc/qec/QecTwoReadingsFigure.astro";
+import QecWhatNow from "@/components/sfqc/qec/QecWhatNow.astro";
 import ThreeRotations from "@/components/sfqc/qec/notes/ThreeRotations.en.mdx";
 import IndependentChecks from "@/components/sfqc/qec/notes/IndependentChecks.en.mdx";
 import PureLogicalOperators from "@/components/sfqc/qec/notes/PureLogicalOperators.en.mdx";
@@ -1527,6 +1530,23 @@ Each question below should now have a short answer, and the step in brackets hol
 10. Why do the CNOTs of a CSS code's checks fit in $\Delta_Z + \Delta_X$ time steps when the two kinds of check run one after the other, and why is it not enough, when they are mixed, that no two gates in a time step share a qubit? ([Step 16](#step-16))
 11. How can a correction differ from the error and still restore the data? ([Step 17](#step-17))
 12. Why does a run of flips on a ring light up only two checks? When does the decoder’s choice lead to a logical error? ([Step 18](#step-18))
+
+## What Now \{#what-now\}
+
+<QecWhatNow locale="en" />
+
+You could climb the [north face](#north-face) of this mountain and take in the views you missed the first time.
+
+Or you could head for a higher peak.
+Which one would you climb first?
+
+- **How do you build a decoder?** If [several corrections](#step-17) work, how do you score a neural network decoder’s answers during training?
+- **How else can you build a code?** Which CSS constructions go beyond [these three recipes](#step-13)? What other non-CSS codes are there besides the [five-qubit code](#note-no-pure-checks)?
+- **What can group theory tell us?** A [stabilizer group](#code-space) is abelian. If two codes have isomorphic stabilizer groups, must they have the same distance?
+- **How do you compile a QEC circuit?** If only neighbours can run a CNOT, how would you place the qubits and schedule the gates to minimize circuit depth in [Step 16](#step-16)?
+- **How would you co-design the hardware and the code?** If each qubit can have at most three neighbours, which checks would you choose and which qubits would you connect?
+- **What if the checks go wrong?** A check reads 0, 1, 0. How can you tell whether a data qubit flipped twice or the middle reading was wrong?
+- **How do you compute while correcting errors?** How would you run a fault-tolerant CNOT between two qubits encoded with the [surface code](#key-instance)?
 
 ## Glossary \{#glossary\}
 

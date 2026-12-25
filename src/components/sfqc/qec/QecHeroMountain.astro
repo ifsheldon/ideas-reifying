@@ -1,5 +1,7 @@
 ---
 import Tex from "@/components/editorial/Math.astro";
+import QecMountainHiker from "@/components/sfqc/qec/QecMountainHiker.astro";
+import QecMountainSky from "@/components/sfqc/qec/QecMountainSky.astro";
 import type { Locale } from "@/i18n/ui";
 
 interface Props {
@@ -116,46 +118,7 @@ const southCamps = [
       }
     </desc>
 
-    <defs>
-      <linearGradient id="hm-atm-cool" x1="0" y1="0" x2="0.52" y2="0.58">
-        <stop offset="0" stop-color="var(--hm-atm-north)" />
-        <stop offset="1" stop-color="var(--hm-atm-north)" stop-opacity="0" />
-      </linearGradient>
-
-      <radialGradient id="hm-sun-wash" cx="0.89" cy="0.16" r="0.5">
-        <stop offset="0" stop-color="var(--hm-atm-sun)" />
-        <stop offset="0.45" stop-color="var(--hm-atm-sun)" stop-opacity="0.32" />
-        <stop offset="1" stop-color="var(--hm-atm-sun)" stop-opacity="0" />
-      </radialGradient>
-
-      <radialGradient id="hm-sun-halo" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stop-color="var(--hm-sun-core)" />
-        <stop offset="0.45" stop-color="var(--hm-atm-sun)" />
-        <stop offset="1" stop-color="var(--hm-atm-sun)" stop-opacity="0" />
-      </radialGradient>
-
-      <linearGradient id="hm-north-grad" x1="0.2" y1="0" x2="0.8" y2="1">
-        <stop offset="0" stop-color="var(--hm-north-top)" />
-        <stop offset="1" stop-color="var(--hm-north-bottom)" />
-      </linearGradient>
-
-      <linearGradient id="hm-south-grad" x1="0.25" y1="0" x2="0.8" y2="1">
-        <stop offset="0" stop-color="var(--hm-south-top)" />
-        <stop offset="0.55" stop-color="var(--hm-south-mid)" />
-        <stop offset="1" stop-color="var(--hm-south-bottom)" />
-      </linearGradient>
-    </defs>
-
-    {/* Base drafting plate sky & ambient light split */}
-    <rect width="1200" height="600" fill="var(--hm-sky-base)" />
-    <rect width="1200" height="576" fill="url(#hm-atm-cool)" />
-    <rect width="1200" height="576" fill="url(#hm-sun-wash)" />
-
-    {/* Subtle architectural solar emblem & elevation reference ticks */}
-    <circle cx="1078" cy="94" r="96" fill="url(#hm-sun-halo)" />
-    <circle cx="1078" cy="94" r="34" fill="none" stroke="var(--hm-sun-ring)" stroke-width="0.9" stroke-dasharray="3 4" />
-    <circle cx="1078" cy="94" r="22" fill="none" stroke="var(--hm-sun-ring)" stroke-width="0.9" />
-    <circle cx="1078" cy="94" r="14" fill="var(--hm-sun-core)" />
+    <QecMountainSky prefix="hm" height={576} />
 
     <g stroke="var(--hm-grid)" stroke-width="1">
       <line x1="18" y1="162" x2="26" y2="162" />
@@ -361,46 +324,11 @@ const southCamps = [
       ))
     }
 
-    {/* Ascending CS Learners along South Switchbacks (calm unified editorial silhouettes) */}
-    {/* Hiker 1 near base (moving left) */}
-    <g transform="translate(1018 552) rotate(-2) scale(0.95)" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3.5" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
-      <path d="M 0 -12 L 4.5 0 M 0 -12 L -5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
-      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
-      <path d="M 0 -22 L -6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
-      <line x1="-6" y1="-16" x2="-9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
-      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
-    </g>
-
-    {/* Hiker 2 between Camp 1 & Camp 2 (moving left/up) */}
-    <g transform="translate(956 452) rotate(-4) scale(0.9)" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3.5" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
-      <path d="M 0 -12 L 4.5 0 M 0 -12 L -5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
-      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
-      <path d="M 0 -22 L -6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
-      <line x1="-6" y1="-16" x2="-9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
-      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
-    </g>
-
-    {/* Hiker 3 above Camp 2 (moving left) */}
-    <g transform="translate(866 356) rotate(-4) scale(0.84)" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3.5" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
-      <path d="M 0 -12 L 4.5 0 M 0 -12 L -5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
-      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
-      <path d="M 0 -22 L -6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
-      <line x1="-6" y1="-16" x2="-9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
-      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
-    </g>
-
-    {/* Hiker 4 upper slope near summit (moving right/up) */}
-    <g transform="translate(744 268) rotate(3) scale(0.78)" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="-10" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-hiker-pack)" />
-      <path d="M 0 -12 L -4.5 0 M 0 -12 L 5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
-      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
-      <path d="M 0 -22 L 6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
-      <line x1="6" y1="-16" x2="9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
-      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
-    </g>
+    {/* Ascending CS learners along the switchbacks */}
+    <QecMountainHiker transform="translate(1018 552) rotate(-2) scale(-0.95 0.95)" />
+    <QecMountainHiker transform="translate(956 452) rotate(-4) scale(-0.9 0.9)" />
+    <QecMountainHiker transform="translate(866 356) rotate(-4) scale(-0.84 0.84)" />
+    <QecMountainHiker transform="translate(744 268) rotate(3) scale(0.78)" />
 
     {/* Descent to circuits and decoding */}
     <polyline
@@ -441,14 +369,7 @@ const southCamps = [
     </g>
 
     {/* Descending CS learner walking right/down along the south shoulder */}
-    <g transform="translate(886 303) rotate(24) scale(0.84)" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="-10" y="-26" width="6.5" height="12" rx="1.8" fill="var(--hm-descent)" />
-      <path d="M 0 -12 L -4.5 0 M 0 -12 L 5.5 -1" stroke="var(--hm-hiker)" stroke-width="2.4" fill="none" />
-      <path d="M 0 -25 L 0 -11" stroke="var(--hm-hiker)" stroke-width="4.6" fill="none" />
-      <path d="M 0 -22 L 6 -16" stroke="var(--hm-hiker)" stroke-width="2" fill="none" />
-      <line x1="6" y1="-16" x2="9.5" y2="1" stroke="var(--hm-ink-sub)" stroke-width="1.25" />
-      <circle cx="0" cy="-30.5" r="3.8" fill="var(--hm-hiker)" />
-    </g>
+    <QecMountainHiker transform="translate(886 303) rotate(24) scale(0.84)" descending />
 
     {/* Summit Pennant & Title */}
     <line x1="560" y1="104" x2="560" y2="48" stroke="var(--hm-ink)" stroke-width="1.8" />
