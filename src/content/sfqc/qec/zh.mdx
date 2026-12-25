@@ -5,7 +5,7 @@ description: "从奇偶校验电路出发，构造 CSS 码，认识各大码族�
 lead: "上山时，我们从电路出发，一步步构造出 CSS 码，看看各大码族之间有什么关系。下山时，我们把校验矩阵变成硬件能运行的电路，再用译码器根据读数纠正错误。只要懂线性代数和量子计算基础就可以出发，不用学过物理或经典编码理论。每一步都从一个问题开始，用解决它的计算来解释新概念。"
 lang: zh
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-25"
 order: 1
 hero: "qec-mountain"
 numberEquations: true
@@ -1586,13 +1586,25 @@ Dennis、Kitaev、Landahl 和 Preskill 提出了用它给环面码译码的方�
 
 ## 元数据 \{#metadata\}
 
-版本：0.2.0
+版本：0.3.0
 
-日期：2026-12-18
+日期：2026-12-25
 
 版权协议：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ### 更新日志 \{#changelog\}
+
+<ChangelogEntry version="0.3.0" date="2026-12-25">
+
+- 自测后新增一章[“接下来呢？”](#what-now)，列出七个值得探索的问题。
+- 新增两段推导，分别讨论[三个量子比特同时旋转](#note-three-rotations)和[独立校验与码空间维数](#note-independent-checks)。
+- 解释 [CSS 码的码距](#note-pure-enough)怎么算，以及[五量子比特码](#note-no-pure-checks)为什么没有纯校验。
+- 修订稳定子、校验排程和译码的说明，补充开放边界和不同基下读出的例子。
+- [第 17 步](#step-17)举例说明[什么时候加概率，什么时候加振幅](#note-probabilities-amplitudes)。
+- 后几步新增回顾旁注，可以直接跳回用到的段落、图和表。
+
+<Fragment slot="footer">再次感谢李洋博士校对本文并指出其中的问题。</Fragment>
+</ChangelogEntry>
 
 <ChangelogEntry version="0.2.0" date="2026-12-18">
 
@@ -1621,6 +1633,6 @@ Dennis、Kitaev、Landahl 和 Preskill 提出了用它给环面码译码的方�
   year         = {2026},
   month        = dec,
   url          = {https://reify.ing/en/south-face-of-qc/qec/},
-  note         = {Version 0.2.0}
+  note         = {Version 0.3.0}
 }
 ```

@@ -5,7 +5,7 @@ description: "Build CSS codes from parity circuits, see how the code families fi
 lead: "On the way up, we start with circuits, build CSS codes and see how the code families fit together. On the way down, we turn check matrices back into circuits and use decoders to turn their readings into corrections. You need linear algebra and basic quantum computing, but no physics or classical coding theory. Each step starts with a problem and explains new concepts through the computation that solves it."
 lang: en
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-25"
 order: 1
 hero: "qec-mountain"
 numberEquations: true
@@ -1596,13 +1596,25 @@ Which one would you climb first?
 
 ## Metadata \{#metadata\}
 
-Version: 0.2.0
+Version: 0.3.0
 
-Date: 2026-12-18
+Date: 2026-12-25
 
 License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ### Changelog \{#changelog\}
+
+<ChangelogEntry version="0.3.0" date="2026-12-25">
+
+- [What Now](#what-now) follows the self-check with seven questions to explore.
+- Two new derivations cover [three simultaneous rotations](#note-three-rotations) and how [independent checks](#note-independent-checks) determine the dimension of the code space.
+- Two more explain how to find [the distance of a CSS code](#note-pure-enough) and why the [five-qubit code](#note-no-pure-checks) has no pure checks.
+- Revised explanations of stabilizers, scheduling and decoding include examples of open boundaries and readout in either basis.
+- [Step 17](#step-17) shows when to add [probabilities or amplitudes](#note-probabilities-amplitudes).
+- New review notes link back to the relevant passages, figures and tables.
+
+<Fragment slot="footer">Thanks again to Dr. Yang Li for proofreading this article and pointing out issues.</Fragment>
+</ChangelogEntry>
 
 <ChangelogEntry version="0.2.0" date="2026-12-18">
 
@@ -1631,6 +1643,6 @@ If you cite this guide in a paper, course material, or notes, you can use the fo
   year         = {2026},
   month        = dec,
   url          = {https://reify.ing/en/south-face-of-qc/qec/},
-  note         = {Version 0.2.0}
+  note         = {Version 0.3.0}
 }
 ```
