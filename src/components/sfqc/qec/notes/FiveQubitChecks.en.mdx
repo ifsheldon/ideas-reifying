@@ -1,0 +1,27 @@
+import CollapsibleNote from "@/components/editorial/CollapsibleNote.astro";
+
+<CollapsibleNote id="note-no-pure-checks">
+<Fragment slot="summary">Why no checks of the $[[5, 1, 3]]$ code can be pure</Fragment>
+
+Write each of the four checks as a pair of bit vectors $(h_x, h_z)$, as in [Step 11](#mixed-checks): $h_x$ marks the $X$ letters and $h_z$ the $Z$ letters.
+
+- $\underline{XZZXI}$: $h_x = (1, 0, 0, 1, 0)$, $h_z = (0, 1, 1, 0, 0)$
+- $\underline{IXZZX}$: $h_x = (0, 1, 0, 0, 1)$, $h_z = (0, 0, 1, 1, 0)$
+- $\underline{XIXZZ}$: $h_x = (1, 0, 1, 0, 0)$, $h_z = (0, 0, 0, 1, 1)$
+- $\underline{ZXIXZ}$: $h_x = (0, 1, 0, 1, 0)$, $h_z = (1, 0, 0, 0, 1)$
+
+Multiplying checks adds their vectors mod 2 ([Step 11](#why-mod2)).
+A pure phase-parity string has $h_z = 0$, and a pure bit-parity string has $h_x = 0$.
+So it is enough to show that no nonempty subset of the four $h_x$ vectors sums to zero, and likewise for the four $h_z$.
+
+For $h_x$, peel off one check at a time.
+Only the second check has a 1 at position 4, so any sum that uses it has a 1 there.
+Among the other three, only the third has a 1 at position 2, and among the first and fourth, only the first has a 1 at position 0.
+The fourth on its own is not zero.
+For $h_z$ the same peeling works with the fourth check (position 0), then the third (position 4), then the second (position 3), leaving the first, which is not zero.
+
+The product of any nonempty subset of these checks has both an $X$ part and a $Z$ part.
+As in [Step 12's example](#pure-choice), any other set of generators must come from these products.
+The stabilizer has no pure check apart from the identity.
+
+</CollapsibleNote>

@@ -81,6 +81,9 @@ English prose should feel brisk, readable, and alert rather than dry or pompous.
   Put acknowledgements in `<Fragment slot="footer">…</Fragment>` inside the entry.
 - **Math syntax**: Use `$...$` for inline math and fenced `$$ ... $$` blocks on their own lines for display math (`remark-math` and `remark-cjk-friendly` handle CJK spacing around `$`). Shared LaTeX macros live in [`src/lib/math/katex-macros.ts`](../src/lib/math/katex-macros.ts).
 - **Unnumbered equations in numbered guides**: In columns with `numberEquations: true`, wrap unnumbered display equations inside `<div class="neq">` (or `<p class="neq">`).
+- **QEC review notes**: Use `MarginNote` with the label `回顾` or `Review` and put the links to the original passages in `<p class="review-source">`.
+  Give the relevant phrase, figure or table the same unique ID in both languages.
+  Use `CollapsibleNote` for longer derivations and link to its ID so that direct visits open it.
 - **Interactive & editorial primitives**: Import shared editorial components from [`src/components/editorial/`](../src/components/editorial/): `<Term id="g-...">`, `<dfn>`, `<Cite bib={...} keys={[...]} />`, `<References bib={...} />`, `<MarginNote>`, `<CollapsibleNote>`, plus custom figure components.
 - **Step cross-references**: Keep non-breaking spaces (`U+00A0`) inside bilingual step links (`[第\u00a07\u00a0步](#step-7)`, `[Step\u00a07](#step-7)`) so step numbers do not wrap awkwardly across lines.
 - **Figure captions & simulator copy parity**: Keep dual-language figure captions, state readouts, and script strings in Astro components (`src/components/diagrams/`, `src/components/sfqc/`) and TypeScript figure scripts (`src/scripts/diagrams/`, `src/scripts/sfqc/`) under the same idiomatic rules as body prose.

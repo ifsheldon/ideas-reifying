@@ -520,6 +520,21 @@
   margin-top: 0.5rem;
 }
 
+.sfqc-guide .doc .note .review-source {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92em;
+}
+
+.sfqc-guide .doc .note ul {
+  margin-block: 0.6rem;
+  padding-inline-start: 1.2em;
+}
+
+.sfqc-guide .doc .note table {
+  font-size: inherit;
+}
+
 .sfqc-guide .doc :is(h2[id], h3[id], .anchor[id], .gt, .refs li, figure[id], aside.note, details.more) {
   scroll-margin-top: max(7.5rem, var(--header-scroll-margin));
 

@@ -4,9 +4,10 @@ import type { Locale } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;
+  compact?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, compact = false } = Astro.props;
 const zh = locale === "zh";
 
 const labels = zh
@@ -39,14 +40,14 @@ const rows = zh
 ---
 
 <div class="prose-table-wrap" tabindex="0" role="region" aria-label={zh ? "重复码校正子表" : "Repetition code syndrome table"}>
-  <table class="stack" id="rep-table">
+  <table class:list={{ stack: !compact }} id={compact ? undefined : "rep-table"}>
     <thead>
       <tr>
-        <th>{labels.err}</th>
-        <th>{labels.state}</th>
+        {!compact && <th>{labels.err}</th>}
+        {!compact && <th>{labels.state}</th>}
         <th>
           {zh ? "校正子 " : "Syndrome "}
-          <Tex tex="(c_0, c_1)" />
+          {!compact && <Tex tex="(c_0, c_1)" />}
         </th>
         <th>{labels.corr}</th>
       </tr>
@@ -54,15 +55,19 @@ const rows = zh
     <tbody>
       {
         rows.map((row) => (
-          <tr data-s={row.s}>
-            <td data-l={labels.err}>{row.err}</td>
-            <td data-l={labels.state}>
-              <Tex tex={row.state} />
-            </td>
+          <tr data-s={compact ? undefined : row.s}>
+            {!compact && <td data-l={labels.err}>{row.err}</td>}
+            {!compact && (
+              <td data-l={labels.state}>
+                <Tex tex={row.state} />
+              </td>
+            )}
             <td data-l={labels.syn}>{row.syn}</td>
             <td data-l={labels.corr}>
               {row.corrText ? (
                 row.corrText
+              ) : compact ? (
+                <Tex tex={"X_" + row.qubit} />
               ) : zh ? (
                 <>
                   对量子比特 {row.qubit} 做 <Tex tex="X" />

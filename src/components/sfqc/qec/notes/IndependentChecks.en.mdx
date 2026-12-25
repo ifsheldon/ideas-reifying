@@ -1,0 +1,40 @@
+import CollapsibleNote from "@/components/editorial/CollapsibleNote.astro";
+
+<CollapsibleNote id="note-independent-checks" summary="Why does each independent check halve the space?">
+
+Recall the repetition code in [Step 10](#independent).
+$X_0$ flips only the first check's answer and $X_2$ flips only the second.
+Now take any $r$ independent, commuting checks with no product equal to $-I$.
+How do we know we can still flip just one answer of our choice?
+
+Set $s_i$ to 1 for the check we picked and to 0 for every other check.
+The flip pattern $(e_x,e_z)$ we want must satisfy one equation for each check $i$.
+
+<div class="neq">
+
+$$
+h_{z,i}\cdot e_x + h_{x,i}\cdot e_z = s_i \pmod 2.
+$$
+
+</div>
+
+**Why are these $r$ equations independent?** Each coefficient row $(h_{z,i},h_{x,i})$ is the check vector with its two halves swapped.
+Suppose some nonempty set of rows added up to zero mod 2.
+Swap the halves back and the corresponding check vectors still add up to zero.
+By [the multiplication rule above](#why-mod2), multiplying those checks cancels every letter, leaving only an overall factor.
+The checks commute and each squares to $I$, so their product also squares to $I$.
+That leaves two possibilities.
+
+- A product of $+I$ would make any one of those checks the product of the others, contradicting independence.
+- A product of $-I$ was ruled out in [Step 10](#code-space).
+
+So the coefficient matrix has $r$ independent rows.
+Gaussian elimination mod 2 gives a pivot in every row, so the equations have a solution for any $r$ bits on the right.
+That includes our choice with a single 1.
+
+Now require the checks to answer 0 one at a time.
+For each new check, the pattern we found swaps the subspace where it answers 0 with the one where it answers 1, preserving all earlier answers.
+This map is linear and invertible, so the two subspaces have equal dimension.
+Keeping only the half where the check answers 0 at each of the $r$ steps takes us from $2^n$ dimensions to $2^{n-r}$.
+
+</CollapsibleNote>

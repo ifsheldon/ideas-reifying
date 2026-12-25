@@ -1,0 +1,51 @@
+import CollapsibleNote from "@/components/editorial/CollapsibleNote.astro";
+
+<CollapsibleNote id="note-three-rotations" summary="What if all three qubits rotate a little?">
+
+Let each of the three qubits of the repetition code suffer the rotation above, $\cos\theta\,I + i\sin\theta\,X$, and write $c = \cos\theta$ and $s = \sin\theta$.
+Multiplying out the three factors gives a weighted sum of 8 flip patterns:
+
+<div class="neq">
+
+$$
+\begin{aligned} E = {} & c^3\,\underline{III} + i c^2 s\,\big(\underline{XII} + \underline{IXI} + \underline{IIX}\big) \\ & - c s^2\,\big(\underline{XXI} + \underline{XIX} + \underline{IXX}\big) - i s^3\,\underline{XXX}. \end{aligned}
+$$
+
+</div>
+
+By [Step 4's table](#rep-table), these 8 patterns share syndromes in pairs: $\underline{III}$ and $\underline{XXX}$ read (0, 0), $\underline{XII}$ and $\underline{IXX}$ read (1, 0), $\underline{IXI}$ and $\underline{XIX}$ read (1, 1), and $\underline{IIX}$ and $\underline{XXI}$ read (0, 1).
+So every reading keeps two patterns, not one as in the example above.
+
+Take the reading (1, 0).
+What is left is $i c^2 s\,\underline{XII} - c s^2\,\underline{IXX}$ acting on the codeword $\psi = a\ket{000} + b\ket{111}$.
+The table's correction is $X$ on qubit 0.
+It undoes $\underline{XII}$, but it turns $\underline{IXX}$ into $\underline{XXX}$:
+
+<div class="neq">
+
+$$
+\begin{aligned} X_0\big(i c^2 s\,\underline{XII} - c s^2\,\underline{IXX}\big)\psi &= i c^2 s\,\psi - c s^2\,\underline{XXX}\,\psi \\ &= i c s\,\big(c\,\psi + i s\,\underline{XXX}\,\psi\big). \end{aligned}
+$$
+
+</div>
+
+The probability of this reading is $c^2 s^2$, about $\theta^2$ for small $\theta$.
+After normalization the factor $i c s$ contributes only a global phase.
+As we saw in [Step 4](#rep-logical), $\underline{XXX}\,\psi = a\ket{111} + b\ket{000}$ flips the encoded qubit.
+The corrected state is $c\,\psi + i s\,\underline{XXX}\,\psi$.
+The encoded qubit undergoes the same rotation as each physical qubit, but we rarely get this reading.
+
+The other two nonzero readings work the same way.
+The reading (0, 0) needs no correction and leaves $c^3\,\psi - i s^3\,\underline{XXX}\,\psi$ before normalization.
+This rotation goes in the opposite direction, with a parameter of magnitude about $\theta^3$ for small $\theta$.
+For $\theta = 0.1$ we read (0, 0) about 97% of the time, leaving a rotation parameter of magnitude about 0.001.
+The other 3% of the time the parameter is still 0.1.
+
+How often would we read out the wrong bit?
+Start with logical 0, the state $\ket{000}$, and read in the 0/1 basis after correction.
+To find the probability of reading logical 1, sum the squared magnitudes of the unnormalized $\ket{111}$ amplitudes over the four branches.
+This gives $s^6 + 3c^2s^4 \approx 0.0003$.
+For a single unencoded qubit starting in $\ket{0}$, the probability of reading 1 is $s^2 \approx 0.01$, about 34 times as large.
+The repetition code guarantees recovery from one bit flip, and rotating all three qubits together falls outside that guarantee.
+
+</CollapsibleNote>

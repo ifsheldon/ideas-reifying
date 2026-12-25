@@ -38,6 +38,16 @@ export function initSfqcFigures(): void {
   const ctl = new AbortController();
   const env: Env = { signal: ctl.signal, observers: [], rafs: [] };
 
+  const revealLinkedNote = () => {
+    // On initial load, the URL is available before the browser applies :target.
+    const note = document.getElementById(window.location.hash.slice(1));
+    if (note instanceof HTMLDetailsElement && note.matches(".more") && scopeRoot.contains(note)) {
+      note.open = true;
+    }
+  };
+  revealLinkedNote();
+  window.addEventListener("hashchange", revealLinkedNote, { signal: ctl.signal });
+
   activeCleanup = () => {
     ctl.abort();
     for (const o of env.observers) o.disconnect();

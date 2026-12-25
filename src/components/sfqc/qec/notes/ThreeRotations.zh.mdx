@@ -1,0 +1,49 @@
+import CollapsibleNote from "@/components/editorial/CollapsibleNote.astro";
+
+<CollapsibleNote id="note-three-rotations" summary="三个量子比特都转一点会怎样">
+
+让重复码的三个量子比特各自受到上面的旋转 $\cos\theta\,I + i\sin\theta\,X$，记 $c = \cos\theta$，$s = \sin\theta$。
+把三个因子乘开，得到 8 个翻转模式的加权和：
+
+<div class="neq">
+
+$$
+\begin{aligned} E = {} & c^3\,\underline{III} + i c^2 s\,\big(\underline{XII} + \underline{IXI} + \underline{IIX}\big) \\ & - c s^2\,\big(\underline{XXI} + \underline{XIX} + \underline{IXX}\big) - i s^3\,\underline{XXX}. \end{aligned}
+$$
+
+</div>
+
+按[第 4 步的表](#rep-table)，这 8 个模式两两共享校正子：$\underline{III}$ 和 $\underline{XXX}$ 读 (0, 0)，$\underline{XII}$ 和 $\underline{IXX}$ 读 (1, 0)，$\underline{IXI}$ 和 $\underline{XIX}$ 读 (1, 1)，$\underline{IIX}$ 和 $\underline{XXI}$ 读 (0, 1)。
+所以每种读数都留下两个模式，而不是上面例子里的一个。
+
+看读数 (1, 0)。
+留下的是 $i c^2 s\,\underline{XII} - c s^2\,\underline{IXX}$ 作用在码字 $\psi = a\ket{000} + b\ket{111}$ 上。
+按表纠正，对量子比特 0 做 $X$：$\underline{XII}$ 被撤销，$\underline{IXX}$ 却变成了 $\underline{XXX}$：
+
+<div class="neq">
+
+$$
+\begin{aligned} X_0\big(i c^2 s\,\underline{XII} - c s^2\,\underline{IXX}\big)\psi &= i c^2 s\,\psi - c s^2\,\underline{XXX}\,\psi \\ &= i c s\,\big(c\,\psi + i s\,\underline{XXX}\,\psi\big). \end{aligned}
+$$
+
+</div>
+
+这个分支出现的概率是 $c^2 s^2$，$\theta$ 很小时约为 $\theta^2$。
+归一化后，整体因子 $i c s$ 只留下一个无关紧要的整体相位。
+$\underline{XXX}\,\psi = a\ket{111} + b\ket{000}$ 把编码量子比特翻转了一次，见[第 4 步](#rep-logical)。
+所以纠正后得到 $c\,\psi + i s\,\underline{XXX}\,\psi$。
+编码量子比特仍然经历了同样的旋转，只是很少读到这个校正子。
+
+另外两个非零读数也一样。
+读到 (0, 0) 时不用纠正，归一化之前的态是 $c^3\,\psi - i s^3\,\underline{XXX}\,\psi$。
+这次旋转的方向相反，$\theta$ 很小时，旋转参数的大小约为 $\theta^3$。
+取 $\theta = 0.1$，约 97% 的时候读到 (0, 0)，旋转参数的大小只有约 0.001。
+其余约 3% 的时候，旋转参数仍是 0.1。
+
+怎样比较编码前后的读出错误？
+从逻辑 0，也就是 $\ket{000}$ 出发，纠正后在 0/1 基下读出。
+读到逻辑 1 的概率等于四个分支里 $\ket{111}$ 的未归一化振幅的模平方之和，即 $s^6 + 3c^2s^4 \approx 0.0003$。
+不编码时，从 $\ket{0}$ 出发读到 1 的概率是 $s^2 \approx 0.01$，约为前者的 34 倍。
+重复码保证纠正单个比特翻转，三个量子比特同时旋转就超出了这个范围。
+
+</CollapsibleNote>

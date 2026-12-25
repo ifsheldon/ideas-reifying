@@ -1,0 +1,22 @@
+---
+import Tex from "@/components/editorial/Math.astro";
+
+interface Props {
+  highlightLast?: boolean;
+}
+
+const last = Astro.props.highlightLast ? "\\mathbf{1}" : "1";
+const matrix = String.raw`H = \begin{pmatrix}
+  1 & 0 & 1 & 0 & 1 & 0 & ${last} \\
+  0 & 1 & 1 & 0 & 0 & 1 & ${last} \\
+  0 & 0 & 0 & 1 & 1 & 1 & ${last}
+\end{pmatrix}`;
+---
+
+<div class="neq steane-matrix"><Tex display tex={matrix} /></div>
+
+<style>
+  .steane-matrix {
+    font-size: 0.88em;
+  }
+</style>

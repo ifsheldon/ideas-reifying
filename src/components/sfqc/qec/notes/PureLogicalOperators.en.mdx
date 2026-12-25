@@ -1,0 +1,25 @@
+import CollapsibleNote from "@/components/editorial/CollapsibleNote.astro";
+
+<CollapsibleNote id="note-pure-enough" summary="Why it is enough to look at pure logical operators">
+
+A logical operator with both kinds of flip is written as two vectors $(e_x, e_z)$, as in [Step 11](#weight).
+Take one and call it $E$.
+We will find a pure logical operator that acts only on qubits already touched by $E$.
+
+1. **Each part goes unnoticed on its own.** Bit-parity checks see only $e_x$ ($s_Z = H_Z\,e_x$), and phase-parity checks see only $e_z$ ($s_X = H_X\,e_z$). Since $E$ goes unnoticed, $H_Z\,e_x = 0$ and $H_X\,e_z = 0$.
+2. **At least one part changes the data on its own.** If $e_x$ were a sum of rows of $H_X$ and $e_z$ a sum of rows of $H_Z$, both parts would be products of checks, so $E$ would be one too (up to an overall factor), and it would leave every codeword unchanged. But $E$ changes the data. So at least one part is a logical operator by itself: a logical bit flip or a logical sign flip.
+3. **$E$ touches at least as many qubits as that part.** Every qubit the part touches, $E$ touches too: the bit-flip part has a flip only where $E$ has $X$ or $Y$, and the sign-flip part only where $E$ has $Z$ or $Y$.
+
+Let $d_{\rm pure}$ be the minimum weight of a pure logical operator and let $P$ be the pure logical operator we found in point 2.
+By point 3, $\mathrm{wt}(E) \ge \mathrm{wt}(P) \ge d_{\rm pure}$.
+So we can find the distance of a CSS code by looking at pure logical operators alone.
+
+For the Steane code, $d_{\rm pure} = 3$.
+With $Y$ on qubits 0, 1 and 2, $E$ touches 3 qubits and so does its bit-flip part: $3 \ge 3 \ge 3$.
+Combining bit flips on qubits 0, 1 and 2 with sign flips on qubits 0, 2, 4 and 6 (row 0 of $H$, a harmless pattern) gives $E = \underline{YXYIZIZ}$, which touches 5 qubits.
+The part that changes the data is its bit-flip part $\underline{XXXIIII}$, which touches 3: $5 \ge 3 \ge 3$.
+
+The argument needs a CSS code, where each kind of check sees only one part.
+Without a set of pure generators, the two parts can cancel in a mixed check, so point 1 can fail.
+
+</CollapsibleNote>

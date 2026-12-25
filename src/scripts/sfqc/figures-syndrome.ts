@@ -613,8 +613,8 @@ export function mountSyndromeFigures(h: SfqcHelpers) {
           good
             ? L(`The readings are always ${exp}.`, `读数总是 ${exp}。`)
             : L(
-                "<b>All four readings are equally likely:</b> neither scratch qubit says anything about the data.",
-                "<b>四种读数机会均等：</b>两个暂存量子比特都没有给出关于数据的任何信息。",
+                "<b>Each pair of readings has probability 1/4</b> for every syndrome. Even together, the readings tell us nothing about the syndrome.",
+                "<b>四种读数组合的概率都是 1/4。</b>无论校正子是什么，分布都一样。两个读数合起来也分辨不出校正子。",
               )
         }</p>`;
     };

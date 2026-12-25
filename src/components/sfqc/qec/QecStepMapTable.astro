@@ -44,8 +44,8 @@ const ROWS: RowDef[] = [
     step: 2,
     problemZh: "错误会对量子比特做什么？",
     problemEn: "What can an error do to qubits?",
-    outcomeZh: "任何错误都是比特翻转和符号翻转的组合",
-    outcomeEn: "Every error is a combination of bit flips and sign flips",
+    outcomeZh: "每个错误算符都是翻转模式的加权和",
+    outcomeEn: "Every error operator is a weighted sum of flip patterns",
   },
   {
     step: 3,
@@ -65,8 +65,8 @@ const ROWS: RowDef[] = [
     step: 5,
     problemZh: "真实的错误是连续的",
     problemEn: "Real errors are continuous",
-    outcomeZh: "读出校正子，错误就变成干净的翻转",
-    outcomeEn: "Reading the syndrome turns them into clean flips",
+    outcomeZh: "读出校正子，只留下与读数相符的翻转模式",
+    outcomeEn: "Reading the syndrome keeps only the flip patterns that match it",
   },
   {
     step: 6,
@@ -99,10 +99,10 @@ const ROWS: RowDef[] = [
   },
   {
     step: 10,
-    problemZh: "哪些校验能在同一个态上都有确定的答案？",
-    problemEn: "Which checks can all be definite on one state?",
-    outcomeZh: "校验必须对易：两两重叠为偶数",
-    outcomeEn: "Checks must commute: they overlap evenly",
+    problemZh: "哪些校验能在同一个态上都回答 0？",
+    problemEn: "Which checks can all give answer 0 on the same state?",
+    outcomeZh: "校验必须两两对易，任何校验的乘积都不能是 −I",
+    outcomeEn: "Checks must commute and no product of checks may equal −I",
   },
   {
     step: 11,
@@ -262,12 +262,12 @@ const ROWS: RowDef[] = [
                   <>
                     {zh ? (
                       <>
-                        时间表就是 Tanner 图的边着色：<Tex tex={String.raw`\Delta_Z + \Delta_X`} /> 步，以及混排两个部分时的奇偶规则
+                        分开给两张 Tanner 图的边着色，用 <Tex tex={String.raw`\Delta_Z + \Delta_X`} /> 层 CNOT。混排时还要满足奇偶规则
                       </>
                     ) : (
                       <>
-                        A schedule is an edge colouring of the Tanner graph: <Tex tex={String.raw`\Delta_Z + \Delta_X`} />{" "}
-                        steps, and a parity rule for mixing the two parts
+                        Colour the two parts separately for <Tex tex={String.raw`\Delta_Z + \Delta_X`} />{" "}
+                        CNOT layers. Mixing them also requires a parity rule
                       </>
                     )}
                   </>

@@ -23,7 +23,10 @@ const zh = locale === "zh";
   >
     <div class="fam-h">
       <b>{zh ? "稳定子码" : "Stabilizer codes"}</b>
-      <span>{zh ? "校验是关于翻转模式的奇偶性问题，且彼此对易" : "checks are commuting parity questions about flip patterns"}</span>
+      <span>
+        {zh ? "校验两两对易，任何校验的乘积都不能是 " : "Checks commute and no product of checks equals "}
+        <Tex tex="-I" />
+      </span>
     </div>
     <div class="fam-in">
       <div class="fam-css">
@@ -32,11 +35,11 @@ const zh = locale === "zh";
           <span>
             {zh ? (
               <>
-                每个校验只问比特奇偶或只问相位奇偶，且 <Tex tex={String.raw`H_X H_Z^{\T} = 0`} />
+                能选出一组只含纯比特奇偶和纯相位奇偶校验的生成元，且 <Tex tex={String.raw`H_X H_Z^{\T} = 0`} />
               </>
             ) : (
               <>
-                pure bit-parity and pure phase-parity checks with <Tex tex={String.raw`H_X H_Z^{\T} = 0`} />
+                We can choose pure bit-parity and phase-parity generators with <Tex tex={String.raw`H_X H_Z^{\T} = 0`} />
               </>
             )}
           </span>
