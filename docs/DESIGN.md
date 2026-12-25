@@ -89,6 +89,7 @@ Maintain these rules strictly:
 
 ### KaTeX Math Rendering
 
+- In collapsible derivations, let only `.katex-display` scroll horizontally and keep vertical space for subscripts and tall symbols inside its padding.
 - Markdown and MDX equations are compiled at build time via `remark-math`, `remark-cjk-friendly`, `rehype-katex`, and shared macros in [`src/lib/math/katex-macros.ts`](../src/lib/math/katex-macros.ts). Interactive Astro components use [`src/components/editorial/Math.astro`](../src/components/editorial/Math.astro).
 - **Mandatory stylesheet import**: Every page view that renders math (such as [`EssayDetailPage.astro`](../src/views/EssayDetailPage.astro) and [`SfqcGuidePage.astro`](../src/views/SfqcGuidePage.astro)) must explicitly `import "katex/dist/katex.min.css";` so production static builds match Vite dev-server rendering for matrices, inline fractions, and numbered equation rows.
 

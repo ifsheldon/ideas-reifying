@@ -363,10 +363,10 @@
   margin: 0.75rem 1.05rem;
 }
 
-:is(.prose, .sfqc-guide .doc) .more .neq,
 :is(.prose, .sfqc-guide .doc) .more .katex-display {
-  text-align: center;
   overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.75rem;
   margin: 0.75rem 1.05rem;
 }
 
