@@ -20,10 +20,11 @@ export async function buildLocaleRssResponse(locale: Locale, site: URL | undefin
   const baseUrl = (site?.toString() ?? SITE_URL).replace(/\/$/, "");
   const feedUrl = `${baseUrl}${rssUrl(locale)}`;
 
-  const [essays, sfqcPosts, rustwhyPosts] = await Promise.all([
+  const [essays, sfqcPosts, rustwhyPosts, flashPointPosts] = await Promise.all([
     getAllEssays(),
     getAllSfqcPosts(),
     getColumnPosts("rustwhy", locale),
+    getColumnPosts("flash-point", locale),
   ]);
 
   const entries: DatedFeedEntry[] = [];
@@ -56,7 +57,7 @@ export async function buildLocaleRssResponse(locale: Locale, site: URL | undefin
     });
   }
 
-  for (const post of rustwhyPosts) {
+  for (const post of [...rustwhyPosts, ...flashPointPosts]) {
     const columnTitle = ARTICLE_SERIES[post.column].title[locale];
     const { title, description, pubDate } = post.entry.data;
     entries.push({

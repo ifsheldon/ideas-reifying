@@ -1,4 +1,4 @@
-import { type Locale, rustwhyUrl, type SeriesId, sfqcUrl, UI_COPY } from "@/i18n/ui";
+import { flashPointUrl, type Locale, rustwhyUrl, type SeriesId, sfqcUrl, UI_COPY } from "@/i18n/ui";
 
 export interface SeriesPartItem {
   href: string;
@@ -74,5 +74,27 @@ export const RUSTWHY_SERIES: SeriesMeta = {
   },
 };
 
-export const ARTICLE_SERIES = { rustwhy: RUSTWHY_SERIES };
-export const FEATURED_SERIES = [SFQC_SERIES, RUSTWHY_SERIES] as const;
+export const FLASH_POINT_SERIES: SeriesMeta = {
+  id: "flash-point",
+  url: flashPointUrl,
+  title: { zh: UI_COPY.zh.navFlashPoint, en: UI_COPY.en.navFlashPoint },
+  description: {
+    zh: "我和智能体合写的科幻小说。人的念头就是那点火星，落下去会烧成什么样，事先谁也说不准。",
+    en: "Science fiction, written with agents. What a person brings is the spark. Nobody knows beforehand what it will look like once it’s burning.",
+  },
+  cardSummary: {
+    zh: "一点就着。我和智能体合写的科幻小说。",
+    en: "And then it caught. Science fiction, written with agents.",
+  },
+  intro: {
+    zh: ["一点就着", "我和智能体合写的科幻小说。"],
+    en: ["And then it caught", "Science fiction, written with agents."],
+  },
+  ogImage: {
+    zh: "/og-flash-point-zh.jpg",
+    en: "/og-flash-point-en.jpg",
+  },
+};
+
+export const ARTICLE_SERIES = { rustwhy: RUSTWHY_SERIES, "flash-point": FLASH_POINT_SERIES };
+export const FEATURED_SERIES = [SFQC_SERIES, RUSTWHY_SERIES, FLASH_POINT_SERIES] as const;

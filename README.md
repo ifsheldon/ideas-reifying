@@ -14,12 +14,15 @@ Built with [Astro](https://astro.build/), MDX, TypeScript, and [Bun](https://bun
 | Ideas Reifying                  | [`/ideas/`](https://reify.ing/ideas/)                       | [`/en/ideas/`](https://reify.ing/en/ideas/)                       | Essays on AI-native systems, Rust, WASM/WASI, HCI, and scientific computing   |
 | South Face of Quantum Computing | [`/south-face-of-qc/`](https://reify.ing/south-face-of-qc/) | [`/en/south-face-of-qc/`](https://reify.ing/en/south-face-of-qc/) | Interactive CS-first guides on quantum computing and quantum error correction |
 | RustWhy                         | [`/rustwhy/`](https://reify.ing/rustwhy/)                   | [`/en/rustwhy/`](https://reify.ing/en/rustwhy/)                   | Essays examining distinctive design decisions and trade-offs in Rust          |
+| Flash Point (火星文)            | [`/flash-point/`](https://reify.ing/flash-point/)           | [`/en/flash-point/`](https://reify.ing/en/flash-point/)           | Science fiction written with agents                                           |
 | About                           | [`/about/`](https://reify.ing/about/)                       | [`/en/about/`](https://reify.ing/en/about/)                       | Licensing, acknowledgements, and contact details                              |
 | RSS Feeds                       | [`/rss.xml`](https://reify.ing/rss.xml)                     | [`/en/rss.xml`](https://reify.ing/en/rss.xml)                     | Localized RSS 2.0 feeds across blog posts and column monographs               |
 
 ## Architecture and Features
 
-- **Bilingual Astro Content Collections**: Essays, SFQC guides, and RustWhy articles live in `src/content/` as paired `zh` and `en` Markdown/MDX files with schema validation in `src/content.config.ts`, `hreflang` alternates, and RSS aggregation.
+- **Bilingual Astro Content Collections**: Essays and guides live in `src/content/` as Markdown or MDX files with schema validation in `src/content.config.ts`.
+  Translations share a slug and link to each other via `hreflang`.
+- **Flash Point** begins with a bilingual [opening](./src/content/flash-point/opening/).
 - **Two-space navigation**: Transitions seamlessly between the full-bleed cover canopy (`UpperCanopy`) and the lower reading sheet with client-side View Transitions, scroll restoration, and filter/sort state persistence (`src/scripts/navigation.ts`, `src/scripts/page-loader.ts`).
 - **Technical writing and interactive figures**: Supports build-time KaTeX math (`remark-math`, `rehype-katex`, `remark-cjk-friendly`), BibTeX/CSL citations via `@citation-js/*`, margin notes, and interactive MDX components for circuit walkthroughs, Tanner graphs, and agent timelines.
   In [Part 6 of the QEC guide](https://reify.ing/en/south-face-of-qc/qec/#part-6), readers can flip qubits on a ring or a toric grid and compare the actual error with the decoder's correction.
@@ -45,6 +48,7 @@ Built with [Astro](https://astro.build/), MDX, TypeScript, and [Bun](https://bun
 │   ├── content/
 │   │   ├── blog/              # Ideas Reifying essays (zh/en .md/.mdx + local assets)
 │   │   ├── rustwhy/           # RustWhy essays (zh/en .md)
+│   │   ├── flash-point/       # Bilingual Flash Point opening (.md)
 │   │   └── sfqc/              # South Face of Quantum Computing monographs & refs.bib
 │   ├── data/                  # Collection loaders, tags, and column metadata
 │   ├── i18n/                  # Locale routing helpers and UI copy

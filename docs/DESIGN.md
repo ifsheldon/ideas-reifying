@@ -27,6 +27,7 @@ All user-facing labels live in [`src/i18n/ui.ts`](../src/i18n/ui.ts) and [`src/d
 | Blog Stream    | `/ideas/`            | `/en/ideas/`            | `博客` / `Blogs`                                     | Canopy CTA uses `Ideas Reifying 博客` / `Blogs - Ideas Reifying` |
 | SFQC Column    | `/south-face-of-qc/` | `/en/south-face-of-qc/` | `量子计算的南面` / `South Face of Quantum Computing` | Column index & interactive monographs                            |
 | RustWhy Column | `/rustwhy/`          | `/en/rustwhy/`          | `RustWhy` / `RustWhy`                                | Keep `RustWhy` untranslated in Chinese UI and prose              |
+| Flash Point    | `/flash-point/`      | `/en/flash-point/`      | `火星文` / `Flash Point`                             | Column index and links to individual articles                    |
 | About          | `/about/`            | `/en/about/`            | `关于` / `About`                                     | License, acknowledgements, contact, and QR support               |
 
 - **Header brand click target**: Clicking `Ideas Reifying` (`.brand` in [`SiteHeader.astro`](../src/components/SiteHeader.astro)) navigates to the blog stream (`/ideas/` or `/en/ideas/`), not back to the home cover canopy.
@@ -35,7 +36,7 @@ All user-facing labels live in [`src/i18n/ui.ts`](../src/i18n/ui.ts) and [`src/d
   - Blog index: `Ideas Reifying | Reifying`
   - Blog essay (`EssayDetailPage.astro`): `<Essay Title> | Ideas Reifying`
   - Column index (`SeriesIndexPage.astro`): `<Column Title> | Reifying`
-  - Column article (`EssayDetailPage.astro` for RustWhy, `SfqcGuidePage.astro` for SFQC): `<Article Title> · <Column Title> | Reifying`
+  - Column article (`EssayDetailPage.astro` for RustWhy and Flash Point, `SfqcGuidePage.astro` for SFQC): `<Article Title> · <Column Title> | Reifying`
   - About (`AboutPage.astro`): `<About Label> | Reifying`
   - 404 (`NotFoundPage.astro` / `src/pages/404.astro`): `404 · 找不到页面 | Reifying` / `404 · Page Not Found | Reifying` (served with `noindex, nofollow` and resolved client-side from `/en/` prefix, stored preference, or browser locale)
 
@@ -107,8 +108,9 @@ Maintain these rules strictly:
 
 - **Standard container width**: `.shell` uses `--container-max: clamp(760px, calc(26dvw + 386px), 1020px)` with horizontal padding (`100% - 2.75rem` on desktop, `100% - 1.75rem` below `640px`).
 - **Column index measure**: [`SeriesIndexPage.astro`](../src/views/SeriesIndexPage.astro) applies `.series-index-shell` (`--shell-max: calc(var(--container-max) * 1.4)`, i.e. 40% wider than standard prose) so column introductions breathe alongside their right-anchored artwork.
-- **Left sticky rail (`>= 1240px`)**: `.left-rail-stage` pulls `.toc-rail` (table of contents + back link on essays and SFQC monographs) or `.explorer-aside` (topic filters, sort toggle, and tag grid on `/ideas/`) into the left outer margin (`--rail-width: clamp(180px, ..., 260px)` with `--rail-gap`) while keeping the central prose column centered.
 - The cover, navigation bar, blog and 404 directory take their column links from `FEATURED_SERIES` in [`series.ts`](../src/data/series.ts).
+  The blog shows three columns side by side from 720px and stacks them on smaller screens.
+- **Left sticky rail (`>= 1240px`)**: `.left-rail-stage` pulls `.toc-rail` (table of contents + back link on essays and SFQC monographs) or `.explorer-aside` (topic filters, sort toggle, and tag grid on `/ideas/`) into the left outer margin (`--rail-width: clamp(180px, ..., 260px)` with `--rail-gap`) while keeping the central prose column centered.
 - **Right margin notes (`>= 1400px`)**: `aside.note` elements via [`MarginNote.astro`](../src/components/editorial/MarginNote.astro) float into the right outer margin (`260px` to `480px`) anchored to their paragraph; below `1400px`, they render inline as left-bordered `--bg-surface` cards.
 
 ## 6. Component Reuse and Content Layout Rules
@@ -119,11 +121,12 @@ Maintain these rules strictly:
   Set acknowledgements in smaller, secondary text below the changes without a horizontal rule.
   Blog posts and SFQC guides use `--header-scroll-margin` to keep linked headings and notes below the sticky navigation when it wraps on mobile.
 - **Header symmetry ([`SiteHeader.astro`](../src/components/SiteHeader.astro), [`chrome.css`](../src/styles/chrome.css))**: The language switch and theme toggle always share one horizontal container (`.header-controls` in the sticky header, `.cover-icons` on the canopy) with matched vertical alignment (`line-height: 1`) and balanced text/icon sizing (`1.22em` on canopy icons, `0.88rem` control row).
-- **Consistent [`BackLink.astro`](../src/components/BackLink.astro) placement**: Back links belong strictly on detail pages (`EssayDetailPage.astro`, `SfqcGuidePage.astro`), rendered via `placement="rail"` at the bottom of the sticky desktop `TocRail` and `placement="mobile-header"` above the article title on viewports below `1240px`. Never add a back link on top-level navigation pages (`/ideas/`, `/south-face-of-qc/`, `/rustwhy/`, `/about/`).
+- **Consistent [`BackLink.astro`](../src/components/BackLink.astro) placement**: Back links belong strictly on detail pages (`EssayDetailPage.astro`, `SfqcGuidePage.astro`), rendered via `placement="rail"` at the bottom of the sticky desktop `TocRail` and `placement="mobile-header"` above the article title on viewports below `1240px`. Never add a back link on top-level navigation pages (`/ideas/`, `/south-face-of-qc/`, `/rustwhy/`, `/flash-point/`, `/about/`).
 - **Text-first blog index ([`EssayExplorer.astro`](../src/components/EssayExplorer.astro))**: Essay list rows show monospace metadata (date, optional featured `★` marker, reading/language hints), title, a two-line clamped summary (`.essay-desc`), and clickable tag chips. Do not add cover image thumbnails to blog list rows.
 - **Editorial cover artwork (`.article-hero`)** appears below the date in [`EssayDetailPage.astro`](../src/views/EssayDetailPage.astro) when the post sets `cover` and `showCover: true`.
   Use a cover that complements the opening and appears only once on the page.
-- **Editorial cover artwork (`.article-hero`)**: Render an essay's cover image at the top of the article header (`showCover: true` in [`src/data/posts.ts`](../src/data/posts.ts)) only when it complements the opening without duplicating an image already embedded in the body. Store each post's raster assets inside `src/content/blog/<slug>/images/`, and delete superseded raster files once replaced by native SVG or Astro diagram components.
+  The [Flash Point opening](../src/content/flash-point/opening/) uses a panoramic cutaway of a spark plug igniting the mixture above a piston.
+  The column index keeps its match illustration.
 - **Mobile-first prose enhancements**: [`src/lib/markdown/rehype-prose-enhancements.ts`](../src/lib/markdown/rehype-prose-enhancements.ts) wraps wide tables in focusable `.prose-table-wrap` containers, adds `data-l` cell labels for stacked `.stack` tables below `600px`, and preserves equation wrappers (`.eq`, `.eqf`, `.eqno`).
 
 ## 7. Motion and View Transitions
@@ -150,13 +153,15 @@ Give each sky a distinct SVG ID prefix so its gradients resolve within the same 
 
 ### Column and 404 Page Backdrops
 
-Both column index pages and the 404 page mount a sticky full-viewport SVG layer behind `.series-backdrop-content`:
+Column indexes and the 404 page place an SVG behind `.series-backdrop-content`.
 
 - **South Face of Quantum Computing ([`SfqcMountainBackdrop.astro`](../src/components/SfqcMountainBackdrop.astro))**: Shaded steep North Face (cool slate `--mtn-north-*`) contrasted with a sunlit gentle South Face (warm limestone `--mtn-south-*`) and a dotted switchback trail climbing to the summit.
 - **RustWhy ([`RustWhyJoineryBackdrop.astro`](../src/components/RustWhyJoineryBackdrop.astro))**: Restraint isometric mortise-and-tenon architectural joinery pairing a grounded cool slate beam (`--rw-steel-*`) with an interlocking warm rust cross-beam (`--rw-rust-*`) and vertical registration lines.
+- [**Flash Point**](../src/components/FlashPointBackdrop.astro) shows sparks and a flame at the tip of a freshly struck match.
+  At 960px and below the match scrolls away with the title to keep the article list clear.
 - **404 Not Found ([`NotFoundVoidBackdrop.astro`](../src/components/NotFoundVoidBackdrop.astro))**: Paper-relief isometric stone plinth with an empty carved courtyard recess (`--nf-stone-*`, `--nf-recess`) and an uncast dashed wireframe prism (`--nf-wire-*`) aligned via vertical registration guides above faint isometric datum axes.
 
-Both backdrops follow these invariants in [`explorer.css`](../src/styles/explorer.css):
+The backdrops share these defaults in [`explorer.css`](../src/styles/explorer.css).
 
 1. Anchor bottom-right (`preserveAspectRatio="xMaxYMax meet"`) inside `.series-backdrop-sticky` (`position: sticky; top: 3.75rem; height: calc(100dvh - 3.75rem)`).
 2. Keep contrast subtly "paper-relief" low so foreground typography remains dominant, and add a bottom mist `<rect>` gradient (`var(--bg-canvas)` at `0 -> 1` opacity) so the art dissolves cleanly into `.site-footer`.

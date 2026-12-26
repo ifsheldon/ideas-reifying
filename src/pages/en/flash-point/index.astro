@@ -1,0 +1,10 @@
+---
+import { getColumnItems } from "@/data/column-posts";
+import { FLASH_POINT_SERIES } from "@/data/series";
+import SeriesIndexPage from "@/views/SeriesIndexPage.astro";
+
+const locale = "en";
+const items = await getColumnItems("flash-point", locale);
+---
+
+<SeriesIndexPage locale={locale} series={FLASH_POINT_SERIES} items={items} />

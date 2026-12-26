@@ -1,6 +1,6 @@
 export type Locale = "zh" | "en";
 
-export type ArticleColumnId = "rustwhy";
+export type ArticleColumnId = "rustwhy" | "flash-point";
 export type SeriesId = "sfqc" | ArticleColumnId;
 export type NavSection = "writing" | SeriesId | "about";
 export type SurfaceKind = NavSection | "essay" | "not-found";
@@ -29,8 +29,12 @@ export function rustwhyUrl(locale: Locale): string {
   return locale === "zh" ? "/rustwhy/" : "/en/rustwhy/";
 }
 
+export function flashPointUrl(locale: Locale): string {
+  return locale === "zh" ? "/flash-point/" : "/en/flash-point/";
+}
+
 export function columnPostUrl(locale: Locale, column: ArticleColumnId, slug: string): string {
-  const index = { rustwhy: rustwhyUrl }[column](locale);
+  const index = column === "rustwhy" ? rustwhyUrl(locale) : flashPointUrl(locale);
   return `${index}${slug}/`;
 }
 
@@ -56,6 +60,7 @@ export interface UiStrings {
   navWriting: string;
   navSfqc: string;
   navRustWhy: string;
+  navFlashPoint: string;
   navAbout: string;
   featuredColumnsKicker: string;
   explorerKicker: string;
@@ -97,11 +102,13 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     blogTitle: "Ideas Reifying",
     canopyBlogsLabel: "Ideas Reifying 博客",
     tagline: "站在科技与人文的十字路口",
-    canopyLead: "Reifying 个人站点：收录 Ideas Reifying 博客、《量子计算的南面》交互长卷与 RustWhy 语言设计随笔。",
+    canopyLead:
+      "Reifying 个人站点：收录 Ideas Reifying 博客、《量子计算的南面》交互长卷、RustWhy 语言设计随笔和《火星文》科幻小说。",
     heroLead: "关注人机交互、Rust 系统与科学计算、AI 原生系统以及量子纠错。这里既有普通随笔，也有可交互的实验与长卷。",
     navWriting: "博客",
     navSfqc: "量子计算的南面",
     navRustWhy: "RustWhy",
+    navFlashPoint: "火星文",
     navAbout: "关于",
     featuredColumnsKicker: "主题专栏",
     explorerKicker: "全部文章与随笔",
@@ -142,12 +149,13 @@ export const UI_COPY: Record<Locale, UiStrings> = {
     canopyBlogsLabel: "Blogs - Ideas Reifying",
     tagline: "Where abstract ideas take tangible form",
     canopyLead:
-      "Personal site of Reifying, featuring the Ideas Reifying blog, the South Face of Quantum Computing guide, and RustWhy essays.",
+      "Personal site of Reifying, featuring the Ideas Reifying blog, the South Face of Quantum Computing guide, RustWhy essays, and science fiction in Flash Point.",
     heroLead:
       "Writing on human-computer interaction, Rust & scientific computing, AI-native systems, and quantum error correction. Built for essays, interactive figures, and standalone monographs.",
     navWriting: "Blogs",
     navSfqc: "South Face of Quantum Computing",
     navRustWhy: "RustWhy",
+    navFlashPoint: "Flash Point",
     navAbout: "About",
     featuredColumnsKicker: "Featured Columns",
     explorerKicker: "Blogs",

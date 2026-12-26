@@ -8,11 +8,15 @@ Visual layout, color tokens, typography, motion, and diagram styling are covered
 Articles and column guides are written in a clear, direct, peer-to-peer engineering voice.
 Remove mannered or ornate prose, avoid academic stiffness, and omit reader-irrelevant boilerplate such as "links verified on..." timestamps, editorial process notes, adaptation colophons, or duplicate section headings.
 
-Content collections are validated in [`src/content.config.ts`](../src/content.config.ts) across three sections:
+Content collections are validated in [`src/content.config.ts`](../src/content.config.ts) across four sections:
 
 - **Ideas Reifying (`src/content/blog/`)**: Standalone essays on AI-native systems, Rust, WASM/WASI, HCI, and scientific computing. Each essay has a focused thesis, concrete systems or interaction examples, and a two-line summary in `description`.
 - **South Face of Quantum Computing (`src/content/sfqc/`)**: Problem-first computer science monographs governed by three ground rules: _Problem first_ (start from something we want to do and cannot yet do), _The circuit or computation is the meaning_ (define every concept by what it computes), and _Names come last_ (attach physics names afterward and collect them in the Glossary).
 - **RustWhy (`src/content/rustwhy/`)**: Question-driven Rust language design essays following a compact cadence: brief background, a direct short answer, and sub-questions backed by counterexamples or small Rust snippets. Keep the column name `RustWhy` untranslated in both Chinese and English text.
+- **火星文 / Flash Point (`src/content/flash-point/`)** keeps the epigraph and one-line introduction in [`series.ts`](../src/data/series.ts).
+  The [opening article](../src/content/flash-point/opening/) uses a first-person voice and a short summary in each language.
+  The Chinese version starts with the two meanings of 火星.
+  The English version starts with ignition and explains the Chinese title near the end.
 
 ## 2. Bilingual Parity and Translation Principles (`zh` and `en`)
 
@@ -88,5 +92,5 @@ English prose should feel brisk, readable, and alert rather than dry or pompous.
 - **Step cross-references**: Keep non-breaking spaces (`U+00A0`) inside bilingual step links (`[第\u00a07\u00a0步](#step-7)`, `[Step\u00a07](#step-7)`) so step numbers do not wrap awkwardly across lines.
 - **Figure captions & simulator copy parity**: Keep dual-language figure captions, state readouts, and script strings in Astro components (`src/components/diagrams/`, `src/components/sfqc/`) and TypeScript figure scripts (`src/scripts/diagrams/`, `src/scripts/sfqc/`) under the same idiomatic rules as body prose.
 - **Image placement**: Store per-article raster images under `src/content/<collection>/<slug>/images/` and delete unused raster images once an inline SVG or Astro diagram component replaces them.
-- **Article covers** for blog and RustWhy posts use `cover` for the social preview and `showCover: true` to display the same image above the body.
+- **Article covers** for blog, RustWhy and Flash Point posts use `cover` for the social preview and `showCover: true` to display the same image above the body.
   Set `coverAlt` in each language to describe the image for screen readers and social previews.

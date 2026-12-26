@@ -93,5 +93,6 @@ const sfqc = defineCollection({
 export const collections = {
   blog,
   rustwhy: articleColumn("rustwhy"),
+  "flash-point": articleColumn("flash-point"),
   sfqc,
 };

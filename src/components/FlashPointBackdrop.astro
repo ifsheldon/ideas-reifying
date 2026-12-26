@@ -1,0 +1,122 @@
+---
+// Each spark follows a short arc away from the match head.
+const sparks = [
+  [-206, -118, 32, 1.6],
+  [-164, -173, 39, 2.7],
+  [-127, -96, 21, 1.1],
+  [-119, -248, 58, 1.5],
+  [-67, -214, 20, 1.2],
+  [18, -284, 52, 1.3],
+  [67, -196, 29, 1.9],
+  [131, -259, 67, 2.5],
+  [126, -145, 32, 1.2],
+  [191, -175, 38, 1.5],
+  [117, -82, 15, 1.3],
+  [194, -60, 41, 2.4],
+  [157, 8, 28, 1.2],
+  [106, 52, 16, 1.8],
+  [-99, 91, 10, 1.2],
+  [-174, 58, 36, 2.2],
+  [-118, 13, 16, 1.3],
+  [-236, -22, 45, 1.2],
+].map(([x, y, fall, radius]) => ({
+  arc: `M0 0Q${x / 2} ${y / 2 - fall} ${x} ${y}`,
+  radius,
+}));
+---
+
+<svg
+  class="series-backdrop-svg"
+  viewBox="0 0 1160 760"
+  preserveAspectRatio="xMaxYMax meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <radialGradient id="fp-glow">
+      <stop stop-color="var(--sun)" stop-opacity=".24" />
+      <stop offset=".47" stop-color="var(--sun)" stop-opacity=".095" />
+      <stop offset="1" stop-color="var(--sun)" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="fp-flame" x2=".3" y2="1">
+      <stop stop-color="var(--fp-ember)" stop-opacity=".12" />
+      <stop offset=".56" stop-color="var(--fp-ember)" stop-opacity=".33" />
+      <stop offset=".91" stop-color="var(--sun)" stop-opacity=".11" />
+      <stop offset="1" stop-color="var(--sun)" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fp-wood" x2="0" y2="1">
+      <stop stop-color="var(--ink-primary)" stop-opacity=".7" />
+      <stop offset=".12" stop-color="var(--fp-ember)" stop-opacity=".32" />
+      <stop offset=".2" stop-color="var(--sun)" stop-opacity=".12" />
+      <stop offset="1" stop-color="var(--sun)" stop-opacity=".04" />
+    </linearGradient>
+    <linearGradient id="fp-mist" x2="0" y2="1">
+      <stop stop-color="var(--bg-canvas)" stop-opacity="0" />
+      <stop offset="1" stop-color="var(--bg-canvas)" />
+    </linearGradient>
+    <pattern id="fp-grain" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path d="M0 0H5" stroke="var(--ink-secondary)" stroke-opacity=".22" />
+    </pattern>
+  </defs>
+
+  <g transform="translate(920 418)" fill="none">
+    <circle cy="-58" r="231" fill="url(#fp-glow)" />
+    <g stroke="var(--sun)" stroke-linecap="round">
+      {sparks.map(({ arc, radius }) => (
+        <g>
+          <path
+            d={arc}
+            stroke-opacity=".4"
+            stroke-width=".9"
+            stroke-dasharray="0 28 2 4 7 3 1 3 1 4 47"
+            pathLength="100"
+          />
+          <path d={arc} stroke-width={radius} stroke-opacity=".58" stroke-dasharray="0 78 22" pathLength="100" />
+        </g>
+      ))}
+    </g>
+
+    <g fill="var(--fp-ember)">
+      <path d="M-208-187l2-8 3 6-3 5zm86-104 5-11-2 14-3 3zm115-25 3-8 2 5-3 6zm169 101 5-6-1 6-6 4zM-72 58l4-6-1 6-5 4z" opacity=".57" />
+      <path d="M-129-32l4-1 2 2-3 2zm48-131 2-6 2 4-1 3zm196-57 3-4v6l-3 2zm33 115 3-3 2 3-4 3zM88 9l5-1 2 3-4 1zM-11 93l4 4-2 4-3-3z" opacity=".4" />
+    </g>
+
+    <!-- A thin envelope of flame curls back over the flare. -->
+    <path
+      d="M-6 29C-80 7-84-49-61-98Q-65-66-44-56C-78-137 7-164-36-268C42-206-5-139 40-102Q54-125 50-157C74-121 54-97 65-68C93-2 42 30-6 29Z"
+      fill="url(#fp-flame)" stroke="var(--fp-ember)" stroke-opacity=".46" stroke-width="1.2"
+    />
+    <path d="M-18 23C-84-23-29-61-29-102C-29-148 20-158-36-268C36-169-42-121 22-62C5-111 39-120 50-157C48-114 43-75 56-49Q80 12 11 30Z" fill="url(#fp-flame)" />
+    <g stroke="var(--fp-ember)" stroke-opacity=".39">
+      <path d="M-32-252C15-160-56-142-33-66M-24-227C22-141-48-129-24-74M-61-98Q-78-30-49-18M50-153C65-108 36-98 59-57" />
+      <path d="M-23-281C41-217 9-162 34-131M61-174C74-132 63-118 75-85" stroke-dasharray="1 5" />
+    </g>
+    <path d="M-7 26C-70 2-40-35-44-56Q-32-49-30-31C-31-81-1-84-6-140C5-84 51-80 43-26Q56-40 55-57C70 7 25 29-7 26Z" fill="var(--fp-core)" opacity=".8" />
+    <path d="M-7 22Q-41-7-13-49Q-11-34 0-34Q11-49 9-75C22-53 51-2 13 24Z" fill="var(--sun)" opacity=".16" />
+
+    <!-- The freshly struck match. -->
+    <g transform="rotate(-36)">
+      <g stroke="var(--ink-secondary)" stroke-opacity=".38" stroke-width="1">
+        <path d="M-12 10H12V422H-12Z" fill="url(#fp-wood)" />
+        <path d="M3 10H12V422H3Z" fill="url(#fp-grain)" />
+        <path d="M3 11V422M-7 91V188M-3 128V266M-7 213V309" stroke-opacity=".19" />
+      </g>
+      <path d="M-12 49L-6 37-4 43 2 34 5 39 12 26V12H-12Z" fill="var(--ink-primary-light)" opacity=".42" />
+      <path d="M-13 20C-19 10-22-23-3-26Q14-29 17-7L15 10Q14 23 2 26Z" fill="var(--fp-ember)" opacity=".9" />
+      <path d="M-13 20Q-20 7-17-8L-11-2-10 9-4 5 4 14 15 8Q16 24 2 26Z" fill="var(--ink-primary-light)" opacity=".58" />
+      <path d="M-15-10Q-14-24-3-24Q8-25 12-15L2-19-6-13-10-14Z" fill="var(--bg-canvas-light)" opacity=".92" />
+    </g>
+    <g transform="translate(-8 -13)" fill="var(--sun)">
+      <circle r="74" fill="url(#fp-glow)" />
+      <path d="M-97-59L-7-6-24-51 0-9 54-94 5-5 71-33 10 0 47 20 7 4-39 52-6 4-92 20-10-1Z" opacity=".8" />
+      <path d="M-35-21L-5-4 0-29 3-4 27-14 6 0 23 11 2 3-14 18-4 2-35 8-5-1Z" fill="var(--bg-canvas-light)" />
+    </g>
+    {[[131,-259],[-164,-173],[194,-60],[-174,58]].map(([x,y]) => (
+      <g transform={`translate(${x} ${y})`}>
+        <circle r="28" fill="url(#fp-glow)" />
+        <path d="M-10 0Q0-1 0-14Q1-1 10 0Q1 1 0 14Q-1 1-10 0" fill="var(--sun)" />
+      </g>
+    ))}
+  </g>
+  <rect y="574" width="1160" height="186" fill="url(#fp-mist)" />
+</svg>

@@ -13,6 +13,7 @@ const COLLECTION_SPECS: readonly ContentCollectionSpec[] = [
   { dir: "src/content/blog", zhPrefix: "/ideas/", enPrefix: "/en/ideas/" },
   { dir: "src/content/sfqc", zhPrefix: "/south-face-of-qc/", enPrefix: "/en/south-face-of-qc/" },
   { dir: "src/content/rustwhy", zhPrefix: "/rustwhy/", enPrefix: "/en/rustwhy/" },
+  { dir: "src/content/flash-point", zhPrefix: "/flash-point/", enPrefix: "/en/flash-point/" },
 ];
 
 function extractFrontmatterDate(source: string): string | undefined {

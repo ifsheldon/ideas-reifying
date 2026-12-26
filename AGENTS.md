@@ -4,7 +4,7 @@ Instructions and repository map for AI coding agents working in `reify.ing`.
 
 ## Project Overview
 
-This repository builds **Reifying** (`https://reify.ing/`), a bilingual (`zh-CN` at `/`, `en` under `/en/`) static site combining the **Ideas Reifying** blog (`/ideas/`), interactive monographs in **South Face of Quantum Computing** (`/south-face-of-qc/`), and **RustWhy** (`/rustwhy/`).
+This repository builds **Reifying** (`https://reify.ing/`), a bilingual (`zh-CN` at `/`, `en` under `/en/`) static site combining the **Ideas Reifying** blog (`/ideas/`), interactive monographs in **South Face of Quantum Computing** (`/south-face-of-qc/`), **RustWhy** (`/rustwhy/`), and the science fiction column **火星文 / Flash Point** (`/flash-point/`).
 
 - **Framework & runtime**: Astro (`^7.5`), MDX (`@astrojs/mdx`), strict TypeScript (`astro/tsconfigs/strict`, `@/*` -> `src/*`), managed with **Bun**.
 - **Math & citations**: Build-time KaTeX (`remark-math`, `remark-cjk-friendly`, `rehype-katex`) and BibTeX/IEEE CSL citations (`@citation-js/*`).
@@ -42,7 +42,7 @@ OPPO_SANS_DIR=/path/to/OPPO_Sans_4.0 uv run --with fonttools,brotli python scrip
 
 ## Repository Map
 
-- `src/content/{blog,rustwhy,sfqc}/<slug>/{zh,en}.{md,mdx}`: Paired bilingual content collections defined in [`src/content.config.ts`](./src/content.config.ts), with per-post raster media inside `images/` subdirectories and BibTeX sources in `refs.bib` / `refs.ts`.
+- `src/content/{blog,flash-point,rustwhy,sfqc}/<slug>/{zh,en}.{md,mdx}`: Content collections defined in [`src/content.config.ts`](./src/content.config.ts), with per-post raster media inside `images/` subdirectories and BibTeX sources in `refs.bib` / `refs.ts`.
 - `src/data/`: Collection loaders (`posts.ts`, `column-posts.ts`, `sfqc.ts`), tag registry (`tags.ts`), and column metadata (`series.ts`).
 - `src/i18n/ui.ts`: Canonical route builders and localized `UI_COPY`.
 - `src/layouts/BaseLayout.astro` & `src/views/`: Shared page templates (`HomePage`, `SeriesIndexPage`, `EssayDetailPage`, `SfqcGuidePage`, `AboutPage`, `NotFoundPage`) mounted by thin route files under `src/pages/` and `src/pages/en/` (plus `src/pages/404.astro`).

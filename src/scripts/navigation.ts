@@ -1,4 +1,4 @@
-import { homeUrl, type SurfaceKind } from "@/i18n/ui";
+import { flashPointUrl, homeUrl, rustwhyUrl, type SurfaceKind, sfqcUrl, writingUrl } from "@/i18n/ui";
 import { initEssayExplorer } from "@/scripts/essay-explorer";
 import {
   applyDocumentTitle,
@@ -32,8 +32,9 @@ const SURFACE_RANK: Record<SurfaceKind, number> = {
   essay: 0.5,
   sfqc: 1,
   rustwhy: 2,
-  about: 3,
-  "not-found": 3.5,
+  "flash-point": 3,
+  about: 4,
+  "not-found": 4.5,
 };
 
 declare global {
@@ -88,15 +89,9 @@ function scrollToAnchorTarget(anchorEl: HTMLElement): void {
 
 function getPaperDirection(currentKind: SurfaceKind, nextKind: SurfaceKind, targetPathname: string): VtMode {
   if (currentKind === nextKind) {
-    const isIndexRoot =
-      targetPathname === "/" ||
-      targetPathname === "/en/" ||
-      targetPathname === "/ideas/" ||
-      targetPathname === "/en/ideas/" ||
-      targetPathname === "/south-face-of-qc/" ||
-      targetPathname === "/en/south-face-of-qc/" ||
-      targetPathname === "/rustwhy/" ||
-      targetPathname === "/en/rustwhy/";
+    const isIndexRoot = [homeUrl, writingUrl, sfqcUrl, rustwhyUrl, flashPointUrl].some(
+      (route) => targetPathname === route("zh") || targetPathname === route("en"),
+    );
     return isIndexRoot ? "paper-backward" : "paper-forward";
   }
   return SURFACE_RANK[nextKind] > SURFACE_RANK[currentKind] ? "paper-forward" : "paper-backward";

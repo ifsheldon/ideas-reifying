@@ -161,7 +161,15 @@ function syncHeadMetadata(newDoc: Document, titleOverride?: string): void {
 
 export function getSurfaceKind(doc: Document = document): SurfaceKind {
   const val = doc.documentElement.dataset.surfaceKind;
-  if (val === "essay" || val === "sfqc" || val === "rustwhy" || val === "about" || val === "not-found") return val;
+  if (
+    val === "essay" ||
+    val === "sfqc" ||
+    val === "rustwhy" ||
+    val === "flash-point" ||
+    val === "about" ||
+    val === "not-found"
+  )
+    return val;
   return "writing";
 }
 

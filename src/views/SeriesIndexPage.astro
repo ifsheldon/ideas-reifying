@@ -1,4 +1,5 @@
 ---
+import FlashPointBackdrop from "@/components/FlashPointBackdrop.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import RustWhyJoineryBackdrop from "@/components/RustWhyJoineryBackdrop.astro";
 import SfqcMountainBackdrop from "@/components/SfqcMountainBackdrop.astro";
@@ -26,6 +27,7 @@ const langSwitchHref = series.url(isZh ? "en" : "zh");
 const Backdrop = {
   sfqc: SfqcMountainBackdrop,
   rustwhy: RustWhyJoineryBackdrop,
+  "flash-point": FlashPointBackdrop,
 }[series.id];
 const seriesUrl = `${SITE_URL}${canonicalPath}`;
 const jsonLd = buildCollectionPageJsonLd({

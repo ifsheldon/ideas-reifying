@@ -28,7 +28,8 @@
 
 @media (min-width: 720px) {
   .series-feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.85fr);
+    column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
   }
 }
 
@@ -61,7 +62,7 @@
 }
 
 /* ==========================================================================
-   Shared Column Index Layout (/south-face-of-qc/ & /rustwhy/)
+   Shared Column Index Layout
    ========================================================================== */
 
 .shell.series-index-shell {
@@ -78,6 +79,35 @@
   flex: 1;
   overflow-x: clip;
   background-color: var(--bg-canvas);
+}
+
+.series-backdrop-flash-point {
+  --fp-ember: #ad4b29;
+  --fp-core: #fffaf1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .series-backdrop-flash-point {
+    --fp-ember: #ea9466;
+    --fp-core: #ffc26b;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .series-backdrop-flash-point {
+  --fp-ember: #ea9466;
+  --fp-core: #ffc26b;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .series-backdrop-flash-point {
+  --fp-ember: #ad4b29;
+  --fp-core: #fffaf1;
+}
+
+@supports (color: light-dark(white, black)) {
+  .series-backdrop-flash-point {
+    --fp-ember: light-dark(#ad4b29, #ea9466);
+    --fp-core: light-dark(#fffaf1, #ffc26b);
+  }
 }
 
 .series-backdrop-sfqc {
@@ -340,6 +370,34 @@
 .series-backdrop-content {
   position: relative;
   z-index: 1;
+}
+
+.series-backdrop-flash-point .page-header-lead:first-of-type {
+  color: var(--fp-ember);
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.series-backdrop-flash-point .page-header-lead:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 961px) {
+  .series-backdrop-flash-point .series-backdrop-sticky {
+    mask-image: linear-gradient(to right, transparent 64%, black 69%);
+  }
+
+  .series-backdrop-flash-point :is(.page-header, .series-part-list) {
+    max-width: min(44rem, 62%);
+  }
+}
+
+@media (max-width: 960px) {
+  .series-backdrop-flash-point .series-backdrop-sticky {
+    position: relative;
+    top: 0;
+    height: min(50vw, 14rem);
+  }
 }
 
 .series-part-list {
