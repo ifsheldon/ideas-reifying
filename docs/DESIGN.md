@@ -128,6 +128,7 @@ Maintain these rules strictly:
 All motion follows [`src/styles/transitions.css`](../src/styles/transitions.css), [`src/scripts/view-transition.ts`](../src/scripts/view-transition.ts), and [`src/scripts/essay-explorer.ts`](../src/scripts/essay-explorer.ts), and honors `prefers-reduced-motion: reduce`.
 
 - **Page transitions**: Multi-page client navigation uses directional paper slides (`paper-forward`, `paper-backward`) or `fade`, holding `.site-header` (`z-index: 10`) and `.scroll-progress` (`z-index: 11`) pinned while sheets transition.
+  [`page-loader.ts`](../src/scripts/page-loader.ts) copies the destination page’s metadata on each swap so the social image, language links and structured data match a direct visit.
 - **Stationary footer pinning (`data-vt-pin`)**: Before starting a paper View Transition, `runViewTransition` checks whether `.site-footer` is visible and stays at the same viewport coordinates (`<= 2px` difference on top and bottom) on the destination page. If it stays put (e.g., switching between short column index pages), it is pinned rather than animated out and back in.
 - **Filter and sort animation discipline (`EssayExplorer`)**:
   - **Reset to top when scrolled down**: Clicking a topic or tag filter while scrolled down in `.explorer-main` resets the stream cleanly to the top with a contained page/list transition instead of leaving the reader marooned at the bottom or running a jarring smooth-scroll.

@@ -133,51 +133,29 @@ function syncHeadMetadata(newDoc: Document, titleOverride?: string): void {
   const nextTitle = titleOverride ?? getDocTitle(newDoc);
   applyDocumentTitle(nextTitle);
 
-  const metaSelectors = [
+  // Replace page-specific metadata as a set, including repeated tags and optional images.
+  const pageMetadata = [
     'meta[name="description"]',
-    'meta[property="og:title"]',
-    'meta[property="og:description"]',
-    'meta[property="og:url"]',
-  ];
-  for (const sel of metaSelectors) {
-    const nextMeta = newDoc.head.querySelector<HTMLMetaElement>(sel);
-    const currMeta = document.head.querySelector<HTMLMetaElement>(sel);
-    if (nextMeta && currMeta) {
-      const value =
-        sel === 'meta[property="og:title"]' && titleOverride ? nextTitle : (nextMeta.getAttribute("content") ?? "");
-      currMeta.setAttribute("content", value);
-    } else if (nextMeta && !currMeta) {
-      document.head.appendChild(nextMeta.cloneNode(true));
-    } else if (!nextMeta && currMeta) {
-      currMeta.remove();
-    }
-  }
-
-  const nextRobots = newDoc.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-  const currRobots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-  if (nextRobots && currRobots) {
-    currRobots.setAttribute("content", nextRobots.getAttribute("content") ?? "");
-  } else if (nextRobots && !currRobots) {
-    document.head.appendChild(nextRobots.cloneNode(true));
-  } else if (!nextRobots && currRobots) {
-    currRobots.remove();
-  }
-
-  const nextCanonical = newDoc.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  const currCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (nextCanonical && currCanonical) {
-    currCanonical.setAttribute("href", nextCanonical.getAttribute("href") ?? "");
-  } else if (nextCanonical && !currCanonical) {
-    document.head.appendChild(nextCanonical.cloneNode(true));
-  } else if (!nextCanonical && currCanonical) {
-    currCanonical.remove();
-  }
-
-  for (const el of document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
+    'meta[name="robots"]',
+    'meta[property^="og:"]',
+    'meta[property^="article:"]',
+    'meta[name^="twitter:"]',
+    'link[rel="canonical"]',
+    'link[rel="alternate"]',
+    'script[type="application/ld+json"]',
+  ].join(",");
+  for (const el of document.head.querySelectorAll(pageMetadata)) {
     el.remove();
   }
-  for (const el of newDoc.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
+  for (const el of newDoc.head.querySelectorAll(pageMetadata)) {
     document.head.appendChild(el.cloneNode(true));
+  }
+  if (titleOverride) {
+    for (const meta of document.head.querySelectorAll<HTMLMetaElement>(
+      'meta[property="og:title"],meta[name="twitter:title"]',
+    )) {
+      meta.content = titleOverride;
+    }
   }
 }
 
