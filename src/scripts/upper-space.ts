@@ -86,7 +86,11 @@ if (canopyEl && lowerEl) {
       : defaultLowerUrlForRoot();
 
   let touchStartY = 0;
-  let touchMode: "pull" | "push" | null = null;
+  let touchMode: "pull" | "push" | "scroll" | null = null;
+
+  function canScrollCanopyDown(): boolean {
+    return canopy.scrollTop + canopy.clientHeight < canopy.scrollHeight - 1;
+  }
 
   function getSpace(): "canopy" | "content" {
     return root.dataset.space === "canopy" ? "canopy" : "content";
@@ -356,6 +360,7 @@ if (canopyEl && lowerEl) {
 
       // space === "canopy"
       if (event.deltaY > 0) {
+        if (canScrollCanopyDown()) return;
         event.preventDefault();
         rawPush = Math.min(rawPush + event.deltaY, 520);
         const nextLift = PUSH_MAX_VISUAL * (1 - Math.exp(-rawPush / PUSH_DAMP_RATE));
@@ -384,7 +389,8 @@ if (canopyEl && lowerEl) {
     (event) => {
       if (isSnapping || event.touches.length !== 1) return;
       touchStartY = event.touches[0].clientY;
-      touchMode = null;
+      // Finish scrolling the cover before a new swipe can open the reading sheet.
+      touchMode = getSpace() === "canopy" && canScrollCanopyDown() ? "scroll" : null;
     },
     { passive: true },
   );
@@ -392,7 +398,7 @@ if (canopyEl && lowerEl) {
   window.addEventListener(
     "touchmove",
     (event) => {
-      if (isSnapping || event.touches.length !== 1) return;
+      if (isSnapping || event.touches.length !== 1 || touchMode === "scroll") return;
       const dy = event.touches[0].clientY - touchStartY;
       const space = getSpace();
 
@@ -480,6 +486,10 @@ if (canopyEl && lowerEl) {
     if (getSpace() !== "canopy") return;
     if (event.key === "Escape" || event.key === "ArrowDown" || event.key === "PageDown") {
       event.preventDefault();
+      if (event.key !== "Escape" && canScrollCanopyDown()) {
+        canopy.scrollBy(0, event.key === "PageDown" ? canopy.clientHeight : 40);
+        return;
+      }
       animateSheets("content", false);
       return;
     }

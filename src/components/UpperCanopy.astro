@@ -60,31 +60,40 @@ const descendLabel: Record<Exclude<SurfaceKind, "not-found">, Record<Locale, str
       <p class="home-tagline">{t.tagline}</p>
 
       <div class="home-cover-actions">
-        {
-          surfaceKind === "not-found" ? (
-            <a class="cover-link cover-link-primary" href={writingUrl(locale)} data-canopy-nav>
-              <span>{t.canopyBlogsLabel}</span>
-            </a>
-          ) : (
-            <button type="button" class="cover-link cover-link-primary" data-close-canopy>
-              <span>{descendLabel[surfaceKind][locale]}</span>
-            </button>
-          )
-        }
+        <nav class="cover-section" aria-labelledby="cover-writing-title">
+          <h2 id="cover-writing-title">{t.canopyWritingHeading}</h2>
+          {
+            surfaceKind === "not-found" ? (
+              <a class="cover-link cover-link-primary" href={writingUrl(locale)} data-canopy-nav>
+                <span>{t.canopyBlogsLabel}</span>
+              </a>
+            ) : (
+              <button type="button" class="cover-link cover-link-primary" data-close-canopy>
+                <span>{descendLabel[surfaceKind][locale]}</span>
+              </button>
+            )
+          }
 
-        {
-          surfaceKind !== "writing" && surfaceKind !== "not-found" && (
-            <a class="cover-link" href={writingUrl(locale)} data-canopy-nav>
-              <span>{t.canopyBlogsLabel}</span>
-            </a>
-          )
-        }
+          {
+            surfaceKind !== "writing" && surfaceKind !== "not-found" && (
+              <a class="cover-link" href={writingUrl(locale)} data-canopy-nav>
+                <span>{t.canopyBlogsLabel}</span>
+              </a>
+            )
+          }
 
-        {FEATURED_SERIES.map((series) => (
-          <a class="cover-link" href={series.url(locale)} data-canopy-nav>
-            <span>{series.title[locale]}</span>
-          </a>
-        ))}
+          {FEATURED_SERIES.map((series) => (
+            <a class="cover-link" href={series.url(locale)} data-canopy-nav>
+              <span>{series.title[locale]}</span>
+            </a>
+          ))}
+        </nav>
+
+        <nav class="cover-section" aria-labelledby="cover-projects-title">
+          <h2 id="cover-projects-title">{t.canopyProjectsHeading}</h2>
+          <a class="cover-link" href="https://agentics.reify.ing" target="_blank" rel="noreferrer">Agentics</a>
+          <a class="cover-link" href="https://lanti.reify.ing" target="_blank" rel="noreferrer">Lanti / 兰亭</a>
+        </nav>
 
         <div class="cover-icons">
           <a

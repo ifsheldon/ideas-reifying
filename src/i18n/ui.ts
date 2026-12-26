@@ -53,6 +53,8 @@ export function formatDotDate(isoDate: string): string {
 export interface UiStrings {
   siteTitle: string;
   blogTitle: string;
+  canopyWritingHeading: string;
+  canopyProjectsHeading: string;
   canopyBlogsLabel: string;
   tagline: string;
   canopyLead: string;
@@ -100,6 +102,8 @@ export const UI_COPY: Record<Locale, UiStrings> = {
   zh: {
     siteTitle: "Reifying",
     blogTitle: "Ideas Reifying",
+    canopyWritingHeading: "写作专栏",
+    canopyProjectsHeading: "开源项目",
     canopyBlogsLabel: "Ideas Reifying 博客",
     tagline: "站在科技与人文的十字路口",
     canopyLead:
@@ -146,6 +150,8 @@ export const UI_COPY: Record<Locale, UiStrings> = {
   en: {
     siteTitle: "Reifying",
     blogTitle: "Ideas Reifying",
+    canopyWritingHeading: "Writing",
+    canopyProjectsHeading: "Open Source Projects",
     canopyBlogsLabel: "Blogs - Ideas Reifying",
     tagline: "Where abstract ideas take tangible form",
     canopyLead:

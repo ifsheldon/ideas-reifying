@@ -10,7 +10,7 @@ Built with [Astro](https://astro.build/), MDX, TypeScript, and [Bun](https://bun
 
 | Section                         | Chinese Route                                               | English Route                                                     | Description                                                                   |
 | ------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Home Canopy                     | [`/`](https://reify.ing/)                                   | [`/en/`](https://reify.ing/en/)                                   | Editorial cover space linking to the blog and featured columns                |
+| Home Canopy                     | [`/`](https://reify.ing/)                                   | [`/en/`](https://reify.ing/en/)                                   | Writing and open source projects                                              |
 | Ideas Reifying                  | [`/ideas/`](https://reify.ing/ideas/)                       | [`/en/ideas/`](https://reify.ing/en/ideas/)                       | Essays on AI-native systems, Rust, WASM/WASI, HCI, and scientific computing   |
 | South Face of Quantum Computing | [`/south-face-of-qc/`](https://reify.ing/south-face-of-qc/) | [`/en/south-face-of-qc/`](https://reify.ing/en/south-face-of-qc/) | Interactive CS-first guides on quantum computing and quantum error correction |
 | RustWhy                         | [`/rustwhy/`](https://reify.ing/rustwhy/)                   | [`/en/rustwhy/`](https://reify.ing/en/rustwhy/)                   | Essays examining distinctive design decisions and trade-offs in Rust          |
@@ -20,6 +20,8 @@ Built with [Astro](https://astro.build/), MDX, TypeScript, and [Bun](https://bun
 
 ## Architecture and Features
 
+- **Home navigation** groups the blog and three columns under Writing.
+  Open Source Projects links to [Agentics](https://agentics.reify.ing) and [Lanti / 兰亭](https://lanti.reify.ing) in new tabs.
 - **Bilingual Astro Content Collections**: Essays and guides live in `src/content/` as Markdown or MDX files with schema validation in `src/content.config.ts`.
   Translations share a slug and link to each other via `hreflang`.
 - **Flash Point** begins with a bilingual [opening](./src/content/flash-point/opening/), followed by [《读慢一点》](./src/content/flash-point/read-a-little-slower/zh.mdx) in Chinese and [At the Hives with Mr Garbutt](./src/content/flash-point/at-the-hives-with-mr-garbutt/en.mdx) in English.

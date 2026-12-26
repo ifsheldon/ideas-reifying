@@ -21,6 +21,8 @@ const chromeByLocale = {
     writingHref: writingUrl("zh"),
     columns: FEATURED_SERIES.map((series) => [series.url("zh"), series.title.zh]),
     aboutHref: aboutUrl("zh"),
+    canopyWritingHeading: UI_COPY.zh.canopyWritingHeading,
+    canopyProjectsHeading: UI_COPY.zh.canopyProjectsHeading,
     canopyBlogsLabel: UI_COPY.zh.canopyBlogsLabel,
     navWriting: UI_COPY.zh.navWriting,
     navAbout: UI_COPY.zh.navAbout,
@@ -46,6 +48,8 @@ const chromeByLocale = {
     writingHref: writingUrl("en"),
     columns: FEATURED_SERIES.map((series) => [series.url("en"), series.title.en]),
     aboutHref: aboutUrl("en"),
+    canopyWritingHeading: UI_COPY.en.canopyWritingHeading,
+    canopyProjectsHeading: UI_COPY.en.canopyProjectsHeading,
     canopyBlogsLabel: UI_COPY.en.canopyBlogsLabel,
     navWriting: UI_COPY.en.navWriting,
     navAbout: UI_COPY.en.navAbout,
@@ -273,6 +277,11 @@ const directoryItemsByLocale: Record<Locale, ReturnType<typeof buildDirectoryIte
         if (sculptureImg) sculptureImg.setAttribute("alt", meta.sculptureAlt);
         var tagline = canopy.querySelector(".home-tagline");
         if (tagline) tagline.textContent = meta.tagline;
+
+        var writingTitle = canopy.querySelector("#cover-writing-title");
+        if (writingTitle) writingTitle.textContent = meta.canopyWritingHeading;
+        var projectsTitle = canopy.querySelector("#cover-projects-title");
+        if (projectsTitle) projectsTitle.textContent = meta.canopyProjectsHeading;
 
         var canopyLinks = canopy.querySelectorAll("[data-canopy-nav]");
         var canopySpecs = [

@@ -100,7 +100,12 @@ Maintain these rules strictly:
 
 [`HomePage.astro`](../src/views/HomePage.astro) and [`canopy.css`](../src/styles/canopy.css) implement a two-elevation spatial model (`src/scripts/upper-space.ts`):
 
-- `#upper-canopy` sits fixed above `#lower-space` at `100dvh` (`grid-template-columns: clamp(410px, calc(100% - 350px), max(50%, clamp(680px, 92dvh, 900px))) minmax(0, 1fr)` on desktop, stacking `50dvh 1fr` below `760px`), pairing the full-height sculpture image with `.cover-intro`.
+- `#upper-canopy` sits fixed above `#lower-space` at `100dvh` and pairs the sculpture with `.cover-intro`.
+  On portrait screens up to `760px` wide, the sculpture takes 25% to 50% of the viewport height above the navigation.
+  Landscape screens keep the sculpture beside the navigation.
+- The cover groups the blog and columns under **写作专栏 / Writing** and external links under **开源项目 / Open Source Projects**.
+  Keep the GitHub, theme and language controls below both groups.
+  When the cover overflows, readers can scroll to the remaining links before descending to the reading sheet.
 - Scrolling or clicking a lower destination transitions between spaces smoothly (`560ms cubic-bezier(0.22, 1, 0.36, 1)`) and updates routes cleanly.
 - Native browser scrollbars are hidden (`scrollbar-width: none`); a zero-layout-width right-edge progress and scrub bar (`.scroll-progress`, `12px` hit strip with `3px` expanding to `5px` fill) replaces them.
 
