@@ -1,20 +1,14 @@
 ---
-import { getAllRustWhyPosts, type RustWhyEntry } from "@/data/rustwhy";
+import { type ColumnPost, getColumnPostPaths } from "@/data/column-posts";
 import EssayDetailPage from "@/views/EssayDetailPage.astro";
 
-export async function getStaticPaths() {
-  const posts = await getAllRustWhyPosts();
-  return posts.map((rustwhyPost) => ({
-    params: { slug: rustwhyPost.slug },
-    props: { rustwhyPost },
-  }));
+export function getStaticPaths() {
+  return getColumnPostPaths("rustwhy", "zh");
 }
 
 interface Props {
-  rustwhyPost: RustWhyEntry;
+  columnPost: ColumnPost;
 }
-
-const { rustwhyPost } = Astro.props;
 ---
 
-<EssayDetailPage locale="zh" rustwhyPost={rustwhyPost} />
+<EssayDetailPage locale="zh" columnPost={Astro.props.columnPost} />

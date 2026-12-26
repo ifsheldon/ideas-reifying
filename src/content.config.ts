@@ -1,7 +1,25 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, type SchemaContext } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { TAG_IDS } from "@/data/tags";
+import type { ArticleColumnId } from "@/i18n/ui";
+
+function articleSchema({ image }: SchemaContext) {
+  return z.object({
+    title: z.string(),
+    description: z.string(),
+    lang: z.enum(["zh", "en"]),
+    pubDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    updatedDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+    order: z.number().int(),
+    cover: image().optional(),
+    coverAlt: z.string().min(1).optional(),
+    showCover: z.boolean().optional(),
+  });
+}
 
 const blog = defineCollection({
   loader: glob({
@@ -9,43 +27,23 @@ const blog = defineCollection({
     base: "./src/content/blog",
     generateId: ({ entry }) => entry,
   }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string(),
-      lang: z.enum(["zh", "en"]),
-      pubDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      updatedDate: z
-        .string()
-        .regex(/^\d{4}-\d{2}-\d{2}$/)
-        .optional(),
-      order: z.number().int(),
+  schema: (context) =>
+    articleSchema(context).extend({
       pinned: z.boolean().optional(),
       tags: z.array(z.enum(TAG_IDS)).min(1),
-      cover: image().optional(),
-      showCover: z.boolean().optional(),
     }),
 });
 
-const rustwhy = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "./src/content/rustwhy",
-    generateId: ({ entry }) => entry,
-  }),
-  schema: () =>
-    z.object({
-      title: z.string(),
-      description: z.string(),
-      lang: z.enum(["zh", "en"]),
-      pubDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      updatedDate: z
-        .string()
-        .regex(/^\d{4}-\d{2}-\d{2}$/)
-        .optional(),
-      order: z.number().int(),
+function articleColumn(column: ArticleColumnId) {
+  return defineCollection({
+    loader: glob({
+      pattern: "**/*.{md,mdx}",
+      base: `./src/content/${column}`,
+      generateId: ({ entry }) => entry,
     }),
-});
+    schema: articleSchema,
+  });
+}
 
 const sfqc = defineCollection({
   loader: glob({
@@ -92,4 +90,8 @@ const sfqc = defineCollection({
     }),
 });
 
-export const collections = { blog, rustwhy, sfqc };
+export const collections = {
+  blog,
+  rustwhy: articleColumn("rustwhy"),
+  sfqc,
+};

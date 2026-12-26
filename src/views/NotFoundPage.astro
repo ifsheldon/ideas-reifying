@@ -1,8 +1,8 @@
 ---
 import NotFoundVoidBackdrop from "@/components/NotFoundVoidBackdrop.astro";
 import PageHeader from "@/components/PageHeader.astro";
-import { RUSTWHY_SERIES, SFQC_SERIES } from "@/data/series";
-import { aboutUrl, homeUrl, type Locale, rssUrl, rustwhyUrl, sfqcUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { FEATURED_SERIES } from "@/data/series";
+import { aboutUrl, homeUrl, type Locale, rssUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 const LOCALES: readonly Locale[] = ["zh", "en"];
@@ -19,16 +19,11 @@ const chromeByLocale = {
     sculptureAlt: "混凝土中逐渐浮现的面孔，象征想法成型为现实",
     tagline: UI_COPY.zh.tagline,
     writingHref: writingUrl("zh"),
-    sfqcHref: sfqcUrl("zh"),
-    rustwhyHref: rustwhyUrl("zh"),
+    columns: FEATURED_SERIES.map((series) => [series.url("zh"), series.title.zh]),
     aboutHref: aboutUrl("zh"),
     canopyBlogsLabel: UI_COPY.zh.canopyBlogsLabel,
     navWriting: UI_COPY.zh.navWriting,
-    navSfqc: UI_COPY.zh.navSfqc,
-    navRustWhy: UI_COPY.zh.navRustWhy,
     navAbout: UI_COPY.zh.navAbout,
-    sfqcTitle: SFQC_SERIES.title.zh,
-    rustwhyTitle: RUSTWHY_SERIES.title.zh,
     langSwitchHref: homeUrl("en"),
     switchLangTitle: UI_COPY.zh.switchLangTitle,
     switchToOtherLang: UI_COPY.zh.switchToOtherLang,
@@ -49,16 +44,11 @@ const chromeByLocale = {
     sculptureAlt: "A quiet sculpture emerging from cast concrete, symbolizing ideas taking form",
     tagline: UI_COPY.en.tagline,
     writingHref: writingUrl("en"),
-    sfqcHref: sfqcUrl("en"),
-    rustwhyHref: rustwhyUrl("en"),
+    columns: FEATURED_SERIES.map((series) => [series.url("en"), series.title.en]),
     aboutHref: aboutUrl("en"),
     canopyBlogsLabel: UI_COPY.en.canopyBlogsLabel,
     navWriting: UI_COPY.en.navWriting,
-    navSfqc: UI_COPY.en.navSfqc,
-    navRustWhy: UI_COPY.en.navRustWhy,
     navAbout: UI_COPY.en.navAbout,
-    sfqcTitle: SFQC_SERIES.title.en,
-    rustwhyTitle: RUSTWHY_SERIES.title.en,
     langSwitchHref: homeUrl("zh"),
     switchLangTitle: UI_COPY.en.switchLangTitle,
     switchToOtherLang: UI_COPY.en.switchToOtherLang,
@@ -84,18 +74,12 @@ function buildDirectoryItems(locale: Locale): readonly {
       summary: t.notFoundBlogDesc,
       openCanopy: false,
     },
-    {
-      href: sfqcUrl(locale),
-      title: SFQC_SERIES.title[locale],
-      summary: SFQC_SERIES.cardSummary[locale],
+    ...FEATURED_SERIES.map((series) => ({
+      href: series.url(locale),
+      title: series.title[locale],
+      summary: series.cardSummary[locale],
       openCanopy: false,
-    },
-    {
-      href: rustwhyUrl(locale),
-      title: RUSTWHY_SERIES.title[locale],
-      summary: RUSTWHY_SERIES.cardSummary[locale],
-      openCanopy: false,
-    },
+    })),
     {
       href: homeUrl(locale),
       title: t.notFoundHomeTitle,
@@ -247,8 +231,7 @@ const directoryItemsByLocale: Record<Locale, ReturnType<typeof buildDirectoryIte
           var navLinks = nav.querySelectorAll(".nav-link");
           var navSpecs = [
             [meta.writingHref, meta.navWriting],
-            [meta.sfqcHref, meta.navSfqc],
-            [meta.rustwhyHref, meta.navRustWhy],
+            ...meta.columns,
             [meta.aboutHref, meta.navAbout],
           ];
           for (var i = 0; i < navSpecs.length && i < navLinks.length; i++) {
@@ -291,11 +274,10 @@ const directoryItemsByLocale: Record<Locale, ReturnType<typeof buildDirectoryIte
         var tagline = canopy.querySelector(".home-tagline");
         if (tagline) tagline.textContent = meta.tagline;
 
-        var canopyLinks = canopy.querySelectorAll(".home-cover-actions > a.cover-link");
+        var canopyLinks = canopy.querySelectorAll("[data-canopy-nav]");
         var canopySpecs = [
           [meta.writingHref, meta.canopyBlogsLabel],
-          [meta.sfqcHref, meta.sfqcTitle],
-          [meta.rustwhyHref, meta.rustwhyTitle],
+          ...meta.columns,
         ];
         for (var j = 0; j < canopySpecs.length && j < canopyLinks.length; j++) {
           canopyLinks[j].setAttribute("href", canopySpecs[j][0]);

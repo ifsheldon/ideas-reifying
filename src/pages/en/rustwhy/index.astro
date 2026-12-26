@@ -1,16 +1,10 @@
 ---
-import { getAllRustWhyPosts } from "@/data/rustwhy";
+import { getColumnItems } from "@/data/column-posts";
 import { RUSTWHY_SERIES } from "@/data/series";
-import { rustwhyPostUrl } from "@/i18n/ui";
 import SeriesIndexPage from "@/views/SeriesIndexPage.astro";
 
 const locale = "en";
-const posts = await getAllRustWhyPosts();
-const items = posts.map((post) => ({
-  href: rustwhyPostUrl(locale, post.slug),
-  title: post.title[locale],
-  summary: post.description[locale],
-}));
+const items = await getColumnItems("rustwhy", locale);
 ---
 
 <SeriesIndexPage locale={locale} series={RUSTWHY_SERIES} items={items} />

@@ -290,7 +290,7 @@ const canopyLangSwitchHref =
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:locale:alternate" content={ogAlternateLocale} />
+    {zhAlternatePath && enAlternatePath && <meta property="og:locale:alternate" content={ogAlternateLocale} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonicalUrl} />}

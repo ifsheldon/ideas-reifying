@@ -1,8 +1,9 @@
 export type Locale = "zh" | "en";
 
-export type SurfaceKind = "writing" | "essay" | "sfqc" | "rustwhy" | "about" | "not-found";
-
-export type NavSection = "writing" | "sfqc" | "rustwhy" | "about";
+export type ArticleColumnId = "rustwhy";
+export type SeriesId = "sfqc" | ArticleColumnId;
+export type NavSection = "writing" | SeriesId | "about";
+export type SurfaceKind = NavSection | "essay" | "not-found";
 
 export function homeUrl(locale: Locale): string {
   return locale === "zh" ? "/" : "/en/";
@@ -28,8 +29,9 @@ export function rustwhyUrl(locale: Locale): string {
   return locale === "zh" ? "/rustwhy/" : "/en/rustwhy/";
 }
 
-export function rustwhyPostUrl(locale: Locale, slug: string): string {
-  return locale === "zh" ? `/rustwhy/${slug}/` : `/en/rustwhy/${slug}/`;
+export function columnPostUrl(locale: Locale, column: ArticleColumnId, slug: string): string {
+  const index = { rustwhy: rustwhyUrl }[column](locale);
+  return `${index}${slug}/`;
 }
 
 export function postUrl(locale: Locale, slug: string): string {

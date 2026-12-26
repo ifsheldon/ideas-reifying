@@ -21,8 +21,12 @@ interface Props {
 const { locale, series, items } = Astro.props;
 const t = UI_COPY[locale];
 const isZh = locale === "zh";
-const canonicalPath = isZh ? series.zhPath : series.enPath;
-const langSwitchHref = isZh ? series.enPath : series.zhPath;
+const canonicalPath = series.url(locale);
+const langSwitchHref = series.url(isZh ? "en" : "zh");
+const Backdrop = {
+  sfqc: SfqcMountainBackdrop,
+  rustwhy: RustWhyJoineryBackdrop,
+}[series.id];
 const seriesUrl = `${SITE_URL}${canonicalPath}`;
 const jsonLd = buildCollectionPageJsonLd({
   locale,
@@ -41,11 +45,11 @@ const jsonLd = buildCollectionPageJsonLd({
   description={series.description[locale]}
   locale={locale}
   canonicalPath={canonicalPath}
-  zhAlternatePath={series.zhPath}
-  enAlternatePath={series.enPath}
-  activeNav={series.navKey}
-  surfaceKind={series.surfaceKind}
-  autoEnRedirectPath={isZh ? series.enPath : undefined}
+  zhAlternatePath={series.url("zh")}
+  enAlternatePath={series.url("en")}
+  activeNav={series.id}
+  surfaceKind={series.id}
+  autoEnRedirectPath={isZh ? langSwitchHref : undefined}
   langSwitchHref={langSwitchHref}
   ogImage={{
     url: series.ogImage[locale],
@@ -58,7 +62,7 @@ const jsonLd = buildCollectionPageJsonLd({
   <div class:list={["series-backdrop-page", `series-backdrop-${series.id}`]}>
     <div class="series-backdrop-layer" aria-hidden="true">
       <div class="series-backdrop-sticky">
-        {series.id === "sfqc" ? <SfqcMountainBackdrop /> : <RustWhyJoineryBackdrop />}
+        <Backdrop />
       </div>
     </div>
 

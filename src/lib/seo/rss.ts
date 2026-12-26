@@ -1,10 +1,10 @@
 import rss, { type RSSFeedItem } from "@astrojs/rss";
+import { getColumnPosts } from "@/data/column-posts";
 import { getAllEssays } from "@/data/posts";
-import { getAllRustWhyPosts } from "@/data/rustwhy";
-import { RUSTWHY_SERIES, SFQC_SERIES } from "@/data/series";
+import { ARTICLE_SERIES, SFQC_SERIES } from "@/data/series";
 import { getAllSfqcPosts } from "@/data/sfqc";
 import { TAGS } from "@/data/tags";
-import { type Locale, postUrl, rssUrl, rustwhyPostUrl, sfqcPostUrl, UI_COPY } from "@/i18n/ui";
+import { columnPostUrl, type Locale, postUrl, rssUrl, sfqcPostUrl, UI_COPY } from "@/i18n/ui";
 import { SITE_URL } from "@/lib/seo/metadata";
 
 interface DatedFeedEntry {
@@ -23,7 +23,7 @@ export async function buildLocaleRssResponse(locale: Locale, site: URL | undefin
   const [essays, sfqcPosts, rustwhyPosts] = await Promise.all([
     getAllEssays(),
     getAllSfqcPosts(),
-    getAllRustWhyPosts(),
+    getColumnPosts("rustwhy", locale),
   ]);
 
   const entries: DatedFeedEntry[] = [];
@@ -57,15 +57,16 @@ export async function buildLocaleRssResponse(locale: Locale, site: URL | undefin
   }
 
   for (const post of rustwhyPosts) {
-    if (!post.locales.includes(locale)) continue;
+    const columnTitle = ARTICLE_SERIES[post.column].title[locale];
+    const { title, description, pubDate } = post.entry.data;
     entries.push({
-      sortDate: post.pubDate,
+      sortDate: pubDate,
       item: {
-        title: `${RUSTWHY_SERIES.title[locale]} · ${post.title[locale]}`,
-        description: post.description[locale],
-        pubDate: new Date(`${post.pubDate}T00:00:00Z`),
-        link: rustwhyPostUrl(locale, post.slug),
-        categories: [RUSTWHY_SERIES.title[locale], "Rust"],
+        title: `${columnTitle} · ${title}`,
+        description,
+        pubDate: new Date(`${pubDate}T00:00:00Z`),
+        link: columnPostUrl(locale, post.column, post.slug),
+        categories: post.column === "rustwhy" ? [columnTitle, "Rust"] : [columnTitle],
       },
     });
   }

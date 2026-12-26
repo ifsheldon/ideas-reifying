@@ -3,8 +3,8 @@ import { Picture } from "astro:assets";
 import concreteGirl from "@/assets/concrete-girl.png";
 import LangSwitchLink from "@/components/LangSwitchLink.astro";
 import ThemeToggleButton from "@/components/ThemeToggleButton.astro";
-import { RUSTWHY_SERIES, SFQC_SERIES } from "@/data/series";
-import { type Locale, rustwhyUrl, type SurfaceKind, sfqcUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { FEATURED_SERIES } from "@/data/series";
+import { type Locale, type SurfaceKind, UI_COPY, writingUrl } from "@/i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -79,13 +79,11 @@ const descendLabel: Record<Exclude<SurfaceKind, "not-found">, Record<Locale, str
           )
         }
 
-        <a class="cover-link" href={sfqcUrl(locale)} data-canopy-nav>
-          <span>{SFQC_SERIES.title[locale]}</span>
-        </a>
-
-        <a class="cover-link" href={rustwhyUrl(locale)} data-canopy-nav>
-          <span>{RUSTWHY_SERIES.title[locale]}</span>
-        </a>
+        {FEATURED_SERIES.map((series) => (
+          <a class="cover-link" href={series.url(locale)} data-canopy-nav>
+            <span>{series.title[locale]}</span>
+          </a>
+        ))}
 
         <div class="cover-icons">
           <a

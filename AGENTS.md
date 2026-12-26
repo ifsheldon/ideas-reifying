@@ -43,7 +43,7 @@ OPPO_SANS_DIR=/path/to/OPPO_Sans_4.0 uv run --with fonttools,brotli python scrip
 ## Repository Map
 
 - `src/content/{blog,rustwhy,sfqc}/<slug>/{zh,en}.{md,mdx}`: Paired bilingual content collections defined in [`src/content.config.ts`](./src/content.config.ts), with per-post raster media inside `images/` subdirectories and BibTeX sources in `refs.bib` / `refs.ts`.
-- `src/data/`: Collection loaders (`posts.ts`, `rustwhy.ts`, `sfqc.ts`), tag registry (`tags.ts`), and column metadata (`series.ts`).
+- `src/data/`: Collection loaders (`posts.ts`, `column-posts.ts`, `sfqc.ts`), tag registry (`tags.ts`), and column metadata (`series.ts`).
 - `src/i18n/ui.ts`: Canonical route builders and localized `UI_COPY`.
 - `src/layouts/BaseLayout.astro` & `src/views/`: Shared page templates (`HomePage`, `SeriesIndexPage`, `EssayDetailPage`, `SfqcGuidePage`, `AboutPage`, `NotFoundPage`) mounted by thin route files under `src/pages/` and `src/pages/en/` (plus `src/pages/404.astro`).
 - `src/components/`: Reusable shell primitives (`SiteHeader`, `SiteFooter`, `PageHeader`, `BackLink`, `TocRail`, `UpperCanopy`), column backdrops, `editorial/` MDX components, `diagrams/` essay figures, and `sfqc/` interactive monograph figures.

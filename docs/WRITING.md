@@ -87,4 +87,6 @@ English prose should feel brisk, readable, and alert rather than dry or pompous.
 - **Interactive & editorial primitives**: Import shared editorial components from [`src/components/editorial/`](../src/components/editorial/): `<Term id="g-...">`, `<dfn>`, `<Cite bib={...} keys={[...]} />`, `<References bib={...} />`, `<MarginNote>`, `<CollapsibleNote>`, plus custom figure components.
 - **Step cross-references**: Keep non-breaking spaces (`U+00A0`) inside bilingual step links (`[第\u00a07\u00a0步](#step-7)`, `[Step\u00a07](#step-7)`) so step numbers do not wrap awkwardly across lines.
 - **Figure captions & simulator copy parity**: Keep dual-language figure captions, state readouts, and script strings in Astro components (`src/components/diagrams/`, `src/components/sfqc/`) and TypeScript figure scripts (`src/scripts/diagrams/`, `src/scripts/sfqc/`) under the same idiomatic rules as body prose.
-- **Image placement**: Store per-article raster images under `src/content/blog/<slug>/images/` rather than next to `.md` / `.mdx` files, and delete unused raster images once an inline SVG or Astro diagram component replaces them.
+- **Image placement**: Store per-article raster images under `src/content/<collection>/<slug>/images/` and delete unused raster images once an inline SVG or Astro diagram component replaces them.
+- **Article covers** for blog and RustWhy posts use `cover` for the social preview and `showCover: true` to display the same image above the body.
+  Set `coverAlt` in each language to describe the image for screen readers and social previews.

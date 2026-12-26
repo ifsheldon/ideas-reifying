@@ -1,5 +1,5 @@
 ---
-import { RUSTWHY_SERIES, SFQC_SERIES } from "@/data/series";
+import { FEATURED_SERIES } from "@/data/series";
 import { type Locale, UI_COPY } from "@/i18n/ui";
 
 interface Props {
@@ -8,7 +8,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI_COPY[locale];
-const columns = [SFQC_SERIES, RUSTWHY_SERIES];
 ---
 
 <section class="series-feature" aria-labelledby="series-heading">
@@ -18,9 +17,9 @@ const columns = [SFQC_SERIES, RUSTWHY_SERIES];
 
   <div class="series-feature-grid">
     {
-      columns.map((series) => (
+      FEATURED_SERIES.map((series) => (
         <article class="series-feature-card">
-          <a class="series-feature-link" href={locale === "zh" ? series.zhPath : series.enPath}>
+          <a class="series-feature-link" href={series.url(locale)}>
             <h2 class="series-feature-title">{series.title[locale]}</h2>
             <p class="series-feature-desc">{series.cardSummary[locale]}</p>
           </a>

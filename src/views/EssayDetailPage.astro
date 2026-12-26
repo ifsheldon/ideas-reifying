@@ -6,11 +6,11 @@ import BackLink from "@/components/BackLink.astro";
 import EssayMeta from "@/components/EssayMeta.astro";
 import TagList from "@/components/TagList.astro";
 import TocRail from "@/components/TocRail.astro";
+import type { ColumnPost } from "@/data/column-posts";
 import type { EssayEntry } from "@/data/posts";
-import type { RustWhyEntry } from "@/data/rustwhy";
-import { RUSTWHY_SERIES } from "@/data/series";
+import { ARTICLE_SERIES } from "@/data/series";
 import { TAGS } from "@/data/tags";
-import { homeUrl, type Locale, postUrl, rustwhyPostUrl, rustwhyUrl, UI_COPY, writingUrl } from "@/i18n/ui";
+import { columnPostUrl, homeUrl, type Locale, postUrl, UI_COPY, writingUrl } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   buildArticleJsonLd,
@@ -25,73 +25,73 @@ type Props =
   | {
       locale: Locale;
       essay: EssayEntry;
-      rustwhyPost?: never;
+      columnPost?: never;
     }
   | {
       locale: Locale;
-      rustwhyPost: RustWhyEntry;
+      columnPost: ColumnPost;
       essay?: never;
     };
 
-const { locale, essay, rustwhyPost } = Astro.props;
+const { locale, essay, columnPost } = Astro.props;
 const t = UI_COPY[locale];
 const otherLocale: Locale = locale === "zh" ? "en" : "zh";
-const item = essay ?? rustwhyPost;
-const isRustWhy = Boolean(rustwhyPost);
+const item = essay ?? columnPost;
+const series = columnPost && ARTICLE_SERIES[columnPost.column];
+const isRustWhy = columnPost?.column === "rustwhy";
 const contentLocale: Locale = item.locales.includes(locale) ? locale : (item.locales[0] ?? "en");
 const isFallbackContent = contentLocale !== locale;
-const isEnglishOnly = !item.locales.includes("zh");
+const isEnglishOnly = !!essay && !essay.locales.includes("zh");
 
 const routeFor = (targetLocale: Locale) =>
-  isRustWhy ? rustwhyPostUrl(targetLocale, item.slug) : postUrl(targetLocale, item.slug);
+  columnPost ? columnPostUrl(targetLocale, columnPost.column, item.slug) : postUrl(targetLocale, item.slug);
 
 const canonicalPath = routeFor(contentLocale);
 const zhPath = item.locales.includes("zh") ? routeFor("zh") : undefined;
 const enPath = item.locales.includes("en") ? routeFor("en") : undefined;
-const langSwitchHref = routeFor(otherLocale);
-const backHref = isRustWhy ? rustwhyUrl(locale) : writingUrl(locale);
-const backLabel = isRustWhy ? t.navRustWhy : t.backToIndex;
-const pageTitle = isRustWhy
-  ? `${item.title[contentLocale]} · ${t.navRustWhy} | ${t.siteTitle}`
-  : `${item.title[contentLocale]} | ${t.blogTitle}`;
-
-const entry = item.entries[contentLocale];
+const langSwitchHref = series && !item.locales.includes(otherLocale) ? series.url(otherLocale) : routeFor(otherLocale);
+const backHref = series?.url(locale) ?? writingUrl(locale);
+const backLabel = series?.title[locale] ?? t.backToIndex;
+const entry = columnPost ? columnPost.entry : essay.entries[contentLocale];
 if (!entry) {
   throw new Error(`Missing entry for ${item.slug} (${contentLocale})`);
 }
 
+const { title, description } = entry.data;
+const { pubDate, updatedDate, cover, showCover } = essay ?? entry.data;
+const pageTitle = series ? `${title} · ${series.title[locale]} | ${t.siteTitle}` : `${title} | ${t.blogTitle}`;
+
 const { Content, headings } = await render(entry);
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
-const optimizedOgCover = essay?.cover
-  ? await getImage({ src: essay.cover, width: 1200, format: "jpeg", quality: 82 })
-  : undefined;
+const coverAlt = entry.data.coverAlt ?? title;
+const optimizedOgCover = cover ? await getImage({ src: cover, width: 1200, format: "jpeg", quality: 82 }) : undefined;
 const ogImageMeta = optimizedOgCover
   ? {
       url: optimizedOgCover.src,
       width: Number(optimizedOgCover.attributes.width) || undefined,
       height: Number(optimizedOgCover.attributes.height) || undefined,
-      alt: item.title[contentLocale],
+      alt: coverAlt,
     }
-  : isRustWhy
+  : series
     ? {
-        url: RUSTWHY_SERIES.ogImage[contentLocale],
+        url: series.ogImage[contentLocale],
         width: DEFAULT_OG_IMAGE_WIDTH,
         height: DEFAULT_OG_IMAGE_HEIGHT,
-        alt: item.title[contentLocale],
+        alt: title,
       }
     : undefined;
-const articleSection = isRustWhy ? UI_COPY[contentLocale].navRustWhy : UI_COPY[contentLocale].blogTitle;
-const articleTags = essay ? essay.tags.map((tagId) => TAGS[tagId].label[contentLocale]) : ["Rust"];
+const articleSection = series?.title[contentLocale] ?? UI_COPY[contentLocale].blogTitle;
+const articleTags = essay ? essay.tags.map((tagId) => TAGS[tagId].label[contentLocale]) : isRustWhy ? ["Rust"] : [];
 const articleUrl = `${SITE_URL}${canonicalPath}`;
 const jsonLd = buildArticleJsonLd({
   schemaType: isRustWhy ? "TechArticle" : "BlogPosting",
   locale: contentLocale,
   url: articleUrl,
-  headline: item.title[contentLocale],
-  description: item.description[contentLocale],
-  datePublished: item.pubDate,
-  dateModified: item.updatedDate,
+  headline: title,
+  description,
+  datePublished: pubDate,
+  dateModified: updatedDate,
   imageUrl: toAbsoluteUrl(ogImageMeta?.url ?? DEFAULT_OG_IMAGE_PATH),
   keywords: articleTags,
   articleSection,
@@ -99,28 +99,28 @@ const jsonLd = buildArticleJsonLd({
     { name: UI_COPY[contentLocale].siteTitle, url: `${SITE_URL}${homeUrl(contentLocale)}` },
     {
       name: articleSection,
-      url: `${SITE_URL}${isRustWhy ? rustwhyUrl(contentLocale) : writingUrl(contentLocale)}`,
+      url: `${SITE_URL}${series?.url(contentLocale) ?? writingUrl(contentLocale)}`,
     },
-    { name: item.title[contentLocale], url: articleUrl },
+    { name: title, url: articleUrl },
   ],
 });
 ---
 
 <BaseLayout
   title={pageTitle}
-  description={item.description[contentLocale]}
+  description={description}
   locale={locale}
   canonicalPath={canonicalPath}
   zhAlternatePath={zhPath}
   enAlternatePath={enPath}
-  activeNav={isRustWhy ? "rustwhy" : "writing"}
-  surfaceKind={isRustWhy ? "rustwhy" : "essay"}
+  activeNav={series?.id ?? "writing"}
+  surfaceKind={series?.id ?? "essay"}
   langSwitchHref={langSwitchHref}
   ogType="article"
   ogImage={ogImageMeta}
   articleMeta={{
-    publishedTime: item.pubDate,
-    modifiedTime: item.updatedDate,
+    publishedTime: pubDate,
+    modifiedTime: updatedDate,
     section: articleSection,
     tags: articleTags,
   }}
@@ -129,30 +129,30 @@ const jsonLd = buildArticleJsonLd({
   <article class="shell page-shell">
     <header class="article-header">
       <BackLink href={backHref} label={backLabel} placement="mobile-header" />
-      <h1 class="article-title" lang={isFallbackContent ? contentLocale : undefined}>{item.title[contentLocale]}</h1>
-      <p class="article-tldr" lang={isFallbackContent ? contentLocale : undefined}>{item.description[contentLocale]}</p>
+      <h1 class="article-title" lang={isFallbackContent ? contentLocale : undefined}>{title}</h1>
+      <p class="article-tldr" lang={isFallbackContent ? contentLocale : undefined}>{description}</p>
 
       {essay && <TagList tags={essay.tags} locale={locale} mode="link" />}
 
       <EssayMeta
         locale={locale}
-        pubDate={item.pubDate}
-        updatedDate={item.updatedDate}
+        pubDate={pubDate}
+        updatedDate={updatedDate}
         showUpdated
         showEnglishOnly={isEnglishOnly}
         className="article-dates"
       />
 
       {
-        essay?.showCover && essay.cover && (
+        showCover && cover && (
           <figure class="article-hero">
             <Picture
               class="article-hero-img"
-              src={essay.cover}
+              src={cover}
               formats={["avif", "webp"]}
               widths={[760, 1140, 1536]}
               sizes="(max-width: 640px) calc(100vw - 1.75rem), (max-width: 1080px) calc(100vw - 2.75rem), 1020px"
-              alt={item.title[contentLocale]}
+              alt={coverAlt}
               loading="eager"
               fetchpriority="high"
               decoding="async"
