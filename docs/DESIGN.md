@@ -115,6 +115,11 @@ Maintain these rules strictly:
 
 ## 6. Component Reuse and Content Layout Rules
 
+- **Flash Point stories** use regular blockquotes for quoted speech and log entries.
+  [StoryNote](../src/components/editorial/StoryNote.astro) sets a second voice in red ink and keeps it next to the entry it answers.
+  Add `seal` for the Chinese 注 stamp, centered on the first line even when the note wraps.
+  Preserve the line breaks between dated entries in the English ledger.
+  The inline table of contents lists chapters only. The desktop rail also includes their subsections.
 - **[Changelog entries](../src/components/editorial/ChangelogEntry.astro)** sit directly on the page without a background fill or an outer border.
   Align each entry with the heading and use whitespace to separate updates.
   Keep the version and date in a narrow column beside the changes on wide screens and move them to one row above the changes on small screens.

@@ -17,6 +17,9 @@ Content collections are validated in [`src/content.config.ts`](../src/content.co
   The [opening article](../src/content/flash-point/opening/) uses a first-person voice and a short summary in each language.
   The Chinese version starts with the two meanings of 火星.
   The English version starts with ignition and explains the Chinese title near the end.
+  Give each original story its own slug and keep only the source language in that folder.
+  Two independent stories can share the same `order` in their respective language editions.
+  Keep the author's afterword and credits with the story.
 
 ## 2. Bilingual Parity and Translation Principles (`zh` and `en`)
 

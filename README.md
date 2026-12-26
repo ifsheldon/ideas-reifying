@@ -22,7 +22,9 @@ Built with [Astro](https://astro.build/), MDX, TypeScript, and [Bun](https://bun
 
 - **Bilingual Astro Content Collections**: Essays and guides live in `src/content/` as Markdown or MDX files with schema validation in `src/content.config.ts`.
   Translations share a slug and link to each other via `hreflang`.
-- **Flash Point** begins with a bilingual [opening](./src/content/flash-point/opening/).
+- **Flash Point** begins with a bilingual [opening](./src/content/flash-point/opening/), followed by [《读慢一点》](./src/content/flash-point/read-a-little-slower/zh.mdx) in Chinese and [At the Hives with Mr Garbutt](./src/content/flash-point/at-the-hives-with-mr-garbutt/en.mdx) in English.
+  Each original story appears in its own language's directory and RSS feed.
+  The language switch on a single-language story opens the other language's column index.
 - **Two-space navigation**: Transitions seamlessly between the full-bleed cover canopy (`UpperCanopy`) and the lower reading sheet with client-side View Transitions, scroll restoration, and filter/sort state persistence (`src/scripts/navigation.ts`, `src/scripts/page-loader.ts`).
 - **Technical writing and interactive figures**: Supports build-time KaTeX math (`remark-math`, `rehype-katex`, `remark-cjk-friendly`), BibTeX/CSL citations via `@citation-js/*`, margin notes, and interactive MDX components for circuit walkthroughs, Tanner graphs, and agent timelines.
   In [Part 6 of the QEC guide](https://reify.ing/en/south-face-of-qc/qec/#part-6), readers can flip qubits on a ring or a toric grid and compare the actual error with the decoder's correction.
@@ -48,7 +50,7 @@ Built with [Astro](https://astro.build/), MDX, TypeScript, and [Bun](https://bun
 │   ├── content/
 │   │   ├── blog/              # Ideas Reifying essays (zh/en .md/.mdx + local assets)
 │   │   ├── rustwhy/           # RustWhy essays (zh/en .md)
-│   │   ├── flash-point/       # Bilingual Flash Point opening (.md)
+│   │   ├── flash-point/       # Bilingual opening and original stories (.md, .mdx)
 │   │   └── sfqc/              # South Face of Quantum Computing monographs & refs.bib
 │   ├── data/                  # Collection loaders, tags, and column metadata
 │   ├── i18n/                  # Locale routing helpers and UI copy

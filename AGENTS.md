@@ -43,6 +43,7 @@ OPPO_SANS_DIR=/path/to/OPPO_Sans_4.0 uv run --with fonttools,brotli python scrip
 ## Repository Map
 
 - `src/content/{blog,flash-point,rustwhy,sfqc}/<slug>/{zh,en}.{md,mdx}`: Content collections defined in [`src/content.config.ts`](./src/content.config.ts), with per-post raster media inside `images/` subdirectories and BibTeX sources in `refs.bib` / `refs.ts`.
+  Translations share a slug. Independent Flash Point stories each have a distinct slug and a single source language.
 - `src/data/`: Collection loaders (`posts.ts`, `column-posts.ts`, `sfqc.ts`), tag registry (`tags.ts`), and column metadata (`series.ts`).
 - `src/i18n/ui.ts`: Canonical route builders and localized `UI_COPY`.
 - `src/layouts/BaseLayout.astro` & `src/views/`: Shared page templates (`HomePage`, `SeriesIndexPage`, `EssayDetailPage`, `SfqcGuidePage`, `AboutPage`, `NotFoundPage`) mounted by thin route files under `src/pages/` and `src/pages/en/` (plus `src/pages/404.astro`).

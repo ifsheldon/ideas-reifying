@@ -153,6 +153,12 @@
   }
 }
 
+@media (width < 1240px) {
+  [data-surface-kind="flash-point"] .toc-depth-3 {
+    display: none;
+  }
+}
+
 @media (min-width: 1240px) {
   .toc-rail {
     display: flex;
@@ -324,6 +330,28 @@
 
 .prose blockquote p:last-child {
   margin-bottom: 0;
+}
+
+[data-surface-kind="flash-point"] .prose hr {
+  margin: 2.35rem 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+[data-surface-kind="flash-point"] .prose blockquote {
+  text-wrap: pretty;
+}
+
+.prose blockquote:has(+ .story-note) {
+  margin-bottom: 0;
+}
+
+.prose blockquote + .story-note {
+  margin-top: 0;
+}
+
+.prose .story-signature {
+  text-align: end;
 }
 
 .prose ul,
